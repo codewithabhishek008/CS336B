@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn the Java Platform Module System: module descriptors, dependencies, exports, services, and modular compilation.">
+  <title>Java Module System | Unit 3</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page">
+  <header>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Java Module System</h1>
+    <p class="developer-badge">Organize Java applications into reliable, explicit modules</p>
+  </header>
+
+  <main class="container lesson-content">
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="try-with-resources.html">← Previous: Try-with-Resources</a>
+      <a href="index.html">Unit 3 Topics</a>
+      <a href="diamond-syntax.html">Next: Diamond Syntax →</a>
+      <button type="button" onclick="toggleTheme()">Theme</button>
+      <button type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-panel lesson-intro" aria-labelledby="outcomes">
+      <div>
+        <p class="eyebrow">Learning outcomes</p>
+        <h2 id="outcomes">What you will learn</h2>
+        <p>Understand why Java modules exist, read and write a <code>module-info.java</code> descriptor, control dependencies and package access, and compile and launch a modular application.</p>
+      </div>
+      <label class="completion-check"><input type="checkbox" class="complete" data-key="java-modules"> Mark this lesson complete</label>
+    </section>
+
+    <nav class="lesson-panel contents-panel" aria-label="On this page">
+      <h2>On this page</h2>
+      <div class="contents-links">
+        <a href="#overview">Modules at a glance</a>
+        <a href="#descriptor">The module descriptor</a>
+        <a href="#directives">Module directives</a>
+        <a href="#example">A two-module example</a>
+        <a href="#build">Compile and run</a>
+        <a href="#editor">Descriptor editor</a>
+        <a href="#pitfalls">Common mistakes</a>
+        <a href="#check">Quick knowledge check</a>
+      </div>
+    </nav>
+
+    <section class="lesson-panel" id="overview" aria-labelledby="overview-title">
+      <p class="section-kicker">01 · Big picture</p>
+      <h2 id="overview-title">What is the Java Module System?</h2>
+      <p>The Java Platform Module System (JPMS), introduced in Java 9, lets an application group related packages into named modules. A module declares which other modules it needs and which of its packages it makes available to other modules.</p>
+      <p>Before modules, the class path could make every class on it broadly visible. Modules add a boundary around packages: a package is not part of a module's public API just because it is public in Java source. The module must also export that package.</p>
+      <div class="concept-grid">
+        <article class="concept-card"><span class="concept-icon" aria-hidden="true">01</span><h3>Reliable configuration</h3><p>Declare dependencies explicitly so missing or invalid module relationships can be detected during resolution.</p></article>
+        <article class="concept-card"><span class="concept-icon" aria-hidden="true">02</span><h3>Strong encapsulation</h3><p>Expose only selected packages and keep implementation packages internal by default.</p></article>
+        <article class="concept-card"><span class="concept-icon" aria-hidden="true">03</span><h3>Scalable runtime</h3><p>Build custom runtime images containing only the platform modules an application needs.</p></article>
+      </div>
+      <aside class="lesson-callout"><strong>Keep the layers straight:</strong> Java access modifiers control member access. Module directives control relationships between modules and access to packages.</aside>
+    </section>
+
+    <section class="lesson-panel" id="descriptor" aria-labelledby="descriptor-title">
+      <p class="section-kicker">02 · Module declaration</p>
+      <h2 id="descriptor-title">The <code>module-info.java</code> descriptor</h2>
+      <p>A named module has a descriptor named <code>module-info.java</code> at the root of its source tree. It declares the module name and its directives. The compiler turns it into a <code>module-info.class</code> file in the compiled module.</p>
+      <pre class="code-sample"><code>module com.acme.greeter {
+    exports com.acme.greeter;
+}</code></pre>
+      <p>This declares <code>com.acme.greeter</code> and exports the <code>com.acme.greeter</code> package. Other modules that read this module can access its public types in that exported package; packages not exported remain encapsulated.</p>
+      <div class="module-anatomy" aria-label="Module source layout">
+        <div class="anatomy-node"><strong>src/</strong><span>Module source root</span></div>
+        <div class="anatomy-branch">
+          <div class="anatomy-node"><strong>com.acme.greeter/</strong><span>A named module</span></div>
+          <div class="anatomy-leaves">
+            <div class="anatomy-node"><code>module-info.java</code><span>Module declaration</span></div>
+            <div class="anatomy-node"><code>com/acme/greeter/</code><span>Packages and Java classes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-panel" id="directives" aria-labelledby="directives-title">
+      <p class="section-kicker">03 · Relationships and access</p>
+      <h2 id="directives-title">The main module directives</h2>
+      <p>Directives are written inside the module declaration. A descriptor can contain multiple directives, each ending in a semicolon.</p>
+      <div class="table-wrap">
+        <table class="module-table">
+          <thead><tr><th>Directive</th><th>Purpose</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>requires</code></td><td>Declares a dependency on another module.</td><td><code>requires java.sql;</code></td></tr>
+            <tr><td><code>requires transitive</code></td><td>Also makes the dependency readable to modules that depend on this module.</td><td><code>requires transitive com.acme.api;</code></td></tr>
+            <tr><td><code>requires static</code></td><td>Requires a dependency at compile time but does not require it at runtime.</td><td><code>requires static org.example.annotations;</code></td></tr>
+            <tr><td><code>exports</code></td><td>Makes a package accessible to other modules that read this module.</td><td><code>exports com.acme.greeter;</code></td></tr>
+            <tr><td><code>exports ... to</code></td><td>Exports a package only to the named friend modules.</td><td><code>exports com.acme.internal to com.acme.test;</code></td></tr>
+            <tr><td><code>opens</code></td><td>Allows deep reflection on a package at runtime; it does not make the package a normal compile-time API.</td><td><code>opens com.acme.model;</code></td></tr>
+            <tr><td><code>uses</code></td><td>Declares that the module consumes a service.</td><td><code>uses com.acme.spi.GreetingService;</code></td></tr>
+            <tr><td><code>provides ... with</code></td><td>Registers an implementation of a service.</td><td><code>provides com.acme.spi.GreetingService with com.acme.impl.DefaultGreetingService;</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="lesson-callout"><strong><code>open module</code>:</strong> Opens all packages in the module for deep reflection at runtime. It does not export every package as a normal public API.</aside>
+    </section>
+
+    <section class="lesson-panel" id="example" aria-labelledby="example-title">
+      <p class="section-kicker">04 · Build a small application</p>
+      <h2 id="example-title">A two-module example</h2>
+      <p>Suppose a reusable greeter library is used by a small command-line application. The library exports its API package; the application declares a dependency on it.</p>
+      <div class="example-tabs">
+        <article class="file-card">
+          <div class="file-card-heading"><span class="file-dot" aria-hidden="true"></span><strong>src/com.acme.greeter/module-info.java</strong></div>
+          <pre><code>module com.acme.greeter {
+    exports com.acme.greeter;
+}</code></pre>
+        </article>
+        <article class="file-card">
+          <div class="file-card-heading"><span class="file-dot" aria-hidden="true"></span><strong>src/com.acme.greeter/com/acme/greeter/Greeter.java</strong></div>
+          <pre><code>package com.acme.greeter;
+
+public class Greeter {
+    public String greet(String name) {
+        return "Hello, " + name + "!";
+    }
+}</code></pre>
+        </article>
+        <article class="file-card">
+          <div class="file-card-heading"><span class="file-dot" aria-hidden="true"></span><strong>src/com.acme.app/module-info.java</strong></div>
+          <pre><code>module com.acme.app {
+    requires com.acme.greeter;
+}</code></pre>
+        </article>
+        <article class="file-card">
+          <div class="file-card-heading"><span class="file-dot" aria-hidden="true"></span><strong>src/com.acme.app/com/acme/app/Main.java</strong></div>
+          <pre><code>package com.acme.app;
+
+import com.acme.greeter.Greeter;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Greeter().greet("Java modules"));
+    }
+}</code></pre>
+        </article>
+      </div>
+      <div class="flow-strip" aria-label="Module dependency flow">
+        <span>com.acme.app</span><b aria-hidden="true">requires →</b><span>com.acme.greeter</span><b aria-hidden="true">exports →</b><span>com.acme.greeter package</span>
+      </div>
+      <p>The app can import <code>Greeter</code> because its module reads <code>com.acme.greeter</code> and that module exports the package. A public class in a non-exported package would still be inaccessible from the app module.</p>
+    </section>
+
+    <section class="lesson-panel" id="build" aria-labelledby="build-title">
+      <p class="section-kicker">05 · Use the JDK</p>
+      <h2 id="build-title">Compile and run the modular application</h2>
+      <p>With the directory structure shown above and a JDK 9 or later, compile both modules from the project root:</p>
+      <pre class="terminal-block"><code>javac -d out --module-source-path src -m com.acme.greeter,com.acme.app</code></pre>
+      <p>Then launch the main class by naming both the module and the class:</p>
+      <pre class="terminal-block"><code>java --module-path out -m com.acme.app/com.acme.app.Main</code></pre>
+      <p class="expected-output"><strong>Expected output</strong><code>Hello, Java modules!</code></p>
+      <aside class="lesson-callout"><strong>Command reminder:</strong> <code>-m module/class</code> identifies the module and its main class. <code>--module-path</code> tells the launcher where compiled modules can be found.</aside>
+    </section>
+
+    <section class="lesson-panel editor-panel" id="editor" aria-labelledby="editor-title">
+      <p class="section-kicker">06 · Interactive practice</p>
+      <h2 id="editor-title">Module descriptor editor</h2>
+      <p>Edit a descriptor and check its module declaration, braces, and common directives. This offline editor performs a basic structural check only; it is <strong>not a Java compiler</strong> and does not execute code.</p>
+      <div class="editor-window">
+        <div class="editor-toolbar">
+          <div class="editor-file"><span class="file-dot" aria-hidden="true"></span><span>module-info.java</span></div>
+          <div class="editor-actions">
+            <button type="button" onclick="validateModuleDescriptor()">Check descriptor</button>
+            <button type="button" class="editor-secondary" onclick="copyModuleEditor()">Copy</button>
+            <button type="button" class="editor-secondary" onclick="downloadModuleEditor()">Download</button>
+            <button type="button" class="editor-secondary" onclick="resetModuleEditor()">Reset</button>
+          </div>
+        </div>
+        <label class="visually-hidden" for="module-editor">Edit a Java module descriptor</label>
+        <textarea id="module-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editor-help">module com.acme.greeter {
+    exports com.acme.greeter;
+}</textarea>
+        <div class="editor-status" id="module-editor-status" role="status" aria-live="polite">Ready. Edit the descriptor, then select “Check descriptor”.</div>
+      </div>
+      <p class="editor-help" id="editor-help">To compile a real module, save this file as <code>module-info.java</code> in a module's source root and use the JDK commands above.</p>
+    </section>
+
+    <section class="lesson-panel" id="pitfalls" aria-labelledby="pitfalls-title">
+      <p class="section-kicker">07 · Troubleshooting</p>
+      <h2 id="pitfalls-title">Common mistakes</h2>
+      <div class="pitfall-list">
+        <details><summary>“Package is not visible” even though its class is public</summary><p>The class's package may not be exported by its module, or the consuming module may not read the library module. Check both <code>exports</code> and <code>requires</code>.</p></details>
+        <details><summary>Module name does not match the source directory</summary><p>When using <code>--module-source-path</code>, each module's source directory must identify that module. Keep module names and directory names consistent.</p></details>
+        <details><summary>Confusing <code>opens</code> with <code>exports</code></summary><p><code>exports</code> provides normal access to public types. <code>opens</code> permits reflective access at runtime, often for frameworks that inspect private fields.</p></details>
+        <details><summary>Putting <code>module-info.java</code> inside a package directory</summary><p>The descriptor belongs at the root of the module source tree, alongside package directories, not inside one of them.</p></details>
+      </div>
+    </section>
+
+    <section class="lesson-panel" id="check" aria-labelledby="check-title">
+      <p class="section-kicker">08 · Review</p>
+      <h2 id="check-title">Quick knowledge check</h2>
+      <div class="quiz-list">
+        <details><summary>Which directive declares a dependency on another module?</summary><p><strong>Answer:</strong> <code>requires</code>.</p></details>
+        <details><summary>Does a public class automatically become accessible to every module?</summary><p><strong>Answer:</strong> No. Its package must also be exported, and the consuming module must read the module that contains it.</p></details>
+        <details><summary>What is the difference between <code>exports</code> and <code>opens</code>?</summary><p><strong>Answer:</strong> <code>exports</code> provides normal access to public types in a package. <code>opens</code> allows deep reflection at runtime.</p></details>
+        <details><summary>Where is the module descriptor located?</summary><p><strong>Answer:</strong> In the root of the module source tree, in a file named <code>module-info.java</code>.</p></details>
+      </div>
+    </section>
+
+    <a class="back-to-top" href="#">Back to top ↑</a>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS336B · OOPS with Java · Unit 3</p>
+  </footer>
+</body>
+</html>

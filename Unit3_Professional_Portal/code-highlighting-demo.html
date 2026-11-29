@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Compare Prism.js and highlight.js syntax highlighting with Java code styled after the Visual Studio Code Dark+ theme.">
+  <title>Prism.js &amp; highlight.js Demo | Unit 3</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
+  <style>
+    .demo-page {
+      max-width: 1080px;
+    }
+
+    .demo-intro {
+      margin-bottom: 1.5rem;
+    }
+
+    .demo-intro h2 {
+      margin: 0 0 .5rem;
+      color: var(--navy);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .demo-intro p:last-child {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .demo-explainer {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .explainer-card {
+      padding: 18px;
+      border: 1px solid rgba(148, 163, 184, .24);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .9);
+    }
+
+    .explainer-card h3 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .explainer-card p {
+      margin: 0;
+      color: #43536b;
+      font-size: .94rem;
+    }
+
+    .demo-code-card {
+      margin: 18px 0;
+      overflow: hidden;
+      border: 1px solid #333f55;
+      border-radius: 15px;
+      background: #1e1e1e;
+      box-shadow: 0 14px 32px rgba(13, 27, 52, .16);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .demo-code-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 38px rgba(13, 27, 52, .22);
+    }
+
+    .demo-code-heading {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid #333f55;
+      color: #d4d4d4;
+      background: #252526;
+      font-size: .88rem;
+    }
+
+    .demo-code-file {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .demo-code-file::before {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4fc1ff;
+      box-shadow: 0 0 0 4px rgba(79, 193, 255, .12);
+      content: "";
+    }
+
+    .demo-library {
+      padding: 4px 9px;
+      border: 1px solid #4b5568;
+      border-radius: 999px;
+      color: #c5d5f2;
+      background: #30313a;
+      font-size: .74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .demo-code-card pre[class*="language-"],
+    .demo-code-card pre code.hljs {
+      display: block;
+      margin: 0;
+      padding: 22px;
+      overflow: auto;
+      border-radius: 0;
+      color: #d4d4d4;
+      background: #1e1e1e;
+      font: 500 .9rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      tab-size: 4;
+      text-shadow: none;
+    }
+
+    .demo-code-card code[class*="language-"],
+    .demo-code-card pre code.hljs {
+      color: #d4d4d4;
+      background: transparent;
+      text-shadow: none;
+    }
+
+    .demo-code-card .token.comment,
+    .demo-code-card .hljs-comment,
+    .demo-code-card .hljs-quote {
+      color: #6a9955;
+      font-style: italic;
+    }
+
+    .demo-code-card .token.keyword,
+    .demo-code-card .hljs-keyword,
+    .demo-code-card .hljs-literal {
+      color: #569cd6;
+    }
+
+    .demo-code-card .token.class-name,
+    .demo-code-card .token.function,
+    .demo-code-card .hljs-title.class_,
+    .demo-code-card .hljs-title.function_,
+    .demo-code-card .hljs-type {
+      color: #4ec9b0;
+    }
+
+    .demo-code-card .token.string,
+    .demo-code-card .hljs-string {
+      color: #ce9178;
+    }
+
+    .demo-code-card .token.number,
+    .demo-code-card .token.boolean,
+    .demo-code-card .hljs-number,
+    .demo-code-card .hljs-meta {
+      color: #b5cea8;
+    }
+
+    .demo-code-card .token.annotation,
+    .demo-code-card .hljs-meta .hljs-keyword {
+      color: #dcdcaa;
+    }
+
+    .theme-note {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-left: 4px solid var(--blue);
+      border-radius: 9px;
+      color: #344258;
+      background: #edf4ff;
+    }
+
+    .theme-note code {
+      color: #174e9e;
+    }
+
+    .demo-page > .home-link {
+      display: inline-flex;
+      margin-top: 1.25rem;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .demo-page > .home-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .demo-page :focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 650px) {
+      .demo-explainer {
+        grid-template-columns: 1fr;
+      }
+
+      .demo-code-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .demo-code-card pre[class*="language-"],
+      .demo-code-card pre code.hljs {
+        padding: 16px;
+        font-size: .82rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-code-card {
+        transition: none;
+      }
+    }
+
+    @media print {
+      .demo-code-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+
+      .demo-code-card pre[class*="language-"],
+      .demo-code-card pre code.hljs {
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unit 3 · Developer Tools</p>
+    <h1>Code Highlighting Demo</h1>
+    <p class="developer-badge">Prism.js and highlight.js · Visual Studio Code Dark+ inspired</p>
+  </header>
+
+  <main class="container demo-page">
+    <nav class="lesson-nav" aria-label="Page navigation">
+      <a href="index.html">← Unit 3 Topics</a>
+      <a href="../index.html">Main Home</a>
+    </nav>
+
+    <section class="demo-intro" aria-labelledby="demo-heading">
+      <p class="eyebrow">Syntax highlighting comparison</p>
+      <h2 id="demo-heading">Same Java code, two highlighting libraries</h2>
+      <p>Both examples show the same Java program. Prism.js and highlight.js tokenize the source independently, while the page styles their tokens with a shared VS Code Dark+ inspired palette.</p>
+    </section>
+
+    <section class="demo-explainer" aria-label="Library overview">
+      <article class="explainer-card">
+        <h3>Prism.js</h3>
+        <p>Small, language-focused highlighter. Add a language class to a code block and call <code>Prism.highlightAll()</code>.</p>
+      </article>
+      <article class="explainer-card">
+        <h3>highlight.js</h3>
+        <p>Automatically detects or explicitly selects a language. This example uses <code>hljs.highlightAll()</code> with Java.</p>
+      </article>
+    </section>
+
+    <section aria-label="Prism.js Java highlighting example">
+      <article class="demo-code-card">
+        <div class="demo-code-heading">
+          <span class="demo-code-file">Main.java</span>
+          <span class="demo-library">Prism.js · language-java</span>
+        </div>
+        <pre class="language-java"><code class="language-java" data-highlighter="prism">import java.util.List;
+import java.util.ArrayList;
+
+// Build a small list and print each greeting.
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Ada");
+        names.add("Grace");
+
+        names.forEach(name -&gt;
+            System.out.println("Hello, " + name + "!")
+        );
+    }
+}</code></pre>
+      </article>
+    </section>
+
+    <section aria-label="highlight.js Java highlighting example">
+      <article class="demo-code-card">
+        <div class="demo-code-heading">
+          <span class="demo-code-file">Main.java</span>
+          <span class="demo-library">highlight.js · language-java</span>
+        </div>
+        <pre><code class="language-java" data-highlighter="highlightjs">import java.util.List;
+import java.util.ArrayList;
+
+// Build a small list and print each greeting.
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Ada");
+        names.add("Grace");
+
+        names.forEach(name -&gt;
+            System.out.println("Hello, " + name + "!")
+        );
+    }
+}</code></pre>
+      </article>
+    </section>
+
+    <aside class="theme-note">
+      <strong>Theme note:</strong> The token colors are tuned to resemble the VS Code Dark+ editor theme. Prism.js uses the Tomorrow base theme, while highlight.js uses its Visual Studio 2015 base theme; the shared overrides align their Java token colors.
+    </aside>
+
+    <a class="home-link" href="index.html">← Back to Unit 3</a>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS336B · OOPS with Java · Unit 3</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script>
+    Prism.highlightElement(document.querySelector('[data-highlighter="prism"]'));
+    hljs.highlightElement(document.querySelector('[data-highlighter="highlightjs"]'));
+  </script>
+</body>
+</html>

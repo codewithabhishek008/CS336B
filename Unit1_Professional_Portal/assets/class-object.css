@@ -1,0 +1,130 @@
+.completion {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.completion input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--blue);
+}
+
+.lesson-section .infographic {
+  margin: 1.25rem 0;
+}
+
+.lesson-section .infographic figcaption {
+  color: var(--muted);
+}
+
+.runner-frame {
+  overflow: hidden;
+  margin: 1.25rem 0 .75rem;
+  border: 1px solid rgba(148, 163, 184, .3);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(25, 45, 80, .08);
+}
+
+.runner-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 640px;
+  border: 0;
+}
+
+.runner-note {
+  margin-bottom: 0;
+  font-size: .9rem;
+}
+
+.runner-note a {
+  color: var(--blue);
+  font-weight: 650;
+}
+
+.dark {
+  color-scheme: dark;
+  color: #e2e8f0;
+  background: #111827;
+}
+
+.dark .lesson-section {
+  border-color: rgba(148, 163, 184, .2);
+  background: rgba(30, 41, 59, .94);
+}
+
+.dark .lesson-section h2,
+.dark .lesson-section h3,
+.dark .lesson-section th,
+.dark .quiz > li {
+  color: #e2e8f0;
+}
+
+.dark .lesson-section p,
+.dark .lesson-section li,
+.dark .lesson-section ul,
+.dark .lesson-section figcaption,
+.dark .completion,
+.dark .quiz span {
+  color: #cbd5e1;
+}
+
+.dark .lesson-section code {
+  color: #bfdbfe;
+  background: #26364f;
+}
+
+.dark .lesson-section pre {
+  color: #e4efff;
+  background: #0b1730;
+}
+
+.dark .lesson-section pre code {
+  color: inherit;
+  background: transparent;
+}
+
+.dark .lesson-section th {
+  background: #26364f;
+}
+
+.dark .lesson-section td,
+.dark .lesson-section th {
+  border-color: rgba(148, 163, 184, .2);
+}
+
+.dark .callout,
+.dark .answer-key {
+  border-color: rgba(96, 165, 250, .4);
+  color: #dbeafe;
+  background: #1e3a5f;
+}
+
+.dark .answer-key summary,
+.dark .runner-note a {
+  color: #93c5fd;
+}
+
+@media (max-width: 600px) {
+  .runner-frame iframe {
+    min-height: 540px;
+  }
+}
+
+@media print {
+  .nav,
+  .runner-frame,
+  .completion {
+    display: none !important;
+  }
+
+  .lesson-section {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

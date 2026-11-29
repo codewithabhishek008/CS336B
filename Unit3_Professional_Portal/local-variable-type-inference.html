@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A complete interactive tutorial on Java local variable type inference with var, introduced in Java 10.">
+  <title>Java var: Local Variable Type Inference | Unit 3</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #62728a;
+      --navy: #10254b;
+      --blue: #1769e0;
+      --cyan: #22b8cf;
+      --surface: #fff;
+      --page: #f3f6fb;
+      --line: #dce4ef;
+      --green: #14866d;
+      --red: #c24148;
+      --shadow: 0 12px 32px rgba(25, 45, 80, .07);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(35, 115, 231, .08), transparent 34rem),
+        radial-gradient(ellipse at 94% 60%, rgba(34, 178, 160, .06), transparent 32rem),
+        var(--page);
+      line-height: 1.65;
+    }
+
+    a { color: var(--blue); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .reading-track {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      height: 4px;
+      background: rgba(148, 163, 184, .25);
+    }
+
+    .reading-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #39d0c3, #48a0ff);
+      transition: width .2s ease;
+    }
+
+    .site-nav {
+      position: sticky;
+      z-index: 15;
+      top: 4px;
+      display: flex;
+      min-height: 62px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px max(20px, calc((100% - 1180px) / 2));
+      border-bottom: 1px solid rgba(148, 163, 184, .22);
+      background: rgba(255, 255, 255, .9);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      color: var(--navy);
+      font-size: .92rem;
+      font-weight: 850;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-links a {
+      color: #4b5c75;
+      font-size: .82rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .theme-button {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(50px, 8vw, 94px) 24px 64px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(88, 174, 255, .22), transparent 22rem),
+        linear-gradient(120deg, #101d37, #123b70 58%, #126c91);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -220px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(255,255,255,.025), 0 0 0 96px rgba(255,255,255,.02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner, main, .footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.23);
+      border-radius: 999px;
+      color: #d8ebff;
+      background: rgba(255,255,255,.08);
+      font-size: .79rem;
+      font-weight: 750;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .course-tag::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #62e0cb;
+      box-shadow: 0 0 12px #62e0cb;
+      content: "";
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(2.35rem, 6vw, 4.7rem);
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      margin: 22px 0;
+      color: #d2e3f8;
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 24px 0 0;
+    }
+
+    .hero-pills span {
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 8px;
+      color: #e4efff;
+      background: rgba(255,255,255,.07);
+      font-size: .82rem;
+    }
+
+    .learning-progress {
+      display: grid;
+      grid-template-columns: minmax(100px, 1fr) auto;
+      align-items: center;
+      gap: 4px 12px;
+      width: min(360px, 100%);
+      margin-top: 30px;
+      color: #e4efff;
+      font-size: .8rem;
+    }
+
+    .learning-progress strong { font-variant-numeric: tabular-nums; }
+
+    .progress-bar {
+      grid-column: 1 / -1;
+      height: 7px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.2);
+    }
+
+    .progress-bar span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #53dfc8, #67adff);
+      transition: width .35s ease;
+    }
+
+    main { padding: 26px 0 70px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-wrap {
+      display: flex;
+      flex: 1 1 280px;
+      align-items: center;
+      gap: 9px;
+      max-width: 480px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(25,45,80,.035);
+    }
+
+    .search-wrap span { color: var(--muted); }
+
+    .search-wrap input {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .toolbar-actions button,
+    .button-link {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--navy);
+      background: var(--surface);
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .toolbar-actions button:hover, .button-link:hover {
+      border-color: #9dc3f6;
+      color: var(--blue);
+    }
+
+    #search-status { color: var(--muted); font-size: .82rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      align-items: start;
+      gap: 22px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 84px;
+      padding: 18px 14px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .toc strong {
+      display: block;
+      margin: 0 8px 10px;
+      color: var(--navy);
+      font-size: .84rem;
+    }
+
+    .toc a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 7px;
+      color: #53647b;
+      font-size: .78rem;
+      text-decoration: none;
+    }
+
+    .toc a:hover { color: var(--blue); background: #edf4ff; }
+
+    .content { min-width: 0; }
+
+    .section-card {
+      margin-bottom: 18px;
+      padding: clamp(20px, 3.5vw, 32px);
+      border: 1px solid rgba(148, 163, 184, .25);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+      animation: rise-in .45s ease both;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-kicker {
+      margin: 0 0 5px;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 13px;
+      color: var(--navy);
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+
+    p { margin: 9px 0 14px; }
+    li { margin: 5px 0; }
+    code:not(pre code) {
+      padding: .08em .32em;
+      border-radius: 5px;
+      color: #174e9e;
+      background: #edf4ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .91em;
+    }
+
+    .objective-grid, .feature-grid, .example-grid, .comparison-grid, .pros-cons, .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 17px 0;
+    }
+
+    .mini-card, .feature-card, .pros-card, .faq-card {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--surface), rgba(235,243,255,.45));
+    }
+
+    .mini-card strong, .feature-card strong { color: var(--navy); }
+    .mini-card p, .feature-card p, .pros-card p, .faq-card p { margin: 6px 0 0; color: var(--muted); font-size: .91rem; }
+
+    .callout {
+      margin: 16px 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      color: #344258;
+      background: #edf4ff;
+    }
+
+    .callout.warning { border-color: #e3a321; background: #fff8e6; }
+    .callout.success { border-color: var(--green); background: #eaf8f3; }
+
+    .code-sample {
+      margin: 14px 0;
+      overflow: hidden;
+      border: 1px solid #33425a;
+      border-radius: 13px;
+      background: #1e1e1e;
+      box-shadow: 0 8px 20px rgba(13,27,52,.12);
+    }
+
+    .code-sample summary {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 14px;
+      color: #dce8fa;
+      background: #252526;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 700;
+      list-style: none;
+    }
+
+    .code-sample summary::-webkit-details-marker { display: none; }
+    .code-sample summary::before { color: #4fc1ff; content: "▸"; }
+    .code-sample[open] summary::before { content: "▾"; }
+
+    .code-sample pre[class*="language-"] {
+      max-height: 520px;
+      margin: 0;
+      padding: 16px 16px 16px 3.8em;
+      overflow: auto;
+      border-radius: 0;
+      background: #1e1e1e;
+      font: 500 .86rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      tab-size: 4;
+      text-shadow: none;
+    }
+
+    .code-sample code[class*="language-"] { color: #d4d4d4; text-shadow: none; }
+    .code-sample .token.comment { color: #6a9955; }
+    .code-sample .token.keyword { color: #569cd6; }
+    .code-sample .token.class-name, .code-sample .token.function { color: #4ec9b0; }
+    .code-sample .token.string { color: #ce9178; }
+    .code-sample .token.number, .code-sample .token.boolean { color: #b5cea8; }
+
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .copy-button {
+      margin-left: auto;
+      padding: 5px 9px;
+      border: 1px solid #4b5568;
+      border-radius: 7px;
+      color: #dce8fa;
+      background: #30313a;
+      font-size: .74rem;
+    }
+
+    .copy-button:hover { background: #3c4658; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+
+    .data-table th, .data-table td {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table th { color: var(--navy); background: #edf4ff; font-size: .82rem; }
+    .data-table td { font-size: .9rem; }
+    .table-wrap { overflow-x: auto; }
+
+    .flow-diagram, .decision-tree, .timeline, .infographic {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #f7faff;
+    }
+
+    .flow-node, .tree-node, .timeline-item, .info-step {
+      display: grid;
+      min-width: 115px;
+      gap: 3px;
+      padding: 12px 14px;
+      border: 1px solid #cbd9ec;
+      border-radius: 10px;
+      color: var(--navy);
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .flow-node strong, .timeline-item strong, .info-step strong { font-size: .83rem; }
+    .flow-node span, .timeline-item span { color: var(--muted); font-size: .8rem; }
+    .flow-arrow, .tree-branch, .down-arrow { color: var(--blue); font-weight: 850; }
+    .flow-node.highlight, .info-step.highlight { border-color: #8db9f5; background: #edf4ff; }
+
+    .decision-tree {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    .tree-root, .tree-question, .tree-trunk, .tree-branches { grid-column: 1 / -1; }
+
+    .tree-root, .tree-question {
+      display: grid;
+      justify-self: center;
+      min-width: min(100%, 290px);
+      gap: 3px;
+      padding: 12px 16px;
+      border: 1px solid #cbd9ec;
+      border-radius: 10px;
+      background: var(--surface);
+      text-align: center;
+    }
+
+    .tree-root strong, .tree-question strong { color: var(--navy); font-size: .88rem; }
+    .tree-root span, .tree-question span { color: var(--muted); font-size: .8rem; }
+    .tree-trunk { color: var(--blue); font-weight: 850; text-align: center; }
+    .tree-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .tree-outcome { display: grid; grid-template-columns: auto 18px minmax(0, 1fr); align-items: center; gap: 5px; }
+    .branch-label { font-size: .8rem; font-weight: 850; }
+    .branch-label.yes { color: var(--green); }
+    .branch-label.no { color: var(--red); }
+    .branch-arrow { color: var(--blue); font-weight: 850; }
+    .tree-outcome .tree-node { min-width: 0; }
+
+    .timeline { align-items: stretch; }
+    .timeline-item { min-width: 105px; flex: 1 1 105px; }
+    .timeline-item.active { border-color: #1769e0; color: #fff; background: linear-gradient(135deg,#10254b,#1769e0); }
+    .timeline-item.active span { color: #dceaff; }
+
+    .pros-card h3 { margin: 0; color: var(--green); }
+    .pros-card.cons h3 { color: var(--red); }
+
+    .quiz-question, .mcq-question, .exercise, .interview-item, .mistake-item, .faq-item {
+      margin: 10px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+    }
+
+    .quiz-question p, .mcq-question p { margin: 0 0 9px; font-weight: 750; color: var(--navy); }
+    .answer-options { display: grid; gap: 6px; }
+    .answer-options label { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 7px; cursor: pointer; }
+    .answer-options label:hover { background: #f2f6fc; }
+    .answer-options input { margin-top: 5px; accent-color: var(--blue); }
+    .feedback { min-height: 1.5em; margin: 7px 0 0; font-size: .86rem; font-weight: 700; }
+    .feedback.correct { color: var(--green); }
+    .feedback.incorrect { color: var(--red); }
+    .quiz-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+    .primary-button { padding: 10px 15px; border: 0; border-radius: 9px; color: #fff; background: var(--blue); font-weight: 750; }
+    .primary-button:hover { background: #0e57bd; }
+    .score-badge { color: var(--navy); font-size: .9rem; font-weight: 800; }
+    .result-panel { margin-top: 12px; padding: 14px; border-radius: 10px; color: #174e9e; background: #edf4ff; font-weight: 750; }
+
+    .interview-item summary, .faq-item summary, .mistake-item summary { color: var(--navy); font-weight: 750; cursor: pointer; }
+    .interview-item p, .faq-item p, .mistake-item p { margin: 8px 0 0; color: var(--muted); }
+    .exercise strong { color: var(--navy); }
+    .exercise details { margin-top: 8px; }
+    .exercise summary { color: var(--blue); cursor: pointer; font-weight: 700; }
+
+    .cheat-sheet {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .cheat-sheet div { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: #f8faff; }
+    .cheat-sheet strong { display: block; color: var(--navy); font-size: .82rem; }
+    .cheat-sheet span { color: var(--muted); font-size: .87rem; }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 10;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 6px 18px rgba(23,105,224,.3);
+      text-decoration: none;
+    }
+
+    footer { padding: 25px 20px; border-top: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,.65); text-align: center; font-size: .85rem; }
+    .empty-search { display: none; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); text-align: center; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    body.dark {
+      color-scheme: dark;
+      --ink: #e6edf7;
+      --muted: #a9b8cc;
+      --navy: #e5eeff;
+      --surface: #192538;
+      --page: #101827;
+      --line: #35445a;
+      --shadow: 0 12px 32px rgba(0,0,0,.18);
+      background: #101827;
+    }
+
+    body.dark .site-nav, body.dark footer { background: rgba(20,31,49,.92); }
+    body.dark .brand, body.dark h2, body.dark h3, body.dark .toc strong,
+    body.dark .quiz-question p, body.dark .mcq-question p,
+    body.dark .interview-item summary, body.dark .faq-item summary,
+    body.dark .mistake-item summary, body.dark .exercise strong,
+    body.dark .cheat-sheet strong { color: #e5eeff; }
+    body.dark .nav-links a, body.dark .toc a { color: #bac8da; }
+    body.dark .section-card, body.dark .toc, body.dark .mini-card, body.dark .feature-card,
+    body.dark .pros-card, body.dark .faq-card, body.dark .quiz-question, body.dark .mcq-question,
+    body.dark .exercise, body.dark .interview-item, body.dark .mistake-item, body.dark .faq-item,
+    body.dark .search-wrap, body.dark .toolbar-actions button, body.dark .theme-button,
+    body.dark .button-link { background: #192538; }
+    body.dark .callout { color: #d4e4fa; background: #1b2e49; }
+    body.dark .callout.warning { background: #3b321d; }
+    body.dark .callout.success { background: #15362f; }
+    body.dark .data-table th { color: #e5eeff; background: #243650; }
+    body.dark .data-table td { color: #c4cfdf; }
+    body.dark .flow-diagram, body.dark .decision-tree, body.dark .timeline,
+    body.dark .infographic, body.dark .cheat-sheet div { background: #142137; }
+    body.dark .flow-node, body.dark .tree-node, body.dark .timeline-item,
+    body.dark .info-step { color: #e5eeff; border-color: #405573; background: #1e2d43; }
+    body.dark .tree-root, body.dark .tree-question { border-color: #405573; background: #1e2d43; }
+    body.dark .tree-root strong, body.dark .tree-question strong { color: #e5eeff; }
+    body.dark .tree-root span, body.dark .tree-question span { color: #bac8da; }
+    body.dark .flow-node span, body.dark .timeline-item span,
+    body.dark .interview-item p, body.dark .faq-item p, body.dark .mistake-item p,
+    body.dark .cheat-sheet span { color: #bac8da; }
+    body.dark .flow-node.highlight, body.dark .info-step.highlight { background: #1b3454; }
+    body.dark .answer-options label:hover { background: #243650; }
+    body.dark .result-panel { color: #c5dcff; background: #1b3454; }
+    body.dark code:not(pre code) { color: #a9cbff; background: #203653; }
+    body.dark .theme-button, body.dark .toolbar-actions button { color: #e5eeff; }
+
+    :focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; display: flex; flex-wrap: wrap; gap: 3px 8px; }
+      .toc strong { flex-basis: 100%; }
+      .toc a { padding-inline: 8px; }
+      .nav-links { max-width: 45vw; }
+    }
+
+    @media (max-width: 620px) {
+      .site-nav { flex-wrap: wrap; gap: 6px; padding-inline: 14px; }
+      .nav-links { order: 3; width: 100%; max-width: none; padding: 2px 0 5px; }
+      .hero-inner, main { width: min(100% - 26px, 1120px); }
+      .hero { padding-inline: 13px; }
+      .objective-grid, .feature-grid, .example-grid, .comparison-grid,
+      .pros-cons, .faq-grid, .cheat-sheet { grid-template-columns: 1fr; }
+      .tree-branches { grid-template-columns: 1fr; }
+      .toolbar { align-items: stretch; }
+      .toolbar-actions { justify-content: stretch; }
+      .toolbar-actions button { flex: 1 1 auto; }
+      .data-table { min-width: 620px; }
+      .timeline { justify-content: stretch; }
+      .timeline-item { flex-basis: 28%; }
+      .section-card { padding: 19px 16px; }
+      .compiler-frame { height: 720px; min-height: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    @media print {
+      .site-nav, .toolbar, .toc, .back-top, .copy-button, .quiz-controls, .reading-track { display: none !important; }
+      .layout { display: block; }
+      .section-card { break-inside: avoid; box-shadow: none; }
+      .code-sample:not([open]) > *:not(summary) { display: block !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">CS336B · Unit 3</a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#syntax">Syntax</a>
+      <a href="#usages">Usages</a>
+      <a href="#invalid">Invalid cases</a>
+      <a href="#online-compiler">Run code</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#cheat-sheet">Cheat sheet</a>
+    </div>
+    <button class="theme-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">☾ Theme</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="course-tag">Java 10 feature · Unit 3</span>
+      <h1>Local Variable Type Inference <span style="color:#67d8d0">(var)</span></h1>
+      <p class="hero-lead">Write concise local declarations without giving up Java's static type safety. Learn where <code>var</code> helps, where it does not, and how the compiler determines the real type.</p>
+      <div class="hero-pills"><span>⏱ 25-minute lesson</span><span>☕ Java 10+</span><span>✦ Interactive practice</span></div>
+      <div class="learning-progress" aria-label="Learning progress">
+        <span>Learning journey</span><strong id="progress-label">0% explored</strong>
+        <div class="progress-bar" role="progressbar" aria-label="Learning sections explored" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search notes</span><input id="note-search" type="search" placeholder="Search notes, examples, and guidance..." autocomplete="off"></label>
+      <span id="search-status" aria-live="polite"></span>
+      <div class="toolbar-actions">
+        <button type="button" id="expand-code">Expand all code</button>
+        <button type="button" id="collapse-code">Collapse all code</button>
+        <a class="button-link" href="diamond-syntax.html">← Previous lesson</a>
+        <a class="button-link" href="switch-expressions.html">Next lesson →</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="toc" aria-label="Table of contents">
+        <strong>On this page</strong>
+        <a href="#overview">Learning objectives</a>
+        <a href="#why">Why var?</a>
+        <a href="#definition">What var means</a>
+        <a href="#syntax">Syntax &amp; inferred types</a>
+        <a href="#under-hood">Under the hood</a>
+        <a href="#usages">Allowed usages</a>
+        <a href="#invalid">Invalid usages</a>
+        <a href="#online-compiler">Run code online</a>
+        <a href="#best-practices">Best practices</a>
+        <a href="#interviews">Interview questions</a>
+        <a href="#quiz">Knowledge check</a>
+        <a href="#assessment">MCQ assessment</a>
+        <a href="#exercises">Exercises &amp; mistakes</a>
+        <a href="#visuals">Visual guide</a>
+        <a href="#revision">Revision &amp; FAQs</a>
+      </aside>
+
+      <div class="content" id="notes">
+        <div class="empty-search" id="empty-search">No matching notes found. Try a different search term.</div>
+
+        <section class="section-card progress-section searchable" id="overview">
+          <p class="section-kicker">Start here · Learning objectives</p>
+          <h2>Java Local Variable Type Inference</h2>
+          <p>Java 10 introduced <code>var</code> for local variable declarations. The compiler infers a variable's static type from its initializer, so the declared type remains known at compile time. This is a way to reduce repetition—not to make Java dynamically typed.</p>
+          <div class="objective-grid">
+            <article class="mini-card"><strong>Explain inference</strong><p>Describe how the initializer determines a local variable's compile-time type.</p></article>
+            <article class="mini-card"><strong>Recognize boundaries</strong><p>Distinguish legal local declarations from fields, parameters, and uninitialized variables.</p></article>
+            <article class="mini-card"><strong>Read code confidently</strong><p>Infer the actual type from expressions, collections, loops, and streams.</p></article>
+            <article class="mini-card"><strong>Choose intentionally</strong><p>Use <code>var</code> only when it improves clarity for the reader.</p></article>
+          </div>
+          <div class="callout"><strong>Key idea:</strong> The compiler infers a type once; that type does not change during the variable's lifetime.</div>
+        </section>
+
+        <section class="section-card progress-section searchable" id="why">
+          <p class="section-kicker">01 · Motivation</p>
+          <h2>Why was <code>var</code> introduced?</h2>
+          <p>Java is explicit by design, but repeating a long type on both sides of a straightforward initializer can hide the useful part of a declaration. Local inference lets the compiler fill in that type while retaining static checking.</p>
+          <div class="feature-grid">
+            <article class="feature-card"><strong>Reduce redundant boilerplate</strong><p>Do not repeat an obvious type when the initializer already states it clearly.</p></article>
+            <article class="feature-card"><strong>Improve signal-to-noise</strong><p>Keep attention on a meaningful variable name and its assigned expression.</p></article>
+            <article class="feature-card"><strong>Make generic declarations manageable</strong><p>Avoid writing a deeply nested generic type twice in a local declaration.</p></article>
+            <article class="feature-card"><strong>Preserve compile-time safety</strong><p>Method calls, assignments, and overload resolution still use the inferred static type.</p></article>
+          </div>
+          <div class="comparison-grid">
+            <details class="code-sample searchable" open>
+              <summary>Repeated type declaration <button class="copy-button" type="button">Copy code</button></summary>
+              <pre class="line-numbers"><code class="language-java">Map&lt;String, List&lt;Integer&gt;&gt; scores =
+    new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code></pre>
+            </details>
+            <details class="code-sample searchable" open>
+              <summary>Type inferred from the target <button class="copy-button" type="button">Copy code</button></summary>
+              <pre class="line-numbers"><code class="language-java">var scores =
+    new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code></pre>
+            </details>
+          </div>
+          <p><strong>Real-world fit:</strong> <code>var response = httpClient.send(request, handler);</code> can be concise when the surrounding API and variable name make the result clear. If the returned type is surprising or important to understand, write it explicitly.</p>
+        </section>
+
+        <section class="section-card progress-section searchable" id="definition">
+          <p class="section-kicker">02 · The language rule</p>
+          <h2>What is local variable type inference?</h2>
+          <p>In a local variable declaration such as <code>var message = "Hello";</code>, the compiler examines the initializer and gives <code>message</code> the type <code>String</code>. Subsequent uses are checked exactly as they would be for an explicitly typed <code>String</code>.</p>
+          <ul>
+            <li><strong><code>var</code> is not a Java keyword.</strong> It is a restricted type name (often described as a reserved type name) that the language permits in this local-variable context.</li>
+            <li><strong>Inference happens at compile time.</strong> The compiled code has a concrete static type; there is no runtime “var” type.</li>
+            <li><strong>It applies only to local variable declarations</strong> with an initializer, including loop variables and resources where the grammar permits local declarations.</li>
+            <li><strong>It is not dynamic typing.</strong> A variable inferred as <code>String</code> cannot later hold an <code>Integer</code>.</li>
+          </ul>
+          <div class="callout warning"><strong>Terminology:</strong> “Reserved type name” does not mean “keyword.” <code>var</code> has special meaning as a type in local declarations, but it does not introduce a general-purpose dynamic type.</div>
+        </section>
+
+        <section class="section-card progress-section searchable" id="syntax">
+          <p class="section-kicker">03 · Syntax</p>
+          <h2>Basic syntax and inferred types</h2>
+          <p>Use <code>var</code> in place of the local variable's declared type and provide an initializer on the same declaration.</p>
+          <details class="code-sample searchable" open>
+            <summary>Java 10 basic declarations <button class="copy-button" type="button">Copy code</button></summary>
+            <pre class="line-numbers"><code class="language-java">var name = "John";
+var count = 10;
+var salary = 50000.50;
+var list = new ArrayList&lt;String&gt;();</code></pre>
+          </details>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Declaration</th><th>Inferred compile-time type</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td><code>var name = "John";</code></td><td><code>String</code></td><td>A string literal has type <code>String</code>.</td></tr>
+                <tr><td><code>var count = 10;</code></td><td><code>int</code></td><td>An unsuffixed integer literal is <code>int</code>.</td></tr>
+                <tr><td><code>var salary = 50000.50;</code></td><td><code>double</code></td><td>A decimal floating-point literal is <code>double</code> by default.</td></tr>
+                <tr><td><code>var list = new ArrayList&lt;String&gt;();</code></td><td><code>ArrayList&lt;String&gt;</code></td><td>The constructor expression supplies the concrete generic type.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Use an import such as <code>import java.util.ArrayList;</code> (and <code>import java.util.List;</code> when needed) in a complete compilation unit.</p>
+          <details class="code-sample searchable" open>
+            <summary>Complete Java 10 program <button class="copy-button" type="button">Copy code</button></summary>
+            <pre class="line-numbers"><code class="language-java">import java.util.ArrayList;
+
+public class VarBasics {
+    public static void main(String[] args) {
+        var name = "John";
+        var count = 10;
+        var salary = 50000.50;
+        var list = new ArrayList&lt;String&gt;();
+
+        list.add(name);
+        System.out.println(name + " | " + count + " | " + salary);
+        System.out.println("Names: " + list);
+    }
+}</code></pre>
+          </details>
+        </section>
+
+        <section class="section-card progress-section searchable" id="under-hood">
+          <p class="section-kicker">04 · Compile-time model</p>
+          <h2>What happens under the hood?</h2>
+          <p>The compiler resolves the initializer's type during compilation and checks the rest of the method using that type. Conceptually, a local <code>var</code> declaration becomes an ordinary typed local variable in the compiler's type model.</p>
+          <div class="flow-diagram" aria-label="Local variable inference flow">
+            <div class="flow-node"><strong>Source</strong><span>var message = "Hello";</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-node highlight"><strong>Compiler infers</strong><span>String</span></div>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <div class="flow-node"><strong>Equivalent declaration</strong><span>String message</span></div>
+          </div>
+          <div class="comparison-grid">
+            <details class="code-sample searchable" open>
+              <summary>Source code using var <button class="copy-button" type="button">Copy code</button></summary>
+              <pre class="line-numbers"><code class="language-java">var message = "Hello";
+System.out.println(message.toUpperCase());</code></pre>
+            </details>
+            <details class="code-sample searchable" open>
+              <summary>Equivalent explicit type <button class="copy-button" type="button">Copy code</button></summary>
+              <pre class="line-numbers"><code class="language-java">String message = "Hello";
+System.out.println(message.toUpperCase());</code></pre>
+            </details>
+          </div>
+          <p>This is a conceptual source-level equivalent, not a promise that the compiler literally rewrites the source text before compiling it. The important guarantee is that the variable has a statically determined type.</p>
+        </section>
+
+        <section class="section-card progress-section searchable" id="usages">
+          <p class="section-kicker">05 · Where it works</p>
+          <h2>Allowed usages</h2>
+          <p><code>var</code> is for local declarations where Java can infer a useful type from the initializer or loop construct.</p>
+          <h3>Objects and collections</h3>
+          <details class="code-sample searchable" open>
+            <summary>Concrete object and collection types <button class="copy-button" type="button">Copy code</button></summary>
+            <pre class="line-numbers"><code class="language-java">var today = java.time.LocalDate.now();
+var names = new ArrayList&lt;String&gt;();
+names.add("Ada");
+
+var lookup = new HashMap&lt;String, Integer&gt;();
+lookup.put("Ada", 1);</code></pre>
+          </details>
+          <p><code>names</code> is inferred as <code>ArrayList&lt;String&gt;</code>, not as the broader interface <code>List&lt;String&gt;</code>. If programming to an interface is the intended abstraction, an explicit <code>List&lt;String&gt;</code> declaration may communicate that better.</p>
+          <h3>Streams</h3>
+          <details class="code-sample searchable" open>
+            <summary>Stream pipeline <button class="copy-button" type="button">Copy code</button></summary>
+            <pre class="line-numbers"><code class="language-java">var names = List.of("Ada", "Grace", "Linus");
+var longNames = names.stream()
+        .filter(name -&gt; name.length() &gt; 4)
+        .map(String::toUpperCase)
+        .toList();</code></pre>
+          </details>
+          <p>The stream variable's type is inferred from the full expression. The <code>toList()</code> terminal operation shown is available in Java 16+, so this particular example requires Java 16 or later; replace it with <code>collect(Collectors.toList())</code> for Java 10–15.</p>
+          <h3>Lambda expressions: target type matters</h3>
+          <p>A lambda expression needs a target functional-interface type. Therefore, a lambda cannot by itself initialize a <code>var</code> declaration because there is no target type to infer from. Since Java 11, <code>var</code> may be used for the parameter types of a lambda whose target type is otherwise known.</p>
+          <details class="code-sample searchable" open>
+            <summary>Valid lambda parameter use (Java 11+) <button class="copy-button" type="button">Copy code</button></summary>
+            <pre class="line-numbers"><code class="language-java">import java.util.function.BiFunction;
+
+BiFunction&lt;Integer, Integer, Integer&gt; add =
+        (var left, var right) -&gt; left + right;
+
+// All lambda parameters must use var when one uses var.</code></pre>
+          </details>
+          <div class="callout warning">Do not write <code>var add = (left, right) -&gt; left + right;</code>: the lambda has no target type in that declaration.</div>
+          <h3>Loops</h3>
+          <details class="code-sample searchable" open>
+            <summary>Basic for loop and enhanced for loop <button class="copy-button" type="button">Copy code</button></summary>
+            <pre class="line-numbers"><code class="language-java">for (var index = 0; index &lt; 3; index++) {
+    System.out.println(index); // index is int
+}
+
+var names = List.of("Ada", "Grace");
+for (var name : names) {
+    System.out.println(name); // name is String
+}</code></pre>
+          </details>
+          <p>The initializer determines the type in a basic <code>for</code> loop. In an enhanced <code>for</code> loop, the iterable element type determines the loop variable's type.</p>
+        </section>
+
+        <section class="section-card progress-section searchable" id="invalid">
+          <p class="section-kicker">06 · Compile errors to recognize</p>
+          <h2>Invalid usages</h2>
+          <div class="example-grid">
+            <article class="mini-card"><strong>1. Missing initializer</strong><details class="code-sample searchable"><summary>Show invalid code <button class="copy-button" type="button">Copy code</button></summary><pre class="line-numbers"><code class="language-java">var x;</code></pre></details><p><strong>Compile error:</strong> Cannot infer type for local variable <code>x</code>.</p><p><strong>Why:</strong> There is no initializer from which the compiler can determine a type.</p></article>
+            <article class="mini-card"><strong>2. Null-only initializer</strong><details class="code-sample searchable"><summary>Show invalid code <button class="copy-button" type="button">Copy code</button></summary><pre class="line-numbers"><code class="language-java">var a = null;</code></pre><p><strong>Compile error:</strong> Cannot infer type for local variable <code>a</code>.</p><p><strong>Why:</strong> The null type does not identify a specific declared reference type.</p></details></article>
+            <article class="mini-card"><strong>3. Compound declaration</strong><details class="code-sample searchable"><summary>Show invalid code <button class="copy-button" type="button">Copy code</button></summary><pre class="line-numbers"><code class="language-java">var p, q = 10;</code></pre><p><strong>Compile error:</strong> <code>var</code> is not allowed in a compound declaration.</p><p><strong>Why:</strong> A <code>var</code> declaration must declare one variable at a time.</p></details></article>
+            <article class="mini-card"><strong>4. Array type written after var</strong><details class="code-sample searchable"><summary>Show invalid code <button class="copy-button" type="button">Copy code</button></summary><pre class="line-numbers"><code class="language-java">var[] nums = {1, 2, 3};</code></pre><p><strong>Compile error:</strong> <code>var</code> cannot be used as an array component type.</p><p><strong>Why:</strong> The array initializer is also an initializer without an explicit array-creation expression.</p></details></article>
+          </div>
+          <p><strong>Correct array inference:</strong> Use an expression with a type, such as <code>var nums = new int[] {1, 2, 3};</code>; the inferred type is <code>int[]</code>.</p>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Not supported</th><th>Reason</th><th>Use this instead</th></tr></thead>
+            <tbody>
+              <tr><td>Field: <code>var id = 1;</code></td><td>Fields are not local variables.</td><td><code>private int id = 1;</code></td></tr>
+              <tr><td>Method parameter: <code>void save(var value)</code></td><td>Method signatures need declared parameter types.</td><td><code>void save(String value)</code></td></tr>
+              <tr><td>Return type: <code>var load()</code></td><td>Return types are not inferred with local <code>var</code>.</td><td><code>String load()</code></td></tr>
+              <tr><td>Lambda target: <code>var f = x -&gt; x + 1;</code></td><td>The lambda requires a target functional-interface type.</td><td><code>IntUnaryOperator f = x -&gt; x + 1;</code></td></tr>
+              <tr><td>Uninitialized declaration</td><td>There is no type-inference source.</td><td>Initialize at declaration or use an explicit type.</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+
+        <section class="section-card progress-section searchable" id="online-compiler">
+          <p class="section-kicker">Try it now · Online Java runner</p>
+          <h2>Run and experiment with Java code</h2>
+          <p>Use the embedded OneCompiler editor to try the valid Java 10 examples, change initializers, and see compiler errors immediately. Start by copying the <strong>Complete Java 10 program</strong> above into the editor, then select Run.</p>
+          <div class="callout warning"><strong>Privacy:</strong> Code you enter or run in the embedded editor is sent to OneCompiler for compilation and execution under its service and privacy terms. Do not enter credentials, API keys, personal information, or proprietary code.</div>
+          <iframe
+            class="compiler-frame"
+            src="https://onecompiler.com/embed/java"
+            title="OneCompiler online Java editor and runner"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="clipboard-read; clipboard-write"
+          ></iframe>
+          <p><strong>Need a separate window?</strong> <a href="https://onecompiler.com/java" target="_blank" rel="noopener noreferrer">Open the Java compiler on OneCompiler</a>.</p>
+        </section>
+
+        <section class="section-card progress-section searchable" id="best-practices">
+          <p class="section-kicker">07 · Code quality</p>
+          <h2>Best practices</h2>
+          <ul>
+            <li><strong>Use it when the initializer makes the type obvious:</strong> <code>var customer = new Customer(...);</code>.</li>
+            <li><strong>Avoid it when it hides important abstractions:</strong> prefer <code>List&lt;Order&gt;</code> over <code>var</code> when the interface—not the concrete implementation—is the design intent.</li>
+            <li><strong>Use it for long generic declarations</strong> when the inferred concrete type is still easy to understand in context.</li>
+            <li><strong>Choose descriptive variable names:</strong> <code>var result</code> may reveal little; <code>var activeSubscriptions</code> communicates more.</li>
+            <li><strong>Keep declarations close to use</strong> so readers can see the initializer when they need to understand the inferred type.</li>
+            <li><strong>Agree on team standards:</strong> decide whether your project prefers <code>var</code> for obvious constructors, streams, or both, and apply that style consistently.</li>
+          </ul>
+          <div class="decision-tree" aria-label="Decision tree for using var">
+            <div class="tree-root"><strong>Should I use var?</strong><span>Choose the clearest declaration</span></div>
+            <div class="tree-trunk" aria-hidden="true">↓</div>
+            <div class="tree-question"><strong>Is the type obvious?</strong><span>From the initializer and context</span></div>
+            <div class="tree-branches">
+              <div class="tree-outcome">
+                <span class="branch-label yes">Yes</span><span class="branch-arrow" aria-hidden="true">→</span>
+                <div class="tree-node highlight"><strong>Use var</strong><span>Concise and clear</span></div>
+              </div>
+              <div class="tree-outcome">
+                <span class="branch-label no">No</span><span class="branch-arrow" aria-hidden="true">→</span>
+                <div class="tree-node"><strong>Use explicit type</strong><span>Make intent visible</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card progress-section searchable" id="interviews">
+          <p class="section-kicker">08 · Interview preparation</p>
+          <h2>Frequently asked interview questions</h2>
+          <details class="interview-item searchable"><summary>1. In which Java version was local variable type inference introduced?</summary><p>Java 10, delivered by JEP 286.</p></details>
+          <details class="interview-item searchable"><summary>2. Is var a keyword in Java?</summary><p>No. It is a restricted type name with special use in local variable declarations, not a general-purpose keyword.</p></details>
+          <details class="interview-item searchable"><summary>3. Is Java dynamically typed when var is used?</summary><p>No. The compiler infers a static type at compile time; the variable cannot change to another type later.</p></details>
+          <details class="interview-item searchable"><summary>4. Can var be used for fields?</summary><p>No. Java 10's feature is limited to local variable declarations.</p></details>
+          <details class="interview-item searchable"><summary>5. Can var be used as a method parameter or return type?</summary><p>No. Method parameters and return types must be explicitly declared.</p></details>
+          <details class="interview-item searchable"><summary>6. Can a local var declaration omit its initializer?</summary><p>No. The compiler needs an initializer to infer the variable's type.</p></details>
+          <details class="interview-item searchable"><summary>7. Why is var a = null invalid?</summary><p><code>null</code> alone does not provide a specific reference type to infer.</p></details>
+          <details class="interview-item searchable"><summary>8. What type does var count = 10 infer?</summary><p><code>int</code>, because an unsuffixed integer literal is an <code>int</code>.</p></details>
+          <details class="interview-item searchable"><summary>9. What type does var salary = 50000.50 infer?</summary><p><code>double</code>, the default type for a decimal floating-point literal without a suffix.</p></details>
+          <details class="interview-item searchable"><summary>10. Can var be used in a basic for loop?</summary><p>Yes, when the loop variable is initialized, such as <code>for (var i = 0; i &lt; 5; i++)</code>.</p></details>
+          <details class="interview-item searchable"><summary>11. Can var be used in an enhanced for loop?</summary><p>Yes. The loop variable's type is inferred from the iterable's element type.</p></details>
+          <details class="interview-item searchable"><summary>12. Can var declare an array?</summary><p>Yes, if initialized with a typed array expression such as <code>var values = new int[] {1, 2};</code>. You cannot write <code>var[] values</code>.</p></details>
+          <details class="interview-item searchable"><summary>13. Can a lambda expression directly initialize var?</summary><p>No. A lambda needs a target functional-interface type. Use an explicit interface type, or a method invocation that already has a target type.</p></details>
+          <details class="interview-item searchable"><summary>14. Can var appear in lambda parameter declarations?</summary><p>Yes, starting in Java 11. When one parameter uses <code>var</code>, all parameters in that lambda parameter list must use it.</p></details>
+          <details class="interview-item searchable"><summary>15. Does var always infer the declared interface type on the left?</summary><p>No. The inferred type is based on the initializer. For <code>List&lt;String&gt; items = new ArrayList&lt;&gt;()</code>, the variable is the interface type; with <code>var items = new ArrayList&lt;String&gt;()</code>, it is <code>ArrayList&lt;String&gt;</code>.</p></details>
+          <details class="interview-item searchable"><summary>16. Can multiple variables be declared using var in one statement?</summary><p>No. A <code>var</code> declaration cannot be a compound declaration.</p></details>
+          <details class="interview-item searchable"><summary>17. What is a good rule of thumb for using var?</summary><p>Use it when the initializer and context make the type clear; write the explicit type when inference obscures design intent.</p></details>
+          <div class="callout success"><strong>Real interview scenario:</strong> “A teammate changes <code>List&lt;User&gt; users = repository.loadUsers();</code> to <code>var users = repository.loadUsers();</code>. What would you review?” Discuss whether the initializer communicates the abstraction, whether the API's concrete return type should remain hidden, and whether the team's style guide supports the change.</div>
+        </section>
+
+        <section class="section-card progress-section searchable" id="quiz">
+          <p class="section-kicker">09 · Interactive quiz</p>
+          <h2>Knowledge check · 10 questions</h2>
+          <p>Choose an answer to get instant feedback. Your score updates as you answer. Complete all questions to see your final percentage.</p>
+          <div id="knowledge-quiz"></div>
+          <div class="quiz-controls"><span class="score-badge" id="quiz-score">Score: 0 / 10</span><span class="score-badge" id="quiz-completion">0 / 10 answered</span><button class="primary-button" id="quiz-reset" type="button">Reset quiz</button></div>
+          <div class="result-panel" id="quiz-result" hidden aria-live="polite"></div>
+        </section>
+
+        <section class="section-card progress-section searchable" id="assessment">
+          <p class="section-kicker">10 · Assessment</p>
+          <h2>MCQ assessment · 15 questions</h2>
+          <p>Select one answer for every question, then submit to see your score and explanations.</p>
+          <form id="mcq-form"><div id="mcq-questions"></div><div class="quiz-controls"><button class="primary-button" type="submit">Submit assessment</button><button class="primary-button" id="mcq-reset" type="button">Reset assessment</button><span class="score-badge" id="mcq-result" aria-live="polite"></span></div></form>
+        </section>
+
+        <section class="section-card progress-section searchable" id="exercises">
+          <p class="section-kicker">11 · Apply the concept</p>
+          <h2>Hands-on exercises</h2>
+          <article class="exercise searchable"><strong>Exercise 1 · Replace explicit types</strong><p>Rewrite these local declarations using <code>var</code> where it improves clarity: a <code>String</code> created from a literal, a <code>HashMap&lt;String, Integer&gt;</code> constructor, and a <code>LocalDate.now()</code> result.</p><details><summary>Show one possible answer</summary><p><code>var title = "Java";</code>, <code>var counts = new HashMap&lt;String, Integer&gt;();</code>, and <code>var today = LocalDate.now();</code>. Keep an explicit interface type if that abstraction is important.</p></details></article>
+          <article class="exercise searchable"><strong>Exercise 2 · Identify invalid statements</strong><p>For each statement, decide whether it compiles: <code>var id = 42;</code>, <code>var value = null;</code>, <code>var left, right = 2;</code>, <code>var nums = new int[] {1, 2};</code>.</p><details><summary>Show the result</summary><p>Valid: <code>var id = 42;</code> and <code>var nums = new int[] {1, 2};</code>. Invalid: null-only inference and compound var declaration.</p></details></article>
+          <article class="exercise searchable"><strong>Exercise 3 · Predict inferred types</strong><p>Predict the inferred type of <code>var price = 3.5;</code>, <code>var letters = new StringBuilder();</code>, and <code>var names = List.of("A", "B");</code>.</p><details><summary>Show the result</summary><p><code>double</code>, <code>StringBuilder</code>, and a suitable inferred immutable list type whose element type is <code>String</code> (the exact implementation type is not a good API contract to rely on).</p></details></article>
+          <article class="exercise searchable"><strong>Exercise 4 · Fix the lambda</strong><p>Why does <code>var square = n -&gt; n * n;</code> fail? Rewrite it so the target type is explicit.</p><details><summary>Show one possible answer</summary><p>A lambda needs a target functional-interface type. For example: <code>IntUnaryOperator square = n -&gt; n * n;</code>.</p></details></article>
+          <article class="exercise searchable"><strong>Exercise 5 · Review a code change</strong><p>A method returns <code>Collection&lt;Invoice&gt;</code>. Compare <code>Collection&lt;Invoice&gt; invoices = service.load();</code> with <code>var invoices = service.load();</code>. Which communicates intent best in your codebase?</p><details><summary>Discussion points</summary><p>Both infer the same declared return type if the method signature is <code>Collection&lt;Invoice&gt;</code>. Choose based on whether explicit abstraction aids readers and the team's consistent style.</p></details></article>
+        </section>
+
+        <section class="section-card progress-section searchable" id="mistakes">
+          <p class="section-kicker">12 · Avoid these pitfalls</p>
+          <h2>10 common mistakes with var</h2>
+          <details class="mistake-item searchable"><summary>1. Treating var as dynamic typing</summary><p>The inferred type is fixed and statically checked at compile time.</p></details>
+          <details class="mistake-item searchable"><summary>2. Omitting the initializer</summary><p>A local var declaration must have an initializer so its type can be inferred.</p></details>
+          <details class="mistake-item searchable"><summary>3. Initializing only with null</summary><p><code>null</code> does not tell the compiler which reference type to use.</p></details>
+          <details class="mistake-item searchable"><summary>4. Using var for fields or method signatures</summary><p>The feature is limited to local variable declarations, including permitted loop/resource contexts.</p></details>
+          <details class="mistake-item searchable"><summary>5. Declaring multiple variables together</summary><p>Each var declaration must declare one variable.</p></details>
+          <details class="mistake-item searchable"><summary>6. Expecting a lambda to provide its own target type</summary><p>A lambda needs a target functional interface before its parameter and return types can be checked.</p></details>
+          <details class="mistake-item searchable"><summary>7. Losing an intended interface abstraction</summary><p>Var infers the initializer's type. If the declared interface is the important contract, keep it explicit.</p></details>
+          <details class="mistake-item searchable"><summary>8. Using short, uninformative variable names</summary><p>When the declared type is omitted, a meaningful name is especially useful.</p></details>
+          <details class="mistake-item searchable"><summary>9. Confusing Java versions for lambda parameter var</summary><p>Using var in lambda parameter lists requires Java 11; local variable inference itself arrived in Java 10.</p></details>
+          <details class="mistake-item searchable"><summary>10. Applying var everywhere for uniformity</summary><p>Uniform syntax is not the goal. Prefer the form that makes each declaration easiest to understand.</p></details>
+        </section>
+
+        <section class="section-card progress-section searchable" id="visuals">
+          <p class="section-kicker">13 · At-a-glance visuals</p>
+          <h2>Feature comparison</h2>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th>Before Java 10</th><th>Java 10 and later</th></tr></thead>
+            <tbody>
+              <tr><td><code>String message = "Ready";</code></td><td><code>var message = "Ready";</code></td></tr>
+              <tr><td>Type name is explicitly written.</td><td>Compiler infers the local type from the initializer.</td></tr>
+              <tr><td>Static type safety at compile time.</td><td>Static type safety remains unchanged.</td></tr>
+              <tr><td>May repeat a long generic type.</td><td>Can reduce repeated type information.</td></tr>
+              <tr><td>Works in fields, parameters, return types, and locals.</td><td><code>var</code> inference is only for supported local declarations.</td></tr>
+            </tbody>
+          </table></div>
+          <h3>Java language timeline</h3>
+          <div class="timeline" aria-label="Java release timeline">
+            <div class="timeline-item"><strong>Java 8</strong><span>Lambdas and streams</span></div>
+            <div class="timeline-item"><strong>Java 9</strong><span>Modules and collection factories</span></div>
+            <div class="timeline-item active"><strong>Java 10</strong><span>Local inference with var</span></div>
+            <div class="timeline-item"><strong>Java 11</strong><span>var in lambda parameters</span></div>
+            <div class="timeline-item"><strong>Java 17</strong><span>LTS release</span></div>
+            <div class="timeline-item"><strong>Java 21</strong><span>LTS release</span></div>
+          </div>
+          <h3>Pros and trade-offs</h3>
+          <div class="pros-cons">
+            <article class="pros-card"><h3>✓ Benefits</h3><p>Less duplicated type syntax; cleaner long generic initializers; retains static type checking; keeps code focused on names and values.</p></article>
+            <article class="pros-card cons"><h3>△ Trade-offs</h3><p>Can hide an important abstraction; can make weak names harder to interpret; requires readers to inspect the initializer; limited to local contexts.</p></article>
+          </div>
+          <h3>Summary infographic</h3>
+          <div class="infographic" aria-label="Traditional Java to clearer code">
+            <div class="info-step"><strong>Traditional Java</strong><span>Explicit type declaration</span></div>
+            <span class="down-arrow">↓</span>
+            <div class="info-step highlight"><strong>Java 10 · var</strong><span>Infer type locally</span></div>
+            <span class="down-arrow">↓</span>
+            <div class="info-step"><strong>Cleaner Code</strong><span>Less repeated syntax</span></div>
+            <span class="down-arrow">↓</span>
+            <div class="info-step"><strong>Better Readability</strong><span>When type is obvious</span></div>
+          </div>
+          <h3>Oracle certification tips</h3>
+          <ul>
+            <li>Remember the boundaries: local variables only; initializer required; one variable per declaration.</li>
+            <li>Know literal types: <code>10</code> is <code>int</code>, <code>10L</code> is <code>long</code>, <code>2.5</code> is <code>double</code>, and <code>2.5f</code> is <code>float</code>.</li>
+            <li>Recognize invalid inference from <code>null</code>, array initializers without <code>new</code>, and lambdas without a target type.</li>
+            <li>Separate Java 10 local var from Java 11's lambda-parameter var enhancement.</li>
+            <li>Read the initializer carefully; questions often test the inferred type, not the appearance of the word <code>var</code>.</li>
+          </ul>
+          <h3>Real interview scenarios</h3>
+          <div class="faq-grid">
+            <article class="faq-card"><strong>Code review</strong><p>A reviewer sees <code>var output = process(input);</code>. Ask whether the method name and return contract reveal the type well enough.</p></article>
+            <article class="faq-card"><strong>API design</strong><p>If a public API returns an interface but the local uses var, note that the inferred type is still the declared method return type—not the hidden runtime implementation.</p></article>
+          </div>
+        </section>
+
+        <section class="section-card progress-section searchable" id="revision">
+          <p class="section-kicker">14 · Final review</p>
+          <h2>Quick revision notes</h2>
+          <div class="cheat-sheet" id="cheat-sheet">
+            <div><strong>Introduced</strong><span>Java 10 · JEP 286</span></div>
+            <div><strong>What it does</strong><span>Infers a static local type at compile time</span></div>
+            <div><strong>Initializer</strong><span>Required; cannot infer from null alone</span></div>
+            <div><strong>Scope</strong><span>Local variables, supported loops and resources</span></div>
+            <div><strong>Not allowed</strong><span>Fields, method parameters, return types, compound declarations</span></div>
+            <div><strong>Lambda params</strong><span>var allowed from Java 11; target type still required</span></div>
+            <div><strong>Best rule</strong><span>Use when the type is obvious; otherwise state it</span></div>
+            <div><strong>Safety</strong><span>Static typing remains; var is not dynamic typing</span></div>
+          </div>
+          <h3>FAQs</h3>
+          <details class="faq-item searchable"><summary>Does var make code slower or change runtime behavior?</summary><p>No. It is a compile-time language feature. It does not create a runtime var object or introduce dynamic dispatch by itself.</p></details>
+          <details class="faq-item searchable"><summary>Can I use var with an anonymous class?</summary><p>Yes, for a local variable initialized with an anonymous class creation expression. The inferred type is the anonymous class's non-denotable type, which is one use where var can be helpful.</p></details>
+          <details class="faq-item searchable"><summary>Can I use var in try-with-resources?</summary><p>Java 10 supports var in a resource declaration where a local variable declaration is allowed, provided the resource initializer gives an appropriate type.</p></details>
+          <details class="faq-item searchable"><summary>Should a team always use var for constructors?</summary><p>Not necessarily. Agree on a consistent style and prefer explicit types when they communicate an abstraction or improve clarity.</p></details>
+        </section>
+
+        <section class="section-card progress-section searchable" id="completion">
+          <p class="section-kicker">Lesson complete</p>
+          <h2>Mark this lesson complete</h2>
+          <label><input id="lesson-complete" type="checkbox"> I have reviewed the lesson and completed the practice</label>
+          <p id="completion-message" aria-live="polite">Your learning progress tracks the sections you explore. Marking this complete finishes the progress bar.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <a class="back-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+  <footer><div class="footer-inner">CS336B · OOPS with Java · Unit 3 · Local Variable Type Inference</div></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script>
+    const quizItems = [
+      { question: "In which Java version was local variable type inference introduced?", options: ["Java 8", "Java 9", "Java 10", "Java 11"], answer: 2, explanation: "Local variable type inference was introduced in Java 10." },
+      { question: "What is the compile-time type of `var name = \"John\";`?", options: ["Object", "String", "var", "char[]"], answer: 1, explanation: "A string literal has type String, so name is statically typed as String." },
+      { question: "Can `var` be used as a method parameter type?", options: ["Yes, always", "Only in private methods", "No", "Only in Java 11+"], answer: 2, explanation: "Local var inference does not apply to method parameters. Lambda parameters have a separate Java 11 rule." },
+      { question: "Can a local var declaration be initialized with only null?", options: ["Yes, inferred as Object", "Yes, inferred as Null", "No, no specific type can be inferred", "Only for fields"], answer: 2, explanation: "The null type does not identify a specific declared reference type." },
+      { question: "What type is inferred for `var count = 10;`?", options: ["byte", "short", "int", "long"], answer: 2, explanation: "An unsuffixed integer literal is an int." },
+      { question: "Which declaration is valid?", options: ["var x;", "var a = null;", "var nums = new int[] {1, 2};", "var p, q = 10;"], answer: 2, explanation: "The array creation expression has a known type (int[]). The other forms lack an initializer, infer only null, or declare multiple variables." },
+      { question: "What does `var list = new ArrayList<String>();` infer?", options: ["List<String>", "ArrayList<String>", "Object", "var"], answer: 1, explanation: "The initializer is an ArrayList<String> expression, so that is the inferred type." },
+      { question: "Can a lambda expression directly initialize a var variable?", options: ["Yes, Java 10+", "Yes, if parameters use var", "No, it needs a target functional-interface type", "Only with one parameter"], answer: 2, explanation: "A lambda has no standalone type; the compiler needs a target functional-interface type." },
+      { question: "Since which Java version may var be used for lambda parameter types?", options: ["Java 8", "Java 10", "Java 11", "Java 17"], answer: 2, explanation: "Java 11 allows var in lambda parameter declarations, with all parameters written consistently." },
+      { question: "What is the best general guideline for using var?", options: ["Use it everywhere", "Use it when the inferred type is clear; otherwise be explicit", "Use it only for primitives", "Use it to avoid imports"], answer: 1, explanation: "The goal is clarity: use var when the initializer and context make the type obvious." }
+    ];
+
+    const mcqItems = [
+      { q: "Which JDK release added local variable type inference?", choices: ["Java 9", "Java 10", "Java 11", "Java 12"], a: 1, why: "JEP 286 delivered local variable type inference in Java 10." },
+      { q: "Which statement about var is correct?", choices: ["It creates a dynamic type", "It is a primitive type", "It infers a static type at compile time", "It delays type resolution until runtime"], a: 2, why: "The compiler determines a concrete static type from the initializer." },
+      { q: "What is inferred by `var amount = 9.25;`?", choices: ["float", "double", "BigDecimal", "Object"], a: 1, why: "A decimal floating-point literal without an f/F suffix is double." },
+      { q: "Which is a valid local declaration?", choices: ["var value;", "var value = null;", "var value = new StringBuilder();", "var[] value = new int[2];"], a: 2, why: "The object creation expression provides a type: StringBuilder." },
+      { q: "Can a class field be declared with local var inference?", choices: ["Yes, if initialized", "Yes, if final", "No", "Only in records"], a: 2, why: "The feature is restricted to local variable declarations." },
+      { q: "Why does `var x = null;` fail?", choices: ["Null is a primitive", "Null has no specific target reference type", "var cannot hold references", "null is a keyword"], a: 1, why: "There is no concrete type to infer from a null-only initializer." },
+      { q: "What is the type of `var values = new int[] {1, 2};`?", choices: ["int", "Integer[]", "int[]", "Object[]"], a: 2, why: "The array creation expression has type int[]." },
+      { q: "Which restriction applies to var declarations?", choices: ["Must be final", "Must declare one variable", "Must be a reference type", "Must use a constructor"], a: 1, why: "A var declaration cannot declare multiple variables in one compound declaration." },
+      { q: "Can `var f = x -> x + 1;` compile?", choices: ["Yes, all lambdas infer their target", "No, a lambda needs a target type", "Yes, but only with var x", "Only in Java 17"], a: 1, why: "The lambda needs a target functional interface such as IntUnaryOperator." },
+      { q: "When was var allowed in lambda parameter declarations?", choices: ["Java 9", "Java 10", "Java 11", "Java 21"], a: 2, why: "Java 11 added var lambda parameters; this is separate from Java 10 local inference." },
+      { q: "What does `var n = 10L;` infer?", choices: ["int", "long", "Long", "Number"], a: 1, why: "The L suffix makes the integer literal a primitive long." },
+      { q: "What type does `var names = new ArrayList<String>();` infer?", choices: ["List<String>", "ArrayList<String>", "Collection<String>", "Object"], a: 1, why: "var uses the initializer's compile-time type, which is ArrayList<String>." },
+      { q: "Can var be used as a method return type?", choices: ["Yes, if return expression is known", "No", "Only for private methods", "Only in interfaces"], a: 1, why: "Return types in method declarations are not inferred using local var." },
+      { q: "Which is an appropriate use of var in an enhanced for loop?", choices: ["for (var item : items)", "for (items : var item)", "for (var : item)", "for (item var : items)"], a: 0, why: "The iterable element type supplies the local loop variable type." },
+      { q: "Which practice is most likely to improve readability?", choices: ["Always replace explicit types", "Use var even when the initializer is null", "Use var for clear constructor types; keep explicit abstractions when useful", "Use var for public API signatures"], a: 2, why: "Use var selectively when it makes declarations clearer without hiding an important type contract." }
+    ];
+
+    function renderKnowledgeQuiz() {
+      const root = document.getElementById("knowledge-quiz");
+      root.innerHTML = quizItems.map((item, index) => `
+        <article class="quiz-question" data-quiz-index="${index}">
+          <p>${index + 1}. ${item.question}</p>
+          <div class="answer-options">${item.options.map((option, optionIndex) => `
+            <label><input type="radio" name="quiz-${index}" value="${optionIndex}"><span>${option}</span></label>
+          `).join("")}</div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>`).join("");
+      root.querySelectorAll('input[type="radio"]').forEach(input => input.addEventListener("change", handleQuizAnswer));
+      updateQuizScore();
+    }
+
+    function handleQuizAnswer(event) {
+      const card = event.target.closest("[data-quiz-index]");
+      const index = Number(card.dataset.quizIndex);
+      const selected = Number(event.target.value);
+      const item = quizItems[index];
+      const feedback = card.querySelector(".feedback");
+      const correct = selected === item.answer;
+      feedback.textContent = `${correct ? "Correct. " : "Not quite. "}${item.explanation}`;
+      feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const answers = quizItems.map((_, index) => document.querySelector(`input[name="quiz-${index}"]:checked`));
+      const answered = answers.filter(Boolean).length;
+      const score = answers.reduce((total, answer, index) => total + (answer && Number(answer.value) === quizItems[index].answer ? 1 : 0), 0);
+      document.getElementById("quiz-score").textContent = `Score: ${score} / ${quizItems.length}`;
+      document.getElementById("quiz-completion").textContent = `${answered} / ${quizItems.length} answered`;
+      const result = document.getElementById("quiz-result");
+      if (answered === quizItems.length) {
+        const percentage = Math.round(score / quizItems.length * 100);
+        result.hidden = false;
+        result.textContent = `Final score: ${score}/${quizItems.length} (${percentage}%). ${percentage >= 80 ? "Excellent work!" : "Review the explanations and try again."}`;
+      } else {
+        result.hidden = true;
+      }
+    }
+
+    function renderMcq() {
+      document.getElementById("mcq-questions").innerHTML = mcqItems.map((item, index) => `
+        <article class="mcq-question" data-mcq-index="${index}">
+          <p>${index + 1}. ${item.q}</p>
+          <div class="answer-options">${item.choices.map((choice, choiceIndex) => `
+            <label><input type="radio" name="mcq-${index}" value="${choiceIndex}"><span>${choice}</span></label>
+          `).join("")}</div>
+          <div class="feedback" id="mcq-feedback-${index}" aria-live="polite"></div>
+        </article>`).join("");
+    }
+
+    document.getElementById("mcq-form").addEventListener("submit", event => {
+      event.preventDefault();
+      let score = 0;
+      let unanswered = 0;
+      mcqItems.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="mcq-${index}"]:checked`);
+        const feedback = document.getElementById(`mcq-feedback-${index}`);
+        if (!selected) {
+          unanswered++;
+          feedback.textContent = "Choose an answer. " + item.why;
+          feedback.className = "feedback incorrect";
+          return;
+        }
+        const correct = Number(selected.value) === item.a;
+        if (correct) score++;
+        feedback.textContent = `${correct ? "Correct. " : "Incorrect. "}${item.why}`;
+        feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+      });
+      const percentage = Math.round(score / mcqItems.length * 100);
+      document.getElementById("mcq-result").textContent =
+        `Score: ${score}/${mcqItems.length} (${percentage}%).${unanswered ? ` ${unanswered} unanswered.` : ""}`;
+    });
+
+    document.getElementById("mcq-reset").addEventListener("click", () => {
+      document.getElementById("mcq-form").reset();
+      document.querySelectorAll("#mcq-questions .feedback").forEach(node => {
+        node.textContent = "";
+        node.className = "feedback";
+      });
+      document.getElementById("mcq-result").textContent = "";
+    });
+
+    document.getElementById("quiz-reset").addEventListener("click", renderKnowledgeQuiz);
+    document.getElementById("expand-code").addEventListener("click", () => {
+      document.querySelectorAll("details.code-sample").forEach(block => { block.open = true; });
+      if (window.Prism) Prism.highlightAll();
+    });
+    document.getElementById("collapse-code").addEventListener("click", () => {
+      document.querySelectorAll("details.code-sample").forEach(block => { block.open = false; });
+    });
+    document.addEventListener("click", event => {
+      const button = event.target.closest(".copy-button");
+      if (!button) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const code = button.closest("details").querySelector("pre code");
+      const text = code.textContent;
+      const original = button.textContent;
+      const copied = () => {
+        button.textContent = "Copied!";
+        window.setTimeout(() => { button.textContent = original; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(copied).catch(() => {
+          window.prompt("Copy this code:", text);
+        });
+      } else {
+        window.prompt("Copy this code:", text);
+      }
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      document.getElementById("theme-toggle").textContent = isDark ? "☀ Theme" : "☾ Theme";
+      document.getElementById("theme-toggle").setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
+    });
+
+    const searchableSections = [...document.querySelectorAll(".progress-section")];
+    const progressFill = document.getElementById("progress-fill");
+    const progressLabel = document.getElementById("progress-label");
+    const progressBar = document.querySelector(".progress-bar");
+    const visitedSections = new Set();
+    let lessonComplete = false;
+
+    function updateProgress() {
+      const percentage = lessonComplete ? 100 : Math.round(visitedSections.size / searchableSections.length * 100);
+      progressFill.style.width = `${percentage}%`;
+      progressLabel.textContent = `${percentage}% explored`;
+      progressBar.setAttribute("aria-valuenow", String(percentage));
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            visitedSections.add(entry.target.id);
+            updateProgress();
+          }
+        });
+      }, { threshold: .12 });
+      searchableSections.forEach(section => observer.observe(section));
+    }
+
+    document.getElementById("lesson-complete").addEventListener("change", event => {
+      lessonComplete = event.target.checked;
+      document.getElementById("completion-message").textContent = lessonComplete
+        ? "Lesson marked complete. Great work!"
+        : "Your learning progress tracks the sections you explore. Marking this complete finishes the progress bar.";
+      updateProgress();
+    });
+
+    document.getElementById("note-search").addEventListener("input", event => {
+      const query = event.target.value.trim().toLowerCase();
+      let matches = 0;
+      searchableSections.forEach(section => {
+        const matched = !query || section.innerText.toLowerCase().includes(query);
+        section.hidden = !matched;
+        if (matched) matches++;
+      });
+      document.getElementById("empty-search").style.display = matches ? "none" : "block";
+      document.getElementById("search-status").textContent = query ? `${matches} section${matches === 1 ? "" : "s"} found` : "";
+    });
+
+    renderKnowledgeQuiz();
+    renderMcq();
+    if (window.Prism) Prism.highlightAll();
+  </script>
+</body>
+</html>

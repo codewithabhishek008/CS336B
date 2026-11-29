@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java's diamond operator, generic type inference, and diamond syntax with anonymous inner classes introduced in Java 9.">
+  <title>Diamond Syntax in Java | Unit 3</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page">
+  <header>
+    <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+      <span>Theme</span>
+      <span class="theme-toggle-track" aria-hidden="true">
+        <span class="theme-toggle-thumb">
+          <span class="theme-toggle-sun">☀</span>
+          <span class="theme-toggle-moon">☾</span>
+        </span>
+      </span>
+    </button>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Diamond Syntax</h1>
+    <p class="developer-badge">Let the compiler infer generic type arguments</p>
+  </header>
+
+  <main class="container lesson-content">
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a href="java-modules.html">← Previous: Java Module System</a>
+      <a href="index.html">Unit 3 Topics</a>
+      <a href="local-variable-type-inference.html">Next: Local Variable Type Inference →</a>
+      <button type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-panel lesson-intro" aria-labelledby="outcomes">
+      <div>
+        <p class="eyebrow">Learning outcomes</p>
+        <h2 id="outcomes">What you will learn</h2>
+        <p>Use the diamond operator to reduce repeated generic type information, understand how Java infers type arguments, and apply diamond syntax to anonymous classes on Java 9 and later.</p>
+      </div>
+      <label class="completion-check"><input type="checkbox" class="complete" data-key="diamond-syntax"> Mark this lesson complete</label>
+    </section>
+
+    <nav class="lesson-panel contents-panel" aria-label="On this page">
+      <h2>On this page</h2>
+      <div class="contents-links">
+        <a href="#overview">The diamond operator</a>
+        <a href="#inference">How inference works</a>
+        <a href="#anonymous">Anonymous inner classes</a>
+        <a href="#example">Complete example</a>
+        <a href="#rules">Rules and limitations</a>
+        <a href="#editor">Syntax practice editor</a>
+        <a href="#pitfalls">Common mistakes</a>
+        <a href="#check">Knowledge check</a>
+      </div>
+    </nav>
+
+    <section class="lesson-panel" id="overview" aria-labelledby="overview-title">
+      <p class="section-kicker">01 · Core idea</p>
+      <h2 id="overview-title">What is the diamond operator?</h2>
+      <p>The diamond operator is the pair of angle brackets <code>&lt;&gt;</code> written where generic type arguments would normally appear after a constructor name. It tells the compiler to infer those arguments from the surrounding context and constructor call.</p>
+      <div class="comparison-grid">
+        <article class="comparison-card verbose">
+          <span class="comparison-label">Before diamond syntax</span>
+          <pre><code class="language-java">Map&lt;String, List&lt;Integer&gt;&gt; scores =
+    new HashMap&lt;String, List&lt;Integer&gt;&gt;();</code></pre>
+        </article>
+        <article class="comparison-card concise">
+          <span class="comparison-label">With the diamond operator</span>
+          <pre><code class="language-java">Map&lt;String, List&lt;Integer&gt;&gt; scores =
+    new HashMap&lt;&gt;();</code></pre>
+        </article>
+      </div>
+      <aside class="lesson-callout"><strong>Important:</strong> The diamond operator does not make Java dynamically typed. The collection still has a specific compile-time type; the compiler simply infers the constructor's type arguments.</aside>
+    </section>
+
+    <section class="lesson-panel" id="inference" aria-labelledby="inference-title">
+      <p class="section-kicker">02 · Type inference</p>
+      <h2 id="inference-title">How does Java infer the type?</h2>
+      <p>Java uses the target type of an expression and the constructor arguments to determine suitable generic type arguments. The compiler checks the inferred type as if you had written the arguments explicitly.</p>
+      <div class="inference-flow" aria-label="Type inference flow">
+        <div class="inference-node"><strong>Target type</strong><span>List&lt;String&gt;</span></div>
+        <span class="inference-arrow" aria-hidden="true">+</span>
+        <div class="inference-node"><strong>Constructor</strong><span>new ArrayList&lt;&gt;()</span></div>
+        <span class="inference-arrow" aria-hidden="true">→</span>
+        <div class="inference-node inference-result"><strong>Inferred type</strong><span>ArrayList&lt;String&gt;</span></div>
+      </div>
+      <pre class="code-sample"><code class="language-java">List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Ada");
+names.add("Grace");</code></pre>
+      <p>Here the assignment target supplies <code>String</code> as the list element type. If the context does not provide enough information, the compiler may infer a broader type than intended or report that it cannot infer the type arguments. Adding an explicit type can make the intent clear.</p>
+      <div class="comparison-grid">
+        <article class="comparison-card">
+          <span class="comparison-label">Explicit type arguments</span>
+          <pre><code class="language-java">List&lt;String&gt; names =
+    new ArrayList&lt;String&gt;();</code></pre>
+        </article>
+        <article class="comparison-card concise">
+          <span class="comparison-label">Inferred type arguments</span>
+          <pre><code class="language-java">List&lt;String&gt; names =
+    new ArrayList&lt;&gt;();</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-panel" id="anonymous" aria-labelledby="anonymous-title">
+      <p class="section-kicker">03 · Java 9 enhancement</p>
+      <h2 id="anonymous-title">Diamond syntax with anonymous inner classes</h2>
+      <p>Java 7 introduced the diamond operator for ordinary constructor calls. Java 9 extended it to anonymous class creation expressions, as long as the compiler can infer <strong>denotable</strong> type arguments. In other words, the inferred types must be expressible in Java source.</p>
+      <div class="comparison-grid">
+        <article class="comparison-card verbose">
+          <span class="comparison-label">Java 8 and earlier: spell out the type</span>
+          <pre><code class="language-java">Formatter&lt;String&gt; formatter =
+    new Formatter&lt;String&gt;() {
+        @Override
+        public String format(String value) {
+            return value.trim().toUpperCase();
+        }
+    };</code></pre>
+        </article>
+        <article class="comparison-card concise">
+          <span class="comparison-label">Java 9+: infer the anonymous class type</span>
+          <pre><code class="language-java">Formatter&lt;String&gt; formatter =
+    new Formatter&lt;&gt;() {
+        @Override
+        public String format(String value) {
+            return value.trim().toUpperCase();
+        }
+    };</code></pre>
+        </article>
+      </div>
+      <p>The anonymous class still implements the same parameterized <code>Formatter&lt;String&gt;</code> type. The diamond removes duplicated type arguments; it does not change inheritance, dispatch, or the behavior of the anonymous class.</p>
+      <aside class="lesson-callout"><strong>Version check:</strong> The diamond with an anonymous class is supported starting with Java 9. If you target Java 8, write the type arguments explicitly in the anonymous class creation expression.</aside>
+    </section>
+
+    <section class="lesson-panel" id="example" aria-labelledby="example-title">
+      <p class="section-kicker">04 · Complete example</p>
+      <h2 id="example-title">Use diamond syntax in a small program</h2>
+      <p>Save this program as <code>Main.java</code>. It uses diamond syntax with standard collections and with a custom generic interface implemented by an anonymous class.</p>
+      <div class="file-card">
+        <div class="file-card-heading"><span class="file-dot" aria-hidden="true"></span><strong>Main.java · Java 9 or later</strong></div>
+        <pre><code class="language-java">import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+interface Formatter&lt;T&gt; {
+    String format(T value);
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Ada Lovelace");
+        names.add("Grace Hopper");
+
+        Map&lt;String, Integer&gt; nameLengths = new HashMap&lt;&gt;();
+        for (String name : names) {
+            nameLengths.put(name, name.length());
+        }
+
+        Formatter&lt;String&gt; shout = new Formatter&lt;&gt;() {
+            @Override
+            public String format(String value) {
+                return value.toUpperCase();
+            }
+        };
+
+        for (String name : names) {
+            System.out.println(shout.format(name)
+                    + " (" + nameLengths.get(name) + " characters)");
+        }
+    }
+}</code></pre>
+      </div>
+      <h3>Compile and run</h3>
+      <pre class="terminal-block"><code class="language-bash">javac Main.java
+java Main</code></pre>
+      <p class="expected-output"><strong>Expected output</strong><code>ADA LOVELACE (12 characters)<br>GRACE HOPPER (12 characters)</code></p>
+      <p><strong>Read the types:</strong> <code>names</code> is a <code>List&lt;String&gt;</code>; <code>nameLengths</code> maps <code>String</code> keys to <code>Integer</code> values; the anonymous implementation is a <code>Formatter&lt;String&gt;</code>. Each diamond is inferred from its target type.</p>
+    </section>
+
+    <section class="lesson-panel" id="rules" aria-labelledby="rules-title">
+      <p class="section-kicker">05 · Use it correctly</p>
+      <h2 id="rules-title">Rules and limitations</h2>
+      <div class="table-wrap">
+        <table class="module-table">
+          <thead><tr><th>Rule</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>Use with generic constructors</td><td>The diamond replaces type arguments on a generic constructor call, such as <code>new ArrayList&lt;&gt;()</code>.</td></tr>
+            <tr><td>Context determines types</td><td>Assignment, method arguments, and other target contexts help the compiler infer the type arguments.</td></tr>
+            <tr><td>Anonymous classes require Java 9+</td><td>Diamond is allowed in anonymous class creation only when inferred types are denotable.</td></tr>
+            <tr><td>It does not replace the declared type</td><td>Declare the variable or field with its intended generic type; diamond applies to the constructor expression.</td></tr>
+            <tr><td>It does not allow raw types</td><td><code>List list = new ArrayList&lt;&gt;()</code> still uses a raw <code>List</code> variable. Prefer <code>List&lt;String&gt;</code>.</td></tr>
+            <tr><td>It does not work on non-generic classes</td><td>A class with no type parameters has no generic constructor arguments to infer.</td></tr>
+            <tr><td>Use explicit types when inference is unclear</td><td>Explicit type arguments can improve readability or resolve inference that is too broad for the intended API.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="lesson-callout"><strong>Style tip:</strong> Use diamond syntax when the target type makes the generic type obvious. If readers have to hunt through complex context to determine it, explicit type arguments may be clearer.</aside>
+    </section>
+
+    <section class="lesson-panel editor-panel" id="editor" aria-labelledby="editor-title">
+      <p class="section-kicker">06 · Interactive practice</p>
+      <h2 id="editor-title">Diamond syntax practice editor</h2>
+      <p>Edit the sample and check for a generic constructor call using <code>&lt;&gt;</code>, balanced braces, and (optionally) diamond syntax with an anonymous class. This offline checker is a learning aid, <strong>not a Java compiler</strong>.</p>
+      <div class="editor-window">
+        <div class="editor-toolbar">
+          <div class="editor-file"><span class="file-dot" aria-hidden="true"></span><span>DiamondPractice.java</span></div>
+          <div class="editor-actions">
+            <button type="button" onclick="checkDiamondSyntax()">Check syntax</button>
+            <button type="button" class="editor-secondary" onclick="copyDiamondEditor()">Copy</button>
+            <button type="button" class="editor-secondary" onclick="downloadDiamondEditor()">Download</button>
+            <button type="button" class="editor-secondary" onclick="resetDiamondEditor()">Reset</button>
+          </div>
+        </div>
+        <label class="visually-hidden" for="diamond-editor">Edit Java code using the diamond operator</label>
+        <textarea id="diamond-editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="diamond-editor-help">import java.util.ArrayList;
+import java.util.List;
+
+class DiamondPractice {
+    List&lt;String&gt; names = new ArrayList&lt;&gt;();
+}</textarea>
+        <div class="editor-status" id="diamond-editor-status" role="status" aria-live="polite">Ready. Edit the sample, then select “Check syntax”.</div>
+      </div>
+      <p class="editor-help" id="diamond-editor-help">Compile the complete example with a local JDK for authoritative compiler feedback. Anonymous-class diamond syntax requires Java 9 or later.</p>
+    </section>
+
+    <section class="lesson-panel" id="pitfalls" aria-labelledby="pitfalls-title">
+      <p class="section-kicker">07 · Troubleshooting</p>
+      <h2 id="pitfalls-title">Common mistakes</h2>
+      <div class="pitfall-list">
+        <details><summary>Using <code>&lt;&gt;</code> on the variable declaration</summary><p>The diamond belongs on the constructor call: write <code>List&lt;String&gt; names = new ArrayList&lt;&gt;();</code>. The variable declaration still names its type arguments.</p></details>
+        <details><summary>Using diamond with an anonymous class on Java 8</summary><p>Java 8 does not support diamond on anonymous class creation. Use explicit type arguments there or compile the code with Java 9 or later.</p></details>
+        <details><summary>Assuming diamond makes a raw declaration safe</summary><p><code>List names = new ArrayList&lt;&gt;();</code> still declares a raw list. Add the type argument to the variable declaration to keep compile-time type checking.</p></details>
+        <details><summary>The compiler infers a type that is too general</summary><p>Inference uses the expression's context. Add an explicit type argument or a more specific target type when that better communicates the intended contract.</p></details>
+      </div>
+    </section>
+
+    <section class="lesson-panel" id="check" aria-labelledby="check-title">
+      <p class="section-kicker">08 · Review</p>
+      <h2 id="check-title">Quick knowledge check</h2>
+      <div class="quiz-list">
+        <details><summary>What does <code>new ArrayList&lt;&gt;()</code> tell the compiler?</summary><p><strong>Answer:</strong> Infer the constructor's generic type argument from the surrounding context.</p></details>
+        <details><summary>In which Java version did diamond support for anonymous classes arrive?</summary><p><strong>Answer:</strong> Java 9. It is allowed when inferred type arguments are denotable.</p></details>
+        <details><summary>Does the diamond operator remove the need to declare a generic variable type?</summary><p><strong>Answer:</strong> No. It only omits type arguments at the constructor expression; the declared variable type remains important.</p></details>
+        <details><summary>Is <code>List list = new ArrayList&lt;&gt;()</code> a fully type-safe generic declaration?</summary><p><strong>Answer:</strong> No. The variable is raw. Declare a parameterized type such as <code>List&lt;String&gt;</code>.</p></details>
+      </div>
+    </section>
+
+    <a class="back-to-top" href="#">Back to top ↑</a>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS336B · OOPS with Java · Unit 3</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+  <script>Prism.highlightAll();</script>
+</body>
+</html>

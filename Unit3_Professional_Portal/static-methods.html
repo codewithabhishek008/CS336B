@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java interface static methods, how they differ from default methods, and practice with runnable examples, OneCompiler, and MCQs.">
+  <title>Static Methods in Java Interfaces | Unit 3</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <style>
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .practice-list > li {
+      margin-bottom: 1.25rem;
+    }
+
+    .practice-list details {
+      margin-top: .5rem;
+    }
+
+    @media (max-width: 600px) {
+      .compiler-frame {
+        height: 720px;
+        min-height: 0;
+      }
+    }
+  </style>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Static Methods in Interfaces</h1>
+    <p class="lesson-subtitle">Place related helper behavior on an interface and call it directly by its interface name.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="default-methods.html">← Previous: Default Methods</a>
+      <a class="btn" href="index.html">Unit 3 Home</a>
+      <a class="btn" href="foreach-method.html">Next: forEach Method →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to declare and call a static interface method, distinguish it from instance and default methods, and choose an appropriate place for reusable interface-related helper logic.</p>
+      <div class="callout">
+        <label><input type="checkbox" class="complete" data-key="static-methods"> Mark this lesson complete</label>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="definition">
+      <h2 id="definition">1. What is a static method in an interface?</h2>
+      <p>An <strong>interface static method</strong> is a method declared with the <code>static</code> keyword and a method body inside an interface. It belongs to the interface itself—not to objects that implement the interface—and is called using the interface name.</p>
+      <pre><code>interface TextTools {
+    static String capitalize(String text) {
+        return text.toUpperCase();
+    }
+}
+
+String result = TextTools.capitalize("java");</code></pre>
+      <p>Here, <code>capitalize</code> is called as <code>TextTools.capitalize(...)</code>. You do not create a <code>TextTools</code> object, and an implementing class does not inherit this method as an instance method.</p>
+      <div class="callout">
+        <strong>Introduced in Java 8:</strong> Interface static methods allow utility behavior to live next to the interface it supports without requiring a separate helper object.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="rules">
+      <h2 id="rules">2. Rules and behavior</h2>
+      <ul>
+        <li>A static interface method has a body and is called as <code>InterfaceName.methodName(...)</code>.</li>
+        <li>It is not inherited by implementing classes or subinterfaces as an instance method.</li>
+        <li>It cannot be overridden as a polymorphic instance method. A class may declare a separate static method with the same signature, but that does not override the interface method.</li>
+        <li>It can call other static methods declared in the same interface directly. To use an instance method, it needs an object reference.</li>
+        <li>Like other interface methods, an interface static method is implicitly <code>public</code>; writing <code>public</code> explicitly is allowed. It cannot be declared <code>private</code> in Java 8.</li>
+        <li>It cannot use <code>this</code> or <code>super</code> because it has no implementing instance as its receiver.</li>
+      </ul>
+      <h3>Call it through the declaring interface</h3>
+      <pre><code>interface Formatter {
+    static String trimAndUppercase(String value) {
+        return value.trim().toUpperCase();
+    }
+}
+
+String formatted = Formatter.trimAndUppercase("  java  ");</code></pre>
+      <p>Even if a class implements <code>Formatter</code>, call this method through <code>Formatter</code>, the type that declares it.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="comparison">
+      <h2 id="comparison">3. Static vs. default vs. abstract interface methods</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kind</th><th>Has a body?</th><th>Belongs to</th><th>How it is used</th><th>Inherited by implementors?</th></tr></thead>
+          <tbody>
+            <tr><td>Abstract</td><td>No</td><td>Implementing object contract</td><td>Class provides the implementation.</td><td>No implementation to inherit; the class implements it.</td></tr>
+            <tr><td>Default</td><td>Yes</td><td>Implementing object behavior</td><td>Call on an instance; override when appropriate.</td><td>Yes, unless overridden or resolved by a class method.</td></tr>
+            <tr><td>Static</td><td>Yes</td><td>The declaring interface</td><td>Call with <code>InterfaceName.method()</code>.</td><td>No; it remains a method of its declaring interface.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Static interface method vs. class static method</h3>
+      <p>Both are called through a type name and are not dynamically dispatched like instance methods. But an interface static method is not inherited by implementors; a class static method is associated with its class and may be hidden (not overridden) by a static method in a subclass.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="when">
+      <h2 id="when">4. When to use interface static methods</h2>
+      <h3>Good use cases</h3>
+      <ul>
+        <li>Provide a factory method that creates a standard implementation of the interface.</li>
+        <li>Keep a stateless helper closely associated with the interface contract, such as a validation or conversion method.</li>
+        <li>Offer named entry points for commonly used interface-related values or operations.</li>
+      </ul>
+      <h3>Advantages</h3>
+      <ul>
+        <li>Keeps cohesive helper code beside the API it supports.</li>
+        <li>Provides a clear, discoverable call site using the interface name.</li>
+        <li>Does not require an implementing object when the operation does not depend on instance state.</li>
+      </ul>
+      <h3>Limitations</h3>
+      <ul>
+        <li>Not polymorphic: implementations cannot replace the static method and have calls dynamically select their version.</li>
+        <li>Cannot read per-instance state unless that state is passed as an argument.</li>
+        <li>Overloading a large interface with unrelated utilities makes its API harder to understand; put general-purpose helpers in an appropriate utility class instead.</li>
+      </ul>
+      <div class="callout">
+        <strong>Decision rule:</strong> Use a static interface method for behavior related to the interface that needs no implementing object's state. Use a default method for shared instance behavior, and an abstract method when each implementation must supply behavior.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="scenario">
+      <h2 id="scenario">5. Scenario: creating a standard payment option</h2>
+      <p>Suppose an application exposes a <code>PaymentMethod</code> interface. A static factory method can create a commonly used implementation without making callers know the concrete class name. The method is a good fit because it creates an object, but does not depend on an already-created payment object's state.</p>
+      <pre><code>PaymentMethod method = PaymentMethod.cash();
+method.pay(25.00);</code></pre>
+      <p>The factory is called on the interface type, while the returned object's instance method is called on the object. This keeps construction convenient while leaving payment behavior in the implementation.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">6. Complete, runnable Java example</h2>
+      <p>Save this program as <code>Main.java</code>. It demonstrates a static factory method, a default instance method, and an abstract method implemented by a class.</p>
+      <p><strong>Run locally:</strong> In a terminal opened in the folder containing <code>Main.java</code>, run:</p>
+      <pre><code>javac Main.java
+java Main</code></pre>
+      <p>The example uses Java 8 language features and works with Java 8 or later.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('static-method-example')">Copy code</button>
+      </div>
+      <pre id="static-method-example"><code>interface PaymentMethod {
+    void pay(double amount);
+
+    // Static factory belongs to the interface, not a payment object.
+    static PaymentMethod cash() {
+        return new CashPayment();
+    }
+
+    // Default behavior is inherited and called on an instance.
+    default void printReceipt(double amount) {
+        System.out.printf("Paid: $%.2f%n", amount);
+    }
+}
+
+class CashPayment implements PaymentMethod {
+    @Override
+    public void pay(double amount) {
+        System.out.printf("Cash payment: $%.2f%n", amount);
+        printReceipt(amount);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        // Call the factory through the interface that declares it.
+        PaymentMethod method = PaymentMethod.cash();
+        method.pay(25.00);
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code>Cash payment: $25.00
+Paid: $25.00</code></pre>
+      <p><strong>What to notice:</strong> <code>PaymentMethod.cash()</code> is called on the interface. It returns an object, and <code>pay</code> and <code>printReceipt</code> are then called on that object. The implementing class does not inherit a callable static <code>cash()</code> method.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="playground">
+      <h2 id="playground">7. Run Java code here</h2>
+      <p>Use the embedded OneCompiler editor to edit and run Java without leaving this lesson. The editor starts with its own sample program.</p>
+      <div class="callout">
+        <strong>Run the lesson example:</strong> Click <em>Copy code</em> above, select all code in the embedded editor, paste it, then click <em>Run</em>. The example is named <code>Main.java</code> to match the editor's default file.
+      </div>
+      <p class="callout"><strong>Privacy:</strong> Code you run here is sent to OneCompiler for compilation and execution. Do not enter passwords, API keys, personal information, or other sensitive code.</p>
+      <iframe
+        class="compiler-frame"
+        src="https://onecompiler.com/embed/java"
+        title="Embedded Java code editor and compiler"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <p class="mt-3">Compiler provided by <a href="https://onecompiler.com/" target="_blank" rel="noopener noreferrer">OneCompiler</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="practice">
+      <h2 id="practice">8. Practice challenges</h2>
+      <p>Try each challenge in the embedded editor before opening the suggested solution.</p>
+      <ol class="practice-list">
+        <li>
+          <strong>String utility:</strong> Create an interface with a static method that trims and uppercases a string, then call it with <code>" java "</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface TextTools {
+    static String clean(String text) {
+        return text.trim().toUpperCase();
+    }
+}
+
+// Call through the declaring interface:
+System.out.println(TextTools.clean(" java ")); // JAVA</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Factory method:</strong> Add a static <code>of(String name)</code> factory to a <code>Greeting</code> interface that returns a simple implementation.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface Greeting {
+    String message();
+
+    static Greeting of(String name) {
+        return () -&gt; "Hello, " + name;
+    }
+}
+
+System.out.println(Greeting.of("Mina").message());</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Compare static and default:</strong> Add a static method that returns a greeting prefix and a default method that uses it to greet a supplied name.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface Greeter {
+    static String prefix() {
+        return "Welcome, ";
+    }
+
+    default String greet(String name) {
+        return Greeter.prefix() + name;
+    }
+}
+
+class Friendly implements Greeter { }
+System.out.println(new Friendly().greet("Ravi"));</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Call-site check:</strong> Write a class that implements an interface with a static <code>version()</code> method. Call the method using the interface name, then verify whether calling it through the implementing class compiles.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface Versioned {
+    static String version() { return "1.0"; }
+}
+
+class App implements Versioned { }
+
+System.out.println(Versioned.version()); // Correct call
+// App.version(); // Does not compile: not inherited</code></pre>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="knowledge-check">
+      <h2 id="knowledge-check">9. Knowledge check</h2>
+      <ol class="practice-list">
+        <li>
+          <strong>Does an implementing class inherit an interface static method?</strong>
+          <details><summary>Show answer</summary><p>No. Call the method through the interface that declares it, using <code>InterfaceName.methodName()</code>.</p></details>
+        </li>
+        <li>
+          <strong>Can an interface static method use <code>this</code>?</strong>
+          <details><summary>Show answer</summary><p>No. A static method has no instance receiver. Pass any required instance data as parameters instead.</p></details>
+        </li>
+        <li>
+          <strong>When is a default method a better choice?</strong>
+          <details><summary>Show answer</summary><p>When the behavior belongs to an implementing object and should be available on instances, possibly using other instance methods.</p></details>
+        </li>
+        <li>
+          <strong>Can a class override an interface static method?</strong>
+          <details><summary>Show answer</summary><p>No. Static methods are not dynamically dispatched. A same-named static method in a class would be a separate method, not an override.</p></details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mcqs">
+      <h2 id="mcqs">10. Multiple-choice questions</h2>
+      <p>Choose an answer, then expand the question to check your answer and explanation.</p>
+      <ol class="practice-list">
+        <li>
+          How should an interface static method normally be called?
+          <ol type="A"><li><code>new InterfaceName().method()</code></li><li><code>InterfaceName.method()</code></li><li><code>this.method()</code></li><li><code>super.method()</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> The method belongs to its declaring interface type.</p></details>
+        </li>
+        <li>
+          Which keyword declares a static method in an interface?
+          <ol type="A"><li><code>default</code></li><li><code>static</code></li><li><code>abstract</code></li><li><code>final</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>static</code></strong> declares the method as belonging to the interface type.</p></details>
+        </li>
+        <li>
+          Does an implementing class inherit an interface's static method?
+          <ol type="A"><li>Yes, as an instance method</li><li>Yes, as a default method</li><li>No</li><li>Only if the class is final</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Interface static methods are not inherited by implementors.</p></details>
+        </li>
+        <li>
+          Which kind of interface method is inherited and called on an implementing object?
+          <ol type="A"><li>Static method</li><li>Default method</li><li>Private method</li><li>Factory method</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A default method provides inheritable instance behavior.</p></details>
+        </li>
+        <li>
+          Which keyword cannot be used to access an implementing object's receiver inside a static interface method?
+          <ol type="A"><li><code>return</code></li><li><code>this</code></li><li><code>static</code></li><li><code>public</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>this</code></strong> requires an instance receiver, which a static method does not have.</p></details>
+        </li>
+        <li>
+          Which is a suitable use for a static interface method?
+          <ol type="A"><li>Read an object's private instance field without an object</li><li>Provide a factory related to the interface</li><li>Override a default method polymorphically</li><li>Store per-instance state</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A related factory method is a common static-interface use.</p></details>
+        </li>
+        <li>
+          In Java 8, what is the access level of an interface static method if no access modifier is written?
+          <ol type="A"><li>Package-private</li><li>Protected</li><li>Public</li><li>Private</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C. Public.</strong> Interface static methods are implicitly public in Java 8.</p></details>
+        </li>
+        <li>
+          Can a class override an interface static method?
+          <ol type="A"><li>Yes, using <code>@Override</code></li><li>No; static methods are not overridden through dynamic dispatch</li><li>Only if the interface has one method</li><li>Only in a subclass</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A class method with the same signature is not an override of the interface static method.</p></details>
+        </li>
+        <li>
+          Which method type declares a required operation that implementing classes must provide?
+          <ol type="A"><li>Abstract interface method</li><li>Static interface method</li><li>Default interface method</li><li>Constructor reference</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A.</strong> An abstract interface method declares a contract for implementors to implement.</p></details>
+        </li>
+        <li>
+          Which statement best describes an interface static method?
+          <ol type="A"><li>It belongs to each object implementing the interface</li><li>It is inherited and overridden like an instance method</li><li>It belongs to the declaring interface and is called through that interface</li><li>It cannot have a method body</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Interface static methods are type-level methods associated with the interface that declares them.</p></details>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java functional interfaces, lambda expressions, method references, and the java.util.function package with runnable examples.">
+  <title>Functional Interfaces in Java | Unit 3</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <style>
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .compiler-frame {
+        height: 720px;
+        min-height: 0;
+      }
+    }
+  </style>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Functional Interfaces</h1>
+    <p class="lesson-subtitle">Understand Java's single-abstract-method interfaces and use them with lambdas, method references, and the Stream API.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="index.html">← Unit 3 Topics</a>
+      <a class="btn" href="index.html">Unit 3 Home</a>
+      <a class="btn" href="lambda-expressions.html">Next: Lambda Expressions →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to define a functional interface, recognize its rules, implement one with a lambda or method reference, and select the right built-in interface for a task.</p>
+      <div class="callout">
+        <label><input type="checkbox" class="complete" data-key="functional-interface"> Mark this lesson complete</label>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="definition">
+      <h2 id="definition">1. Definition</h2>
+      <p>A <strong>functional interface</strong> is a Java interface with exactly one abstract method. It describes one operation, so a lambda expression or method reference can provide that operation's implementation.</p>
+      <p>Functional interfaces are the target types for lambdas. They are commonly used to pass behavior to methods, especially in the Collections and Stream APIs.</p>
+      <div class="callout">
+        <strong>Remember:</strong> An interface may also contain any number of <code>default</code> and <code>static</code> methods. They do not count as additional abstract methods.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="rules">
+      <h2 id="rules">2. Rules and the @FunctionalInterface annotation</h2>
+      <ul>
+        <li>The interface must have exactly one abstract method.</li>
+        <li><code>@FunctionalInterface</code> is optional, but recommended: the compiler reports an error if the interface stops meeting the rule.</li>
+        <li>Methods matching public methods of <code>Object</code>, such as <code>equals(Object)</code>, do not count toward the single abstract method.</li>
+        <li>A lambda or method reference must match the abstract method's parameter and return types.</li>
+      </ul>
+      <h3>Basic syntax</h3>
+      <pre><code>@FunctionalInterface
+interface InterfaceName {
+    ReturnType methodName(ParameterType value);
+}</code></pre>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">3. Complete, runnable Java example</h2>
+      <p>Save this complete program as <code>Main.java</code>. It demonstrates a custom interface, a lambda, a method reference, and the common built-in functional interfaces. The class name also matches the default file in the embedded compiler.</p>
+      <p><strong>Compile and run:</strong> Open a terminal in the folder containing the file and run:</p>
+      <pre><code>javac Main.java
+java Main</code></pre>
+      <p>The example uses only Java 8 APIs and works with Java 8 or later.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('functional-example')">Copy code</button>
+      </div>
+      <pre id="functional-example"><code>import java.util.Arrays;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+@FunctionalInterface
+interface IntOperation {
+    int apply(int left, int right);
+
+    default void describe() {
+        System.out.println("Performs an integer operation");
+    }
+}
+
+public class Main {
+    private static int multiply(int left, int right) {
+        return left * right;
+    }
+
+    public static void main(String[] args) {
+        IntOperation add = (left, right) -> left + right;
+        IntOperation product = Main::multiply;
+
+        System.out.println("3 + 4 = " + add.apply(3, 4));
+        System.out.println("3 * 4 = " + product.apply(3, 4));
+        add.describe();
+
+        Predicate&lt;String&gt; hasAtLeastFiveCharacters =
+                text -&gt; text.length() &gt;= 5;
+        Function&lt;String, Integer&gt; length = String::length;
+        Consumer&lt;Integer&gt; print = System.out::println;
+        Supplier&lt;String&gt; greeting = () -&gt; "Hello from a supplier";
+
+        System.out.println(greeting.get());
+        Arrays.asList("Java", "Hello", "Spring", "API").stream()
+                .filter(hasAtLeastFiveCharacters)
+                .map(length)
+                .forEach(print);
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code>3 + 4 = 7
+3 * 4 = 12
+Performs an integer operation
+Hello from a supplier
+5
+6</code></pre>
+      <p><strong>How it works:</strong> <code>IntOperation</code> has one abstract method, <code>apply</code>. The lambda and static method reference both match its two-argument signature and return an <code>int</code>. The default <code>describe</code> method is allowed because it is not abstract.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="playground">
+      <h2 id="playground">4. Run Java code here</h2>
+      <p>Write, edit, and run Java in the embedded compiler without leaving this lesson. The editor opens with a small sample program.</p>
+      <div class="callout">
+        <strong>To run the lesson example:</strong> Click <em>Copy code</em> above, select all code in the embedded editor, paste, then click <em>Run</em>.
+      </div>
+      <p class="callout"><strong>Privacy:</strong> Code you run here is sent to OneCompiler for compilation and execution. Do not enter passwords, API keys, personal information, or other sensitive code.</p>
+      <iframe
+        class="compiler-frame"
+        src="https://onecompiler.com/embed/java"
+        title="Embedded Java code editor and compiler"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <p class="mt-3">Compiler provided by <a href="https://onecompiler.com/" target="_blank" rel="noopener noreferrer">OneCompiler</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="built-ins">
+      <h2 id="built-ins">5. Common built-in functional interfaces</h2>
+      <p>The <code>java.util.function</code> package provides reusable interfaces for common shapes of behavior:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Interface</th><th>Abstract method</th><th>Purpose</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T)</code></td><td>Tests a condition</td><td><code>text -&gt; !text.isEmpty()</code></td></tr>
+            <tr><td><code>Function&lt;T, R&gt;</code></td><td><code>R apply(T)</code></td><td>Converts a value</td><td><code>String::length</code></td></tr>
+            <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T)</code></td><td>Uses a value without returning a result</td><td><code>System.out::println</code></td></tr>
+            <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td>Provides a value without taking input</td><td><code>() -&gt; "Hello"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="questions">
+      <h2 id="questions">6. Interview questions</h2>
+      <ol>
+        <li><strong>What is a functional interface?</strong> An interface with exactly one abstract method, suitable as the target type of a lambda or method reference.</li>
+        <li><strong>Is @FunctionalInterface required?</strong> No. It is an optional annotation that asks the compiler to validate the single-abstract-method rule.</li>
+        <li><strong>Can it have default or static methods?</strong> Yes. Those methods have implementations and do not add abstract methods.</li>
+        <li><strong>What is a SAM interface?</strong> SAM means “Single Abstract Method”; it is another name for a functional interface.</li>
+        <li><strong>When should you use Predicate instead of Function?</strong> Use <code>Predicate&lt;T&gt;</code> when the result is a boolean condition; use <code>Function&lt;T, R&gt;</code> when transforming a value into a result.</li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="quiz">
+      <h2 id="quiz">7. Quick check</h2>
+      <ol>
+        <li>Which annotation asks the compiler to validate a functional interface? <strong>Answer: <code>@FunctionalInterface</code>.</strong></li>
+        <li>How many abstract methods may a functional interface declare? <strong>Answer: One.</strong></li>
+        <li>Which built-in interface represents a function that accepts a value and returns a boolean? <strong>Answer: <code>Predicate&lt;T&gt;</code>.</strong></li>
+        <li>Does a default method count as an abstract method? <strong>Answer: No.</strong></li>
+        <li>Which built-in interface supplies a value without taking an argument? <strong>Answer: <code>Supplier&lt;T&gt;</code>.</strong></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

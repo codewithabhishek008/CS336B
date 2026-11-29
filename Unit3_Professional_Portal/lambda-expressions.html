@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java lambda expressions with clear syntax, a runnable example, OneCompiler, practice questions, and MCQs.">
+  <title>Lambda Expressions in Java | Unit 3</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <style>
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .practice-list > li {
+      margin-bottom: 1.25rem;
+    }
+
+    .practice-list details {
+      margin-top: .5rem;
+    }
+
+    @media (max-width: 600px) {
+      .compiler-frame {
+        height: 720px;
+        min-height: 0;
+      }
+    }
+  </style>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Lambda Expressions</h1>
+    <p class="lesson-subtitle">Write concise implementations of functional interfaces and pass behavior as data in Java.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="functional-interface.html">← Previous: Functional Interfaces</a>
+      <a class="btn" href="index.html">Unit 3 Home</a>
+      <a class="btn" href="method-references.html">Next: Method References →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to explain lambda expressions, read and write their common syntax forms, use them with functional interfaces, and apply them to collections and streams.</p>
+      <div class="callout">
+        <label><input type="checkbox" class="complete" data-key="lambda-expressions"> Mark this lesson complete</label>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="definition">
+      <h2 id="definition">1. What is a lambda expression?</h2>
+      <p>A <strong>lambda expression</strong> is a compact way to provide the implementation of a functional interface's single abstract method. It lets you pass behavior to a method without creating a separate named class.</p>
+      <p>A lambda has no independent type by itself. The compiler determines its target type from the context, such as the functional interface variable receiving it.</p>
+      <div class="callout">
+        <strong>Connection:</strong> A functional interface defines the operation's method signature; a lambda supplies the method body. See <a href="functional-interface.html">Functional Interfaces</a> for the single-abstract-method rule.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="syntax">
+      <h2 id="syntax">2. Lambda syntax</h2>
+      <p>The general form is <code>(parameters) -&gt; expression</code> or <code>(parameters) -&gt; { statements; }</code>. The arrow separates the parameter list from the body.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Form</th><th>Example</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td>No parameters</td><td><code>() -&gt; System.out.println("Ready")</code></td><td>Use empty parentheses when there are no inputs.</td></tr>
+            <tr><td>One parameter</td><td><code>name -&gt; name.length()</code></td><td>Parentheses are optional for one inferred parameter.</td></tr>
+            <tr><td>Multiple parameters</td><td><code>(a, b) -&gt; a + b</code></td><td>Separate multiple parameters with commas.</td></tr>
+            <tr><td>Block body</td><td><code>(a, b) -&gt; { int sum = a + b; return sum; }</code></td><td>Use braces and an explicit <code>return</code> for a multi-statement value-returning body.</td></tr>
+            <tr><td>Explicit parameter types</td><td><code>(String first, String second) -&gt; first + second</code></td><td>Types may be written out when useful; do not mix typed and untyped parameters.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For a single expression, Java returns the expression's value automatically when the target method returns a value. A block body with a non-void result must return a value on every valid path.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="why">
+      <h2 id="why">3. Why and where lambdas are useful</h2>
+      <ul>
+        <li><strong>Less boilerplate:</strong> express a small behavior inline instead of writing an anonymous class.</li>
+        <li><strong>Pass behavior:</strong> give sorting, filtering, or event-handling code the operation it should perform.</li>
+        <li><strong>Collections and streams:</strong> use lambdas with methods such as <code>forEach</code>, <code>filter</code>, <code>map</code>, and <code>sort</code>.</li>
+        <li><strong>Readable intent:</strong> keep short behavior close to where it is used; move complex logic into a named method.</li>
+      </ul>
+      <h3>Before and after</h3>
+      <pre><code>// Anonymous class
+Runnable oldStyle = new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("Hello");
+    }
+};
+
+// Lambda: implements the same run() operation
+Runnable concise = () -&gt; System.out.println("Hello");</code></pre>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">4. Complete, runnable Java example</h2>
+      <p>Save the program as <code>Main.java</code>. It uses lambdas for no-argument, single-argument, and multi-argument operations, plus built-in functional interfaces and a stream pipeline.</p>
+      <p><strong>Run locally:</strong> In a terminal opened in the folder containing <code>Main.java</code>, run:</p>
+      <pre><code>javac Main.java
+java Main</code></pre>
+      <p>The program uses Java 8 APIs and works with Java 8 or later.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('lambda-example')">Copy code</button>
+      </div>
+      <pre id="lambda-example"><code>import java.util.Arrays;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+@FunctionalInterface
+interface IntOperation {
+    int apply(int left, int right);
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Runnable noArguments =
+                () -&gt; System.out.println("Lambda is running");
+        noArguments.run();
+
+        IntOperation add = (left, right) -&gt; left + right;
+        IntOperation maximum = (left, right) -&gt; {
+            int result = Math.max(left, right);
+            return result;
+        };
+        System.out.println("Add: " + add.apply(3, 4));
+        System.out.println("Maximum: " + maximum.apply(7, 9));
+
+        Predicate&lt;String&gt; hasAtLeastFiveCharacters =
+                word -&gt; word.length() &gt;= 5;
+        Function&lt;String, Integer&gt; getLength =
+                word -&gt; word.length();
+        Consumer&lt;Integer&gt; printLength =
+                length -&gt; System.out.println("Length: " + length);
+        Supplier&lt;String&gt; greeting =
+                () -&gt; "Hello from a supplier";
+        System.out.println(greeting.get());
+
+        List&lt;String&gt; words =
+                Arrays.asList("Java", "Lambda", "Spring", "API");
+        words.stream()
+                .filter(hasAtLeastFiveCharacters)
+                .map(getLength)
+                .forEach(printLength);
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code>Lambda is running
+Add: 7
+Maximum: 9
+Hello from a supplier
+Length: 6
+Length: 6</code></pre>
+      <p><strong>Read the stream pipeline:</strong> <code>filter</code> keeps words with at least five characters, <code>map</code> converts each word to its length, and <code>forEach</code> prints each length. The <code>Predicate</code>, <code>Function</code>, and <code>Consumer</code> variables each receive a lambda matching that interface's abstract method.</p>
+      <div class="callout">
+        <strong>Effectively final variables:</strong> A lambda may use a local variable from its enclosing method only when that variable is final or effectively final (assigned once and not changed afterward).
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="playground">
+      <h2 id="playground">5. Run Java code here</h2>
+      <p>Use the embedded OneCompiler editor to edit and run Java without leaving this lesson. The editor starts with its own sample program.</p>
+      <div class="callout">
+        <strong>Run the lesson example:</strong> Click <em>Copy code</em> above, select all code in the embedded editor, paste it, then click <em>Run</em>. The example is named <code>Main.java</code> to match the editor's default file.
+      </div>
+      <p class="callout"><strong>Privacy:</strong> Code you run here is sent to OneCompiler for compilation and execution. Do not enter passwords, API keys, personal information, or other sensitive code.</p>
+      <iframe
+        class="compiler-frame"
+        src="https://onecompiler.com/embed/java"
+        title="Embedded Java code editor and compiler"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <p class="mt-3">Compiler provided by <a href="https://onecompiler.com/" target="_blank" rel="noopener noreferrer">OneCompiler</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="practice">
+      <h2 id="practice">6. Practice questions</h2>
+      <p>Try each task in the embedded editor. Suggested answers are hidden below each question so you can attempt the exercise first.</p>
+      <ol class="practice-list">
+        <li>
+          <strong>Greeting:</strong> Create a <code>Function&lt;String, String&gt;</code> lambda that returns <code>"Hello, "</code> followed by a name. Apply it to <code>"Asha"</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>Function&lt;String, String&gt; greet =
+        name -&gt; "Hello, " + name;
+System.out.println(greet.apply("Asha")); // Hello, Asha</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Even number:</strong> Create a <code>Predicate&lt;Integer&gt;</code> that checks whether a number is even. Test it with <code>12</code> and <code>7</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>Predicate&lt;Integer&gt; isEven =
+        number -&gt; number % 2 == 0;
+System.out.println(isEven.test(12)); // true
+System.out.println(isEven.test(7));  // false</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Sort by length:</strong> Sort <code>["pear", "fig", "banana"]</code> from shortest to longest using a lambda with <code>List.sort</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+List&lt;String&gt; fruits =
+        new ArrayList&lt;&gt;(Arrays.asList("pear", "fig", "banana"));
+fruits.sort((first, second) -&gt;
+        Integer.compare(first.length(), second.length()));
+System.out.println(fruits); // [fig, pear, banana]</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Word lengths:</strong> Use <code>filter</code>, <code>map</code>, and <code>forEach</code> to print the lengths of words that contain more than four characters.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>Arrays.asList("cat", "tiger", "horse").stream()
+        .filter(word -&gt; word.length() &gt; 4)
+        .map(String::length)
+        .forEach(System.out::println); // 5, 5</code></pre>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mcqs">
+      <h2 id="mcqs">7. Multiple-choice questions</h2>
+      <p>Select an answer mentally, then expand the question to check your answer and explanation.</p>
+      <ol class="practice-list">
+        <li>
+          Which symbol separates lambda parameters from its body?
+          <ol type="A"><li><code>=&gt;</code></li><li><code>-&gt;</code></li><li><code>::</code></li><li><code>:</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>-&gt;</code></strong> is the lambda arrow that separates the parameter list from the body.</p></details>
+        </li>
+        <li>
+          A lambda expression is most directly used to implement which kind of interface?
+          <ol type="A"><li>An interface with no methods</li><li>An interface with exactly one abstract method</li><li>A class with only static methods</li><li>Any class</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> The target type is a functional interface, which has exactly one abstract method.</p></details>
+        </li>
+        <li>
+          Which is valid syntax for a lambda with no parameters?
+          <ol type="A"><li><code>() -&gt; doWork()</code></li><li><code>-> doWork()</code></li><li><code>(void) -&gt; doWork()</code></li><li><code>doWork() -&gt;</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A.</strong> Empty parentheses represent a lambda with no parameters.</p></details>
+        </li>
+        <li>
+          When can parentheses around a lambda's single parameter be omitted?
+          <ol type="A"><li>Never</li><li>When the parameter has an inferred type</li><li>Only when it is a primitive</li><li>Only inside a stream</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A single parameter with inferred type can be written without parentheses, for example <code>name -&gt; name.length()</code>.</p></details>
+        </li>
+        <li>
+          Which lambda is a valid block body that returns the sum?
+          <ol type="A"><li><code>(a, b) -&gt; { a + b; }</code></li><li><code>(a, b) -&gt; { return a + b; }</code></li><li><code>(a, b) -&gt; return a + b</code></li><li><code>{a, b} -&gt; a + b</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A block body that returns a value needs braces and an explicit <code>return</code>.</p></details>
+        </li>
+        <li>
+          Which built-in functional interface is intended for a condition that returns <code>true</code> or <code>false</code>?
+          <ol type="A"><li><code>Consumer&lt;T&gt;</code></li><li><code>Supplier&lt;T&gt;</code></li><li><code>Predicate&lt;T&gt;</code></li><li><code>Function&lt;T, R&gt;</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C. <code>Predicate&lt;T&gt;</code></strong> has the boolean-returning <code>test</code> method.</p></details>
+        </li>
+        <li>
+          What does <code>Function&lt;String, Integer&gt;</code> represent?
+          <ol type="A"><li>Takes an Integer and returns a String</li><li>Takes a String and returns an Integer</li><li>Takes two Strings and returns an Integer</li><li>Takes no input and returns an Integer</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> <code>Function&lt;T, R&gt;</code> accepts a <code>T</code> and returns an <code>R</code>.</p></details>
+        </li>
+        <li>
+          Which stream operation keeps only elements matching a condition?
+          <ol type="A"><li><code>map</code></li><li><code>filter</code></li><li><code>forEach</code></li><li><code>get</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>filter</code></strong> keeps elements for which its predicate returns <code>true</code>.</p></details>
+        </li>
+        <li>
+          A lambda captures a local variable from its enclosing method. What must be true of that variable?
+          <ol type="A"><li>It must be public</li><li>It must be static</li><li>It must be final or effectively final</li><li>It must be an array</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> A captured local variable cannot be reassigned after initialization.</p></details>
+        </li>
+        <li>
+          What is a key benefit of a lambda compared with an anonymous class for a functional interface?
+          <ol type="A"><li>It can implement multiple abstract methods</li><li>It avoids boilerplate for the single operation</li><li>It always runs on another thread</li><li>It removes the need for a target type</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A lambda provides a concise implementation of the functional interface's single abstract method; it does not automatically create a thread.</p></details>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

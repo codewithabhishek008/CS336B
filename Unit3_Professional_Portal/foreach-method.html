@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java forEach with collections and streams, runnable examples, OneCompiler, practice challenges, and MCQs.">
+  <title>forEach in Java | Unit 3</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+  <style>
+    header {
+      padding-top: 5rem;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      z-index: 2;
+      top: 1.25rem;
+      right: max(24px, calc((100% - 1120px) / 2));
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .5rem .75rem;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255, 255, 255, .12);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, .6);
+      background: rgba(255, 255, 255, .2);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid #bfdbfe;
+      outline-offset: 3px;
+    }
+
+    .theme-toggle-track {
+      position: relative;
+      display: inline-flex;
+      width: 3rem;
+      height: 1.65rem;
+      align-items: center;
+      padding: .15rem;
+      border: 1px solid rgba(255, 255, 255, .4);
+      border-radius: 999px;
+      background: rgba(8, 20, 43, .48);
+    }
+
+    .theme-toggle-thumb {
+      display: grid;
+      width: 1.25rem;
+      height: 1.25rem;
+      place-items: center;
+      border-radius: 50%;
+      color: #10254b;
+      background: #fff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, .28);
+      transform: translateX(0);
+      transition: transform .28s cubic-bezier(.2, .8, .2, 1), background .2s ease;
+    }
+
+    .theme-toggle-moon {
+      display: none;
+    }
+
+    body.dark .theme-toggle-thumb {
+      color: #0b1220;
+      background: #bfdbfe;
+      transform: translateX(1.3rem);
+    }
+
+    body.dark .theme-toggle-sun {
+      display: none;
+    }
+
+    body.dark .theme-toggle-moon {
+      display: inline;
+    }
+
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .practice-list > li {
+      margin-bottom: 1.25rem;
+    }
+
+    .practice-list details {
+      margin-top: .5rem;
+    }
+
+    .lesson-section pre {
+      padding: 0;
+      border-color: #d0d7de;
+      color: #24292f;
+      background: #fff;
+    }
+
+    .lesson-section pre code.hljs {
+      display: block;
+      overflow-x: auto;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      color: #24292f;
+      background: #fff;
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+
+    .lesson-section pre code.language-bash,
+    .lesson-section pre code.language-plaintext {
+      display: block;
+      padding: 1rem 1.25rem;
+      color: #24292f;
+      background: #fff;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      color: #e2e8f0;
+      background: #0b1220 !important;
+    }
+
+    body.dark::before {
+      color: rgba(191, 219, 254, .035);
+    }
+
+    body.dark .lesson-section {
+      border-color: rgba(148, 163, 184, .2);
+      background: #111c2f;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+
+    body.dark .lesson-section h2,
+    body.dark .lesson-section h3 {
+      color: #dbeafe;
+    }
+
+    body.dark .lesson-section p,
+    body.dark .lesson-section li {
+      color: #cbd5e1;
+    }
+
+    body.dark .lesson-section code {
+      color: #bfdbfe;
+      background: #1e293b;
+    }
+
+    body.dark .lesson-section pre {
+      border-color: #cbd5e1;
+      color: #17233b;
+      background: #f8fafc;
+    }
+
+    body.dark .lesson-section pre code.hljs {
+      color: #24292f;
+      background: #f8fafc;
+    }
+
+    body.dark .lesson-section pre code.language-bash,
+    body.dark .lesson-section pre code.language-plaintext {
+      color: #17233b;
+      background: #f8fafc;
+    }
+
+    body.dark .lesson-section pre code {
+      color: #17233b;
+      background: transparent;
+    }
+
+    body.dark .callout {
+      border-left-color: #60a5fa;
+      color: #dbeafe;
+      background: #172844;
+    }
+
+    body.dark .table-wrap {
+      border-color: rgba(148, 163, 184, .25);
+    }
+
+    body.dark .lesson-section th,
+    body.dark .lesson-section td {
+      border-bottom-color: rgba(148, 163, 184, .2);
+    }
+
+    body.dark .lesson-section th {
+      color: #dbeafe;
+      background: #1e293b;
+    }
+
+    body.dark .lesson-section a {
+      color: #93c5fd;
+    }
+
+    body.dark .practice-list summary {
+      color: #93c5fd;
+      cursor: pointer;
+    }
+
+    body.dark .complete {
+      accent-color: #60a5fa;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 5.25rem;
+      }
+
+      .theme-toggle {
+        top: .8rem;
+        right: 20px;
+      }
+
+      .compiler-frame {
+        height: 720px;
+        min-height: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle,
+      .theme-toggle-thumb {
+        transition: none;
+      }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/java.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".lesson-section pre code.language-java")
+        .forEach((code) => hljs.highlightElement(code));
+    });
+  </script>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+      <span>Theme</span>
+      <span class="theme-toggle-track" aria-hidden="true">
+        <span class="theme-toggle-thumb">
+          <span class="theme-toggle-sun">☀</span>
+          <span class="theme-toggle-moon">☾</span>
+        </span>
+      </span>
+    </button>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>The forEach Method</h1>
+    <p class="lesson-subtitle">Perform an action for each element with collection and stream APIs, lambdas, and method references.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="static-methods.html">← Previous: Static Methods</a>
+      <a class="btn" href="index.html">Unit 3 Home</a>
+      <a class="btn" href="try-with-resources.html">Next: Try-With-Resources →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to use <code>forEach</code> on collections and streams, distinguish the two APIs, pass a lambda or method reference as the action, and recognize when a traditional loop or <code>forEachOrdered</code> is more appropriate.</p>
+      <div class="callout">
+        <label><input type="checkbox" class="complete" data-key="foreach-method"> Mark this lesson complete</label>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="definition">
+      <h2 id="definition">1. What does forEach do?</h2>
+      <p><code>forEach</code> applies a supplied action to each element in a collection or stream. The action is a <code>Consumer&lt;T&gt;</code>: it accepts a value of type <code>T</code> and returns no result.</p>
+      <p>The action can be written as a lambda or a method reference:</p>
+      <pre><code class="language-java">List&lt;String&gt; names = Arrays.asList("Asha", "Ravi");
+
+names.forEach(name -&gt; System.out.println(name));
+names.forEach(System.out::println);</code></pre>
+      <p>Both lines print each name. The method-reference form is concise when the action simply forwards the value to an existing method.</p>
+      <div class="callout">
+        <strong>Important:</strong> <code>forEach</code> performs an action; it does not build and return a transformed collection. Use stream operations such as <code>map</code> and <code>collect</code> when you need new result data.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="collection">
+      <h2 id="collection">2. Collection forEach and stream forEach</h2>
+      <p>Java offers <code>forEach</code> through <code>Iterable</code>, which collections implement, and through <code>Stream</code>. Their purpose is similar, but their behavior depends on which one you call.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Call</th><th>What it does</th><th>Order</th><th>Typical use</th></tr></thead>
+          <tbody>
+            <tr><td><code>collection.forEach(action)</code></td><td>Applies an action directly to each collection element.</td><td>Uses the collection's iteration order when it defines one.</td><td>Simple action over an existing collection.</td></tr>
+            <tr><td><code>stream.forEach(action)</code></td><td>Terminal stream operation; triggers the pipeline and consumes the stream.</td><td>For a parallel stream, actions may occur in an unspecified order.</td><td>Perform an action at the end of a stream pipeline when order is not required.</td></tr>
+            <tr><td><code>stream.forEachOrdered(action)</code></td><td>Terminal operation that respects the stream's encounter order when one exists.</td><td>Maintains encounter order, including for parallel streams.</td><td>Use when an ordered stream's output must appear in encounter order.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A <code>HashSet</code> does not promise a predictable iteration order. Calling its <code>forEach</code> does not make the elements sorted. Use an ordered source or sort the stream when a particular order is needed.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="syntax">
+      <h2 id="syntax">3. Syntax with lambdas and method references</h2>
+      <h3>Lambda with one statement</h3>
+      <pre><code class="language-java">numbers.forEach(number -&gt; System.out.println(number));</code></pre>
+      <h3>Method reference</h3>
+      <pre><code class="language-java">numbers.forEach(System.out::println);</code></pre>
+      <h3>Lambda with a block</h3>
+      <pre><code class="language-java">names.forEach(name -&gt; {
+    String message = "Hello, " + name;
+    System.out.println(message);
+});</code></pre>
+      <p>Use a block body only when the action needs multiple statements. Keep actions short and avoid using them to conceal complicated business logic.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="when">
+      <h2 id="when">4. When to use forEach—and when not to</h2>
+      <h3>Good fit</h3>
+      <ul>
+        <li>Printing, logging, or sending a simple notification for every item.</li>
+        <li>Performing a short side effect after filtering or transforming a stream.</li>
+        <li>Using a short method reference to make an action clear.</li>
+      </ul>
+      <h3>Prefer a traditional loop when</h3>
+      <ul>
+        <li>You need <code>break</code> or <code>continue</code>, or need to return early from the containing method.</li>
+        <li>The body has complex control flow or several dependent steps that are easier to read imperatively.</li>
+        <li>You need a loop index or are updating collection elements in place.</li>
+      </ul>
+      <h3>Advantages and cautions</h3>
+      <ul>
+        <li><strong>Advantage:</strong> concise iteration that composes naturally with collection and stream APIs.</li>
+        <li><strong>Caution:</strong> it encourages side effects. Mutating shared state inside a parallel stream can cause race conditions or incorrect results.</li>
+        <li><strong>Caution:</strong> do not assume stream <code>forEach</code> runs in encounter order, especially with parallel streams.</li>
+        <li><strong>Caution:</strong> stream <code>forEach</code> is terminal; the consumed stream cannot be reused.</li>
+      </ul>
+      <div class="callout">
+        <strong>Rule of thumb:</strong> Use <code>forEach</code> for a simple action. Use <code>map</code> to transform values, <code>filter</code> to select them, <code>collect</code> to build a result, and a loop when you need explicit control flow.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="scenario">
+      <h2 id="scenario">5. Scenario: sending reminders for overdue books</h2>
+      <p>A library has a list of borrowed books. It needs to send a reminder only for books whose due date has passed. A stream can first filter the borrowed books and then use <code>forEach</code> to send a reminder for each overdue item.</p>
+      <p>The filter decides <em>which</em> books qualify; the final action handles each selected book. This keeps selection separate from the side effect.</p>
+      <pre><code class="language-java">borrowedBooks.stream()
+        .filter(book -&gt; book.isOverdue(today))
+        .forEach(book -&gt; reminderService.send(book));</code></pre>
+      <p>In a real application, reminder delivery may fail and require retries or error handling. That policy should be explicit; a simple <code>forEach</code> does not automatically provide transaction or retry behavior.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">6. Complete, runnable Java example</h2>
+      <p>Save the program as <code>Main.java</code>. It demonstrates collection <code>forEach</code>, a stream pipeline, and ordered output from a parallel stream.</p>
+      <p><strong>Run locally:</strong> In a terminal opened in the folder containing <code>Main.java</code>, run:</p>
+      <pre><code class="language-bash">javac Main.java
+java Main</code></pre>
+      <p>The example uses Java 8 APIs and works with Java 8 or later.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('foreach-example')">Copy code</button>
+      </div>
+      <pre id="foreach-example"><code class="language-java">import java.util.Arrays;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; names =
+                Arrays.asList("Asha", "Ravi", "Minal", "Omar");
+
+        System.out.println("Collection forEach:");
+        names.forEach(name -&gt; System.out.println("Hello, " + name));
+
+        System.out.println("Filtered stream forEach:");
+        names.stream()
+                .filter(name -&gt; name.length() &gt; 4)
+                .map(String::toUpperCase)
+                .forEach(System.out::println);
+
+        System.out.println("Parallel stream, encounter order:");
+        names.parallelStream()
+                .forEachOrdered(System.out::println);
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code class="language-plaintext">Collection forEach:
+Hello, Asha
+Hello, Ravi
+Hello, Minal
+Hello, Omar
+Filtered stream forEach:
+MINAL
+Parallel stream, encounter order:
+Asha
+Ravi
+Minal
+Omar</code></pre>
+      <p><strong>What to notice:</strong> The first call acts directly on each list item. The stream version filters and transforms before its terminal action. The final pipeline uses <code>forEachOrdered</code> so output follows the list's encounter order even though the stream is parallel.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="playground">
+      <h2 id="playground">7. Run Java code here</h2>
+      <p>Use the embedded OneCompiler editor to edit and run Java without leaving this lesson. The editor starts with its own sample program.</p>
+      <div class="callout">
+        <strong>Run the lesson example:</strong> Click <em>Copy code</em> above, select all code in the embedded editor, paste it, then click <em>Run</em>. The example is named <code>Main.java</code> to match the editor's default file.
+      </div>
+      <p class="callout"><strong>Privacy:</strong> Code you run here is sent to OneCompiler for compilation and execution. Do not enter passwords, API keys, personal information, or other sensitive code.</p>
+      <iframe
+        class="compiler-frame"
+        src="https://onecompiler.com/embed/java"
+        title="Embedded Java code editor and compiler"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <p class="mt-3">Compiler provided by <a href="https://onecompiler.com/" target="_blank" rel="noopener noreferrer">OneCompiler</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="practice">
+      <h2 id="practice">8. Practice challenges</h2>
+      <p>Try each challenge in the embedded editor before opening the suggested solution.</p>
+      <ol class="practice-list">
+        <li>
+          <strong>Print squares:</strong> Given a list of integers, use <code>forEach</code> with a lambda to print the square of each value.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">List&lt;Integer&gt; values = Arrays.asList(2, 3, 4);
+values.forEach(value -&gt;
+        System.out.println(value * value)); // 4, 9, 16</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Print long names:</strong> Use a stream to select names longer than four characters and print them with a method reference.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">Arrays.asList("Asha", "Ravi", "Mina", "Christopher")
+        .stream()
+        .filter(name -&gt; name.length() &gt; 4)
+        .forEach(System.out::println);</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Format prices:</strong> Use a block lambda to print each price with a currency label.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">Arrays.asList(12.5, 8.0, 25.75).forEach(price -&gt; {
+    String label = String.format("$%.2f", price);
+    System.out.println(label);
+});</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Preserve order:</strong> Print a list using a parallel stream while preserving its encounter order.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">List&lt;String&gt; items = Arrays.asList("first", "second", "third");
+items.parallelStream().forEachOrdered(System.out::println);</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Choose an iteration style:</strong> Write a loop that stops when it finds the first negative number. Why is a traditional loop a better fit than collection <code>forEach</code> here?
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">for (int value : Arrays.asList(4, 3, -1, 8)) {
+    if (value &lt; 0) {
+        System.out.println("First negative: " + value);
+        break;
+    }
+}</code></pre>
+            <p>A loop supports <code>break</code> directly; a <code>forEach</code> lambda cannot break out of the surrounding iteration.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="knowledge-check">
+      <h2 id="knowledge-check">9. Knowledge check</h2>
+      <ol class="practice-list">
+        <li>
+          <strong>What type of behavior does <code>forEach</code> accept?</strong>
+          <details><summary>Show answer</summary><p>A <code>Consumer&lt;T&gt;</code>: it accepts an element and returns no result.</p></details>
+        </li>
+        <li>
+          <strong>Does <code>forEach</code> return a transformed list?</strong>
+          <details><summary>Show answer</summary><p>No. It performs an action. Use stream transformations such as <code>map</code> and a terminal operation such as <code>collect</code> to create results.</p></details>
+        </li>
+        <li>
+          <strong>Which stream operation helps preserve encounter order on a parallel stream?</strong>
+          <details><summary>Show answer</summary><p><code>forEachOrdered</code>, when the stream has a defined encounter order.</p></details>
+        </li>
+        <li>
+          <strong>Can you use <code>break</code> inside a <code>forEach</code> lambda to stop iteration?</strong>
+          <details><summary>Show answer</summary><p>No. Use a traditional loop when you need <code>break</code>, <code>continue</code>, or early return.</p></details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mcqs">
+      <h2 id="mcqs">10. Multiple-choice questions</h2>
+      <p>Choose an answer, then expand the question to check your answer and explanation.</p>
+      <ol class="practice-list">
+        <li>
+          What does the <code>forEach</code> action accept?
+          <ol type="A"><li>A <code>Supplier</code></li><li>A <code>Consumer</code></li><li>A <code>Runnable</code></li><li>A <code>Comparator</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>Consumer</code></strong> accepts a value and returns no result.</p></details>
+        </li>
+        <li>
+          Which call uses a method reference to print each item?
+          <ol type="A"><li><code>items.forEach(System.out::println)</code></li><li><code>items.map(System.out::println)</code></li><li><code>items.printEach()</code></li><li><code>items.forEach(System.out.println())</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A.</strong> <code>System.out::println</code> is a method reference compatible with the consumer action.</p></details>
+        </li>
+        <li>
+          What does stream <code>forEach</code> do in a pipeline?
+          <ol type="A"><li>It is always an intermediate operation</li><li>It is a terminal operation</li><li>It sorts the stream</li><li>It returns a list</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> Stream <code>forEach</code> is terminal and consumes the stream.</p></details>
+        </li>
+        <li>
+          Which operation should be used to transform each stream element into another value?
+          <ol type="A"><li><code>forEach</code></li><li><code>map</code></li><li><code>count</code></li><li><code>accept</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>map</code></strong> is the transformation operation.</p></details>
+        </li>
+        <li>
+          Which statement about parallel stream <code>forEach</code> is true?
+          <ol type="A"><li>It always preserves encounter order</li><li>It may process actions in an unspecified order</li><li>It always sorts elements first</li><li>It cannot invoke a method reference</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> Parallel execution does not guarantee action order with <code>forEach</code>.</p></details>
+        </li>
+        <li>
+          Which operation respects encounter order when one exists?
+          <ol type="A"><li><code>forEachOrdered</code></li><li><code>parallelForEach</code></li><li><code>orderedMap</code></li><li><code>sortedForEach</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A. <code>forEachOrdered</code></strong> performs actions according to encounter order.</p></details>
+        </li>
+        <li>
+          Can a <code>forEach</code> lambda use <code>break</code> to exit the iteration?
+          <ol type="A"><li>Yes, on any collection</li><li>Yes, only on lists</li><li>No</li><li>Only with a method reference</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Use a traditional loop when <code>break</code> or <code>continue</code> is needed.</p></details>
+        </li>
+        <li>
+          What does collection <code>forEach</code> return?
+          <ol type="A"><li>A new collection</li><li>A stream</li><li>No result (<code>void</code>)</li><li>The last element</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> The action is performed for its effect; collection <code>forEach</code> returns <code>void</code>.</p></details>
+        </li>
+        <li>
+          Why can shared mutable state in parallel <code>forEach</code> be unsafe?
+          <ol type="A"><li>Actions may run concurrently and interfere with each other</li><li>Parallel streams disallow strings</li><li>The stream becomes a collection</li><li>Method references cannot use state</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A.</strong> Concurrent actions that mutate shared state can race and produce incorrect results.</p></details>
+        </li>
+        <li>
+          Which is generally the best choice when you need to stop at the first matching item?
+          <ol type="A"><li>Collection <code>forEach</code> with <code>break</code></li><li>A traditional loop or a short-circuiting stream operation</li><li>Parallel <code>forEach</code></li><li>A <code>Consumer</code> that returns false</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A loop supports explicit early exit; stream operations such as <code>findFirst</code> or <code>anyMatch</code> are short-circuiting alternatives.</p></details>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

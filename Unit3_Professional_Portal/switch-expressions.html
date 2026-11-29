@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A complete interactive tutorial on Java switch expressions, arrow labels, yield, practice questions, labs, and interviews.">
+  <title>Switch Expressions in Java | Unit 3</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #63728a;
+      --navy: #10254b;
+      --blue: #1769e0;
+      --cyan: #23b6c8;
+      --green: #14866d;
+      --red: #c24148;
+      --amber: #c98312;
+      --page: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f7faff;
+      --line: #dce4ef;
+      --shadow: 0 12px 32px rgba(25, 45, 80, .07);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 9% 11%, rgba(35, 115, 231, .075), transparent 34rem),
+        radial-gradient(ellipse at 94% 58%, rgba(34, 178, 160, .06), transparent 32rem),
+        var(--page);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .reading-track {
+      position: fixed;
+      z-index: 30;
+      inset: 0 0 auto;
+      height: 4px;
+      background: rgba(148, 163, 184, .25);
+    }
+
+    .reading-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #39d0c3, #48a0ff);
+      transition: width .2s ease;
+    }
+
+    .top-nav {
+      position: sticky;
+      z-index: 25;
+      top: 4px;
+      display: flex;
+      min-height: 62px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px max(18px, calc((100% - 1220px) / 2));
+      border-bottom: 1px solid rgba(148, 163, 184, .23);
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      flex: 0 0 auto;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 850;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-links a {
+      color: #4b5c75;
+      font-size: .78rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .theme-toggle {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: .8rem;
+      font-weight: 750;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(48px, 8vw, 92px) 24px 58px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 87% 14%, rgba(88, 174, 255, .24), transparent 22rem),
+        linear-gradient(119deg, #101d37, #123b70 58%, #126c91);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -225px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(255, 255, 255, .025), 0 0 0 96px rgba(255, 255, 255, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner,
+    main,
+    .footer-inner {
+      width: min(1190px, calc(100% - 38px));
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #58aaff;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: #b7dcff;
+    }
+
+    .hero h1 {
+      max-width: 950px;
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .hero-subtitle {
+      max-width: 810px;
+      margin: 19px 0;
+      color: #d2e3f8;
+      font-size: clamp(1.02rem, 2vw, 1.28rem);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 23px 0 0;
+    }
+
+    .hero-badges span {
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px;
+      color: #e4efff;
+      background: rgba(255, 255, 255, .075);
+      font-size: .81rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 24px;
+      margin-top: 21px;
+      color: #d0e0f6;
+      font-size: .86rem;
+    }
+
+    .hero-meta strong {
+      color: #fff;
+    }
+
+    .progress-widget {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 12px;
+      width: min(380px, 100%);
+      margin-top: 26px;
+      color: #e5efff;
+      font-size: .79rem;
+    }
+
+    .progress-widget strong {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      grid-column: 1 / -1;
+      height: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .2);
+    }
+
+    .progress-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #53dfc8, #67adff);
+      transition: width .35s ease;
+    }
+
+    main {
+      padding: 24px 0 70px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .search-control {
+      display: flex;
+      flex: 1 1 260px;
+      align-items: center;
+      gap: 8px;
+      max-width: 460px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(25, 45, 80, .04);
+    }
+
+    .search-control > span {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .search-control input {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      outline: 0;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .toolbar-actions button,
+    .toolbar-actions a {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--navy);
+      background: var(--surface);
+      font-size: .78rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .toolbar-actions button:hover,
+    .toolbar-actions a:hover {
+      border-color: #9dc3f6;
+      color: var(--blue);
+    }
+
+    #search-status {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      align-items: start;
+      gap: 20px;
+    }
+
+    .toc {
+      position: sticky;
+      top: 82px;
+      max-height: calc(100vh - 100px);
+      overflow: auto;
+      padding: 16px 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .toc strong {
+      display: block;
+      margin: 0 8px 8px;
+      color: var(--navy);
+      font-size: .83rem;
+    }
+
+    .toc a {
+      display: block;
+      padding: 5px 8px;
+      border-radius: 7px;
+      color: #53647b;
+      font-size: .75rem;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+
+    .toc a:hover,
+    .toc a.active {
+      color: var(--blue);
+      background: #edf4ff;
+    }
+
+    .content {
+      min-width: 0;
+    }
+
+    .lesson-section {
+      margin: 0 0 17px;
+      padding: clamp(19px, 3.2vw, 31px);
+      border: 1px solid rgba(148, 163, 184, .25);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+      animation: section-enter .42s ease both;
+    }
+
+    @keyframes section-enter {
+      from {
+        opacity: 0;
+        transform: translateY(9px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.28rem, 2.8vw, 1.8rem);
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    .section-toggle {
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: .73rem;
+      font-weight: 700;
+    }
+
+    .section-body p {
+      margin: 8px 0 13px;
+    }
+
+    .section-body li {
+      margin: 5px 0;
+    }
+
+    .section-body h3 {
+      margin: 19px 0 8px;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    code:not(pre code) {
+      padding: .08em .3em;
+      border-radius: 5px;
+      color: #174e9e;
+      background: #edf4ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .91em;
+    }
+
+    .callout {
+      margin: 15px 0;
+      padding: 13px 15px;
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      color: #344258;
+      background: #edf4ff;
+    }
+
+    .callout.warning {
+      border-color: var(--amber);
+      background: #fff8e6;
+    }
+
+    .callout.success {
+      border-color: var(--green);
+      background: #eaf8f3;
+    }
+
+    .callout.danger {
+      border-color: var(--red);
+      background: #fff0f1;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin: 16px 0;
+    }
+
+    .card-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .info-card,
+    .example-card,
+    .answer-card,
+    .warning-card {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--surface), rgba(235, 243, 255, .42));
+    }
+
+    .info-card strong,
+    .example-card strong {
+      color: var(--navy);
+    }
+
+    .info-card p,
+    .example-card p,
+    .answer-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .warning-card {
+      border-color: #f0c1a8;
+      background: #fff7f2;
+    }
+
+    .warning-card strong {
+      color: #973d24;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .timeline-item {
+      position: relative;
+      min-height: 112px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-soft);
+    }
+
+    .timeline-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: .88rem;
+    }
+
+    .timeline-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.45;
+    }
+
+    .timeline-item.featured {
+      border-color: #78aaf0;
+      background: linear-gradient(145deg, #edf4ff, #fff);
+      box-shadow: 0 6px 16px rgba(23, 105, 224, .1);
+    }
+
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 17px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-soft);
+    }
+
+    .flow-node {
+      display: grid;
+      min-width: 112px;
+      gap: 3px;
+      padding: 11px 13px;
+      border: 1px solid #cbd9ec;
+      border-radius: 10px;
+      color: var(--navy);
+      background: var(--surface);
+      text-align: center;
+      animation: node-pulse 3s ease-in-out infinite;
+    }
+
+    .flow-node:nth-of-type(3) {
+      animation-delay: .35s;
+    }
+
+    @keyframes node-pulse {
+      0%,
+      100% { box-shadow: 0 0 0 rgba(23, 105, 224, 0); }
+      50% { box-shadow: 0 0 0 5px rgba(23, 105, 224, .08); }
+    }
+
+    .flow-node strong {
+      font-size: .82rem;
+    }
+
+    .flow-node span {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .flow-node.good {
+      border-color: #92cfbc;
+      background: #f0fbf7;
+    }
+
+    .flow-node.bad {
+      border-color: #e8b3b6;
+      background: #fff4f4;
+    }
+
+    .flow-arrow {
+      color: var(--blue);
+      font-size: 1.1rem;
+      font-weight: 850;
+    }
+
+    .code-card {
+      margin: 13px 0;
+      overflow: hidden;
+      border: 1px solid #33425a;
+      border-radius: 13px;
+      background: #1e1e1e;
+      box-shadow: 0 8px 20px rgba(13, 27, 52, .12);
+    }
+
+    .code-card summary {
+      display: flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      color: #dce8fa;
+      background: #252526;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 750;
+      list-style: none;
+    }
+
+    .code-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .code-card summary::before {
+      color: #4fc1ff;
+      content: "▸";
+    }
+
+    .code-card[open] summary::before {
+      content: "▾";
+    }
+
+    .copy-button {
+      margin-left: auto;
+      padding: 5px 9px;
+      border: 1px solid #4b5568;
+      border-radius: 7px;
+      color: #dce8fa;
+      background: #30313a;
+      font-size: .71rem;
+    }
+
+    .copy-button:hover {
+      background: #3c4658;
+    }
+
+    .code-card pre[class*="language-"] {
+      max-height: 560px;
+      margin: 0;
+      padding: 15px 15px 15px 3.7em;
+      overflow: auto;
+      border-radius: 0;
+      background: #1e1e1e;
+      font: 500 .83rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      tab-size: 4;
+      text-shadow: none;
+    }
+
+    .code-card code[class*="language-"] {
+      color: #d4d4d4;
+      text-shadow: none;
+    }
+
+    .code-card .token.comment {
+      color: #6a9955;
+    }
+
+    .code-card .token.keyword {
+      color: #569cd6;
+    }
+
+    .code-card .token.class-name,
+    .code-card .token.function {
+      color: #4ec9b0;
+    }
+
+    .code-card .token.string {
+      color: #ce9178;
+    }
+
+    .code-card .token.number,
+    .code-card .token.boolean {
+      color: #b5cea8;
+    }
+
+    .output {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin: 11px 0 16px;
+      padding: 10px 13px;
+      border: 1px solid #b5dfd1;
+      border-radius: 9px;
+      color: #176957;
+      background: #effaf6;
+      font-size: .86rem;
+    }
+
+    .output strong {
+      color: #115c4c;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 13px 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: .86rem;
+    }
+
+    .data-table th {
+      color: var(--navy);
+      background: #edf4ff;
+      font-size: .78rem;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .data-table td code {
+      overflow-wrap: anywhere;
+    }
+
+    .compare-matrix {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 0;
+      overflow: hidden;
+      margin: 15px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .compare-matrix > div {
+      padding: 10px 12px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: .84rem;
+    }
+
+    .compare-matrix > div:nth-child(3n) {
+      border-right: 0;
+    }
+
+    .compare-matrix .matrix-head {
+      color: var(--navy);
+      background: #edf4ff;
+      font-weight: 800;
+    }
+
+    .decision-tree {
+      display: grid;
+      gap: 9px;
+      justify-items: center;
+      margin: 17px 0;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-soft);
+    }
+
+    .decision-node {
+      min-width: min(100%, 300px);
+      padding: 10px 13px;
+      border: 1px solid #cbd9ec;
+      border-radius: 9px;
+      color: var(--navy);
+      background: var(--surface);
+      text-align: center;
+      font-size: .84rem;
+      font-weight: 750;
+    }
+
+    .decision-branches {
+      display: grid;
+      width: min(100%, 620px);
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .decision-branch {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .decision-branch span {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    .decision-branch .decision-node {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .quiz-item,
+    .mcq-item,
+    .interview-item,
+    .mistake-item,
+    .lab-item,
+    .faq-item {
+      margin: 9px 0;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .quiz-item > p,
+    .mcq-item > p {
+      margin: 0 0 8px;
+      color: var(--navy);
+      font-weight: 750;
+    }
+
+    .options {
+      display: grid;
+      gap: 4px;
+    }
+
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: .88rem;
+    }
+
+    .options label:hover {
+      background: #f2f6fc;
+    }
+
+    .options input {
+      margin-top: 5px;
+      accent-color: var(--blue);
+    }
+
+    .feedback {
+      min-height: 1.35em;
+      margin: 6px 0 0;
+      font-size: .83rem;
+      font-weight: 750;
+    }
+
+    .feedback.correct {
+      color: var(--green);
+    }
+
+    .feedback.incorrect {
+      color: var(--red);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .primary-button,
+    .secondary-button {
+      padding: 9px 13px;
+      border: 0;
+      border-radius: 8px;
+      font-size: .83rem;
+      font-weight: 800;
+    }
+
+    .primary-button {
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .primary-button:hover {
+      background: #0e57bd;
+    }
+
+    .secondary-button {
+      border: 1px solid var(--line);
+      color: var(--navy);
+      background: var(--surface);
+    }
+
+    .score {
+      color: var(--navy);
+      font-size: .86rem;
+      font-weight: 850;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      color: #174e9e;
+      background: #edf4ff;
+      font-weight: 800;
+    }
+
+    .interview-item summary,
+    .mistake-item summary,
+    .faq-item summary,
+    .lab-item summary,
+    .error-item summary {
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    .interview-item p,
+    .mistake-item p,
+    .faq-item p,
+    .lab-item p,
+    .error-item p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .certificate-backdrop {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(7, 17, 34, .72);
+      backdrop-filter: blur(6px);
+    }
+
+    .certificate {
+      position: relative;
+      width: min(620px, 100%);
+      padding: 32px;
+      border: 2px solid #d5b459;
+      border-radius: 18px;
+      color: #182b4b;
+      background: #fffdf6;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+      text-align: center;
+    }
+
+    .certificate::before {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(213, 180, 89, .5);
+      border-radius: 12px;
+      content: "";
+      pointer-events: none;
+    }
+
+    .certificate h2 {
+      margin: 8px 0;
+      color: #10254b;
+      font-family: Georgia, serif;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+    }
+
+    .certificate p {
+      margin: 9px 0;
+    }
+
+    .certificate-close {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--blue);
+      box-shadow: 0 6px 18px rgba(23, 105, 224, .3);
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 23px 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255, 255, 255, .65);
+      text-align: center;
+      font-size: .83rem;
+    }
+
+    .no-results {
+      display: none;
+      padding: 16px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --ink: #e6edf7;
+      --muted: #a9b8cc;
+      --navy: #e5eeff;
+      --page: #101827;
+      --surface: #192538;
+      --surface-soft: #142137;
+      --line: #35445a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, .2);
+      background: #101827;
+    }
+
+    body.dark .top-nav,
+    body.dark footer {
+      background: rgba(20, 31, 49, .94);
+    }
+
+    body.dark .nav-links a,
+    body.dark .toc a {
+      color: #bac8da;
+    }
+
+    body.dark .lesson-section,
+    body.dark .toc,
+    body.dark .info-card,
+    body.dark .example-card,
+    body.dark .answer-card,
+    body.dark .warning-card,
+    body.dark .quiz-item,
+    body.dark .mcq-item,
+    body.dark .interview-item,
+    body.dark .mistake-item,
+    body.dark .lab-item,
+    body.dark .faq-item,
+    body.dark .search-control,
+    body.dark .toolbar-actions button,
+    body.dark .toolbar-actions a,
+    body.dark .theme-toggle,
+    body.dark .secondary-button {
+      color: #dce8fa;
+      background: #192538;
+    }
+
+    body.dark .section-toggle {
+      color: #c6d3e6;
+      background: #1f3048;
+    }
+
+    body.dark .section-body p,
+    body.dark .section-body li {
+      color: #c1ccdc;
+    }
+
+    body.dark .callout {
+      color: #d5e5fb;
+      background: #1b2e49;
+    }
+
+    body.dark .callout.warning {
+      background: #3b321d;
+    }
+
+    body.dark .callout.success {
+      background: #15362f;
+    }
+
+    body.dark .callout.danger,
+    body.dark .warning-card {
+      background: #3b2229;
+    }
+
+    body.dark .warning-card strong {
+      color: #ffc2a8;
+    }
+
+    body.dark .timeline-item,
+    body.dark .flow,
+    body.dark .decision-tree,
+    body.dark .decision-node {
+      color: #e5eeff;
+      border-color: #405573;
+      background: #1e2d43;
+    }
+
+    body.dark .timeline-item strong,
+    body.dark .decision-node {
+      color: #e5eeff;
+    }
+
+    body.dark .timeline-item span,
+    body.dark .flow-node span {
+      color: #bac8da;
+    }
+
+    body.dark .timeline-item.featured {
+      background: #1b3454;
+    }
+
+    body.dark .timeline-item.featured strong {
+      color: #e5eeff;
+    }
+
+    body.dark .flow-node {
+      color: #e5eeff;
+      border-color: #405573;
+      background: #182940;
+    }
+
+    body.dark .flow-node.good {
+      background: #15362f;
+    }
+
+    body.dark .flow-node.bad {
+      background: #3b2229;
+    }
+
+    body.dark .data-table {
+      color: #dce8fa;
+      background: #192538;
+    }
+
+    body.dark .data-table th,
+    body.dark .compare-matrix .matrix-head {
+      color: #e5eeff;
+      background: #243650;
+    }
+
+    body.dark .data-table td,
+    body.dark .compare-matrix > div {
+      border-color: #35445a;
+    }
+
+    body.dark .options label:hover {
+      background: #243650;
+    }
+
+    body.dark .result {
+      color: #c5dcff;
+      background: #1b3454;
+    }
+
+    body.dark code:not(pre code) {
+      color: #a9cbff;
+      background: #203653;
+    }
+
+    body.dark .info-card p,
+    body.dark .example-card p,
+    body.dark .answer-card p,
+    body.dark .interview-item p,
+    body.dark .mistake-item p,
+    body.dark .faq-item p,
+    body.dark .lab-item p,
+    body.dark .error-item p {
+      color: #bac8da;
+    }
+
+    body.dark .callout.danger {
+      color: #ffd9dc;
+    }
+
+    :focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 980px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 6px;
+        max-height: none;
+      }
+
+      .toc strong {
+        flex-basis: 100%;
+      }
+
+      .timeline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 660px) {
+      .top-nav {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-inline: 13px;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        padding: 2px 0 5px;
+      }
+
+      .hero-inner,
+      main {
+        width: min(100% - 26px, 1190px);
+      }
+
+      .hero {
+        padding-inline: 13px;
+      }
+
+      .card-grid,
+      .card-grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        align-items: stretch;
+      }
+
+      .toolbar-actions {
+        width: 100%;
+      }
+
+      .toolbar-actions button,
+      .toolbar-actions a {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .compare-matrix {
+        grid-template-columns: 1fr;
+      }
+
+      .compare-matrix > div,
+      .compare-matrix > div:nth-child(3n) {
+        border-right: 0;
+      }
+
+      .compare-matrix .matrix-head:not(:first-child) {
+        display: none;
+      }
+
+      .decision-branches {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-section {
+        padding: 18px 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      .top-nav,
+      .toolbar,
+      .toc,
+      .section-toggle,
+      .copy-button,
+      .control-row,
+      .back-to-top,
+      .reading-track,
+      .certificate-backdrop {
+        display: none !important;
+      }
+
+      .page-layout {
+        display: block;
+      }
+
+      .lesson-section {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+
+      .lesson-section.collapsed .section-body {
+        display: block !important;
+      }
+
+      .code-card:not([open]) > *:not(summary) {
+        display: block !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .code-card pre {
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="reading-track" aria-hidden="true">
+    <span id="reading-progress"></span>
+  </div>
+
+  <nav class="top-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">CS336B · Unit 3</a>
+    <div class="nav-links">
+      <a href="#intro">Intro</a>
+      <a href="#traditional">Traditional</a>
+      <a href="#arrow">Arrow labels</a>
+      <a href="#yield">yield</a>
+      <a href="#real-world">Examples</a>
+      <a href="#interviews">Interviews</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#revision">Revision</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">☾ Theme</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Advanced Java · Unit 3</p>
+      <h1>Switch Expressions in Java</h1>
+      <p class="hero-subtitle">Write Cleaner, Safer and More Expressive Decision Logic</p>
+      <div class="hero-badges">
+        <span>Java 12 · Preview</span>
+        <span>Java 13 · Second Preview</span>
+        <span>Java 14 · Standard Feature</span>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Estimated time:</strong> 35–45 minutes</span>
+        <span><strong>Difficulty:</strong> Beginner → Intermediate</span>
+        <span><strong>Prerequisites:</strong> enums, methods, control flow</span>
+      </div>
+      <div class="progress-widget" aria-label="Lesson completion progress">
+        <span>Learning progress</span>
+        <strong id="progress-label">0% explored</strong>
+        <div class="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <label class="search-control">
+        <span aria-hidden="true">⌕</span>
+        <span class="visually-hidden">Search lesson content</span>
+        <input id="note-search" type="search" placeholder="Search notes, examples, questions..." autocomplete="off">
+      </label>
+      <span id="search-status" aria-live="polite"></span>
+      <div class="toolbar-actions">
+        <button id="expand-sections" type="button">Expand sections</button>
+        <button id="collapse-sections" type="button">Collapse sections</button>
+        <button id="expand-code" type="button">Expand code</button>
+        <button id="collapse-code" type="button">Collapse code</button>
+        <button id="print-notes" type="button">Print / Save PDF</button>
+        <a href="local-variable-type-inference.html">← Previous lesson</a>
+        <a href="yield-keyword.html">Next: yield →</a>
+      </div>
+    </div>
+
+    <div class="page-layout">
+      <aside class="toc" aria-label="Lesson contents">
+        <strong>On this page</strong>
+        <a href="#objectives">Learning objectives</a>
+        <a href="#intro">Introduction</a>
+        <a href="#timeline">Evolution timeline</a>
+        <a href="#traditional">Traditional switch</a>
+        <a href="#problems">Old switch problems</a>
+        <a href="#expressions">Switch expressions</a>
+        <a href="#arrow">Arrow labels</a>
+        <a href="#return-values">Returning values</a>
+        <a href="#multi-labels">Multiple labels</a>
+        <a href="#blocks">Block cases</a>
+        <a href="#yield">Understanding yield</a>
+        <a href="#versions">Java version support</a>
+        <a href="#comparison">Statement vs expression</a>
+        <a href="#real-world">Real-world examples</a>
+        <a href="#interviews">Interview questions</a>
+        <a href="#knowledge-check">Knowledge check</a>
+        <a href="#assessment">MCQ assessment</a>
+        <a href="#error-spotter">Error spotter</a>
+        <a href="#labs">Hands-on labs</a>
+        <a href="#best-practices">Best practices</a>
+        <a href="#mistakes">Common mistakes</a>
+        <a href="#visuals">Visual guides</a>
+        <a href="#revision">Cheat sheet & FAQs</a>
+      </aside>
+
+      <div class="content" id="lesson-content">
+        <div class="no-results" id="no-results">No matching sections. Try another search term.</div>
+
+        <section class="lesson-section progress-section searchable" id="objectives">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Welcome · Learning outcomes</p>
+              <h2>What you will learn</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Java's switch has evolved from a statement that directs control flow into an expression that can produce a value. In this module, you will trace that evolution, use arrow labels and <code>yield</code>, recognize version-specific syntax, and choose the right form for readable production code.</p>
+            <div class="card-grid">
+              <article class="info-card">
+                <strong>Explain the evolution</strong>
+                <p>Describe the preview releases in Java 12 and 13 and the standard feature in Java 14.</p>
+              </article>
+              <article class="info-card">
+                <strong>Use expression syntax</strong>
+                <p>Return values with arrow rules and use <code>yield</code> from multi-statement blocks.</p>
+              </article>
+              <article class="info-card">
+                <strong>Prevent control-flow bugs</strong>
+                <p>Understand why arrow rules do not fall through and how traditional colon labels do.</p>
+              </article>
+              <article class="info-card">
+                <strong>Apply and assess</strong>
+                <p>Refactor realistic code, solve interview questions, and complete quizzes and labs.</p>
+              </article>
+            </div>
+            <div class="callout">
+              <strong>Version baseline for this lesson:</strong>
+              switch expressions became a permanent Java language feature in Java 14.
+              Code using them requires a Java 14+ compiler unless an earlier preview is deliberately enabled.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="intro">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 · Motivation</p>
+              <h2>Introduction: why switch expressions?</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <h3>Traditional switch is a statement</h3>
+            <p>A traditional switch statement selects a matching label and transfers control to that point in a block. It is useful for branching, but the statement itself does not produce a value. When a program needs a result, developers commonly declare a variable first, assign it in every branch, and remember to exit each branch correctly.</p>
+            <h3>What problems were being addressed?</h3>
+            <ul>
+              <li><strong>Fall-through bugs:</strong> a missing <code>break</code> allows execution to continue into later labels.</li>
+              <li><strong>Repeated assignments:</strong> a result variable is declared outside the switch and assigned in multiple branches.</li>
+              <li><strong>Boilerplate:</strong> every branch may need a <code>break</code> even when no fall-through is intended.</li>
+              <li><strong>Readability:</strong> the value-producing intent is spread across declaration, branch, and control-flow statements.</li>
+              <li><strong>Incomplete result paths:</strong> a branch may accidentally leave a variable unassigned or allow execution to continue unexpectedly.</li>
+            </ul>
+            <div class="card-grid">
+              <article class="info-card">
+                <strong>Real-world analogy: choosing a transit fare</strong>
+                <p>A traditional switch is like walking down a corridor of fare desks: the wrong open doorway may lead you to the next desk. An arrow rule is a clearly marked counter: choose one fare, receive one result, and stop there.</p>
+              </article>
+              <article class="info-card">
+                <strong>The design shift</strong>
+                <p>Use a switch expression when the purpose of the branch is to compute a value. Use a statement when the purpose is to perform actions and no value is needed.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="timeline">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 · Language evolution</p>
+              <h2>Switch expressions timeline</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="timeline" aria-label="Switch expression evolution">
+              <article class="timeline-item">
+                <strong>Java 1.0</strong>
+                <span>Traditional switch statements are part of early Java.</span>
+              </article>
+              <article class="timeline-item featured">
+                <strong>Java 12</strong>
+                <span>Switch expressions appear as a preview feature (JEP 325).</span>
+              </article>
+              <article class="timeline-item">
+                <strong>Java 13</strong>
+                <span>Second preview (JEP 354); <code>yield</code> replaces the preview's earlier value syntax.</span>
+              </article>
+              <article class="timeline-item featured">
+                <strong>Java 14</strong>
+                <span>Switch expressions become standard (JEP 361).</span>
+              </article>
+              <article class="timeline-item">
+                <strong>Java 17</strong>
+                <span>LTS release with switch expressions as an established feature.</span>
+              </article>
+              <article class="timeline-item">
+                <strong>Java 21</strong>
+                <span>LTS release; switch expressions remain a core tool for value-oriented branching.</span>
+              </article>
+            </div>
+            <div class="callout warning">
+              <strong>Preview reminder:</strong>
+              in Java 12 and Java 13, preview features required preview compiler/runtime flags and were subject to change.
+              For new code, use the standard Java 14+ syntax.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="traditional">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">03 · The original form</p>
+              <h2>Traditional switch statement</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>A traditional switch statement evaluates its selector and transfers control to a matching <code>case</code> label. Colon-style groups can contain multiple statements. Unless execution exits the switch with <code>break</code>, <code>return</code>, or another transfer, execution may continue into the following group.</p>
+            <details class="code-card searchable" open>
+              <summary>
+                Traditional switch statement: day message
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">enum Day {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+
+class TraditionalDayMessage {
+    static void printMessage(Day day) {
+        switch (day) {
+            case MONDAY:
+                System.out.println("Start");
+                break;
+            case FRIDAY:
+                System.out.println("Weekend Near");
+                break;
+            default:
+                System.out.println("Normal Day");
+        }
+    }
+}</code></pre>
+            </details>
+            <h3>How control flows</h3>
+            <ul>
+              <li>The selector expression is evaluated once.</li>
+              <li>Control jumps to the matching label (or <code>default</code> when no label matches).</li>
+              <li>Statements run in order from that label.</li>
+              <li>A <code>break</code> exits the nearest switch statement; without one, colon-style cases can fall through.</li>
+            </ul>
+            <div class="flow" aria-label="Traditional switch control flow">
+              <div class="flow-node"><strong>Evaluate</strong><span>day</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>Match</strong><span>case label</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node bad"><strong>Run statements</strong><span>May continue onward</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node good"><strong>break</strong><span>Exit switch</span></div>
+            </div>
+            <div class="callout">
+              <strong>Note:</strong>
+              <code>break</code> is not required in every possible traditional case (for example, when a method returns),
+              but developers must reason about the control-flow exit explicitly.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="problems">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">04 · Failure modes</p>
+              <h2>Problems in old switch code</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="card-grid">
+              <article class="warning-card">
+                <strong>A. Missing break: accidental fall-through</strong>
+                <p>A developer intends one action for each case but forgets <code>break</code>. Selecting one label executes additional labels below it.</p>
+              </article>
+              <article class="warning-card">
+                <strong>B. Fall-through used unintentionally</strong>
+                <p>Adjacent cases may be grouped intentionally, but an accidental edit can change the behavior of all subsequent cases.</p>
+              </article>
+              <article class="warning-card">
+                <strong>C. Repeated assignments</strong>
+                <p>A result variable declared before the switch gets assigned in every branch. One missed assignment may leave the value invalid or uninitialized.</p>
+              </article>
+              <article class="warning-card">
+                <strong>D. Repetitive branch structure</strong>
+                <p>Repeated <code>break</code>, assignment, and result-variable scaffolding makes the actual mapping harder to scan.</p>
+              </article>
+            </div>
+            <details class="code-card searchable" open>
+              <summary>
+                Missing break bug: selecting LOW runs later actions
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">switch (priority) {
+    case LOW:
+        notifyTeam();
+        // BUG: no break; MEDIUM actions also run
+    case MEDIUM:
+        scheduleReview();
+        break;
+    case HIGH:
+        pageOnCall();
+        break;
+    default:
+        logUnknownPriority();
+}</code></pre>
+            </details>
+            <div class="output">
+              <strong>Unexpected effect:</strong>
+              LOW triggers both <code>notifyTeam()</code> and <code>scheduleReview()</code>.
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Concern</th><th>Traditional colon switch</th><th>What to watch</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Exit behavior</td><td>Usually requires an explicit control-flow exit.</td><td>A missing break can change behavior.</td></tr>
+                  <tr><td>Fall-through</td><td>Possible by default between colon groups.</td><td>Intentional grouping must be clear and maintained.</td></tr>
+                  <tr><td>Computing a result</td><td>Often assigns to a variable declared outside the switch.</td><td>Assignments can be duplicated or incomplete.</td></tr>
+                  <tr><td>Exhaustiveness</td><td>A statement may simply do nothing for an unhandled value.</td><td>There may be no clear result for every input.</td></tr>
+                  <tr><td>Best fit</td><td>Action-oriented branching and legacy code.</td><td>Prefer an expression when the branch computes one result.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="expressions">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">05 · Value-oriented branching</p>
+              <h2>Switch expressions</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>An expression produces a value. A switch expression selects one rule and yields the value of that rule to its surrounding context. This lets the declaration and its decision logic live together.</p>
+            <details class="code-card searchable" open>
+              <summary>
+                Expression assigns a result directly
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">String result = switch (day) {
+    case MONDAY -&gt; "Start";
+    case FRIDAY -&gt; "Weekend Near";
+    default -&gt; "Normal";
+};</code></pre>
+            </details>
+            <div class="output">
+              <strong>Example:</strong>
+              for <code>day == FRIDAY</code>, <code>result</code> becomes <code>"Weekend Near"</code>.
+            </div>
+            <div class="card-grid">
+              <article class="info-card">
+                <strong>Expression</strong>
+                <p>Has a value and can appear on the right side of an assignment or as a method argument.</p>
+              </article>
+              <article class="info-card">
+                <strong>Statement</strong>
+                <p>Performs an action. A traditional switch statement directs control flow but does not itself produce a result value.</p>
+              </article>
+            </div>
+            <div class="callout success">
+              <strong>Safety benefit:</strong>
+              a switch expression must be exhaustive: every possible selector value must be covered by labels or a suitable default.
+              The compiler can reject a missing result path.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="arrow">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">06 · Arrow rules</p>
+              <h2>Arrow labels: <code>-&gt;</code></h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Arrow rules associate a label with one expression, a block, or a <code>throw</code> statement. Execution does not fall through from one arrow rule to another, so a <code>break</code> is not needed to prevent the next case from running.</p>
+            <details class="code-card searchable" open>
+              <summary>
+                Several arrow rule forms
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">String label = switch (status) {
+    case 200 -&gt; "OK";                 // expression rule
+    case 400, 404 -&gt; "Client error";  // multiple labels
+    case 500 -&gt; {
+        logServerProblem();
+        yield "Server error";          // block rule
+    }
+    default -&gt; throw new IllegalArgumentException(
+            "Unsupported status: " + status);
+};</code></pre>
+            </details>
+            <div class="flow" aria-label="Traditional versus arrow flow">
+              <div class="flow-node bad"><strong>Old flow</strong><span>case: + break</span></div>
+              <span class="flow-arrow">versus</span>
+              <div class="flow-node good"><strong>New flow</strong><span>case -&gt; no fall-through</span></div>
+            </div>
+            <ul>
+              <li>A rule's body does not continue into the next rule.</li>
+              <li>Use one or more labels before a single <code>-&gt;</code>.</li>
+              <li>A switch block cannot mix arrow rules and colon-style case groups.</li>
+              <li>Arrow labels can also appear in a switch statement; in that context the rule performs an action rather than producing the switch's value.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="return-values">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">07 · Result types</p>
+              <h2>Returning values from switch expressions</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Each rule in a switch expression must complete with a value compatible with the type required by the surrounding context, or complete abruptly (for example, by throwing an exception). The compiler determines a compatible result type from the rule expressions and the target context.</p>
+            <details class="code-card searchable" open>
+              <summary>
+                Number of letters in an enum constant
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">int numLetters = switch (day) {
+    case MONDAY -&gt; 6;
+    case TUESDAY -&gt; 7;
+    default -&gt; 5;
+};</code></pre>
+            </details>
+            <div class="flow" aria-label="Switch value selection">
+              <div class="flow-node"><strong>Selector</strong><span>day</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>Selected rule</strong><span>MONDAY</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node good"><strong>Value</strong><span>6</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>Assignment</strong><span>numLetters</span></div>
+            </div>
+            <p>For a switch over an enum, listing every enum constant can make the expression exhaustive without a <code>default</code>. Whether to include a default is a design choice: a default may be useful for robustness, while omitting one may let the compiler point out a newly added enum constant during recompilation.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="multi-labels">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">08 · Group related inputs</p>
+              <h2>Multiple labels in one case</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Separate labels that share the same result with commas. This states the shared mapping directly and avoids repeating the same arrow body.</p>
+            <details class="code-card searchable" open>
+              <summary>
+                Weekend grouping
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">String kind = switch (day) {
+    case SATURDAY, SUNDAY -&gt; "Weekend";
+    case MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY
+            -&gt; "Weekday";
+};</code></pre>
+            </details>
+            <div class="flow" aria-label="Multiple labels grouped to a single result">
+              <div class="flow-node"><strong>SATURDAY</strong></div>
+              <div class="flow-node"><strong>SUNDAY</strong></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node good"><strong>"Weekend"</strong></div>
+            </div>
+            <p>Grouping is useful for related enum constants, HTTP status families, command aliases, or input variants that intentionally share one behavior. Keep the group semantically coherent rather than grouping cases only to shorten the file.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="blocks">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">09 · Multi-step rules</p>
+              <h2>Block cases and the <code>yield</code> keyword</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Use a block after an arrow when a rule needs multiple statements, such as logging, validation, or intermediate calculations. A block used by a switch expression must provide its result with <code>yield</code>, unless that path completes abruptly.</p>
+            <details class="code-card searchable" open>
+              <summary>
+                Block rule produces a value with yield
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">String message = switch (day) {
+    case MONDAY -&gt; {
+        System.out.println("Processing...");
+        yield "Working Day";
+    }
+    default -&gt; "Other Day";
+};</code></pre>
+            </details>
+            <div class="callout">
+              <strong>Why not just write a final expression?</strong>
+              In an arrow block, statements run as a block. The expression value is not implicitly returned from that block;
+              <code>yield</code> explicitly supplies the value of the enclosing switch expression.
+            </div>
+            <ul>
+              <li>A direct arrow expression such as <code>case MONDAY -&gt; "Working Day";</code> needs no <code>yield</code>.</li>
+              <li>A block rule that contributes a value uses <code>yield value;</code>.</li>
+              <li>A path that throws an exception does not need to yield because it does not complete normally.</li>
+              <li>All normally completing paths through a value-producing block must yield a compatible value.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="yield">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">10 · The value exit</p>
+              <h2>Understanding <code>yield</code></h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p><code>yield</code> exits a switch expression rule block and provides the value for the enclosing switch expression. It was introduced in the Java 13 second preview to make value production explicit and to avoid confusion with returning from a method; it remains part of the standardized Java 14 feature.</p>
+            <div class="card-grid">
+              <article class="info-card">
+                <strong>yield</strong>
+                <p>Provides a value to the enclosing switch expression. Execution continues after the expression.</p>
+              </article>
+              <article class="info-card">
+                <strong>return</strong>
+                <p>Exits the enclosing method or lambda and returns to its caller. It does not merely finish one switch rule.</p>
+              </article>
+            </div>
+            <details class="code-card searchable" open>
+              <summary>
+                yield value versus method return
+                <button class="copy-button" type="button">Copy code</button>
+              </summary>
+              <pre class="line-numbers"><code class="language-java">static String describe(int code) {
+    String description = switch (code) {
+        case 200 -&gt; "Success";
+        case 400 -&gt; {
+            logClientError(code);
+            yield "Client error";
+        }
+        default -&gt; "Other";
+    };
+
+    // yield exits the switch expression, so the method continues here.
+    return description;
+}</code></pre>
+            </details>
+            <div class="flow" aria-label="Yield workflow">
+              <div class="flow-node"><strong>Enter rule block</strong><span>Run statements</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>yield value</strong><span>Supply expression result</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node good"><strong>Continue caller code</strong><span>Method has not returned</span></div>
+            </div>
+            <div class="callout warning">
+              <strong>Preview history:</strong>
+              the first Java 12 preview used <code>break value</code> to produce a value.
+              Java 13 changed that form to <code>yield</code>. Use <code>yield</code> in standardized Java 14+ code.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="versions">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">11 · Compatibility</p>
+              <h2>Which Java versions support switch expressions?</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Java version</th><th>Support status</th><th>Notes</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Java 8</td><td>Not supported</td><td>Use traditional switch statements or other expressions.</td></tr>
+                  <tr><td>Java 11</td><td>Not supported as a standard feature</td><td>Switch expressions had not yet entered preview.</td></tr>
+                  <tr><td>Java 12</td><td>Preview</td><td>First preview, JEP 325; preview options required.</td></tr>
+                  <tr><td>Java 13</td><td>Second preview</td><td>JEP 354 introduced <code>yield</code> for value-producing blocks.</td></tr>
+                  <tr><td>Java 14</td><td>Standard feature</td><td>JEP 361 finalized switch expressions.</td></tr>
+                  <tr><td>Java 17</td><td>Standard feature</td><td>LTS release; use without preview flags.</td></tr>
+                  <tr><td>Java 21</td><td>Standard feature</td><td>LTS release; switch expressions are established language syntax.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>When compiling against an older JDK, check the project’s configured language level and build tool. A modern IDE may syntax-highlight code that the selected compiler release still rejects.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="comparison">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">12 · Choose the right construct</p>
+              <h2>Switch statement vs switch expression</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Dimension</th><th>Traditional switch statement</th><th>Switch expression</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Primary purpose</td><td>Direct control flow and perform actions.</td><td>Compute and produce a value.</td></tr>
+                  <tr><td>Typical labels</td><td>Colon labels are common; arrow labels are also allowed in modern Java.</td><td>Arrow rules or colon groups with explicit value production.</td></tr>
+                  <tr><td>Fall-through</td><td>Colon groups can fall through unless control exits.</td><td>Arrow rules do not fall through.</td></tr>
+                  <tr><td><code>break</code></td><td>Often used to leave a colon-style case.</td><td>Not used to return the expression's value.</td></tr>
+                  <tr><td>Result</td><td>Often assigns to an external variable.</td><td>Produces a value directly.</td></tr>
+                  <tr><td>Exhaustiveness</td><td>Not required to cover every selector value.</td><td>Must cover every possible value or have a default; paths must yield or complete abruptly.</td></tr>
+                  <tr><td>Readability</td><td>Good for action-oriented code and legacy flows.</td><td>Good for compact, value-oriented mappings.</td></tr>
+                  <tr><td>Maintainability</td><td>Care needed when labels depend on fall-through.</td><td>Each arrow rule is isolated and explicit.</td></tr>
+                  <tr><td>Modern usage</td><td>Still valid and useful.</td><td>Prefer when the decision naturally returns one value.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flow" aria-label="Feature comparison">
+              <div class="flow-node bad"><strong>Traditional</strong><span>switch → assign → break</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node good"><strong>Modern</strong><span>result = switch → value</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="real-world">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">13 · Applied Java</p>
+              <h2>Real-world examples</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Each example below is a standalone Java 14+ snippet. In a real project, place one public class per matching <code>.java</code> file and define the domain enums in appropriate source files.</p>
+
+            <article class="example-card">
+              <strong>Example 1 · Student grade evaluation</strong>
+              <p>Map a numeric mark to a letter grade. The expression is exhaustive because it includes a default for values outside the named ranges.</p>
+              <details class="code-card searchable" open>
+                <summary>Grade evaluation · GradeEvaluator.java <button class="copy-button" type="button">Copy code</button></summary>
+                <pre class="line-numbers"><code class="language-java">class GradeEvaluator {
+    static String gradeFor(int mark) {
+        return switch (mark / 10) {
+            case 10, 9 -&gt; "A";
+            case 8 -&gt; "B";
+            case 7 -&gt; "C";
+            case 6 -&gt; "D";
+            case 0, 1, 2, 3, 4, 5 -&gt; "F";
+            default -&gt; "Invalid mark";
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(gradeFor(92));
+        System.out.println(gradeFor(68));
+    }
+}</code></pre>
+              </details>
+              <div class="output"><strong>Output:</strong> A · D</div>
+              <p><strong>Best practice:</strong> Validate the original mark is within the allowed range (for example, 0–100) before mapping it. The switch should not silently turn an invalid input into a valid grade.</p>
+            </article>
+
+            <article class="example-card">
+              <strong>Example 2 · Weekend checker</strong>
+              <p>Group Saturday and Sunday into a shared result, and group the remaining enum constants into a weekday result.</p>
+              <details class="code-card searchable" open>
+                <summary>Weekend checker · WeekendChecker.java <button class="copy-button" type="button">Copy code</button></summary>
+                <pre class="line-numbers"><code class="language-java">enum DayName {
+    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+}
+
+class WeekendChecker {
+    static boolean isWeekend(DayName day) {
+        return switch (day) {
+            case SATURDAY, SUNDAY -&gt; true;
+            case MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY -&gt; false;
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isWeekend(DayName.SUNDAY));
+    }
+}</code></pre>
+              </details>
+              <div class="output"><strong>Output:</strong> true</div>
+              <p><strong>Best practice:</strong> With an enum, listing all constants makes the expression exhaustive and allows the compiler to highlight newly added constants during recompilation.</p>
+            </article>
+
+            <article class="example-card">
+              <strong>Example 3 · Role-based access</strong>
+              <p>Translate a user role into a set of permissions. A block rule can construct an immutable set while keeping its work local to that branch.</p>
+              <details class="code-card searchable" open>
+                <summary>Role access · AccessPolicy.java <button class="copy-button" type="button">Copy code</button></summary>
+                <pre class="line-numbers"><code class="language-java">import java.util.Set;
+
+enum Role {
+    ADMIN, EDITOR, VIEWER
+}
+
+class AccessPolicy {
+    static Set&lt;String&gt; permissionsFor(Role role) {
+        return switch (role) {
+            case ADMIN -&gt; Set.of("read", "write", "delete");
+            case EDITOR -&gt; Set.of("read", "write");
+            case VIEWER -&gt; Set.of("read");
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(permissionsFor(Role.EDITOR));
+    }
+}</code></pre>
+              </details>
+              <div class="output"><strong>Output:</strong> [read, write]</div>
+              <p><strong>Best practice:</strong> Authorization decisions should be centralized and tested. Do not rely on a UI-only switch to protect sensitive operations.</p>
+            </article>
+
+            <article class="example-card">
+              <strong>Example 4 · Order status processing</strong>
+              <p>Map an order status to a next-step message. A multi-statement branch logs a transition and then yields the result.</p>
+              <details class="code-card searchable" open>
+                <summary>Order status · OrderMessage.java <button class="copy-button" type="button">Copy code</button></summary>
+                <pre class="line-numbers"><code class="language-java">enum OrderStatus {
+    NEW, PAID, SHIPPED, CANCELLED
+}
+
+class OrderMessage {
+    static String nextStep(OrderStatus status) {
+        return switch (status) {
+            case NEW -&gt; "Await payment";
+            case PAID -&gt; {
+                System.out.println("Preparing shipment");
+                yield "Pack the order";
+            }
+            case SHIPPED -&gt; "Track delivery";
+            case CANCELLED -&gt; "No further action";
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(nextStep(OrderStatus.PAID));
+    }
+}</code></pre>
+              </details>
+              <div class="output"><strong>Output:</strong> Preparing shipment · Pack the order</div>
+              <p><strong>Best practice:</strong> Keep complex workflows in named services. Let a switch choose a small policy or message rather than orchestrating a long business transaction.</p>
+            </article>
+
+            <article class="example-card">
+              <strong>Example 5 · Menu-driven action selection</strong>
+              <p>Use a switch expression to choose an action label from a menu option, then pass the value to common display logic.</p>
+              <details class="code-card searchable" open>
+                <summary>Menu selection · MenuLabel.java <button class="copy-button" type="button">Copy code</button></summary>
+                <pre class="line-numbers"><code class="language-java">class MenuLabel {
+    static String labelFor(int option) {
+        return switch (option) {
+            case 1 -&gt; "Create record";
+            case 2 -&gt; "Search records";
+            case 3 -&gt; "Exit";
+            default -&gt; "Unknown option";
+        };
+    }
+
+    public static void main(String[] args) {
+        int option = 2;
+        System.out.println("Selected: " + labelFor(option));
+    }
+}</code></pre>
+              </details>
+              <div class="output"><strong>Output:</strong> Selected: Search records</div>
+              <p><strong>Best practice:</strong> Parse and validate user input separately. Keep the switch focused on mapping a valid option to a value.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="interviews">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">14 · Interview preparation</p>
+              <h2>20 interview questions and answers</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <details class="interview-item searchable"><summary>1. What is a switch expression?</summary><p>A switch construct that produces a value. Its result can be assigned, returned, or passed as an argument.</p></details>
+            <details class="interview-item searchable"><summary>2. How is an expression different from a statement?</summary><p>An expression has a value and a type; a statement performs an action. A switch expression computes a result, while a traditional switch statement primarily directs control flow.</p></details>
+            <details class="interview-item searchable"><summary>3. When did switch expressions become standard?</summary><p>Java 14, under JEP 361. They were previewed in Java 12 and Java 13.</p></details>
+            <details class="interview-item searchable"><summary>4. What is the purpose of arrow labels?</summary><p>They define a rule body without colon-style fall-through. They can provide an expression value, a block, or a thrown exception.</p></details>
+            <details class="interview-item searchable"><summary>5. Is break required with arrow syntax?</summary><p>No. Arrow rules do not fall through into the next rule, so a break is not needed to stop that behavior.</p></details>
+            <details class="interview-item searchable"><summary>6. What is yield used for?</summary><p>It provides the value of a switch expression from inside a multi-statement arrow block.</p></details>
+            <details class="interview-item searchable"><summary>7. How is yield different from return?</summary><p>Yield exits a switch-expression rule block with a value. Return exits the enclosing method or lambda.</p></details>
+            <details class="interview-item searchable"><summary>8. Why was yield introduced?</summary><p>It gives switch expressions a dedicated value-producing exit and avoids using return (which would exit the whole method) or break (which historically exits a loop/switch).</p></details>
+            <details class="interview-item searchable"><summary>9. What happens if a switch expression is not exhaustive?</summary><p>The compiler reports an error. Add labels for all possible values or a default rule, and ensure every normal path produces a value.</p></details>
+            <details class="interview-item searchable"><summary>10. Can switch expressions use multiple case labels?</summary><p>Yes. Separate labels with commas, such as <code>case SATURDAY, SUNDAY -&gt; "Weekend";</code>.</p></details>
+            <details class="interview-item searchable"><summary>11. Can a switch expression use a block after an arrow?</summary><p>Yes. The block may contain multiple statements; a normal value-producing path must finish with yield.</p></details>
+            <details class="interview-item searchable"><summary>12. Do arrow rules fall through?</summary><p>No. Each arrow rule is an independent rule body. Colon-style groups in a traditional switch still have fall-through semantics.</p></details>
+            <details class="interview-item searchable"><summary>13. Can an arrow rule throw instead of returning a value?</summary><p>Yes. A rule may use <code>-&gt; throw new IllegalArgumentException(...);</code>. That path completes abruptly and does not need to yield.</p></details>
+            <details class="interview-item searchable"><summary>14. Can colon labels be used in a switch expression?</summary><p>Yes, but colon-style groups retain fall-through behavior. A value-producing colon group must use yield; arrow syntax is usually clearer for new code.</p></details>
+            <details class="interview-item searchable"><summary>15. Can one switch block mix colon and arrow labels?</summary><p>No. Choose one label style for a switch block; mixing them is rejected by the compiler.</p></details>
+            <details class="interview-item searchable"><summary>16. Does every switch expression need default?</summary><p>Not always. An enum switch can be exhaustive by listing every enum constant. Other selector domains generally need a default or another exhaustive set of labels.</p></details>
+            <details class="interview-item searchable"><summary>17. What preview change happened between Java 12 and Java 13?</summary><p>The Java 12 preview used <code>break value</code>; the Java 13 second preview changed value production to <code>yield</code>.</p></details>
+            <details class="interview-item searchable"><summary>18. What types can a switch selector use?</summary><p>Traditional supported selector types include integral types (and their wrappers), char, String, and enums. Newer Java releases add pattern matching capabilities; the selector rules depend on the target Java version.</p></details>
+            <details class="interview-item searchable"><summary>19. What is a good reason to keep a traditional switch statement?</summary><p>When each branch performs actions and no single value is being computed, a statement may communicate the intent more directly.</p></details>
+            <details class="interview-item searchable"><summary>20. How should enum evolution influence default usage?</summary><p>Omitting default in an exhaustive enum expression can make recompilation flag a newly added enum constant. A default is useful when a fallback is intentional, but it may hide future omissions.</p></details>
+            <div class="callout success">
+              <strong>Interview scenario:</strong>
+              You see five branches assigning a local <code>String</code> and each ending in <code>break</code>.
+              Explain how to convert the mapping to a switch expression, then discuss whether any branch needs a block, a thrown exception, or <code>yield</code>.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="knowledge-check">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">15 · Quick practice</p>
+              <h2>Knowledge check · 10 questions</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Pick one answer for each question. Feedback appears immediately. Answer all ten to see your final score and percentage.</p>
+            <div id="knowledge-quiz"></div>
+            <div class="control-row">
+              <span class="score" id="quiz-score">Score: 0 / 10</span>
+              <span class="score" id="quiz-progress">0 / 10 answered</span>
+              <button class="secondary-button" id="quiz-reset" type="button">Reset quiz</button>
+            </div>
+            <div class="result" id="quiz-result" hidden aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="assessment">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">16 · Graded practice</p>
+              <h2>MCQ assessment · 20 questions</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Questions range from syntax basics to compiler behavior and design choices. Submit once you have selected answers; explanations appear below each question.</p>
+            <form id="mcq-form">
+              <div id="mcq-list"></div>
+              <div class="control-row">
+                <button class="primary-button" type="submit">Submit assessment</button>
+                <button class="secondary-button" id="mcq-reset" type="button">Reset assessment</button>
+                <span class="score" id="mcq-score" aria-live="polite"></span>
+              </div>
+              <div class="result" id="mcq-result" hidden aria-live="polite"></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="error-spotter">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">17 · Debugging practice</p>
+              <h2>Error spotter: find and fix the bug</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <p>Try to identify the problem before expanding each solution. Compiler wording varies by JDK, so focus on the language rule.</p>
+            <details class="error-item searchable">
+              <summary>Bug 1 · Missing yield in a value-producing block</summary>
+              <p><strong>Buggy code:</strong> <code>case MONDAY -&gt; { log(); "Work"; }</code>. The block completes normally without producing a switch value.</p>
+              <p><strong>Fix:</strong> Use <code>yield "Work";</code>, or simplify the branch to <code>case MONDAY -&gt; "Work";</code>.</p>
+            </details>
+            <details class="error-item searchable">
+              <summary>Bug 2 · Wrong syntax: arrow confused with colon</summary>
+              <p><strong>Buggy code:</strong> <code>case FRIDAY -&gt; "Near"; break;</code>. Break is not required to prevent arrow-rule fall-through and is not used to provide the expression value.</p>
+              <p><strong>Fix:</strong> End the rule expression with a semicolon: <code>case FRIDAY -&gt; "Near";</code>.</p>
+            </details>
+            <details class="error-item searchable">
+              <summary>Bug 3 · Missing result for an enum constant</summary>
+              <p><strong>Buggy code:</strong> An enum has MONDAY, TUESDAY, and SUNDAY, but the expression handles only MONDAY and TUESDAY and has no default.</p>
+              <p><strong>Fix:</strong> Add the missing enum label or add a deliberate default rule. Prefer exhaustive enum labels when you want future changes surfaced by the compiler.</p>
+            </details>
+            <details class="error-item searchable">
+              <summary>Bug 4 · Mixing arrow and colon styles</summary>
+              <p><strong>Buggy code:</strong> <code>case MONDAY -&gt; "Start"; case FRIDAY: yield "Near";</code>. A switch block cannot mix arrow rules and colon groups.</p>
+              <p><strong>Fix:</strong> Convert all labels in the block to one style. For modern value mappings, use arrow rules consistently.</p>
+            </details>
+            <details class="error-item searchable">
+              <summary>Bug 5 · Using return to finish a switch rule</summary>
+              <p><strong>Buggy code:</strong> A method builds a local result with an expression, but the block uses <code>return "OK";</code> when it should only supply the switch value.</p>
+              <p><strong>Fix:</strong> Use <code>yield "OK";</code> inside the rule block. Reserve return for exiting the enclosing method.</p>
+            </details>
+            <details class="error-item searchable">
+              <summary>Bug 6 · Preview syntax compiled without preview configuration</summary>
+              <p><strong>Bug:</strong> A project targets Java 11 but contains switch expressions. Java 11 does not support this syntax as a standard feature.</p>
+              <p><strong>Fix:</strong> Use a JDK 14+ standard language level, or deliberately enable the matching preview feature on a JDK that offers it for an educational experiment.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="labs">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">18 · Hands-on lab</p>
+              <h2>Five hands-on labs</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <details class="lab-item searchable">
+              <summary>Lab 1 · Convert a traditional switch to an expression</summary>
+              <p><strong>Task:</strong> Refactor a statement assigning "Small", "Medium", or "Large" to a local variable from an enum <code>Size</code>.</p>
+              <p><strong>Check:</strong> The result is assigned directly from a switch expression, every enum constant is handled, and no unnecessary break remains.</p>
+              <p><strong>Hint:</strong> Make the switch expression the initializer: <code>String label = switch (size) { ... };</code>.</p>
+            </details>
+            <details class="lab-item searchable">
+              <summary>Lab 2 · Group multiple labels</summary>
+              <p><strong>Task:</strong> Convert a day-of-week checker so Saturday and Sunday return "Weekend", while all other days return "Weekday".</p>
+              <p><strong>Check:</strong> Use comma-separated labels and ensure every enum constant is covered.</p>
+              <p><strong>Hint:</strong> <code>case SATURDAY, SUNDAY -&gt; "Weekend";</code>.</p>
+            </details>
+            <details class="lab-item searchable">
+              <summary>Lab 3 · Implement yield</summary>
+              <p><strong>Task:</strong> In the PAID order branch, print "Packing", calculate a tracking prefix, and yield a final status message.</p>
+              <p><strong>Check:</strong> Every normal block path yields a value compatible with the other rules.</p>
+              <p><strong>Hint:</strong> Use a local variable inside the block, then <code>yield "Ready: " + prefix;</code>.</p>
+            </details>
+            <details class="lab-item searchable">
+              <summary>Lab 4 · Find compilation errors</summary>
+              <p><strong>Task:</strong> Inspect a switch expression that uses both a colon label and an arrow label, misses one enum value, and has a block without yield.</p>
+              <p><strong>Check:</strong> List each independent compile-time problem before changing the code.</p>
+              <p><strong>Hint:</strong> Check label style consistency, exhaustiveness, and normal completion of each block.</p>
+            </details>
+            <details class="lab-item searchable">
+              <summary>Lab 5 · Predict the output</summary>
+              <p><strong>Task:</strong> In a switch expression over <code>int code</code>, use <code>case 200 -&gt; "OK"</code>, <code>case 400, 404 -&gt; "Client"</code>, and a default. Predict the result for 404.</p>
+              <p><strong>Answer:</strong> "Client". One arrow rule is selected, and no later rule runs.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="best-practices">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">19 · Production guidance</p>
+              <h2>Best practices</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="card-grid">
+              <article class="info-card">
+                <strong>✓ Use for returned values</strong>
+                <p>Mappings from one enum, status, or category to a value are a natural fit.</p>
+              </article>
+              <article class="info-card">
+                <strong>✓ Prefer arrow rules for clarity</strong>
+                <p>They avoid accidental fall-through and remove boilerplate break statements.</p>
+              </article>
+              <article class="info-card">
+                <strong>✓ Use exhaustive enum switches</strong>
+                <p>Listing each enum constant can make domain changes visible during compilation.</p>
+              </article>
+              <article class="warning-card">
+                <strong>✗ Avoid complex business workflows</strong>
+                <p>Move long operations into named methods or dedicated services.</p>
+              </article>
+              <article class="warning-card">
+                <strong>✗ Avoid deeply nested switches</strong>
+                <p>Extract decisions into functions or use a domain model when branching becomes hard to follow.</p>
+              </article>
+              <article class="warning-card">
+                <strong>✗ Do not add default reflexively</strong>
+                <p>A default may hide an unhandled future enum constant. Add it when fallback behavior is intentional.</p>
+              </article>
+            </div>
+            <div class="decision-tree" aria-label="Decision tree for choosing a switch expression">
+              <div class="decision-node">Should this decision compute one value?</div>
+              <div class="flow-arrow">↓</div>
+              <div class="decision-node">Are the alternatives discrete and easy to enumerate?</div>
+              <div class="decision-branches">
+                <div class="decision-branch">
+                  <span>YES · concise and exhaustive</span>
+                  <div class="decision-node">Use a switch expression</div>
+                </div>
+                <div class="decision-branch">
+                  <span>NO · complex workflow</span>
+                  <div class="decision-node">Use methods, polymorphism, or a service</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="mistakes">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">20 · Avoid these pitfalls</p>
+              <h2>10 common mistakes</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <ol>
+              <li><strong>Expecting colon fall-through with arrow rules.</strong> Arrow rules are separate; use explicit grouped labels instead.</li>
+              <li><strong>Adding break after every arrow rule.</strong> It is unnecessary for fall-through prevention and can be invalid in a switch expression rule.</li>
+              <li><strong>Forgetting yield in a value-producing block.</strong> A normal block path must provide the expression value.</li>
+              <li><strong>Using return when only the switch value is needed.</strong> Return exits the enclosing method; yield exits the switch rule block.</li>
+              <li><strong>Mixing colon and arrow labels in one switch block.</strong> Choose one case-label style.</li>
+              <li><strong>Leaving an expression non-exhaustive.</strong> Cover every possible selector value or add a deliberate default.</li>
+              <li><strong>Assuming Java 11 supports the standard feature.</strong> Switch expressions became standard in Java 14; Java 12 and 13 had previews.</li>
+              <li><strong>Writing large workflows inside one rule.</strong> Extract operations to named methods and keep the switch focused.</li>
+              <li><strong>Using default on an enum without considering evolution.</strong> A default can hide newly introduced constants from compiler diagnostics.</li>
+              <li><strong>Confusing a switch statement with a switch expression.</strong> Confirm whether the construct performs actions or must produce a value.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="visuals">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">21 · Visual learning</p>
+              <h2>Infographics and revision posters</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <h3>A. Feature comparison matrix</h3>
+            <div class="compare-matrix" role="table" aria-label="Traditional and modern switch comparison">
+              <div class="matrix-head">Feature</div>
+              <div class="matrix-head">Traditional colon</div>
+              <div class="matrix-head">Modern arrow expression</div>
+              <div>Fall-through</div>
+              <div>Possible</div>
+              <div>Not between arrow rules</div>
+              <div>Value result</div>
+              <div>Usually assigned externally</div>
+              <div>Produces a value directly</div>
+              <div>Branch exit</div>
+              <div>Often break</div>
+              <div>Rule body ends with its expression/block</div>
+              <div>Exhaustiveness</div>
+              <div>Not mandatory for a statement</div>
+              <div>Required for every result path</div>
+            </div>
+            <h3>B. Syntax evolution poster</h3>
+            <div class="flow" aria-label="Syntax evolution">
+              <div class="flow-node"><strong>Java 1.0</strong><span>switch + case:</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>Java 12 preview</strong><span>value-oriented switch</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>Java 13 preview</strong><span>yield for blocks</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node good"><strong>Java 14+</strong><span>standard expression</span></div>
+            </div>
+            <h3>C. Yield workflow</h3>
+            <div class="flow" aria-label="Yield flow">
+              <div class="flow-node"><strong>Rule selected</strong><span>matching label</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>Block statements</strong><span>work / compute</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node good"><strong>yield value</strong><span>expression result</span></div>
+              <span class="flow-arrow">→</span>
+              <div class="flow-node"><strong>Continue</strong><span>after switch</span></div>
+            </div>
+            <h3>D. Common mistakes poster</h3>
+            <div class="card-grid three">
+              <article class="warning-card"><strong>Missing yield</strong><p>Every normal block path needs a result.</p></article>
+              <article class="warning-card"><strong>Mixing labels</strong><p>Do not mix arrow and colon styles.</p></article>
+              <article class="warning-card"><strong>Uncovered input</strong><p>Make the expression exhaustive.</p></article>
+            </div>
+            <h3>E. Interview quick revision poster</h3>
+            <div class="flow">
+              <div class="flow-node"><strong>Java 12</strong><span>first preview</span></div>
+              <div class="flow-node"><strong>Java 13</strong><span>yield preview</span></div>
+              <div class="flow-node good"><strong>Java 14</strong><span>standard</span></div>
+              <div class="flow-node"><strong>-&gt;</strong><span>no fall-through</span></div>
+              <div class="flow-node"><strong>yield</strong><span>block value</span></div>
+              <div class="flow-node"><strong>return</strong><span>method exit</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="revision">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">22 · Final review</p>
+              <h2>Quick revision cheat sheet and FAQs</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <div class="card-grid">
+              <article class="info-card"><strong>Java 12</strong><p>Switch expressions first appeared as a preview.</p></article>
+              <article class="info-card"><strong>Java 13</strong><p>Second preview; value-producing blocks use yield.</p></article>
+              <article class="info-card"><strong>Java 14</strong><p>Feature standardized by JEP 361.</p></article>
+              <article class="info-card"><strong>Arrow rule</strong><p>No fall-through; break is not needed to stop the next case.</p></article>
+              <article class="info-card"><strong>Block rule</strong><p>Use yield to supply a value on normal completion.</p></article>
+              <article class="info-card"><strong>Expression rule</strong><p>Must be exhaustive and produce a compatible value.</p></article>
+              <article class="info-card"><strong>return</strong><p>Exits the method; it does not just finish a switch rule.</p></article>
+              <article class="info-card"><strong>Best use</strong><p>Concise mappings from discrete alternatives to one result.</p></article>
+            </div>
+            <h3>Frequently asked questions</h3>
+            <details class="faq-item searchable">
+              <summary>Can I use a switch expression without assigning it to a variable?</summary>
+              <p>Yes. You can return it directly from a method, pass it as an argument, or use it in another expression when the types fit.</p>
+            </details>
+            <details class="faq-item searchable">
+              <summary>Does every arrow rule need a block?</summary>
+              <p>No. A single expression is usually simplest. Use a block when you need multiple statements or intermediate work.</p>
+            </details>
+            <details class="faq-item searchable">
+              <summary>Can default appear before other labels?</summary>
+              <p>Java's case label ordering rules apply. As a clear convention, put default last unless a specific construct requires otherwise.</p>
+            </details>
+            <details class="faq-item searchable">
+              <summary>What happens when the selector is null?</summary>
+              <p>For traditional selector types, switching on null throws NullPointerException. Null-handling support differs by Java version and switch form; do not assume a default handles null.</p>
+            </details>
+            <details class="faq-item searchable">
+              <summary>Can I use switch expressions with strings?</summary>
+              <p>Yes. String selectors are supported. Be aware that null still needs explicit consideration because a default label does not automatically match null.</p>
+            </details>
+            <details class="faq-item searchable">
+              <summary>How do I save this lesson as a PDF?</summary>
+              <p>Select “Print / Save PDF” in the toolbar and choose “Save as PDF” in your browser's print dialog. Code samples are expanded in print mode.</p>
+            </details>
+            <div class="callout success">
+              <strong>Final takeaway:</strong>
+              when a switch is selecting one result, express that intent as a switch expression.
+              Use arrow rules for non-fall-through behavior, and use yield only when a block must provide the value.
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section progress-section searchable" id="completion">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Completion</p>
+              <h2>Mark this lesson complete</h2>
+            </div>
+          </div>
+          <div class="section-body">
+            <label><input id="lesson-complete" type="checkbox"> I reviewed the lesson and completed the practice</label>
+            <p id="completion-status" aria-live="polite">Progress reflects the sections you have explored.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+
+  <div class="certificate-backdrop hidden" id="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="certificate-title">
+    <div class="certificate">
+      <p class="eyebrow">Achievement unlocked</p>
+      <h2 id="certificate-title">Certificate of Completion</h2>
+      <p>This certifies that</p>
+      <p><strong>Java Learner</strong></p>
+      <p>has demonstrated strong understanding of</p>
+      <h3>Switch Expressions in Java</h3>
+      <p id="certificate-score">Assessment score</p>
+      <button class="primary-button certificate-close" id="close-certificate" type="button">Continue learning</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">CS336B · OOPS with Java · Unit 3 · Switch Expressions</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script>
+    const quizQuestions = [
+      {
+        question: "In which Java version did switch expressions become a standard feature?",
+        options: ["Java 12", "Java 13", "Java 14", "Java 17"],
+        answer: 2,
+        explanation: "Java 14 standardized switch expressions through JEP 361."
+      },
+      {
+        question: "What does a switch expression produce?",
+        options: ["Only a control-flow jump", "A value", "A class", "A thread"],
+        answer: 1,
+        explanation: "A switch expression evaluates to a value that can be assigned, returned, or passed onward."
+      },
+      {
+        question: "Do arrow rules fall through into the next rule?",
+        options: ["Yes, always", "Only for enums", "No", "Only when default is absent"],
+        answer: 2,
+        explanation: "Arrow rules are self-contained and do not fall through."
+      },
+      {
+        question: "What keyword provides a value from a multi-statement switch rule block?",
+        options: ["break", "continue", "yield", "throws"],
+        answer: 2,
+        explanation: "Yield supplies the value of the enclosing switch expression from a block."
+      },
+      {
+        question: "What does return do inside a method containing a switch expression?",
+        options: ["Only exits the current switch rule", "Exits the enclosing method", "Returns to the next case", "Acts exactly like yield"],
+        answer: 1,
+        explanation: "Return exits the enclosing method or lambda; yield only supplies the switch-expression value."
+      },
+      {
+        question: "Which label groups Saturday and Sunday in modern syntax?",
+        options: ["case SATURDAY; SUNDAY ->", "case SATURDAY, SUNDAY ->", "case SATURDAY && SUNDAY ->", "case SATURDAY | SUNDAY ->"],
+        answer: 1,
+        explanation: "Comma-separated labels share a rule body."
+      },
+      {
+        question: "What must a switch expression ensure?",
+        options: ["Every path is exhaustive and produces a value", "Every case uses break", "Every selector is an int", "Every arm contains a block"],
+        answer: 0,
+        explanation: "The switch expression must cover all possible selector values, and each normal path must produce a compatible result."
+      },
+      {
+        question: "Which Java release first previewed switch expressions?",
+        options: ["Java 10", "Java 12", "Java 13", "Java 14"],
+        answer: 1,
+        explanation: "The first preview appeared in Java 12."
+      },
+      {
+        question: "Which statement correctly describes a block rule?",
+        options: ["It can never contain statements", "It uses yield for a normal value path", "It must use return", "It always falls through"],
+        answer: 1,
+        explanation: "A block can contain multiple statements and yields a value on normal completion."
+      },
+      {
+        question: "Which is usually the best use of a switch expression?",
+        options: ["A long workflow with database transactions", "A discrete mapping from alternatives to one value", "Replacing every if statement", "Launching threads"],
+        answer: 1,
+        explanation: "Switch expressions are a strong fit for concise, value-oriented branching."
+      }
+    ];
+
+    const assessmentQuestions = [
+      {
+        level: "Easy",
+        question: "Which JEP standardized switch expressions?",
+        options: ["JEP 286", "JEP 325", "JEP 354", "JEP 361"],
+        answer: 3,
+        explanation: "JEP 361 finalized switch expressions in Java 14."
+      },
+      {
+        level: "Easy",
+        question: "Which Java version provided the first preview?",
+        options: ["Java 11", "Java 12", "Java 13", "Java 14"],
+        answer: 1,
+        explanation: "Java 12 was the first preview release."
+      },
+      {
+        level: "Easy",
+        question: "Which syntax defines a modern arrow rule?",
+        options: ["case A:", "case A ->", "case A =>", "case A yield"],
+        answer: 1,
+        explanation: "Java uses the arrow token -> for an arrow rule."
+      },
+      {
+        level: "Easy",
+        question: "What does yield provide?",
+        options: ["A value for a switch expression", "A value to the caller method", "A loop condition", "A checked exception"],
+        answer: 0,
+        explanation: "Yield exits a switch-expression block with its value."
+      },
+      {
+        level: "Easy",
+        question: "With arrow rules, what prevents fall-through?",
+        options: ["A mandatory break", "The rule form itself", "A final modifier", "A default label"],
+        answer: 1,
+        explanation: "Arrow rules do not fall through, so break is not needed for this purpose."
+      },
+      {
+        level: "Medium",
+        question: "What must a switch expression provide?",
+        options: ["At least one break", "A result for every possible selector value", "A default even for every enum", "A return statement"],
+        answer: 1,
+        explanation: "It must be exhaustive. An enum expression can list every enum constant instead of using default."
+      },
+      {
+        level: "Medium",
+        question: "Which statement about a block rule is correct?",
+        options: ["Its normal completion may omit a value", "It must use yield to contribute a value", "It requires break and yield", "It cannot call methods"],
+        answer: 1,
+        explanation: "A block rule that completes normally must yield a compatible value."
+      },
+      {
+        level: "Medium",
+        question: "Which is a valid grouped label?",
+        options: ["case A || B -> value;", "case A, B -> value;", "case A + B -> value;", "case A; B -> value;"],
+        answer: 1,
+        explanation: "Use comma-separated constants in one label."
+      },
+      {
+        level: "Medium",
+        question: "What did the Java 13 second preview change?",
+        options: ["Removed switch", "Introduced yield instead of break-with-value", "Standardized switch expressions", "Added var"],
+        answer: 1,
+        explanation: "Java 13 preview adopted yield for producing values from blocks."
+      },
+      {
+        level: "Medium",
+        question: "Can a switch expression use a rule that throws?",
+        options: ["No, it must always return normally", "Yes; a throwing path completes abruptly", "Only with default", "Only over enums"],
+        answer: 1,
+        explanation: "A throwing rule does not complete normally and therefore does not need to yield."
+      },
+      {
+        level: "Medium",
+        question: "Which selector can traditional switch support?",
+        options: ["Any arbitrary Object", "String", "double", "boolean"],
+        answer: 1,
+        explanation: "Traditional switch supports String, enums, and certain integral types; double and boolean are not traditional selectors."
+      },
+      {
+        level: "Medium",
+        question: "What happens if colon-style labels omit an exit?",
+        options: ["The compiler inserts break", "Execution can fall through", "The switch becomes an expression", "The next label is skipped"],
+        answer: 1,
+        explanation: "Colon-style groups can fall through into subsequent groups if control is not transferred."
+      },
+      {
+        level: "Interview",
+        question: "Which keyword exits the enclosing method?",
+        options: ["yield", "break", "return", "case"],
+        answer: 2,
+        explanation: "Return exits the current method or lambda; yield only exits the switch-expression rule block."
+      },
+      {
+        level: "Interview",
+        question: "Can arrow and colon labels be mixed in one switch block?",
+        options: ["Yes, for enums", "Yes, with default last", "No", "Only in Java 21"],
+        answer: 2,
+        explanation: "A switch block must consistently use one case-label style."
+      },
+      {
+        level: "Interview",
+        question: "Why might a team omit default for an enum switch expression?",
+        options: ["To enable fall-through", "To have new enum constants flagged on recompilation", "To avoid yield", "Because default is illegal"],
+        answer: 1,
+        explanation: "An exhaustive enum switch without default can reveal enum evolution during recompilation."
+      },
+      {
+        level: "Interview",
+        question: "What is the effect of yield inside a switch block in a method?",
+        options: ["It returns to the method caller", "It gives the switch expression its value and continues after it", "It stops the JVM", "It repeats the case"],
+        answer: 1,
+        explanation: "The method continues after the switch expression; yield is not a method return."
+      },
+      {
+        level: "Interview",
+        question: "Which version is the minimum standard release for switch expressions?",
+        options: ["Java 12", "Java 13", "Java 14", "Java 17"],
+        answer: 2,
+        explanation: "Java 14 made switch expressions a permanent feature."
+      },
+      {
+        level: "Interview",
+        question: "What must a switch expression rule produce?",
+        options: ["Exactly one primitive", "A compatible value, or complete abruptly", "A string", "A break"],
+        answer: 1,
+        explanation: "Normal paths produce values compatible with the switch expression's type; throwing paths complete abruptly."
+      },
+      {
+        level: "Interview",
+        question: "When is a traditional switch statement still appropriate?",
+        options: ["Whenever a value is needed", "When branches perform actions and no single result is computed", "Only in Java 8", "Never after Java 14"],
+        answer: 1,
+        explanation: "Statements remain appropriate for action-oriented branching."
+      },
+      {
+        level: "Interview",
+        question: "Does default necessarily handle a null selector?",
+        options: ["Yes, always", "No; switching on null generally throws unless the language construct explicitly supports null", "Only for String", "Only on Java 14"],
+        answer: 1,
+        explanation: "Traditional switch selectors do not match null with default; null handling must be considered separately and varies with modern pattern-switch features."
+      }
+    ];
+
+    const quizRoot = document.getElementById("knowledge-quiz");
+    const quizScoreLabel = document.getElementById("quiz-score");
+    const quizProgressLabel = document.getElementById("quiz-progress");
+    const quizResult = document.getElementById("quiz-result");
+
+    function renderQuiz() {
+      quizRoot.innerHTML = quizQuestions.map((item, index) => `
+        <article class="quiz-item" data-quiz-index="${index}">
+          <p>${index + 1}. ${item.question}</p>
+          <div class="options">
+            ${item.options.map((option, optionIndex) => `
+              <label>
+                <input type="radio" name="quiz-${index}" value="${optionIndex}">
+                <span>${option}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback" aria-live="polite"></div>
+        </article>
+      `).join("");
+
+      quizRoot.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.addEventListener("change", onQuizAnswer);
+      });
+
+      updateQuizScore();
+    }
+
+    function onQuizAnswer(event) {
+      const card = event.target.closest("[data-quiz-index]");
+      const index = Number(card.dataset.quizIndex);
+      const selected = Number(event.target.value);
+      const item = quizQuestions[index];
+      const correct = selected === item.answer;
+      const feedback = card.querySelector(".feedback");
+
+      feedback.textContent = `${correct ? "Correct. " : "Not quite. "}${item.explanation}`;
+      feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+      updateQuizScore();
+    }
+
+    function updateQuizScore() {
+      const answers = quizQuestions.map((_, index) =>
+        document.querySelector(`input[name="quiz-${index}"]:checked`)
+      );
+      const answered = answers.filter(Boolean).length;
+      const score = answers.reduce((total, selected, index) =>
+        total + (selected && Number(selected.value) === quizQuestions[index].answer ? 1 : 0), 0
+      );
+
+      quizScoreLabel.textContent = `Score: ${score} / ${quizQuestions.length}`;
+      quizProgressLabel.textContent = `${answered} / ${quizQuestions.length} answered`;
+
+      if (answered === quizQuestions.length) {
+        const percentage = Math.round(score / quizQuestions.length * 100);
+        quizResult.hidden = false;
+        quizResult.textContent = `Final score: ${score}/${quizQuestions.length} (${percentage}%). ${percentage >= 80 ? "Strong understanding!" : "Review the explanations and retry."}`;
+        if (percentage > 80) {
+          showCertificate(percentage, "Knowledge check");
+        }
+      } else {
+        quizResult.hidden = true;
+      }
+    }
+
+    function renderAssessment() {
+      const root = document.getElementById("mcq-list");
+
+      root.innerHTML = assessmentQuestions.map((item, index) => `
+        <article class="mcq-item" data-mcq-index="${index}">
+          <p>${index + 1}. <span class="eyebrow">${item.level}</span> · ${item.question}</p>
+          <div class="options">
+            ${item.options.map((option, optionIndex) => `
+              <label>
+                <input type="radio" name="mcq-${index}" value="${optionIndex}">
+                <span>${option}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback" id="mcq-feedback-${index}" aria-live="polite"></div>
+        </article>
+      `).join("");
+    }
+
+    const mcqForm = document.getElementById("mcq-form");
+
+    mcqForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      let score = 0;
+      let unanswered = 0;
+
+      assessmentQuestions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="mcq-${index}"]:checked`);
+        const feedback = document.getElementById(`mcq-feedback-${index}`);
+
+        if (!selected) {
+          unanswered++;
+          feedback.textContent = `Unanswered. ${item.explanation}`;
+          feedback.className = "feedback incorrect";
+          return;
+        }
+
+        const correct = Number(selected.value) === item.answer;
+
+        if (correct) {
+          score++;
+        }
+
+        feedback.textContent = `${correct ? "Correct. " : `Incorrect. Correct answer: ${item.options[item.answer]}. `}${item.explanation}`;
+        feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+      });
+
+      const percentage = Math.round(score / assessmentQuestions.length * 100);
+      const scoreText = `Score: ${score}/${assessmentQuestions.length} (${percentage}%).`;
+      document.getElementById("mcq-score").textContent = scoreText;
+
+      const result = document.getElementById("mcq-result");
+      result.hidden = false;
+      result.textContent = `${scoreText} ${unanswered ? `${unanswered} unanswered. ` : ""}${percentage >= 60 ? "Pass" : "Keep practicing"}${percentage > 80 ? " — excellent work!" : ""}`;
+
+      if (percentage > 80) {
+        showCertificate(percentage, "MCQ assessment");
+      }
+    });
+
+    function showCertificate(percentage, source) {
+      const modal = document.getElementById("certificate-modal");
+      document.getElementById("certificate-score").textContent = `${source}: ${percentage}%`;
+      modal.classList.remove("hidden");
+      document.getElementById("close-certificate").focus();
+    }
+
+    function closeCertificate() {
+      document.getElementById("certificate-modal").classList.add("hidden");
+    }
+
+    document.getElementById("close-certificate").addEventListener("click", closeCertificate);
+    document.getElementById("certificate-modal").addEventListener("click", event => {
+      if (event.target.id === "certificate-modal") {
+        closeCertificate();
+      }
+    });
+
+    document.getElementById("quiz-reset").addEventListener("click", renderQuiz);
+
+    document.getElementById("mcq-reset").addEventListener("click", () => {
+      mcqForm.reset();
+      document.querySelectorAll("#mcq-list .feedback").forEach(node => {
+        node.textContent = "";
+        node.className = "feedback";
+      });
+      document.getElementById("mcq-score").textContent = "";
+      document.getElementById("mcq-result").hidden = true;
+    });
+
+    document.getElementById("expand-sections").addEventListener("click", () => {
+      document.querySelectorAll(".lesson-section.collapsed").forEach(section => {
+        section.classList.remove("collapsed");
+        section.querySelector(".section-body").hidden = false;
+        section.querySelector(".section-toggle").textContent = "Collapse";
+      });
+    });
+
+    document.getElementById("collapse-sections").addEventListener("click", () => {
+      document.querySelectorAll(".lesson-section").forEach(section => {
+        section.classList.add("collapsed");
+        section.querySelector(".section-body").hidden = true;
+        section.querySelector(".section-toggle").textContent = "Expand";
+      });
+    });
+
+    document.querySelectorAll(".lesson-section").forEach(section => {
+      const heading = section.querySelector(".section-heading");
+      const body = section.querySelector(".section-body");
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "section-toggle";
+      button.textContent = "Collapse";
+      button.setAttribute("aria-expanded", "true");
+      button.addEventListener("click", () => {
+        const collapsed = section.classList.toggle("collapsed");
+        body.hidden = collapsed;
+        button.textContent = collapsed ? "Expand" : "Collapse";
+        button.setAttribute("aria-expanded", String(!collapsed));
+      });
+
+      heading.append(button);
+    });
+
+    document.getElementById("expand-code").addEventListener("click", () => {
+      document.querySelectorAll("details.code-card").forEach(card => {
+        card.open = true;
+      });
+      if (window.Prism) {
+        Prism.highlightAll();
+      }
+    });
+
+    document.getElementById("collapse-code").addEventListener("click", () => {
+      document.querySelectorAll("details.code-card").forEach(card => {
+        card.open = false;
+      });
+    });
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest(".copy-button");
+
+      if (!button) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const code = button.closest("details").querySelector("pre code").textContent;
+      const originalLabel = button.textContent;
+
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        window.prompt("Clipboard access is unavailable. Copy this code:", code);
+        return;
+      }
+
+      navigator.clipboard.writeText(code)
+        .then(() => {
+          button.textContent = "Copied!";
+          window.setTimeout(() => {
+            button.textContent = originalLabel;
+          }, 1400);
+        })
+        .catch(() => {
+          window.prompt("Could not copy automatically. Copy this code:", code);
+        });
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", event => {
+      const dark = document.body.classList.toggle("dark");
+      event.currentTarget.textContent = dark ? "☀ Theme" : "☾ Theme";
+      event.currentTarget.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} theme`);
+    });
+
+    document.getElementById("print-notes").addEventListener("click", () => {
+      document.querySelectorAll("details.code-card").forEach(card => {
+        card.open = true;
+      });
+      document.querySelectorAll(".lesson-section").forEach(section => {
+        section.classList.remove("collapsed");
+        section.querySelector(".section-body").hidden = false;
+      });
+      window.print();
+    });
+
+    const searchableSections = [...document.querySelectorAll(".progress-section")];
+    const visitedSections = new Set();
+    const progressFill = document.getElementById("progress-fill");
+    const progressLabel = document.getElementById("progress-label");
+    const progressBar = document.querySelector(".progress-track");
+    let lessonComplete = false;
+
+    function updateProgress() {
+      const percentage = lessonComplete
+        ? 100
+        : Math.round(visitedSections.size / searchableSections.length * 100);
+
+      progressFill.style.width = `${percentage}%`;
+      progressLabel.textContent = `${percentage}% explored`;
+      progressBar.setAttribute("aria-valuenow", String(percentage));
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            visitedSections.add(entry.target.id);
+            updateProgress();
+          }
+        });
+      }, { threshold: .12 });
+
+      searchableSections.forEach(section => {
+        observer.observe(section);
+      });
+    }
+
+    document.getElementById("lesson-complete").addEventListener("change", event => {
+      lessonComplete = event.target.checked;
+      document.getElementById("completion-status").textContent = lessonComplete
+        ? "Lesson marked complete. Great work!"
+        : "Progress reflects the sections you have explored.";
+      updateProgress();
+    });
+
+    document.getElementById("note-search").addEventListener("input", event => {
+      const query = event.target.value.trim().toLowerCase();
+      let visible = 0;
+
+      searchableSections.forEach(section => {
+        const match = !query || section.innerText.toLowerCase().includes(query);
+        section.hidden = !match;
+        visible += match ? 1 : 0;
+      });
+
+      document.getElementById("no-results").style.display = visible ? "none" : "block";
+      document.getElementById("search-status").textContent = query
+        ? `${visible} section${visible === 1 ? "" : "s"} found`
+        : "";
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeCertificate();
+      }
+
+      if (event.altKey && event.key === "ArrowLeft") {
+        window.location.href = "local-variable-type-inference.html";
+      }
+
+      if (event.altKey && event.key === "ArrowRight") {
+        window.location.href = "yield-keyword.html";
+      }
+
+      if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+        event.preventDefault();
+        document.getElementById("note-search").focus();
+      }
+    });
+
+    renderQuiz();
+    renderAssessment();
+
+    if (window.Prism) {
+      Prism.highlightAll();
+    }
+  </script>
+</body>
+</html>

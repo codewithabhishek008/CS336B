@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <title>Unit 3: Advanced Java Features</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="portal-index">
+  <header>
+    <p class="eyebrow">CS336B · Unit 3</p>
+    <h1>Advanced Java Features</h1>
+    <p class="developer-badge">Explore modern Java language features and APIs</p>
+  </header>
+
+  <main class="container">
+    <section class="unit-intro" aria-labelledby="topics-heading">
+      <div>
+        <p class="eyebrow">Learning resources</p>
+        <h2 id="topics-heading">Unit topics</h2>
+        <p>Choose a topic to explore notes, examples, and key concepts.</p>
+      </div>
+      <div class="unit-tools">
+        <label class="visually-hidden" for="search">Search Unit 3 topics</label>
+        <input id="search" type="search" placeholder="Search topics..." oninput="searchTopics()">
+        <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme">Dark / Light</button>
+      </div>
+    </section>
+
+    <nav class="grid topic-grid" aria-label="Unit 3 topics">
+      <a class="card topic-card" href="functional-interface.html"><h2>Functional Interfaces</h2><p>Define single-abstract-method contracts</p></a>
+      <a class="card topic-card" href="lambda-expressions.html"><h2>Lambda Expressions</h2><p>Write concise implementations of functional interfaces</p></a>
+      <a class="card topic-card" href="method-references.html"><h2>Method References</h2><p>Refer to existing methods with concise syntax</p></a>
+      <a class="card topic-card" href="stream-api.html"><h2>Stream API</h2><p>Process collections with declarative pipelines</p></a>
+      <a class="card topic-card" href="default-methods.html"><h2>Default Methods</h2><p>Add behavior to interfaces compatibly</p></a>
+      <a class="card topic-card" href="static-methods.html"><h2>Static Methods</h2><p>Organize utility behavior in interfaces</p></a>
+      <a class="card topic-card" href="foreach-method.html"><h2>forEach Method</h2><p>Perform actions across collections and streams</p></a>
+      <a class="card topic-card" href="try-with-resources.html"><h2>Try-with-Resources</h2><p>Safely manage resources that need closing</p></a>
+      <a class="card topic-card" href="java-modules.html"><h2>Java Module System</h2><p>Structure applications into explicit modules</p></a>
+      <a class="card topic-card" href="diamond-syntax.html"><h2>Diamond Syntax</h2><p>Use type inference with anonymous inner classes</p></a>
+      <a class="card topic-card" href="code-highlighting-demo.html"><h2>Code Highlighting Demo</h2><p>Compare Prism.js and highlight.js themes</p></a>
+      <a class="card topic-card" href="local-variable-type-inference.html"><h2>Local Variable Type Inference</h2><p>Use var for inferred local variable types</p></a>
+      <a class="card topic-card" href="switch-expressions.html"><h2>Switch Expressions</h2><p>Use switch as an expression that returns a value</p></a>
+      <a class="card topic-card" href="yield-keyword.html"><h2>Yield Keyword</h2><p>Return values from switch expression blocks</p></a>
+      <a class="card topic-card" href="text-blocks.html"><h2>Text Blocks</h2><p>Represent multi-line strings more clearly</p></a>
+      <a class="card topic-card" href="records.html"><h2>Records</h2><p>Model data with concise immutable classes</p></a>
+      <a class="card topic-card" href="sealed-classes.html"><h2>Sealed Classes</h2><p>Control which classes may extend or implement a type</p></a>
+    </nav>
+
+    <a class="home-link" href="../index.html">&#8592; Back to Main Home</a>
+  </main>
+
+  <footer class="site-footer">
+    <p>CS336B · OOPS with Java</p>
+  </footer>
+</body>
+</html>

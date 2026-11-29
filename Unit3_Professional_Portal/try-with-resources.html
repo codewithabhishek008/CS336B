@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java try-with-resources with lifecycle diagrams, runnable code, OneCompiler, practice challenges, and MCQs.">
+  <title>Try-With-Resources in Java | Unit 3</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+  <style>
+    header {
+      padding-top: 5rem;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      z-index: 2;
+      top: 1.25rem;
+      right: max(24px, calc((100% - 1120px) / 2));
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      padding: .5rem .75rem;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255, 255, 255, .12);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, .6);
+      background: rgba(255, 255, 255, .2);
+    }
+
+    .theme-toggle:focus-visible,
+    .carousel-controls button:focus-visible {
+      outline: 3px solid #60a5fa;
+      outline-offset: 3px;
+    }
+
+    .theme-toggle-track {
+      display: inline-flex;
+      width: 3rem;
+      height: 1.65rem;
+      align-items: center;
+      padding: .15rem;
+      border: 1px solid rgba(255, 255, 255, .4);
+      border-radius: 999px;
+      background: rgba(8, 20, 43, .48);
+    }
+
+    .theme-toggle-thumb {
+      display: grid;
+      width: 1.25rem;
+      height: 1.25rem;
+      place-items: center;
+      border-radius: 50%;
+      color: #10254b;
+      background: #fff;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, .28);
+      transform: translateX(0);
+      transition: transform .28s cubic-bezier(.2, .8, .2, 1), background .2s ease;
+    }
+
+    .theme-toggle-moon {
+      display: none;
+    }
+
+    body.dark .theme-toggle-thumb {
+      color: #0b1220;
+      background: #bfdbfe;
+      transform: translateX(1.3rem);
+    }
+
+    body.dark .theme-toggle-sun {
+      display: none;
+    }
+
+    body.dark .theme-toggle-moon {
+      display: inline;
+    }
+
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .practice-list > li {
+      margin-bottom: 1.25rem;
+    }
+
+    .practice-list details {
+      margin-top: .5rem;
+    }
+
+    .lesson-section pre {
+      padding: 0;
+      border-color: #d0d7de;
+      color: #24292f;
+      background: #fff;
+    }
+
+    .lesson-section pre code.hljs {
+      display: block;
+      overflow-x: auto;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      color: #24292f;
+      background: #fff;
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+
+    .lesson-section pre code.language-bash,
+    .lesson-section pre code.language-plaintext {
+      display: block;
+      padding: 1rem 1.25rem;
+      color: #24292f;
+      background: #fff;
+    }
+
+    .resource-figure {
+      margin: 1.25rem 0;
+      padding: 1rem;
+      border: 1px solid rgba(148, 163, 184, .25);
+      border-radius: 14px;
+      background: #f8fbff;
+    }
+
+    .resource-figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .resource-figure figcaption {
+      margin-top: .5rem;
+      color: #64748b;
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    .resource-carousel {
+      margin: 1.25rem 0;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, .25);
+      border-radius: 16px;
+      background: #f8fbff;
+    }
+
+    .resource-carousel-stage {
+      position: relative;
+      display: grid;
+      min-height: 285px;
+      place-items: center;
+      perspective: 1000px;
+    }
+
+    .resource-slide {
+      position: absolute;
+      display: grid;
+      width: min(100%, 520px);
+      min-height: 250px;
+      grid-template-columns: minmax(130px, .75fr) 1fr;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: 1px solid rgba(23, 105, 224, .18);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(16, 37, 75, .12);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(42px) rotateY(-8deg) scale(.96);
+      transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .resource-slide.is-active {
+      z-index: 2;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) rotateY(0) scale(1);
+    }
+
+    .resource-slide.is-before {
+      z-index: 1;
+      opacity: .35;
+      transform: translateX(-24px) rotateY(8deg) scale(.92);
+    }
+
+    .resource-slide.is-after {
+      z-index: 1;
+      opacity: .35;
+      transform: translateX(24px) rotateY(-8deg) scale(.92);
+    }
+
+    .resource-slide svg {
+      display: block;
+      width: 100%;
+      max-height: 160px;
+    }
+
+    .resource-slide h3 {
+      margin: 0 0 .4rem;
+      color: #10254b;
+    }
+
+    .resource-slide p {
+      margin: 0;
+      color: #475569;
+    }
+
+    .carousel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      margin-top: 1rem;
+    }
+
+    .carousel-controls button {
+      min-height: 42px;
+      padding: .5rem .8rem;
+      border: 1px solid #b6c8e3;
+      border-radius: 999px;
+      color: #10254b;
+      background: #fff;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .carousel-controls button:hover,
+    .carousel-controls button[aria-current="true"] {
+      color: #fff;
+      border-color: #1769e0;
+      background: #1769e0;
+    }
+
+    .carousel-status {
+      min-width: 5rem;
+      color: #475569;
+      font-size: .9rem;
+      text-align: center;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      color: #e2e8f0;
+      background: #0b1220 !important;
+    }
+
+    body.dark::before {
+      color: rgba(191, 219, 254, .035);
+    }
+
+    body.dark .lesson-section {
+      border-color: rgba(148, 163, 184, .2);
+      background: #111c2f;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    }
+
+    body.dark .lesson-section h2,
+    body.dark .lesson-section h3 {
+      color: #dbeafe;
+    }
+
+    body.dark .lesson-section p,
+    body.dark .lesson-section li {
+      color: #cbd5e1;
+    }
+
+    body.dark .lesson-section code {
+      color: #bfdbfe;
+      background: #1e293b;
+    }
+
+    body.dark .lesson-section pre {
+      border-color: #cbd5e1;
+      color: #17233b;
+      background: #f8fafc;
+    }
+
+    body.dark .lesson-section pre code.hljs {
+      color: #24292f;
+      background: #f8fafc;
+    }
+
+    body.dark .lesson-section pre code.language-bash,
+    body.dark .lesson-section pre code.language-plaintext {
+      color: #17233b;
+      background: #f8fafc;
+    }
+
+    body.dark .lesson-section pre code {
+      color: #17233b;
+      background: transparent;
+    }
+
+    body.dark .callout {
+      border-left-color: #60a5fa;
+      color: #dbeafe;
+      background: #172844;
+    }
+
+    body.dark .table-wrap {
+      border-color: rgba(148, 163, 184, .25);
+    }
+
+    body.dark .lesson-section th,
+    body.dark .lesson-section td {
+      border-bottom-color: rgba(148, 163, 184, .2);
+    }
+
+    body.dark .lesson-section th {
+      color: #dbeafe;
+      background: #1e293b;
+    }
+
+    body.dark .lesson-section a {
+      color: #93c5fd;
+    }
+
+    body.dark .practice-list summary {
+      color: #93c5fd;
+      cursor: pointer;
+    }
+
+    body.dark .complete {
+      accent-color: #60a5fa;
+    }
+
+    body.dark .resource-figure,
+    body.dark .resource-carousel {
+      border-color: rgba(148, 163, 184, .25);
+      background: #0f1a2c;
+    }
+
+    body.dark .resource-figure figcaption,
+    body.dark .carousel-status {
+      color: #cbd5e1;
+    }
+
+    body.dark .resource-slide {
+      border-color: #334155;
+      background: #172338;
+    }
+
+    body.dark .resource-slide h3 {
+      color: #dbeafe;
+    }
+
+    body.dark .resource-slide p {
+      color: #cbd5e1;
+    }
+
+    body.dark .carousel-controls button {
+      color: #dbeafe;
+      border-color: #475569;
+      background: #1e293b;
+    }
+
+    body.dark .carousel-controls button:hover,
+    body.dark .carousel-controls button[aria-current="true"] {
+      color: #fff;
+      border-color: #2563eb;
+      background: #2563eb;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 5.25rem;
+      }
+
+      .theme-toggle {
+        top: .8rem;
+        right: 20px;
+      }
+
+      .compiler-frame {
+        height: 720px;
+        min-height: 0;
+      }
+
+      .resource-carousel-stage {
+        min-height: 360px;
+      }
+
+      .resource-slide {
+        min-height: 330px;
+        grid-template-columns: 1fr;
+        gap: .25rem;
+        text-align: center;
+      }
+
+      .resource-slide svg {
+        max-height: 130px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle,
+      .theme-toggle-thumb,
+      .resource-slide {
+        transition: none;
+      }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/java.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.hljs) {
+        document.querySelectorAll(".lesson-section pre code.language-java")
+          .forEach((code) => hljs.highlightElement(code));
+      }
+
+      const slides = Array.from(document.querySelectorAll(".resource-slide"));
+      const status = document.getElementById("carousel-status");
+      const indicators = Array.from(document.querySelectorAll("[data-slide-to]"));
+      let activeIndex = 0;
+
+      function showSlide(nextIndex) {
+        activeIndex = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, index) => {
+          const offset = (index - activeIndex + slides.length) % slides.length;
+          slide.classList.toggle("is-active", offset === 0);
+          slide.classList.toggle("is-after", offset === 1);
+          slide.classList.toggle("is-before", offset === slides.length - 1);
+          slide.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
+        });
+        indicators.forEach((indicator, index) => {
+          if (index === activeIndex) {
+            indicator.setAttribute("aria-current", "true");
+          } else {
+            indicator.removeAttribute("aria-current");
+          }
+        });
+        status.textContent = "Step " + (activeIndex + 1) + " of " + slides.length;
+      }
+
+      document.querySelector("[data-slide-prev]").addEventListener("click", () => {
+        showSlide(activeIndex - 1);
+      });
+      document.querySelector("[data-slide-next]").addEventListener("click", () => {
+        showSlide(activeIndex + 1);
+      });
+      indicators.forEach((indicator) => {
+        indicator.addEventListener("click", () => {
+          showSlide(Number(indicator.dataset.slideTo));
+        });
+      });
+      showSlide(0);
+    });
+  </script>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+      <span>Theme</span>
+      <span class="theme-toggle-track" aria-hidden="true">
+        <span class="theme-toggle-thumb">
+          <span class="theme-toggle-sun">☀</span>
+          <span class="theme-toggle-moon">☾</span>
+        </span>
+      </span>
+    </button>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Try-With-Resources</h1>
+    <p class="lesson-subtitle">Use resources safely and let Java close them automatically, even when work completes with an exception.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="foreach-method.html">← Previous: forEach Method</a>
+      <a class="btn" href="index.html">Unit 3 Home</a>
+      <a class="btn" href="java-modules.html">Next: Java Modules →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to explain try-with-resources, identify which objects can be used as resources, write single- and multiple-resource statements, and describe what happens when both the body and resource closing throw exceptions.</p>
+      <div class="callout">
+        <label><input type="checkbox" class="complete" data-key="try-with-resources"> Mark this lesson complete</label>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="definition">
+      <h2 id="definition">1. What is try-with-resources?</h2>
+      <p><strong>Try-with-resources</strong> is a Java language construct that automatically closes resources when a <code>try</code> block finishes. A resource is an object that implements <code>AutoCloseable</code> (or its subinterface <code>Closeable</code>) and has a <code>close()</code> method to release what it holds.</p>
+      <p>Examples include file readers, input/output streams, database connections, and sockets. The resource is declared in the parentheses after <code>try</code>; Java closes it after the body exits, whether the body completes normally or abruptly.</p>
+      <pre><code class="language-java">try (BufferedReader reader = Files.newBufferedReader(path)) {
+    System.out.println(reader.readLine());
+}</code></pre>
+      <p>When execution leaves the block, Java calls <code>reader.close()</code> automatically. This avoids forgetting cleanup on return or exception paths.</p>
+      <div class="callout">
+        <strong>Version note:</strong> Try-with-resources was introduced in Java 7. Java 9 also allows an already-declared final or effectively-final variable to be used directly in the resource list.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lifecycle">
+      <h2 id="lifecycle">2. Resource lifecycle</h2>
+      <p>A resource is opened before the body runs, used inside the block, and then closed automatically when the block exits. If multiple resources are declared, they close in the reverse order of declaration.</p>
+      <figure class="resource-figure">
+        <svg viewBox="0 0 900 190" role="img" aria-labelledby="lifecycle-title lifecycle-desc">
+          <title id="lifecycle-title">Try-with-resources lifecycle</title>
+          <desc id="lifecycle-desc">Three connected stages: acquire a resource, use it inside the try block, then automatically close it when the block exits.</desc>
+          <defs>
+            <linearGradient id="lifecycle-gradient" x1="0" x2="1">
+              <stop offset="0" stop-color="#1769e0"/>
+              <stop offset="1" stop-color="#22b2a0"/>
+            </linearGradient>
+            <marker id="lifecycle-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#1769e0"/>
+            </marker>
+          </defs>
+          <path d="M250 94 H350 M550 94 H650" fill="none" stroke="url(#lifecycle-gradient)" stroke-width="5" marker-end="url(#lifecycle-arrow)"/>
+          <g transform="translate(30 28)">
+            <rect width="220" height="130" rx="18" fill="#eaf2ff" stroke="#1769e0" stroke-width="2"/>
+            <circle cx="110" cy="42" r="20" fill="#1769e0"/>
+            <path d="M101 42h18M110 33v18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <text x="110" y="88" text-anchor="middle" fill="#10254b" font-size="18" font-weight="700">1. Acquire</text>
+            <text x="110" y="111" text-anchor="middle" fill="#475569" font-size="14">Open in try(...)</text>
+          </g>
+          <g transform="translate(350 28)">
+            <rect width="220" height="130" rx="18" fill="#e7f8f5" stroke="#22b2a0" stroke-width="2"/>
+            <rect x="91" y="20" width="38" height="46" rx="4" fill="#22b2a0"/>
+            <path d="M99 32h22M99 41h22M99 50h15" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <text x="110" y="88" text-anchor="middle" fill="#10254b" font-size="18" font-weight="700">2. Use</text>
+            <text x="110" y="111" text-anchor="middle" fill="#475569" font-size="14">Work inside the block</text>
+          </g>
+          <g transform="translate(650 28)">
+            <rect width="220" height="130" rx="18" fill="#fff5e8" stroke="#e59b27" stroke-width="2"/>
+            <path d="M91 46l13 13 27-32" fill="none" stroke="#d88912" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="110" y="88" text-anchor="middle" fill="#10254b" font-size="18" font-weight="700">3. Close</text>
+            <text x="110" y="111" text-anchor="middle" fill="#475569" font-size="14">Automatic on exit</text>
+          </g>
+        </svg>
+        <figcaption>Java manages the closing step for resources declared by the try-with-resources statement.</figcaption>
+      </figure>
+
+      <h3>Visual walkthrough</h3>
+      <p>Use the controls to move through the resource lifecycle. The illustrations are built into this lesson, so the transition works without downloading image files.</p>
+      <div class="resource-carousel" aria-label="Try-with-resources visual walkthrough">
+        <div class="resource-carousel-stage" aria-live="polite">
+          <article class="resource-slide is-active" aria-hidden="false">
+            <svg viewBox="0 0 180 150" role="img" aria-label="A file is opened as a resource">
+              <rect x="48" y="20" width="82" height="108" rx="10" fill="#eaf2ff" stroke="#1769e0" stroke-width="4"/>
+              <path d="M101 20v27h29" fill="#bfdbfe" stroke="#1769e0" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M66 70h45M66 84h45M66 98h32" stroke="#1769e0" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="44" cy="117" r="15" fill="#22b2a0"/>
+              <path d="M44 108v10l7 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3>Acquire the resource</h3>
+              <p>Create the reader, stream, or connection in the resource list. If setup succeeds, Java enters the try block.</p>
+            </div>
+          </article>
+          <article class="resource-slide" aria-hidden="true">
+            <svg viewBox="0 0 180 150" role="img" aria-label="A developer reads data inside the try block">
+              <rect x="20" y="24" width="140" height="104" rx="16" fill="#e7f8f5" stroke="#22b2a0" stroke-width="4"/>
+              <path d="M43 49h91M43 67h68M43 85h78" stroke="#22b2a0" stroke-width="6" stroke-linecap="round"/>
+              <path d="M53 109l12 10 23-25" fill="none" stroke="#1769e0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h3>Use it inside try</h3>
+              <p>Read, write, or query while the resource is in scope. Normal completion and exceptions both leave the block.</p>
+            </div>
+          </article>
+          <article class="resource-slide" aria-hidden="true">
+            <svg viewBox="0 0 180 150" role="img" aria-label="The resource closes automatically after the try block">
+              <path d="M90 24a49 49 0 1 1-44 27" fill="none" stroke="#1769e0" stroke-width="9" stroke-linecap="round"/>
+              <path d="M42 25v29h29" fill="none" stroke="#1769e0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M66 78l16 16 34-38" fill="none" stroke="#22a06b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <h3>Close automatically</h3>
+              <p>Java invokes <code>close()</code> on block exit. With several resources, closing happens in reverse declaration order.</p>
+            </div>
+          </article>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" data-slide-prev aria-label="Show previous lifecycle step">← Previous</button>
+          <button type="button" data-slide-to="0" aria-label="Show acquire step" aria-current="true">1</button>
+          <button type="button" data-slide-to="1" aria-label="Show use step">2</button>
+          <button type="button" data-slide-to="2" aria-label="Show close step">3</button>
+          <span class="carousel-status" id="carousel-status">Step 1 of 3</span>
+          <button type="button" data-slide-next aria-label="Show next lifecycle step">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="syntax">
+      <h2 id="syntax">3. Syntax and rules</h2>
+      <ul>
+        <li>Put one or more resource declarations inside the parentheses following <code>try</code>.</li>
+        <li>Each resource must implement <code>AutoCloseable</code> or <code>Closeable</code>.</li>
+        <li>Resources declared in the statement are local to the try block and its associated catch/finally blocks.</li>
+        <li>Multiple resources are separated by semicolons and are closed in reverse order.</li>
+        <li>A resource declaration can be followed by <code>catch</code> and/or <code>finally</code> blocks, just like a regular try statement.</li>
+      </ul>
+      <h3>Multiple resources</h3>
+      <pre><code class="language-java">try (InputStream input = new FileInputStream(source);
+     OutputStream output = new FileOutputStream(target)) {
+    input.transferTo(output);
+}</code></pre>
+      <p>Resources close in reverse order: <code>output</code> closes first, then <code>input</code>. (The <code>transferTo</code> method shown requires Java 9; use a read/write loop for Java 8.)</p>
+      <h3>Java 9: use an existing effectively-final resource</h3>
+      <pre><code class="language-java">BufferedReader reader = Files.newBufferedReader(path);
+try (reader) {
+    System.out.println(reader.readLine());
+}</code></pre>
+      <p>This abbreviated form is supported starting in Java 9. In Java 7 and Java 8, declare the resource in the try parentheses instead.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="exceptions">
+      <h2 id="exceptions">4. Exceptions and suppressed exceptions</h2>
+      <p>If the try body throws an exception and closing also throws, Java preserves the body exception as the primary exception and records the close failure as a <strong>suppressed exception</strong>. Retrieve suppressed exceptions with <code>getSuppressed()</code>.</p>
+      <p>If the body completes normally but closing throws, the close exception is propagated. This behavior helps ensure the original failure is not hidden by a cleanup failure.</p>
+      <h3>Manual cleanup compared with try-with-resources</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Approach</th><th>Cleanup handling</th><th>Common risk</th></tr></thead>
+          <tbody>
+            <tr><td>Manual <code>try/finally</code></td><td>Call <code>close()</code> explicitly in the <code>finally</code> block.</td><td>Cleanup is easy to omit; multiple resources need nested exception-safe code.</td></tr>
+            <tr><td>Try-with-resources</td><td>Java closes each declared resource automatically.</td><td>Resources must be closeable and lifecycle should be scoped to the block.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>Prefer try-with-resources:</strong> Use it for resources you own and need to close. Do not close a resource in a method that did not create or take ownership of it unless its API contract says to do so.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="scenario">
+      <h2 id="scenario">5. Scenario: reading a configuration file</h2>
+      <p>An application starts by reading a configuration file. The file reader consumes an operating-system handle, so leaving it open can waste resources or prevent the file from being replaced. A try-with-resources statement keeps the reader's lifetime limited to the read operation and closes it on every exit path.</p>
+      <pre><code class="language-java">Path configPath = Paths.get("app.properties");
+
+try (BufferedReader reader = Files.newBufferedReader(configPath)) {
+    String line;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+    }
+}</code></pre>
+      <p>If opening the file fails, the body does not run. If reading fails or the method returns early, Java still attempts to close any resource that was successfully opened.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">6. Complete, runnable Java example</h2>
+      <p>Save as <code>Main.java</code>. The program reads lines from an in-memory reader and includes a small custom <code>AutoCloseable</code> resource to make automatic cleanup visible in the output.</p>
+      <p><strong>Run locally:</strong> Open a terminal in the folder containing <code>Main.java</code> and run:</p>
+      <pre><code class="language-bash">javac Main.java
+java Main</code></pre>
+      <p>This example uses Java 7-compatible try-with-resources syntax and runs on Java 7 or later.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('try-resources-example')">Copy code</button>
+      </div>
+      <pre id="try-resources-example"><code class="language-java">import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.StringReader;
+
+class TrackedResource implements AutoCloseable {
+    void use() {
+        System.out.println("Using the custom resource");
+    }
+
+    @Override
+    public void close() {
+        System.out.println("Custom resource closed automatically");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        String text = "First line\nSecond line";
+
+        try (BufferedReader reader =
+                     new BufferedReader(new StringReader(text));
+             TrackedResource tracker = new TrackedResource()) {
+            tracker.use();
+
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println("Read: " + line);
+            }
+        }
+
+        System.out.println("The try block has finished");
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code class="language-plaintext">Using the custom resource
+Read: First line
+Read: Second line
+Custom resource closed automatically
+The try block has finished</code></pre>
+      <p><strong>What to notice:</strong> The resource closes before execution reaches the statement after the try block. Because <code>tracker</code> was declared after <code>reader</code>, it closes first; the reader closes next. Both resources are closed even if the body exits by throwing an exception.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="playground">
+      <h2 id="playground">7. Run Java code here</h2>
+      <p>Use the embedded OneCompiler editor to edit and run Java without leaving this lesson. The editor starts with its own sample program.</p>
+      <div class="callout">
+        <strong>Run the lesson example:</strong> Click <em>Copy code</em> above, select all code in the embedded editor, paste it, then click <em>Run</em>. The example is named <code>Main.java</code> to match the editor's default file.
+      </div>
+      <p class="callout"><strong>Privacy:</strong> Code you run here is sent to OneCompiler for compilation and execution. Do not enter passwords, API keys, personal information, or other sensitive code.</p>
+      <iframe
+        class="compiler-frame"
+        src="https://onecompiler.com/embed/java"
+        title="Embedded Java code editor and compiler"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <p class="mt-3">Compiler provided by <a href="https://onecompiler.com/" target="_blank" rel="noopener noreferrer">OneCompiler</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="practice">
+      <h2 id="practice">8. Practice challenges</h2>
+      <p>Try each challenge before opening the suggested solution.</p>
+      <ol class="practice-list">
+        <li>
+          <strong>Close a reader automatically:</strong> Use <code>StringReader</code> and <code>BufferedReader</code> in one try-with-resources statement and print all lines from a two-line string.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">String text = "Alpha\nBeta";
+try (BufferedReader reader =
+             new BufferedReader(new StringReader(text))) {
+    String line;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+    }
+}</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Use two resources:</strong> Declare two <code>AutoCloseable</code> resources and add a print statement in each <code>close()</code>. Check which one closes first.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">try (TrackedResource first = new TrackedResource();
+     TrackedResource second = new TrackedResource()) {
+    System.out.println("Inside try");
+}</code></pre>
+            <p>The second resource closes before the first because resources close in reverse declaration order.</p>
+          </details>
+        </li>
+        <li>
+          <strong>Handle an I/O failure:</strong> Put a file-reading statement in try-with-resources and add a <code>catch (IOException e)</code> block that prints a useful message.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">try (BufferedReader reader = Files.newBufferedReader(path)) {
+    System.out.println(reader.readLine());
+} catch (IOException exception) {
+    System.out.println("Could not read the file: "
+            + exception.getMessage());
+}</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Inspect suppressed errors:</strong> Create an <code>AutoCloseable</code> whose <code>close()</code> throws <code>IOException</code>, then also throw from the try body. Catch the primary exception and print the length of <code>getSuppressed()</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code class="language-java">try (AutoCloseable resource = () -&gt; {
+    throw new IOException("close failed");
+}) {
+    throw new IOException("body failed");
+} catch (Exception exception) {
+    System.out.println(exception.getMessage()); // body failed
+    System.out.println(exception.getSuppressed().length); // 1
+}</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Choose resource ownership:</strong> A method receives an open reader from its caller. Should that method close it with try-with-resources? Explain who owns the reader.
+          <details>
+            <summary>Show one possible answer</summary>
+            <p>Usually not, unless the method's contract transfers ownership. The caller created and owns the reader, so it is generally responsible for closing it. The method should document ownership clearly.</p>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="knowledge-check">
+      <h2 id="knowledge-check">9. Knowledge check</h2>
+      <ol class="practice-list">
+        <li>
+          <strong>What interface must a resource implement?</strong>
+          <details><summary>Show answer</summary><p><code>AutoCloseable</code> or its subinterface <code>Closeable</code>.</p></details>
+        </li>
+        <li>
+          <strong>In what order are multiple resources closed?</strong>
+          <details><summary>Show answer</summary><p>In reverse order from how they were declared in the try-with-resources statement.</p></details>
+        </li>
+        <li>
+          <strong>What happens to a close failure if the try body has already thrown?</strong>
+          <details><summary>Show answer</summary><p>The body exception remains primary, and the close failure is attached as a suppressed exception.</p></details>
+        </li>
+        <li>
+          <strong>Does Java close a resource when the try body returns early?</strong>
+          <details><summary>Show answer</summary><p>Yes. Resources close as control leaves the try-with-resources block, including on return or exception.</p></details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mcqs">
+      <h2 id="mcqs">10. Multiple-choice questions</h2>
+      <p>Choose an answer, then expand the question to check your answer and explanation.</p>
+      <ol class="practice-list">
+        <li>
+          What is the main purpose of try-with-resources?
+          <ol type="A"><li>To create threads automatically</li><li>To close resources automatically</li><li>To ignore all exceptions</li><li>To make a class immutable</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> It arranges automatic resource closure when control leaves the try block.</p></details>
+        </li>
+        <li>
+          Which interface is the base contract for a try-with-resources resource?
+          <ol type="A"><li><code>Runnable</code></li><li><code>Serializable</code></li><li><code>AutoCloseable</code></li><li><code>Iterable</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C. <code>AutoCloseable</code></strong> defines the <code>close()</code> operation used by the construct.</p></details>
+        </li>
+        <li>
+          When are resources automatically closed?
+          <ol type="A"><li>Only when the body completes normally</li><li>Only when a catch block runs</li><li>When control leaves the try block, including exceptional exit</li><li>Only when the program exits</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Java closes resources whether the block completes normally or abruptly.</p></details>
+        </li>
+        <li>
+          If two resources are declared, which closes first?
+          <ol type="A"><li>The first declared</li><li>The last declared</li><li>The resource with the shorter name</li><li>The order is random</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> Resources close in reverse declaration order.</p></details>
+        </li>
+        <li>
+          If the try body and <code>close()</code> both throw, what happens to the close exception?
+          <ol type="A"><li>It replaces the body exception</li><li>It is discarded silently</li><li>It is suppressed on the body exception</li><li>It prevents the body exception from being created</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> The body exception is primary; close failures are available through <code>getSuppressed()</code>.</p></details>
+        </li>
+        <li>
+          In which Java version was try-with-resources introduced?
+          <ol type="A"><li>Java 5</li><li>Java 6</li><li>Java 7</li><li>Java 11</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C. Java 7.</strong> Java 9 later added the ability to use an existing effectively-final variable in the resource list.</p></details>
+        </li>
+        <li>
+          What is true about multiple resources in a try-with-resources statement?
+          <ol type="A"><li>They are separated by commas</li><li>They are separated by semicolons</li><li>Only one resource is allowed</li><li>They must all have the same type</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> Separate resource declarations with semicolons.</p></details>
+        </li>
+        <li>
+          Which method reports suppressed exceptions?
+          <ol type="A"><li><code>getCause()</code></li><li><code>getSuppressed()</code></li><li><code>getMessage()</code></li><li><code>printStackTraceOnly()</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>getSuppressed()</code></strong> returns the exceptions suppressed during cleanup.</p></details>
+        </li>
+        <li>
+          In Java 9 and later, which existing variable can be placed in the resource list?
+          <ol type="A"><li>Any mutable variable</li><li>A final or effectively-final resource variable</li><li>Only a static variable</li><li>A variable that does not implement <code>AutoCloseable</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> Java 9 allows an existing final or effectively-final resource to be referenced directly in the resource specification.</p></details>
+        </li>
+        <li>
+          When should a method generally close a resource it received as a parameter?
+          <ol type="A"><li>Always</li><li>Never under any circumstances</li><li>Only when ownership or the API contract says it is responsible</li><li>Only if the resource is a reader</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Resource cleanup follows ownership. A method should not unexpectedly close a caller-owned resource.</p></details>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

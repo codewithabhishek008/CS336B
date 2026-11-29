@@ -1,0 +1,2134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A complete interactive Java Text Blocks tutorial with 15 presentation slides, examples, quizzes, labs, and interview preparation.">
+  <title>Java Text Blocks | Unit 3</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #63728a;
+      --navy: #10254b;
+      --blue: #1769e0;
+      --cyan: #23b6c8;
+      --green: #14866d;
+      --red: #c24148;
+      --amber: #c98312;
+      --page: #f3f6fb;
+      --surface: #fff;
+      --surface-soft: #f7faff;
+      --line: #dce4ef;
+      --shadow: 0 12px 32px rgba(25, 45, 80, .07);
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 9% 11%, rgba(35, 115, 231, .075), transparent 34rem),
+        radial-gradient(ellipse at 94% 58%, rgba(34, 178, 160, .06), transparent 32rem),
+        var(--page);
+      line-height: 1.68;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --ink: #e3eaf5;
+      --muted: #a5b3c8;
+      --navy: #eaf2ff;
+      --blue: #78adff;
+      --cyan: #52d3de;
+      --green: #5dd2ad;
+      --red: #ff8585;
+      --amber: #ffd078;
+      --page: #0c1220;
+      --surface: #141d2e;
+      --surface-soft: #19253a;
+      --line: #2a3952;
+      --shadow: 0 14px 36px rgba(0, 0, 0, .24);
+      background:
+        radial-gradient(ellipse at 9% 11%, rgba(35, 115, 231, .12), transparent 34rem),
+        radial-gradient(ellipse at 94% 58%, rgba(34, 178, 160, .08), transparent 32rem),
+        var(--page);
+    }
+
+    a { color: var(--blue); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .reading-track {
+      position: fixed;
+      z-index: 50;
+      inset: 0 0 auto;
+      height: 4px;
+      background: rgba(148, 163, 184, .25);
+    }
+
+    .reading-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #39d0c3, #48a0ff);
+      transition: width .2s ease;
+    }
+
+    .top-nav {
+      position: sticky;
+      z-index: 40;
+      top: 4px;
+      display: flex;
+      min-height: 62px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px max(18px, calc((100% - 1220px) / 2));
+      border-bottom: 1px solid rgba(148, 163, 184, .23);
+      background: color-mix(in srgb, var(--surface) 93%, transparent);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      flex: 0 0 auto;
+      color: var(--navy);
+      font-size: .9rem;
+      font-weight: 850;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .theme-toggle,
+    .toolbar button,
+    .primary-button,
+    .secondary-button {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: .8rem;
+      font-weight: 750;
+    }
+
+    .theme-toggle { flex: 0 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(48px, 8vw, 92px) 24px 58px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 87% 14%, rgba(88, 174, 255, .24), transparent 22rem),
+        linear-gradient(119deg, #101d37, #123b70 58%, #126c91);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -225px;
+      right: -120px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgba(255, 255, 255, .025), 0 0 0 96px rgba(255, 255, 255, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner, main, .footer-inner {
+      width: min(1190px, calc(100% - 38px));
+      margin: 0 auto;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #58aaff;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow { color: #b7dcff; }
+    .hero h1 {
+      max-width: 950px;
+      margin: 0;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .hero-subtitle {
+      max-width: 810px;
+      margin: 19px 0;
+      color: #d2e3f8;
+      font-size: clamp(1.02rem, 2vw, 1.28rem);
+    }
+
+    .hero-badges, .hero-meta, .hero-actions, .toolbar, .slide-controls,
+    .assessment-actions, .slide-footer, .slide-indicators {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .hero-badges { margin-top: 23px; }
+    .hero-badges span {
+      padding: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px;
+      color: #e4efff;
+      background: rgba(255, 255, 255, .075);
+      font-size: .81rem;
+    }
+
+    .hero-meta {
+      gap: 10px 24px;
+      margin-top: 21px;
+      color: #d0e0f6;
+      font-size: .86rem;
+    }
+
+    .hero-meta strong { color: #fff; }
+    .hero-actions { margin-top: 22px; }
+    .hero-actions a {
+      padding: 10px 15px;
+      border: 1px solid rgba(255, 255, 255, .4);
+      border-radius: 9px;
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .objectives {
+      max-width: 820px;
+      margin-top: 22px;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .objectives h2 { margin-top: 0; color: var(--navy); }
+    .objectives li { color: var(--muted); }
+
+    main { padding: 26px 0 72px; }
+
+    .progress-widget {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 5px 12px;
+      margin: 0 0 18px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: .82rem;
+    }
+
+    .progress-widget strong { color: var(--ink); }
+    .progress-track {
+      grid-column: 1 / -1;
+      height: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--line);
+    }
+
+    .progress-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #24b8a4, #3184ef);
+      transition: width .25s ease;
+    }
+
+    .presentation {
+      margin: 24px 0 30px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 90px;
+    }
+
+    .presentation-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 0 0 16px;
+    }
+
+    .presentation-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+    }
+
+    .slide-count {
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .slide-stage {
+      position: relative;
+      min-height: 480px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 17px;
+      color: #eff6ff;
+      background:
+        radial-gradient(circle at 85% 13%, rgba(49, 132, 239, .3), transparent 20rem),
+        linear-gradient(125deg, #101827, #172b4d 62%, #124b63);
+    }
+
+    .slide-stage::before,
+    .slide-stage::after {
+      position: absolute;
+      z-index: 0;
+      border: 1px solid rgba(160, 205, 255, .15);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .slide-stage::before { width: 420px; height: 420px; right: -170px; top: -200px; }
+    .slide-stage::after { width: 300px; height: 300px; right: -112px; top: -140px; }
+
+    .slide {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      min-height: 480px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+      align-items: center;
+      gap: clamp(20px, 4vw, 52px);
+      padding: clamp(24px, 5vw, 58px);
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .slide.leaving { opacity: 0; transform: translateX(-18px); }
+    .slide.entering { animation: slide-arrive .3s ease both; }
+    @keyframes slide-arrive {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .slide-kicker {
+      margin: 0 0 9px;
+      color: #68d5dc;
+      font-size: .75rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .slide h3 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .slide-copy {
+      max-width: 620px;
+      color: #c5d5e9;
+      font-size: clamp(.98rem, 1.6vw, 1.1rem);
+    }
+
+    .slide-copy strong { color: #fff; }
+
+    .slide-visual {
+      display: grid;
+      min-height: 250px;
+      align-content: center;
+      gap: 12px;
+      padding: 19px;
+      border: 1px solid rgba(186, 212, 247, .18);
+      border-radius: 15px;
+      background: rgba(8, 15, 28, .5);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+    }
+
+    .slide-visual pre {
+      max-height: 255px;
+      margin: 0 !important;
+      border-radius: 9px !important;
+      background: #1e1e1e !important;
+      font-size: .78rem !important;
+    }
+
+    .visual-title {
+      color: #a9c5e8;
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .visual-pill {
+      padding: 11px 13px;
+      border: 1px solid rgba(125, 179, 245, .3);
+      border-radius: 10px;
+      color: #dbeafe;
+      background: rgba(39, 93, 154, .22);
+      font-weight: 750;
+    }
+
+    .visual-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .visual-flow span {
+      padding: 9px 11px;
+      border: 1px solid rgba(125, 179, 245, .3);
+      border-radius: 9px;
+      color: #e0efff;
+      background: rgba(39, 93, 154, .22);
+      font-size: .8rem;
+      font-weight: 750;
+    }
+
+    .visual-flow b { color: #68d5dc; }
+
+    .slide-footer {
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 0;
+    }
+
+    .slide-indicators {
+      max-width: min(660px, 100%);
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: #9aa8bb;
+      transition: width .2s ease, background .2s ease;
+    }
+
+    .slide-dot[aria-current="true"] {
+      width: 27px;
+      background: #2c83ee;
+    }
+
+    .slide-controls { align-items: center; }
+    .slide-controls button,
+    .slide-controls label {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    .slide-controls label { display: inline-flex; align-items: center; gap: 7px; }
+    .slide-controls input { accent-color: var(--blue); }
+
+    .toolbar-panel {
+      position: sticky;
+      z-index: 25;
+      top: 68px;
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .search-wrap { display: flex; align-items: center; gap: 9px; }
+    .search-wrap input {
+      width: 100%;
+      min-width: 150px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .search-status { min-width: 100px; color: var(--muted); font-size: .77rem; }
+    .toolbar { justify-content: flex-end; }
+    .toolbar button { border-radius: 9px; font-size: .74rem; }
+
+    .analytics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .analytic-card {
+      flex: 1 1 150px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .analytic-card span { display: block; color: var(--muted); font-size: .78rem; }
+    .analytic-card strong { display: block; color: var(--navy); font-size: 1.2rem; }
+
+    .lesson-section {
+      margin: 20px 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 145px;
+      animation: rise-in .4s both;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px 0;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    .section-heading .eyebrow { margin-bottom: 5px; }
+    .section-actions { display: flex; align-items: center; gap: 8px; }
+
+    .section-completion {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-completion input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--green);
+    }
+
+    .section-toggle, .bookmark-button {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      font-size: .73rem;
+      font-weight: 750;
+    }
+
+    .bookmark-button[aria-pressed="true"] { color: #a66a00; background: #fff2ce; }
+
+    .section-body { padding: 14px 24px 24px; }
+    .section-body > :first-child { margin-top: 0; }
+    .section-body > :last-child { margin-bottom: 0; }
+    .section-body h3 { margin: 24px 0 8px; color: var(--navy); font-size: 1.12rem; }
+    .section-body h4 { margin: 17px 0 6px; color: var(--navy); }
+    .section-body p, .section-body li { color: var(--muted); }
+    .section-body strong { color: var(--ink); }
+
+    .callout, .warning, .success, .note {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+
+    .warning { border-left-color: var(--red); }
+    .success { border-left-color: var(--green); }
+    .note { border-left-color: var(--amber); }
+    .callout p, .warning p, .success p, .note p { margin: 0; }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .info-card, .compare-card, .lab-card, .mistake-card, .question-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .info-card h3, .compare-card h3, .lab-card h3, .mistake-card h3 { margin-top: 0; }
+    .chip {
+      display: inline-block;
+      margin: 2px 3px 2px 0;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: .71rem;
+      font-weight: 750;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 11px;
+      margin: 22px 0;
+    }
+
+    .timeline-item {
+      min-height: 130px;
+      padding: 15px 13px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 11px;
+      background: var(--surface-soft);
+    }
+
+    .timeline-item strong { display: block; margin-bottom: 6px; color: var(--blue); }
+    .timeline-item p { margin: 0; font-size: .84rem; }
+
+    .code-card {
+      margin: 16px 0;
+      overflow: hidden;
+      border: 1px solid #263449;
+      border-radius: 12px;
+      background: #1e1e1e;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+    }
+
+    .code-card summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      color: #d5deeb;
+      background: #252526;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 750;
+      list-style: none;
+    }
+
+    .code-card summary::-webkit-details-marker { display: none; }
+    .code-card summary::before { content: "＋"; color: #58aaff; }
+    .code-card[open] summary::before { content: "−"; }
+
+    .copy-button {
+      margin-left: auto;
+      padding: 5px 9px;
+      border: 1px solid #45556b;
+      border-radius: 7px;
+      color: #e2e8f0;
+      background: #30343b;
+      font-size: .72rem;
+    }
+
+    pre[class*="language-"] {
+      max-height: 560px;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background: #1e1e1e !important;
+      font-size: .84rem;
+      line-height: 1.58;
+      tab-size: 4;
+    }
+
+    code[class*="language-"], pre[class*="language-"] {
+      text-shadow: none !important;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace !important;
+    }
+
+    .output {
+      margin: 0;
+      padding: 11px 15px;
+      border-top: 1px solid #303a4b;
+      color: #a8e6c6;
+      background: #17191f;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: .82rem;
+      white-space: pre-wrap;
+    }
+
+    .syntax-diagram, .flow-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      margin: 20px 0;
+    }
+
+    .syntax-part, .flow-step {
+      width: min(620px, 100%);
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .syntax-part code { color: var(--blue); }
+    .flow-arrow { color: var(--cyan); font-size: 1.4rem; line-height: 1; }
+
+    .indent-demo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .indent-panel {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-soft);
+    }
+
+    .indent-panel pre {
+      overflow-x: auto;
+      color: var(--ink);
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: .83rem;
+      line-height: 1.55;
+      white-space: pre;
+    }
+
+    table {
+      width: 100%;
+      margin: 16px 0;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { color: var(--navy); background: var(--surface-soft); font-size: .84rem; }
+    td { color: var(--muted); font-size: .87rem; }
+    tr:last-child td { border-bottom: 0; }
+
+    .quiz-item, .mcq-item {
+      margin: 14px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .quiz-item > p, .mcq-item > p { margin: 0 0 10px; color: var(--ink); font-weight: 750; }
+    .options { display: grid; gap: 7px; }
+
+    .options label {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .options input { flex: 0 0 auto; margin-top: 5px; accent-color: var(--blue); }
+    .feedback { margin-top: 9px; color: var(--muted); font-size: .85rem; }
+    .feedback:empty { display: none; }
+    .feedback.correct { color: var(--green); }
+    .feedback.incorrect { color: var(--red); }
+
+    .result-panel {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      font-weight: 750;
+    }
+
+    .assessment-actions { margin: 14px 0; }
+    .primary-button { border-color: var(--blue); color: #fff; background: var(--blue); }
+    .secondary-button { border-radius: 9px; }
+
+    .completion {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 22px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .completion input { width: 19px; height: 19px; margin-top: 3px; accent-color: var(--green); }
+    .back-to-top {
+      position: fixed;
+      z-index: 25;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      font-size: 1.3rem;
+      text-decoration: none;
+    }
+
+    .certificate-backdrop {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(5, 10, 20, .76);
+    }
+
+    .certificate-backdrop.hidden { display: none; }
+    .certificate {
+      width: min(560px, 100%);
+      padding: 30px;
+      border: 1px solid #7bbcff;
+      border-radius: 18px;
+      color: #17233b;
+      background: linear-gradient(145deg, #fff, #eaf4ff);
+      box-shadow: 0 22px 80px rgba(0, 0, 0, .38);
+      text-align: center;
+    }
+
+    .certificate h2 { margin: 0; color: #123b70; font-size: 1.8rem; }
+    .certificate p { color: #4b5c75; }
+    .certificate-seal {
+      display: grid;
+      width: 70px;
+      height: 70px;
+      place-items: center;
+      margin: 15px auto;
+      border: 3px double #d19b35;
+      border-radius: 50%;
+      color: #946200;
+      font-size: 1.8rem;
+    }
+
+    .site-footer {
+      padding: 28px 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--surface);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .hidden-by-search { display: none !important; }
+
+    @media (max-width: 980px) {
+      .slide { grid-template-columns: 1fr; min-height: 620px; }
+      .slide-visual { min-height: 190px; }
+      .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar-panel { grid-template-columns: 1fr; }
+      .toolbar { justify-content: flex-start; }
+    }
+
+    @media (max-width: 680px) {
+      .top-nav { align-items: flex-start; flex-wrap: wrap; gap: 8px; padding: 9px 12px; }
+      .brand { align-self: center; }
+      .nav-links { order: 3; width: 100%; padding: 4px 0; }
+      .nav-links a { font-size: .73rem; }
+      .hero { padding: 46px 17px 40px; }
+      .hero-inner, main, .footer-inner { width: min(100% - 24px, 1190px); }
+      .presentation { padding: 12px; }
+      .presentation-heading { align-items: flex-start; }
+      .slide-stage, .slide { min-height: 640px; }
+      .slide { gap: 14px; padding: 21px; }
+      .slide-visual { min-height: 190px; padding: 12px; }
+      .slide-footer { flex-direction: column; align-items: stretch; }
+      .slide-indicators { order: 2; }
+      .slide-controls { justify-content: center; }
+      .toolbar-panel { position: static; }
+      .toolbar button { flex: 1 1 130px; }
+      .section-heading { padding: 18px 16px 0; }
+      .section-body { padding: 12px 16px 18px; }
+      .grid-2, .grid-3, .grid-4, .indent-demo { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; }
+      .timeline-item { min-height: 0; }
+      th, td { padding: 8px; font-size: .79rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      :root, body { color: #111 !important; background: #fff !important; font-size: 10pt; }
+      .reading-track, .top-nav, .toolbar-panel, .theme-toggle, .section-actions,
+      .copy-button, .assessment-actions, .back-to-top, .certificate-backdrop,
+      .slide-controls, .slide-indicators { display: none !important; }
+      .hero { padding: 20px 0; color: #111; background: #fff; }
+      .hero h1, .hero .hero-subtitle, .hero .eyebrow, .hero-meta, .hero-meta strong { color: #111; }
+      .presentation { break-after: page; box-shadow: none; }
+      .slide-stage { color: #111; background: #fff; }
+      .slide h3, .slide-copy { color: #111; }
+      .slide { display: grid !important; min-height: 0; break-after: page; }
+      .lesson-section, .info-card, .question-card, .lab-card { break-inside: avoid; box-shadow: none; }
+      .lesson-section.collapsed .section-body, .code-card:not([open]) > :not(summary) { display: block !important; }
+      a { color: #111; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">CS336B · Unit 3</a>
+    <div class="nav-links">
+      <a href="#slides">Slides</a><a href="#intro">Intro</a><a href="#history">History</a>
+      <a href="#syntax">Syntax</a><a href="#indentation">Indentation</a><a href="#examples">Examples</a>
+      <a href="#interview">Interview</a><a href="#quiz">Quiz</a><a href="#revision">Revision</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">☾ Theme</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Java language feature · Unit 3</p>
+      <h1>Java Text Blocks</h1>
+      <p class="hero-subtitle">Write clean, readable multi-line strings for HTML, JSON, SQL, XML, and other structured text.</p>
+      <div class="hero-badges">
+        <span>Preview: Java 13</span><span>Second preview: Java 14</span><span>Standard: Java 15</span>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Estimated time:</strong> 45–60 minutes</span>
+        <span><strong>Difficulty:</strong> Beginner → Intermediate</span>
+        <span><strong>Importance:</strong> Frequently used in modern Java code</span>
+      </div>
+      <div class="hero-actions"><a href="#slides">Start 15-slide presentation</a><a href="#notes">Go to detailed notes</a></div>
+      <div class="info-card objectives" id="objectives">
+        <h2>Learning objectives</h2>
+        <ul>
+          <li>Write text blocks using the Java multiline string literal syntax.</li>
+          <li>Explain incidental indentation, trailing whitespace, and line endings.</li>
+          <li>Use <code>\s</code> and the line-continuation escape where they solve a real formatting need.</li>
+          <li>Apply text blocks to HTML, JSON, SQL, XML, templates, and tests safely.</li>
+          <li>Recognize version requirements, common mistakes, and runtime limitations.</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="presentation" id="slides" aria-label="Text Blocks slide presentation">
+      <div class="presentation-heading">
+        <div><p class="eyebrow">Before the detailed notes · Presentation mode</p><h2>Text Blocks in 15 slides</h2></div>
+        <span class="slide-count" id="slide-count" aria-live="polite">Slide 1 of 15</span>
+      </div>
+      <div class="slide-stage" id="slide-stage" aria-live="polite"></div>
+      <div class="slide-footer">
+        <div class="slide-controls">
+          <button type="button" id="previous-slide" aria-label="Previous slide">← Previous</button>
+          <button type="button" id="next-slide" aria-label="Next slide">Next →</button>
+          <label><input id="autoplay" type="checkbox"> Auto-play</label>
+          <button type="button" id="fullscreen-slide">⛶ Full screen</button>
+        </div>
+        <div class="slide-indicators" id="slide-indicators" aria-label="Choose slide"></div>
+      </div>
+      <p class="search-status" id="slide-help">Keyboard: ← / → to navigate · Home / End to jump</p>
+    </section>
+
+    <div class="progress-widget" aria-label="Learning completion progress">
+      <span>Section completion</span><strong id="progress-label">0% complete</strong>
+      <div class="progress-track" role="progressbar" aria-label="Completed note sections" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+    </div>
+
+    <section class="analytics" aria-label="Learning analytics dashboard">
+      <div class="analytic-card"><span>Slides explored</span><strong id="analytics-slides">0 / 15</strong></div>
+      <div class="analytic-card"><span>Sections completed</span><strong id="analytics-sections">0 / 21</strong></div>
+      <div class="analytic-card"><span>Best quiz score</span><strong id="analytics-score">—</strong></div>
+      <div class="analytic-card"><span>Bookmarked sections</span><strong id="analytics-bookmarks">0</strong></div>
+    </section>
+
+    <div class="toolbar-panel" aria-label="Lesson tools">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="note-search" type="search" placeholder="Search detailed notes..." autocomplete="off"><span id="search-status" class="search-status" aria-live="polite"></span></label>
+      <div class="toolbar">
+        <button id="expand-sections" type="button">Expand all sections</button>
+        <button id="collapse-sections" type="button">Collapse all sections</button>
+        <button id="expand-code" type="button">Expand code</button>
+        <button id="collapse-code" type="button">Collapse code</button>
+        <button id="print-notes" type="button">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div id="notes">
+      <section class="lesson-section" id="intro">
+        <div class="section-heading"><div><p class="eyebrow">01 · Foundation</p><h2>Introduction: what are Text Blocks?</h2></div></div>
+        <div class="section-body">
+          <p>A <strong>text block</strong> is a multiline string literal in Java, written with three double-quote characters as delimiters. It creates an ordinary <code>String</code>; it is not a new runtime type, a template engine, or a mechanism for evaluating embedded expressions.</p>
+          <div class="callout"><p><strong>In one sentence:</strong> Text blocks let the source code show multiline text in a shape close to the text value you want, while Java performs defined indentation and whitespace processing.</p></div>
+          <div class="grid-3">
+            <article class="info-card"><h3>What changed?</h3><p>Multiline content can be written directly instead of assembled from quoted fragments and <code>\n</code> escapes.</p></article>
+            <article class="info-card"><h3>What stayed the same?</h3><p>The resulting value is still an immutable <code>String</code>, usable by existing Java APIs.</p></article>
+            <article class="info-card"><h3>What did not happen?</h3><p>Placeholders such as <code>${name}</code> are not interpolated automatically.</p></article>
+          </div>
+          <h3>A beginner-friendly analogy</h3>
+          <p>Imagine copying a formatted note into a Java program. Traditional strings require you to encode the note as a sequence of quoted fragments, escape each quote, and mark each line break. A text block is like a clean notepad inside your source file: the content stays visibly arranged, and the compiler handles the literal's boundary formatting.</p>
+          <h3>Why Java introduced them</h3>
+          <ul>
+            <li>Reduce the visual noise of escaping quotes inside markup, JSON, and query languages.</li>
+            <li>Make line breaks and indentation apparent during code review.</li>
+            <li>Improve maintainability for static templates and test fixtures.</li>
+            <li>Keep the representation compatible with ordinary Java <code>String</code> APIs.</li>
+          </ul>
+          <div class="note"><p><strong>Not a security feature:</strong> a text block does not sanitize HTML, parameterize SQL, escape JSON values, or make interpolated input safe. Use context-appropriate encoders, prepared statements, and serializers.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="history">
+        <div class="section-heading"><div><p class="eyebrow">02 · Language evolution</p><h2>History and evolution</h2></div></div>
+        <div class="section-body">
+          <p>Text blocks moved through two preview releases before becoming a permanent feature. Their design was refined to provide predictable indentation processing and additional escape sequences.</p>
+          <div class="timeline">
+            <article class="timeline-item"><strong>Java 8</strong><p>Traditional string literals; multiline values commonly used concatenation and explicit newline escapes.</p></article>
+            <article class="timeline-item"><strong>Java 13</strong><p>First preview through JEP 355. The feature was experimental and required preview enablement.</p></article>
+            <article class="timeline-item"><strong>Java 14</strong><p>Second preview through JEP 368; refinements included <code>\s</code> and line continuation.</p></article>
+            <article class="timeline-item"><strong>Java 15</strong><p>Finalized by JEP 378. Text blocks became a standard language feature.</p></article>
+            <article class="timeline-item"><strong>Java 17</strong><p>A standard feature in an LTS release; widely available in production codebases.</p></article>
+            <article class="timeline-item"><strong>Java 21</strong><p>Remains a standard tool for readable multiline string literals.</p></article>
+          </div>
+          <table><thead><tr><th>Release</th><th>Status</th><th>Practical note</th></tr></thead>
+            <tbody>
+              <tr><td>Java 12 and earlier</td><td>Not available</td><td>Use traditional string literals or a resource file.</td></tr>
+              <tr><td>Java 13</td><td>First preview</td><td>Compile/run with preview options for that JDK.</td></tr>
+              <tr><td>Java 14</td><td>Second preview</td><td>Still preview; use the matching JDK and preview flags.</td></tr>
+              <tr><td>Java 15+</td><td>Standard feature</td><td>No preview flags needed. Java 15 is the minimum standard release.</td></tr>
+              <tr><td>Java 17 / 21</td><td>Standard feature</td><td>Available in the LTS releases without preview configuration.</td></tr>
+            </tbody>
+          </table>
+          <div class="warning"><p><strong>Build configuration:</strong> if a project compiles with <code>--release 11</code>, text blocks are not available even when a newer JDK runs the build. Set the source/release target to Java 15 or later.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="problems">
+        <div class="section-heading"><div><p class="eyebrow">03 · The motivation</p><h2>Problems with traditional strings</h2></div></div>
+        <div class="section-body">
+          <p>Traditional string literals remain useful, but they make structured, multiline content visually awkward. These examples show source-level friction rather than a limitation of the String type.</p>
+          <article class="warning">
+            <h3>Problem 1 · Escaping quotes</h3>
+            <pre><code class="language-java">String html = "&lt;div class=\"card\"&gt;\n" +
+              "&lt;p title=\"welcome\"&gt;Hello&lt;/p&gt;\n" +
+              "&lt;/div&gt;";</code></pre>
+            <p>The Java escaping competes with the HTML structure and makes quote-heavy markup difficult to scan.</p>
+          </article>
+          <article class="warning">
+            <h3>Problem 2 · Concatenation hides line structure</h3>
+            <pre><code class="language-java">String message = "Hello, " + name + "!\n" +
+                 "Your order " + orderId + " is ready.\n" +
+                 "Thank you for shopping with us.";</code></pre>
+            <p>Every source line must be joined explicitly; edits can accidentally omit a space or newline.</p>
+          </article>
+          <article class="warning">
+            <h3>Problem 3 · JSON becomes noisy</h3>
+            <pre><code class="language-java">String json = "{\n" +
+    "  \"name\": \"Ada\",\n" +
+    "  \"active\": true,\n" +
+    "  \"roles\": [\"admin\", \"author\"]\n" +
+    "}";</code></pre>
+            <p>JSON quotation marks need Java escapes, obscuring the data shape and increasing editing mistakes.</p>
+          </article>
+          <article class="warning">
+            <h3>Problem 4 · HTML templates become jagged</h3>
+            <pre><code class="language-java">String page = "&lt;main&gt;\n" +
+    "  &lt;h1&gt;" + title + "&lt;/h1&gt;\n" +
+    "  &lt;p&gt;" + description + "&lt;/p&gt;\n" +
+    "&lt;/main&gt;";</code></pre>
+            <p>The document is fragmented around concatenation operators. Dynamic values still need correct HTML escaping after conversion to a text block.</p>
+          </article>
+          <article class="warning">
+            <h3>Problem 5 · SQL fragments are harder to review</h3>
+            <pre><code class="language-java">String sql = "SELECT u.id, u.email FROM users u " +
+             "JOIN orders o ON o.user_id = u.id " +
+             "WHERE o.status = ? ORDER BY o.created_at DESC";</code></pre>
+            <p>The clauses are compressed and can hide missing spaces. Text blocks improve readability, but values should still use prepared-statement parameters.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="syntax">
+        <div class="section-heading"><div><p class="eyebrow">04 · Core syntax</p><h2>Introducing Text Blocks</h2></div></div>
+        <div class="section-body">
+          <p>Three double quotes begin a text block, followed by a line terminator. The content starts on the next line. Three double quotes close the block; a text block used as an expression is followed by the surrounding Java punctuation, commonly a semicolon.</p>
+          <details class="code-card" open>
+            <summary>HTML represented as a Java text block <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String html = """
+    &lt;html&gt;
+       &lt;body&gt;
+          Hello
+       &lt;/body&gt;
+    &lt;/html&gt;
+    """;</code></pre>
+            <p class="output">&lt;html&gt;
+   &lt;body&gt;
+      Hello
+   &lt;/body&gt;
+&lt;/html&gt;
+</p>
+          </details>
+          <div class="syntax-diagram" aria-label="Text block syntax breakdown">
+            <div class="syntax-part"><code>String html =</code> · normal Java declaration</div>
+            <div class="flow-arrow">↓</div>
+            <div class="syntax-part"><code>"""</code> · opening delimiter; line terminator follows</div>
+            <div class="flow-arrow">↓</div>
+            <div class="syntax-part">Multiline literal content · indentation is processed</div>
+            <div class="flow-arrow">↓</div>
+            <div class="syntax-part"><code>"""</code> · closing delimiter; placement affects incidental indentation</div>
+            <div class="flow-arrow">↓</div>
+            <div class="syntax-part"><code>;</code> · ends the Java declaration</div>
+          </div>
+          <h3>Each component explained</h3>
+          <ul>
+            <li><strong>Opening delimiter:</strong> exactly three consecutive double quotes.</li>
+            <li><strong>Line terminator:</strong> required after the opening delimiter; content begins on the next line.</li>
+            <li><strong>Content:</strong> one or more lines of string characters; quotes usually need no escaping.</li>
+            <li><strong>Closing delimiter:</strong> marks the end of the literal. Its indentation participates in incidental whitespace calculation.</li>
+            <li><strong>Compilation:</strong> Java translates the literal into an ordinary String constant/value; runtime code uses normal String behavior.</li>
+          </ul>
+          <div class="note"><p>The example's content has a final newline because the closing delimiter is on its own line after the final content line. If the desired value should not end with a newline, place the closing delimiter immediately after the final content on that line, while still observing valid text-block syntax.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="indentation">
+        <div class="section-heading"><div><p class="eyebrow">05 · Whitespace rules</p><h2>How indentation works</h2></div></div>
+        <div class="section-body">
+          <p>Java text blocks perform <strong>incidental whitespace processing</strong>. The compiler removes a common incidental indentation from the content lines, then processes trailing whitespace. This lets source indentation fit surrounding Java code without forcing that indentation into the resulting String.</p>
+          <h3>Incidental whitespace, in plain language</h3>
+          <p>For indentation purposes, Java identifies the minimum leading whitespace shared by the non-blank content lines and the closing delimiter. That common amount is removed from each content line. The closing delimiter's position is therefore a useful way to indicate the intended left edge of the resulting text.</p>
+          <details class="code-card">
+            <summary>Closing delimiter controls the common margin <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String text = """
+        alpha
+          beta
+        gamma
+        """;</code></pre>
+            <p class="output">alpha
+  beta
+gamma
+</p>
+          </details>
+          <div class="indent-demo">
+            <div class="indent-panel">
+              <strong>In the source</strong>
+              <pre>        alpha
+          beta
+        gamma
+        """;</pre>
+              <p>Eight common spaces align content with the closing delimiter.</p>
+            </div>
+            <div class="indent-panel">
+              <strong>In the String value</strong>
+              <pre>alpha
+  beta
+gamma</pre>
+              <p>The relative two-space indentation on <code>beta</code> remains.</p>
+            </div>
+          </div>
+          <h3>Blank lines and trailing whitespace</h3>
+          <ul>
+            <li>Blank lines do not establish the common indentation in the same way as non-blank lines.</li>
+            <li>Trailing whitespace is removed by text-block processing to avoid accidental spaces caused by source formatting.</li>
+            <li>Use <code>\s</code> when a trailing space is intentional and must be preserved.</li>
+            <li>Use the line-continuation escape when source formatting should not add a newline to the resulting String.</li>
+          </ul>
+          <div class="warning"><p><strong>Don't count visually by tabs:</strong> tab characters are whitespace, but editors can display a tab at different widths. Prefer spaces in text blocks and inspect the resulting value when exact formatting matters.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="escapes">
+        <div class="section-heading"><div><p class="eyebrow">06 · Literal characters</p><h2>Escape sequences and new escape features</h2></div></div>
+        <div class="section-body">
+          <p>Text blocks retain Java's familiar escape sequences. They reduce the need to escape embedded quotation marks, but backslashes still begin Java escapes and must be considered when writing file paths, regular expressions, or source code.</p>
+          <table><thead><tr><th>Escape</th><th>Meaning</th><th>Text block note</th></tr></thead>
+            <tbody>
+              <tr><td><code>\n</code></td><td>Line feed</td><td>May be present explicitly; literal source line breaks are often clearer.</td></tr>
+              <tr><td><code>\t</code></td><td>Horizontal tab</td><td>Use only when a tab character is intended.</td></tr>
+              <tr><td><code>\"</code></td><td>Double quote</td><td>Quotes inside a text block usually need no escape.</td></tr>
+              <tr><td><code>\\</code></td><td>Backslash</td><td>Still needed to represent a literal backslash.</td></tr>
+              <tr><td><code>\s</code></td><td>One space</td><td>Preserves a significant trailing space; standardized with text blocks in Java 15.</td></tr>
+              <tr><td><code>\</code> + line terminator</td><td>Line continuation</td><td>Suppresses the source line break in the resulting String.</td></tr>
+            </tbody>
+          </table>
+          <details class="code-card">
+            <summary>Quotes, newline, tab, and backslash <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String escapes = """
+    Quote: "hello"
+    First line\nSecond line
+    Column A\tColumn B
+    Windows path: C:\\\\temp\\\\report.txt
+    """;</code></pre>
+            <p class="output">Quote: "hello"
+First line
+Second line
+Column A    Column B
+Windows path: C:\temp\report.txt</p>
+          </details>
+          <h3>The <code>\s</code> escape</h3>
+          <p>Java normally strips trailing whitespace from text-block lines. The escape <code>\s</code> represents a single space character and is processed after incidental indentation. It is useful when that space is semantically meaningful, for example in a fixed-width display.</p>
+          <details class="code-card">
+            <summary>Preserve a trailing space intentionally <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String columns = """
+    Name\s
+    Ada\s
+    Grace
+    """;</code></pre>
+            <p class="output">Name·
+Ada·
+Grace
+(· in this illustration marks a space at the line end.)</p>
+          </details>
+          <h3>Line continuation</h3>
+          <p>A backslash immediately followed by a source line terminator suppresses that line break in the value. Indentation on the continuation line is processed as source formatting, not output content. This is helpful for long source lines but can reduce readability if overused.</p>
+          <details class="code-card">
+            <summary>Join source lines without a value newline <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String greeting = """
+    Hello \
+    Java \
+    learner!
+    """;</code></pre>
+            <p class="output">Hello Java learner!</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="examples">
+        <div class="section-heading"><div><p class="eyebrow">07 · Markup use case</p><h2>Text Blocks with HTML</h2></div></div>
+        <div class="section-body">
+          <p>HTML structure is much easier to recognize when its source layout is not buried inside Java quoting. The example below is a static fragment. For dynamic values, escape text for HTML or use a template system designed for that purpose.</p>
+          <div class="grid-2">
+            <div>
+              <details class="code-card" open>
+                <summary>Java HTML text block <button class="copy-button" type="button">Copy</button></summary>
+                <pre class="line-numbers"><code class="language-java">String html = """
+    &lt;article class="lesson-card"&gt;
+      &lt;h2&gt;Text Blocks&lt;/h2&gt;
+      &lt;p&gt;Readable multiline strings in Java.&lt;/p&gt;
+      &lt;a href="/lessons/text-blocks"&gt;Start lesson&lt;/a&gt;
+    &lt;/article&gt;
+    """;</code></pre>
+              </details>
+              <details class="code-card">
+                <summary>HTML preview source <button class="copy-button" type="button">Copy</button></summary>
+                <pre class="line-numbers"><code class="language-markup">&lt;article class="lesson-card"&gt;
+  &lt;h2&gt;Text Blocks&lt;/h2&gt;
+  &lt;p&gt;Readable multiline strings in Java.&lt;/p&gt;
+  &lt;a href="/lessons/text-blocks"&gt;Start lesson&lt;/a&gt;
+&lt;/article&gt;</code></pre>
+              </details>
+            </div>
+            <div class="info-card">
+              <h3>Rendered structure</h3>
+              <article style="padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);">
+                <h2 style="margin-top: 0;">Text Blocks</h2>
+                <p>Readable multiline strings in Java.</p>
+                <a href="#examples">Start lesson</a>
+              </article>
+              <p>The browser preview is explanatory markup; the Java example itself is just a String literal.</p>
+            </div>
+          </div>
+          <div class="callout"><p><strong>Security:</strong> never concatenate untrusted input into HTML and assume it is safe because it is inside a text block. Use context-aware escaping or a templating library.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="json-example">
+        <div class="section-heading"><div><p class="eyebrow">08 · Data use case</p><h2>Text Blocks with JSON</h2></div></div>
+        <div class="section-body">
+          <p>JSON text blocks are useful for illustrative payloads, local fixtures, and small fixed configuration snippets. For production payload construction, prefer a JSON library so values are encoded correctly and types remain explicit.</p>
+          <details class="code-card" open>
+            <summary>REST API payload example <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String payload = """
+    {
+      "id": 1042,
+      "customer": {
+        "name": "Ada Lovelace",
+        "email": "ada@example.test"
+      },
+      "items": [
+        { "sku": "JAVA-101", "quantity": 1 }
+      ],
+      "status": "CONFIRMED"
+    }
+    """;</code></pre>
+            <p class="output">The resulting String contains formatted JSON text.</p>
+          </details>
+          <details class="code-card">
+            <summary>Formatted JSON payload <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-json">{
+  "id": 1042,
+  "customer": {
+    "name": "Ada Lovelace",
+    "email": "ada@example.test"
+  },
+  "items": [
+    { "sku": "JAVA-101", "quantity": 1 }
+  ],
+  "status": "CONFIRMED"
+}</code></pre>
+          </details>
+          <div class="grid-3">
+            <article class="info-card"><h3>API examples</h3><p>Readable request and response examples in tests or documentation.</p></article>
+            <article class="info-card"><h3>Configuration</h3><p>Small static fixtures used in integration tests or demonstrations.</p></article>
+            <article class="info-card"><h3>Microservices</h3><p>Illustrate a message contract; use a serializer for actual runtime data.</p></article>
+          </div>
+          <div class="warning"><p><strong>Dynamic data warning:</strong> text blocks do not JSON-escape inserted names or strings. Avoid manual concatenation; use a library such as Jackson or JSON-B for actual payload generation.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="sql-example">
+        <div class="section-heading"><div><p class="eyebrow">09 · Database use case</p><h2>Text Blocks with SQL</h2></div></div>
+        <div class="section-body">
+          <p>Text blocks keep SELECT, JOIN, WHERE, and GROUP BY clauses aligned in source. The SQL remains a String: text blocks do not validate SQL syntax, bind variables, or make query construction safe.</p>
+          <details class="code-card" open>
+            <summary>Readable SQL with a JOIN and GROUP BY <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String sql = """
+    SELECT
+        c.id,
+        c.name,
+        COUNT(o.id) AS order_count,
+        SUM(o.total_amount) AS lifetime_value
+    FROM customers c
+    JOIN orders o
+        ON o.customer_id = c.id
+    WHERE o.status = ?
+    GROUP BY c.id, c.name
+    ORDER BY lifetime_value DESC
+    """;</code></pre>
+          </details>
+          <details class="code-card">
+            <summary>SQL syntax view <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-sql">SELECT
+    c.id,
+    c.name,
+    COUNT(o.id) AS order_count,
+    SUM(o.total_amount) AS lifetime_value
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+WHERE o.status = ?
+GROUP BY c.id, c.name
+ORDER BY lifetime_value DESC;</code></pre>
+          </details>
+          <p>Bind values with a <code>PreparedStatement</code> rather than inserting user input into the SQL literal:</p>
+          <details class="code-card">
+            <summary>Keep values parameterized <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">try (PreparedStatement statement = connection.prepareStatement(sql)) {
+    statement.setString(1, "PAID");
+    try (ResultSet results = statement.executeQuery()) {
+        while (results.next()) {
+            System.out.println(results.getString("name"));
+        }
+    }
+}</code></pre>
+          </details>
+          <details class="code-card">
+            <summary>XML syntax view <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-markup">&lt;soap:Envelope
+    xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+  &lt;soap:Header/&gt;
+  &lt;soap:Body&gt;
+    &lt;GetAccount xmlns="urn:example:accounts"&gt;
+      &lt;AccountId&gt;42&lt;/AccountId&gt;
+    &lt;/GetAccount&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;</code></pre>
+          </details>
+          <h3>Subquery example</h3>
+          <details class="code-card">
+            <summary>Readable subquery <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String activeUsers = """
+    SELECT u.id, u.email
+    FROM users u
+    WHERE u.id IN (
+        SELECT s.user_id
+        FROM subscriptions s
+        WHERE s.active = TRUE
+    )
+    ORDER BY u.email
+    """;</code></pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="xml-example">
+        <div class="section-heading"><div><p class="eyebrow">10 · Structured configuration</p><h2>Text Blocks with XML</h2></div></div>
+        <div class="section-body">
+          <p>XML's nested tags are naturally multiline. Text blocks can hold a SOAP example, a small configuration fragment, or a Maven snippet for teaching and testing purposes.</p>
+          <details class="code-card">
+            <summary>SOAP-style XML example <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String soap = """
+    &lt;soap:Envelope
+        xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"&gt;
+      &lt;soap:Header/&gt;
+      &lt;soap:Body&gt;
+        &lt;GetAccount xmlns="urn:example:accounts"&gt;
+          &lt;AccountId&gt;42&lt;/AccountId&gt;
+        &lt;/GetAccount&gt;
+      &lt;/soap:Body&gt;
+    &lt;/soap:Envelope&gt;
+    """;</code></pre>
+          </details>
+          <details class="code-card">
+            <summary>Maven dependency fragment <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String dependency = """
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.example&lt;/groupId&gt;
+      &lt;artifactId&gt;sample-client&lt;/artifactId&gt;
+      &lt;version&gt;1.2.0&lt;/version&gt;
+    &lt;/dependency&gt;
+    """;</code></pre>
+          </details>
+          <p>For XML that contains untrusted or dynamic values, use a library or a carefully configured XML writer rather than hand-built concatenation.</p>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="comparison">
+        <div class="section-heading"><div><p class="eyebrow">11 · Before and after</p><h2>Traditional String vs Text Block</h2></div></div>
+        <div class="section-body">
+          <p>The improvement is primarily source readability and maintenance. There is no universal code-reduction percentage: results vary with content, line lengths, and dynamic data.</p>
+          <table><thead><tr><th>Use case</th><th>Traditional source tends to add</th><th>Text block benefit</th><th>Typical choice</th></tr></thead>
+            <tbody>
+              <tr><td>HTML</td><td>Escaped quotes, concatenation, explicit newlines</td><td>Markup shape remains visible</td><td>Text block for static examples; template engine for dynamic pages.</td></tr>
+              <tr><td>JSON</td><td>Escaped property quotes and joined lines</td><td>Readable fixture payloads</td><td>JSON serializer for runtime data.</td></tr>
+              <tr><td>SQL</td><td>Line joins and whitespace bookkeeping</td><td>Clauses align for review</td><td>Text block with prepared parameters.</td></tr>
+              <tr><td>Email</td><td>Long chains and newline escapes</td><td>Body layout can be read in source</td><td>Template/resource file for large or localized content.</td></tr>
+              <tr><td>XML</td><td>Escaped quotation marks, concatenation</td><td>Nested tags remain recognizable</td><td>XML library for dynamic documents.</td></tr>
+            </tbody>
+          </table>
+          <div class="grid-2">
+            <article class="compare-card"><h3>Before</h3><p>Java syntax dominates the visual field: <code>\"</code>, <code>\\n</code>, and <code>+</code>.</p><div class="visual-flow"><span>Escape</span><b>+</b><span>Join</span><b>+</b><span>Re-check</span></div></article>
+            <article class="compare-card"><h3>After</h3><p>The structured content is the visual field. Java still creates an ordinary String.</p><div class="visual-flow"><span>Open</span><b>→</b><span>Content</span><b>→</b><span>Close</span></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="under-hood">
+        <div class="section-heading"><div><p class="eyebrow">12 · Compiler model</p><h2>Under the hood and performance</h2></div></div>
+        <div class="section-body">
+          <p>A text block is a source-code representation of a String. During compilation, Java processes the literal's escapes and indentation rules and emits ordinary string data. At runtime, calling methods on the result is the same as with any other String.</p>
+          <div class="flow-vertical" aria-label="Compiler workflow">
+            <div class="flow-step">Readable text-block source</div><span class="flow-arrow">↓</span>
+            <div class="flow-step">Compiler processes delimiters, indentation, and escapes</div><span class="flow-arrow">↓</span>
+            <div class="flow-step">String literal/value in compiled program</div><span class="flow-arrow">↓</span>
+            <div class="flow-step">Normal String API at runtime</div>
+          </div>
+          <details class="code-card">
+            <summary>Equivalent String content <button class="copy-button" type="button">Copy</button></summary>
+            <pre class="line-numbers"><code class="language-java">String greeting = """
+    Hello,
+    Java learner!
+    """;</code></pre>
+            <pre class="output">Conceptual value:
+"Hello,\nJava learner!\n"</pre>
+          </details>
+          <h3>Does a text block improve performance?</h3>
+          <ul>
+            <li><strong>Usually, no meaningful runtime speedup:</strong> the value is still a String and is used through the same String APIs.</li>
+            <li><strong>Not a special mutable buffer:</strong> text blocks do not create a new runtime string class.</li>
+            <li><strong>Compile-time processing:</strong> indentation and escape translation are part of interpreting the literal, not a per-request template engine.</li>
+            <li><strong>Readability is the primary benefit:</strong> choose text blocks because they make static multiline content easier to maintain.</li>
+            <li><strong>Large content may belong in resources:</strong> localization, editing by non-Java authors, or very large templates can justify external files.</li>
+          </ul>
+          <div class="note"><p>Do not assume source layout exactly equals runtime content. If trailing newline, whitespace, or line endings are contractually important, write a focused test that asserts the exact String value.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="best-practices">
+        <div class="section-heading"><div><p class="eyebrow">13 · Professional practice</p><h2>Best practices and team guidelines</h2></div></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <article class="success"><h3>Use text blocks when</h3><ul><li>Static multiline content benefits from visible structure.</li><li>Examples, test fixtures, or small SQL statements need to remain in Java source.</li><li>Reduced escaping makes code review easier.</li><li>The content is modest in size and has a clear owner.</li></ul></article>
+            <article class="note"><h3>Consider alternatives when</h3><ul><li>Content is large, localized, or edited independently from code.</li><li>Dynamic values require robust encoding or templating.</li><li>A serializer or query builder already models the data safely.</li><li>The string is short and a normal literal is clearer.</li></ul></article>
+          </div>
+          <h3>Code review checklist</h3>
+          <ol>
+            <li>Does the build target Java 15 or newer?</li>
+            <li>Is the content static, or should a resource/template/serializer own it?</li>
+            <li>Does the closing delimiter produce the intended final newline?</li>
+            <li>Are any trailing spaces intentional and represented clearly with <code>\s</code>?</li>
+            <li>Are dynamic values encoded for their destination format?</li>
+            <li>Are SQL values parameterized and not concatenated from untrusted input?</li>
+            <li>Does the test assert exact whitespace if whitespace matters?</li>
+          </ol>
+          <div class="callout"><p><strong>Team standard:</strong> use consistent spaces for indentation, keep delimiter placement intentional, and document unusual whitespace with a small test rather than a long comment.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="mistakes">
+        <div class="section-heading"><div><p class="eyebrow">14 · Avoid the traps</p><h2>Common mistakes</h2></div></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <article class="mistake-card"><h3>1 · Forgetting the opening line terminator</h3><p>The opening <code>"""</code> must be followed by a line terminator; content starts after it.</p></article>
+            <article class="mistake-card"><h3>2 · Misplacing the closing delimiter</h3><p>Its indentation participates in incidental whitespace processing and may affect the output margin.</p></article>
+            <article class="mistake-card"><h3>3 · Assuming every source indent is preserved</h3><p>Common incidental indentation is stripped. Test the value if exact spaces are significant.</p></article>
+            <article class="mistake-card"><h3>4 · Assuming trailing spaces survive</h3><p>Trailing whitespace is removed. Use <code>\s</code> to express an intentional trailing space.</p></article>
+            <article class="mistake-card"><h3>5 · Escaping every quote unnecessarily</h3><p>Most embedded double quotes can appear as-is, though a triple-quote sequence needs care.</p></article>
+            <article class="mistake-card"><h3>6 · Forgetting backslashes are still escapes</h3><p>A literal backslash still needs <code>\\</code>; regular expressions and paths may need extra attention.</p></article>
+            <article class="mistake-card"><h3>7 · Expecting interpolation</h3><p><code>${name}</code> and <code>%s</code> are just characters unless another API processes them.</p></article>
+            <article class="mistake-card"><h3>8 · Building unsafe SQL</h3><p>Readable formatting does not replace prepared-statement parameters.</p></article>
+            <article class="mistake-card"><h3>9 · Treating a text block as an HTML sanitizer</h3><p>Escape untrusted content according to its destination context.</p></article>
+            <article class="mistake-card"><h3>10 · Using it with an older source target</h3><p>Standard text blocks require Java 15+. Check Maven, Gradle, and CI release settings.</p></article>
+            <article class="mistake-card"><h3>11 · Using line continuation everywhere</h3><p>It removes a newline from the value but can make the source harder to understand.</p></article>
+            <article class="mistake-card"><h3>12 · Storing a huge template in Java</h3><p>Choose external resources or a template system when content lifecycle demands it.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="industry">
+        <div class="section-heading"><div><p class="eyebrow">15 · Applied examples</p><h2>Real-world industry examples</h2></div></div>
+        <div class="section-body">
+          <div class="grid-2">
+            <article class="info-card"><h3>1 · HTML email template fragment</h3><p>Keep a small static message's markup readable. For personalized or localized email, use a maintained template and safe contextual escaping.</p><pre><code class="language-java">String body = """
+    &lt;h1&gt;Your receipt&lt;/h1&gt;
+    &lt;p&gt;Thank you for your purchase.&lt;/p&gt;
+    &lt;p&gt;Keep this email for your records.&lt;/p&gt;
+    """;</code></pre></article>
+            <article class="info-card"><h3>2 · REST API JSON fixture</h3><p>Store a stable sample response in a test. Parse it with the application's JSON library rather than editing runtime payload values manually.</p><pre><code class="language-java">String response = """
+    {
+      "id": "ord-204",
+      "state": "PAID",
+      "total": 42.50
+    }
+    """;</code></pre></article>
+            <article class="info-card"><h3>3 · SQL report query</h3><p>Line up clauses for peer review; bind variable values through JDBC parameters.</p><pre><code class="language-java">String reportSql = """
+    SELECT department, COUNT(*) AS headcount
+    FROM employees
+    WHERE active = ?
+    GROUP BY department
+    ORDER BY headcount DESC
+    """;</code></pre></article>
+            <article class="info-card"><h3>4 · Configuration template</h3><p>Provide a compact, static example configuration in a tutorial or test resource.</p><pre><code class="language-java">String config = """
+    service:
+      name: catalog
+      retries: 3
+      enabled: true
+    """;</code></pre></article>
+            <article class="info-card"><h3>5 · Report generation</h3><p>Use a text block for a deterministic plain-text report. For very large reports or complex localization, use a dedicated rendering layer.</p><pre><code class="language-java">String summary = """
+    Monthly Summary
+    ===============
+    Revenue:  $125,000
+    Orders:   1,840
+    Returns:  23
+    """;</code></pre></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="interview">
+        <div class="section-heading"><div><p class="eyebrow">16 · Interview preparation</p><h2>20 interview questions and answers</h2></div></div>
+        <div class="section-body">
+          <details class="question-card"><summary><strong>1. What are Java Text Blocks?</strong> <span class="chip">Beginner</span></summary><p>Multiline string literals delimited by three double quotes. They produce ordinary String values with defined indentation and escape processing.</p></details>
+          <details class="question-card"><summary><strong>2. When did Text Blocks become standard?</strong> <span class="chip">Beginner</span></summary><p>Java 15, finalized by JEP 378. They were previewed in Java 13 and Java 14.</p></details>
+          <details class="question-card"><summary><strong>3. Why were they introduced?</strong> <span class="chip">Beginner</span></summary><p>To make multiline and structured string literals easier to read and maintain by reducing concatenation and escaping noise.</p></details>
+          <details class="question-card"><summary><strong>4. Are Text Blocks a different runtime type?</strong> <span class="chip">Beginner</span></summary><p>No. A text block is a source-level form for creating a normal immutable String.</p></details>
+          <details class="question-card"><summary><strong>5. What is the delimiter?</strong> <span class="chip">Beginner</span></summary><p>Three consecutive double-quote characters, <code>"""</code>, at the opening and closing boundaries.</p></details>
+          <details class="question-card"><summary><strong>6. What must follow the opening delimiter?</strong> <span class="chip">Beginner</span></summary><p>A line terminator. The text block's content begins on the following line.</p></details>
+          <details class="question-card"><summary><strong>7. What is incidental whitespace?</strong> <span class="chip">Intermediate</span></summary><p>Leading whitespace considered common formatting indentation for the text block. Java removes the common margin based on content lines and the closing delimiter.</p></details>
+          <details class="question-card"><summary><strong>8. Why does the closing delimiter's location matter?</strong> <span class="chip">Intermediate</span></summary><p>Its indentation participates in determining incidental indentation; its line placement also affects whether the value ends with a line terminator.</p></details>
+          <details class="question-card"><summary><strong>9. Are trailing spaces preserved?</strong> <span class="chip">Intermediate</span></summary><p>Trailing whitespace is stripped during text-block processing. Use <code>\s</code> to intentionally keep a space at a line end.</p></details>
+          <details class="question-card"><summary><strong>10. What does <code>\s</code> represent?</strong> <span class="chip">Intermediate</span></summary><p>One space character. It is useful for making an intentional trailing space explicit.</p></details>
+          <details class="question-card"><summary><strong>11. What does the line-continuation escape do?</strong> <span class="chip">Intermediate</span></summary><p>A backslash immediately followed by a line terminator suppresses that source line break in the resulting String.</p></details>
+          <details class="question-card"><summary><strong>12. Do quotes need escaping in a text block?</strong> <span class="chip">Intermediate</span></summary><p>Ordinary embedded double quotes usually do not. A sequence of three consecutive quotes must still be represented carefully to avoid ending the literal.</p></details>
+          <details class="question-card"><summary><strong>13. Do text blocks interpolate variables?</strong> <span class="chip">Intermediate</span></summary><p>No. Text such as <code>${name}</code> remains literal text unless another API processes it.</p></details>
+          <details class="question-card"><summary><strong>14. Can Text Blocks prevent SQL injection?</strong> <span class="chip">Intermediate</span></summary><p>No. Use prepared statements and bind parameters. Readability does not make string-concatenated SQL safe.</p></details>
+          <details class="question-card"><summary><strong>15. What is their minimum standard Java version?</strong> <span class="chip">Intermediate</span></summary><p>Java 15. Java 13 and 14 had preview versions that required preview compiler/runtime options.</p></details>
+          <details class="question-card"><summary><strong>16. Do Text Blocks improve runtime performance?</strong> <span class="chip">Advanced</span></summary><p>Not inherently. They mainly improve source readability; the value is an ordinary String. Measure application behavior rather than assuming a speedup.</p></details>
+          <details class="question-card"><summary><strong>17. How are line endings represented?</strong> <span class="chip">Advanced</span></summary><p>Literal line terminators in text-block content become line-feed characters in the String after Java's line-terminator normalization rules.</p></details>
+          <details class="question-card"><summary><strong>18. What is the difference between source indentation and value indentation?</strong> <span class="chip">Advanced</span></summary><p>Source indentation helps format Java code; incidental whitespace processing removes the common margin so the resulting value can begin at the intended left edge.</p></details>
+          <details class="question-card"><summary><strong>19. When is a resource file preferable?</strong> <span class="chip">Advanced</span></summary><p>For large, localized, frequently edited, or independently maintained content, external resources or a templating system may offer a better lifecycle.</p></details>
+          <details class="question-card"><summary><strong>20. Can a Text Block contain formatted data safely?</strong> <span class="chip">Advanced</span></summary><p>It can hold static sample content. For dynamic JSON/XML/HTML use serializers or contextual encoders; for SQL use parameters.</p></details>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="quiz">
+        <div class="section-heading"><div><p class="eyebrow">17 · Active recall</p><h2>Knowledge check · 10 conceptual questions</h2></div></div>
+        <div class="section-body">
+          <div class="progress-widget"><span>Quiz score</span><strong id="quiz-score">Score: 0 / 10</strong><div><span id="quiz-progress">0 / 10 answered</span></div></div>
+          <div id="knowledge-quiz"></div>
+          <p class="result-panel" id="quiz-result" hidden aria-live="polite"></p>
+          <div class="assessment-actions"><button class="secondary-button" id="quiz-reset" type="button">Retry quiz</button></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="assessment">
+        <div class="section-heading"><div><p class="eyebrow">18 · Exam practice</p><h2>MCQ assessment · 20 questions</h2></div></div>
+        <div class="section-body">
+          <p>Submit your answers to reveal correct options, explanations, score, and percentage. Questions are tagged Easy, Medium, or Interview Level.</p>
+          <form id="mcq-form"><div id="mcq-list"></div>
+            <div class="assessment-actions"><button class="primary-button" type="submit">Submit assessment</button><button class="secondary-button" id="mcq-reset" type="button">Reset answers</button></div>
+          </form>
+          <p class="result-panel" id="mcq-score" hidden aria-live="polite"></p>
+          <p class="result-panel" id="mcq-result" hidden aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="labs">
+        <div class="section-heading"><div><p class="eyebrow">19 · Practice</p><h2>Five hands-on labs</h2></div></div>
+        <div class="section-body">
+          <details class="lab-card"><summary><strong>Lab 1 · Convert a traditional String</strong> <span class="chip">Refactor</span></summary><p>Convert a JSON string assembled with <code>+</code>, escaped quotes, and <code>\n</code> into a text block. Preserve its logical content and decide whether the result should end in a newline.</p><pre><code class="language-java">String json = "{\\n" +
+    "  \\\"course\\\": \\\"Java\\\",\\n" +
+    "  \\\"active\\\": true\\n" +
+    "}";</code></pre><details><summary>Hint</summary><p>Use an opening delimiter on its own line, retain the JSON quotes as-is, and put the closing delimiter deliberately.</p></details></details>
+          <details class="lab-card"><summary><strong>Lab 2 · Fix formatting issues</strong> <span class="chip">Whitespace</span></summary><p>Given an output with unwanted left padding and a significant trailing column separator, adjust the closing delimiter and use <code>\s</code> only where necessary. Verify the exact value with <code>System.out.print</code> and visible markers.</p></details>
+          <details class="lab-card"><summary><strong>Lab 3 · Create a JSON payload</strong> <span class="chip">Serialization</span></summary><p>Write a text block representing an order with an identifier, status, and two item records. Then explain why this literal is good for a fixed test fixture but not the safest way to serialize user-provided data at runtime.</p></details>
+          <details class="lab-card"><summary><strong>Lab 4 · Create a parameterized SQL query</strong> <span class="chip">JDBC</span></summary><p>Write a multiline query joining <code>customers</code> to <code>orders</code>, filtering by status, grouping by customer, and ordering by aggregate total. Use a placeholder and bind the status with <code>PreparedStatement</code>.</p></details>
+          <details class="lab-card"><summary><strong>Lab 5 · Predict the output</strong> <span class="chip">Tracing</span></summary><pre><code class="language-java">String value = """
+    red
+      blue
+    green
+    """;
+System.out.print(value.replace(" ", "·").replace("\n", "↵\n"));</code></pre><p>Predict the indentation and final line terminator after common indentation is removed. Then run the program and compare.</p><details><summary>Answer</summary><p>The output starts at the left margin, keeps two additional spaces before <code>blue</code>, and ends with the visible <code>↵</code> because the closing delimiter is on its own line.</p></details></details>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="infographics">
+        <div class="section-heading"><div><p class="eyebrow">20 · Visual recap</p><h2>Infographics and decision guides</h2></div></div>
+        <div class="section-body">
+          <h3>A · Text Blocks evolution timeline</h3><div class="timeline"><div class="timeline-item"><strong>Java 13</strong><p>Preview</p></div><div class="timeline-item"><strong>Java 14</strong><p>Second preview</p></div><div class="timeline-item"><strong>Java 15</strong><p>Standard</p></div></div>
+          <h3>B · Traditional String vs Text Block</h3><div class="grid-2"><div class="compare-card"><h3>Traditional</h3><p>Escapes + concatenation + manual line breaks</p></div><div class="compare-card"><h3>Text Block</h3><p>Readable literal + defined whitespace processing</p></div></div>
+          <h3>C · Indentation processing flow</h3><div class="flow-vertical"><div class="flow-step">Source indentation</div><span class="flow-arrow">↓</span><div class="flow-step">Determine incidental margin</div><span class="flow-arrow">↓</span><div class="flow-step">Strip common indentation</div><span class="flow-arrow">↓</span><div class="flow-step">Process escapes and trailing whitespace</div></div>
+          <h3>D · Compiler workflow</h3><div class="flow-vertical"><div class="flow-step">Text block source</div><span class="flow-arrow">↓</span><div class="flow-step">Compile-time literal processing</div><span class="flow-arrow">↓</span><div class="flow-step">Ordinary String value</div></div>
+          <h3>E · Feature comparison matrix</h3><table><thead><tr><th>Feature</th><th>Traditional literal</th><th>Text block</th></tr></thead><tbody><tr><td>Multiline source</td><td>Concatenate / escape newlines</td><td>Literal line structure</td></tr><tr><td>Embedded quotes</td><td>Often escaped</td><td>Usually plain quotes</td></tr><tr><td>Runtime type</td><td>String</td><td>String</td></tr></tbody></table>
+          <h3>F · Common mistakes poster</h3><div class="grid-3"><div class="info-card"><strong>Delimiter</strong><p>Opening delimiter needs a line terminator.</p></div><div class="info-card"><strong>Whitespace</strong><p>Trailing spaces are not automatically retained.</p></div><div class="info-card"><strong>Security</strong><p>Text blocks do not escape dynamic content.</p></div></div>
+          <h3>G · Interview quick revision poster</h3><div class="info-card"><p><strong>Preview:</strong> Java 13 and Java 14. <strong>Standard:</strong> Java 15.</p><p><strong>Type:</strong> ordinary String. <strong>Whitespace:</strong> incidental indentation is stripped.</p><p><strong>New escapes:</strong> <code>\s</code> for a space, backslash + line terminator for continuation.</p></div>
+          <h3>H · Use-case decision tree</h3><div class="flow-vertical"><div class="flow-step">Is it short, single-line content? → Use a normal String.</div><span class="flow-arrow">↓</span><div class="flow-step">Is multiline static text clearer inline? → Use a text block.</div><span class="flow-arrow">↓</span><div class="flow-step">Is content dynamic, large, or localized? → Consider a serializer, template, or resource file.</div></div>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="revision">
+        <div class="section-heading"><div><p class="eyebrow">21 · Final recap</p><h2>Quick revision cheat sheet</h2></div></div>
+        <div class="section-body">
+          <div class="grid-3">
+            <article class="info-card"><h3>Syntax</h3><p><code>"""</code> + line terminator + content + closing <code>"""</code>.</p></article>
+            <article class="info-card"><h3>Version</h3><p>Preview in Java 13/14; standard from Java 15.</p></article>
+            <article class="info-card"><h3>Result</h3><p>A normal immutable <code>String</code>.</p></article>
+          </div>
+          <div class="grid-2">
+            <article class="info-card"><h3>Whitespace rules</h3><p>Common incidental indentation is removed; trailing whitespace is stripped. Closing delimiter placement matters.</p></article>
+            <article class="info-card"><h3>Useful escapes</h3><p><code>\s</code> keeps one space; backslash + line terminator suppresses a source newline.</p></article>
+            <article class="info-card"><h3>Use for</h3><p>Static HTML, JSON fixtures, SQL, XML, reports, and multiline examples.</p></article>
+            <article class="info-card"><h3>Remember</h3><p>Not interpolation, not a serializer, not a sanitizer, and not an automatic performance optimization.</p></article>
+          </div>
+          <h3>Five memory anchors</h3>
+          <ol><li><strong>Three quotes</strong> open and close the literal.</li><li><strong>Next line</strong> begins content after the opening delimiter.</li><li><strong>Common margin</strong> is stripped as incidental indentation.</li><li><strong>Java 15</strong> is the first standard release.</li><li><strong>Still a String</strong> at compile time and runtime.</li></ol>
+          <label class="completion"><input id="lesson-complete" type="checkbox"><span><strong>Mark this lesson complete</strong><br><span id="completion-status">Your progress is stored in this browser.</span></span></label>
+          <div class="hero-actions"><a href="yield-keyword.html">← Previous: Yield Keyword</a><a href="records.html">Next: Records →</a><a href="index.html">Unit 3 home</a></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+  <div class="certificate-backdrop hidden" id="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="certificate-title">
+    <div class="certificate"><div class="certificate-seal" aria-hidden="true">★</div><p class="eyebrow">Achievement unlocked</p><h2 id="certificate-title">Text Blocks Mastery</h2><p id="certificate-score">Assessment score</p><p>Excellent work completing the Java Text Blocks assessment.</p><button class="primary-button" id="close-certificate" type="button">Continue learning</button></div>
+  </div>
+  <footer class="site-footer"><div class="footer-inner"><p>Java Learning Portal · Unit 3 · Java Text Blocks</p><p>Standard Text Blocks require Java 15 or newer. Preview notes are labeled where relevant.</p></div></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script>
+    "use strict";
+
+    const slides = [
+      { title: "What Are Text Blocks?", kicker: "01 · The big idea", body: "A text block is a multiline string literal. It produces an ordinary Java <strong>String</strong> while letting the source resemble the content.", visual: "flow", labels: ["Multiline source", "Readable literal", "String value"] },
+      { title: "Problems with Traditional Strings", kicker: "02 · Why change?", body: "Traditional multiline strings add concatenation, explicit line breaks, and escape clutter. That Java punctuation competes with the document you are trying to read.", code: 'String json = \"{\\\\n\" +\\n    \"  \\\\\\\"name\\\\\\\": \\\\\\\"Ada\\\\\\\",\\\\n\" +\\n    \"  \\\\\\\"active\\\\\\\": true\\\\n\" +\\n    \"}\";' },
+      { title: "Escaping Quotes Problem", kicker: "03 · Quotes inside quotes", body: "When JSON, HTML, or XML contains double quotes, traditional literals often require <strong>backslash escapes</strong>. Text blocks allow ordinary quotes in most cases.", code: 'String html = \"\"\"\\n    &lt;div class=\"card\"&gt;\\n      &lt;p title=\"welcome\"&gt;Hello&lt;/p&gt;\\n    &lt;/div&gt;\\n    \"\"\";' },
+      { title: "Multi-Line String Problem", kicker: "04 · Line structure", body: "With a normal literal, source line breaks are not automatically part of the value. You must concatenate strings or include explicit <code>\\\\n</code> escapes.", visual: "linebreak" },
+      { title: "Java Before Text Blocks", kicker: "05 · The old approach", body: "Before Java 13, developers commonly joined quoted fragments. It worked, but spacing and newline details were easy to overlook.", code: 'String message = \"Hello, \" + name + \"!\\\\n\" +\\n    \"Your order is ready.\";' },
+      { title: "Java 13 Preview", kicker: "06 · First preview", body: "JEP 355 introduced Text Blocks as a <strong>preview</strong> in Java 13. Preview features require special compiler and runtime options and can change before finalization.", visual: "preview" },
+      { title: "Java 15 Standard Feature", kicker: "07 · Finalized", body: "After a second preview in Java 14, JEP 378 standardized Text Blocks in <strong>Java 15</strong>. Java 15+ needs no preview flag for the feature.", visual: "timeline" },
+      { title: "Triple Double Quotes Syntax", kicker: "08 · Delimiters", body: "Three quotes open and close the literal. A line terminator follows the opening delimiter; the content starts on the next line.", code: 'String html = \"\"\"\\n    &lt;html&gt;\\n      &lt;body&gt;Hello&lt;/body&gt;\\n    &lt;/html&gt;\\n    \"\"\";' },
+      { title: "How Indentation Works", kicker: "09 · Incidental whitespace", body: "The compiler removes common incidental leading whitespace. The closing delimiter helps indicate the margin; relative indentation inside the content remains.", visual: "indent" },
+      { title: "Text Blocks vs Normal Strings", kicker: "10 · Compare", body: "Both produce the same runtime type: <strong>String</strong>. The major difference is source representation and the explicit text-block whitespace rules.", visual: "compare" },
+      { title: "HTML Example", kicker: "11 · Markup", body: "HTML structure becomes readable without escaping ordinary attribute quotes. Dynamic input still needs context-appropriate HTML escaping.", code: 'String html = \"\"\"\\n    &lt;article class=\"card\"&gt;\\n      &lt;h2&gt;Java&lt;/h2&gt;\\n    &lt;/article&gt;\\n    \"\"\";' },
+      { title: "JSON Example", kicker: "12 · Data", body: "Text blocks are convenient for static API examples and test fixtures. Use a JSON serializer for dynamic production payloads.", code: 'String json = \"\"\"\\n    {\\n      \"name\": \"Ada\",\\n      \"active\": true\\n    }\\n    \"\"\";' },
+      { title: "SQL Query Example", kicker: "13 · Queries", body: "Keep SQL clauses aligned in source. The SQL remains ordinary text: bind values with prepared statements; never concatenate untrusted input.", code: 'String sql = \"\"\"\\n    SELECT id, email\\n    FROM users\\n    WHERE status = ?\\n    ORDER BY email\\n    \"\"\";' },
+      { title: "Best Practices", kicker: "14 · Maintainability", body: "Use for compact static multiline text. Prefer resources or templates for large/localized content, serializers for data, and prepared statements for SQL.", visual: "best" },
+      { title: "Quick Revision Summary", kicker: "15 · Remember", body: "<strong>Preview:</strong> Java 13/14. <strong>Standard:</strong> Java 15. <strong>Whitespace:</strong> incidental indentation is stripped. <strong>Value:</strong> an ordinary String.", visual: "summary" }
+    ];
+
+    let activeSlide = 0;
+    let autoplayTimer = null;
+    const slideStage = document.getElementById("slide-stage");
+    const slideIndicators = document.getElementById("slide-indicators");
+    const slideCount = document.getElementById("slide-count");
+
+    function visualMarkup(slide) {
+      if (slide.code) {
+        return `<div class="slide-visual"><span class="visual-title">Java source</span><pre class="line-numbers"><code class="language-java">${slide.code}</code></pre></div>`;
+      }
+      const visuals = {
+        flow: '<div class="visual-title">From source to value</div><div class="visual-flow"><span>Source</span><b>→</b><span>Compiler</span><b>→</b><span>String</span></div>',
+        linebreak: '<div class="visual-title">Source layout vs value</div><div class="visual-pill">Traditional: "A\\\\n" + "B"</div><div class="visual-pill">Text block: A and B on separate source lines</div><div class="visual-flow"><span>Less punctuation</span><b>→</b><span>Clearer shape</span></div>',
+        preview: '<div class="visual-title">Preview journey</div><div class="visual-flow"><span>Java 13</span><b>→</b><span>Preview</span><b>→</b><span>Feedback</span></div><div class="visual-pill">Preview features are not the same as standard features.</div>',
+        timeline: '<div class="visual-title">Language timeline</div><div class="visual-flow"><span>Java 13 · Preview</span><b>→</b><span>Java 14 · Preview</span><b>→</b><span>Java 15 · Standard</span></div>',
+        indent: '<div class="visual-title">Margin removal</div><div class="visual-pill">Source: &nbsp;&nbsp;&nbsp;&nbsp;alpha</div><div class="visual-pill">Source: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;beta</div><div class="visual-flow"><span>Remove common margin</span><b>→</b><span>alpha / &nbsp;&nbsp;beta</span></div>',
+        compare: '<div class="visual-title">Same value type</div><div class="visual-flow"><span>String literal</span><b>→</b><span>String</span></div><div class="visual-flow"><span>Text block</span><b>→</b><span>String</span></div>',
+        best: '<div class="visual-title">Choose the right tool</div><div class="visual-flow"><span>Static multiline?</span><b>→</b><span>Text Block</span></div><div class="visual-flow"><span>Dynamic payload?</span><b>→</b><span>Serializer / Template</span></div>',
+        summary: '<div class="visual-title">One glance</div><div class="visual-pill">""" → multiline source</div><div class="visual-pill">Java 15 → standard</div><div class="visual-pill">Text block → ordinary String</div>'
+      };
+      return `<div class="slide-visual">${visuals[slide.visual] || visuals.flow}</div>`;
+    }
+
+    function renderSlide(nextIndex, animate = true) {
+      activeSlide = (nextIndex + slides.length) % slides.length;
+      const slide = slides[activeSlide];
+      const previous = slideStage.querySelector(".slide");
+      if (animate && previous) {
+        previous.classList.add("leaving");
+      }
+      window.setTimeout(() => {
+        slideStage.innerHTML = `<article class="slide ${animate ? "entering" : ""}">
+          <div><p class="slide-kicker">${slide.kicker}</p><h3>${slide.title}</h3><p class="slide-copy">${slide.body}</p></div>
+          ${visualMarkup(slide)}
+        </article>`;
+        if (window.Prism) Prism.highlightAllUnder(slideStage);
+        slideCount.textContent = `Slide ${activeSlide + 1} of ${slides.length}`;
+        slideIndicators.querySelectorAll("button").forEach((button, index) => {
+          button.setAttribute("aria-current", String(index === activeSlide));
+          button.setAttribute("aria-label", `Go to slide ${index + 1}: ${slides[index].title}`);
+        });
+        document.getElementById("analytics-slides").textContent = `${new Set([...visitedSlides, activeSlide]).size} / ${slides.length}`;
+        visitedSlides.add(activeSlide);
+        window.setTimeout(() => slideStage.querySelector(".slide")?.classList.remove("entering"), 320);
+      }, animate && previous ? 140 : 0);
+    }
+
+    const visitedSlides = new Set([0]);
+    slides.forEach((slide, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "slide-dot";
+      dot.setAttribute("aria-label", `Go to slide ${index + 1}: ${slide.title}`);
+      dot.setAttribute("aria-current", String(index === 0));
+      dot.addEventListener("click", () => renderSlide(index));
+      slideIndicators.append(dot);
+    });
+
+    document.getElementById("previous-slide").addEventListener("click", () => renderSlide(activeSlide - 1));
+    document.getElementById("next-slide").addEventListener("click", () => renderSlide(activeSlide + 1));
+    document.getElementById("autoplay").addEventListener("change", event => {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = event.target.checked
+        ? window.setInterval(() => renderSlide(activeSlide + 1), 6000)
+        : null;
+    });
+
+    document.getElementById("fullscreen-slide").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.getElementById("slides").requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (error) {
+        document.getElementById("slide-help").textContent = `Full-screen mode is unavailable: ${error.message}`;
+      }
+    });
+
+    renderSlide(0, false);
+
+    const quizQuestions = [
+      { question: "In which Java release did Text Blocks become standard?", options: ["Java 13", "Java 14", "Java 15", "Java 17"], answer: 2, explanation: "Java 15 finalized Text Blocks through JEP 378." },
+      { question: "What runtime type does a text block produce?", options: ["TextBlock", "String", "StringBuilder", "char[]"], answer: 1, explanation: "A text block is a source syntax for an ordinary String." },
+      { question: "What must follow the opening triple quotes?", options: ["A semicolon", "A line terminator", "A backslash", "An identifier"], answer: 1, explanation: "The opening delimiter is followed by a line terminator; content starts on the next line." },
+      { question: "What is incidental whitespace?", options: ["Whitespace common to source indentation", "Only tabs in the output", "A JSON feature", "Whitespace in a normal String"], answer: 0, explanation: "Java determines and removes common indentation from text-block content." },
+      { question: "What does \\\\s represent in a text block?", options: ["A tab", "One space", "A newline", "A quote"], answer: 1, explanation: "The escape \\\\s represents one space and can preserve intentional trailing whitespace." },
+      { question: "Do text blocks interpolate ${name} automatically?", options: ["Yes", "No", "Only in Java 21", "Only in JSON"], answer: 1, explanation: "Text blocks are literals, not template strings; interpolation must be handled separately." },
+      { question: "What does backslash line continuation do?", options: ["Adds a newline", "Suppresses the source line break in the value", "Escapes a quote", "Ends the block"], answer: 1, explanation: "A backslash followed by a line terminator joins source lines in the resulting String." },
+      { question: "Which is the safest way to pass dynamic SQL values?", options: ["Concatenate them into a text block", "Use PreparedStatement parameters", "Use \\\\s", "Escape only quotes"], answer: 1, explanation: "Prepared statements bind values separately and help prevent SQL injection." },
+      { question: "Do text blocks automatically sanitize HTML?", options: ["Yes", "No", "Only static HTML", "Only in Java 17"], answer: 1, explanation: "A text block changes source notation, not security behavior. Escape dynamic content for HTML." },
+      { question: "What is the primary benefit of text blocks?", options: ["Guaranteed faster runtime", "Readable multiline source", "Automatic JSON parsing", "Mutable strings"], answer: 1, explanation: "Text blocks primarily improve source readability and maintainability." }
+    ];
+
+    const mcqQuestions = [
+      { level: "Easy", question: "Which JEP finalized Text Blocks?", options: ["JEP 355", "JEP 368", "JEP 378", "JEP 361"], answer: 2, explanation: "JEP 378 finalized Text Blocks in Java 15." },
+      { level: "Easy", question: "Which release first previewed Text Blocks?", options: ["Java 11", "Java 13", "Java 14", "Java 15"], answer: 1, explanation: "Java 13 introduced the first preview." },
+      { level: "Easy", question: "Which release included the second preview?", options: ["Java 12", "Java 13", "Java 14", "Java 16"], answer: 2, explanation: "Java 14 delivered the second preview through JEP 368." },
+      { level: "Easy", question: "What does a text block evaluate to?", options: ["A String", "A StringBuilder", "A template object", "A char array"], answer: 0, explanation: "It evaluates to an ordinary String." },
+      { level: "Easy", question: "How many quotes delimit a text block?", options: ["One", "Two", "Three", "Four"], answer: 2, explanation: "Text blocks use three consecutive double quotes." },
+      { level: "Easy", question: "Where does text block content begin?", options: ["Immediately after the opening quotes", "After the line terminator following the opener", "After the semicolon", "At the closing quotes"], answer: 1, explanation: "A line terminator follows the opening delimiter." },
+      { level: "Easy", question: "What does \\\\s represent?", options: ["One space", "A tab", "A newline", "A backslash"], answer: 0, explanation: "It represents a single space character." },
+      { level: "Medium", question: "What is incidental indentation?", options: ["Common leading whitespace removed from content", "Whitespace only inside strings", "A tab expansion rule", "A runtime formatter"], answer: 0, explanation: "Text-block processing removes the common incidental indentation." },
+      { level: "Medium", question: "What can influence the incidental indentation margin?", options: ["Closing delimiter position", "Variable name", "String hash code", "Package name"], answer: 0, explanation: "The closing delimiter's indentation participates in determining the margin." },
+      { level: "Medium", question: "How are trailing spaces usually handled?", options: ["Preserved always", "Removed by text block processing", "Converted to tabs", "Rejected at compile time"], answer: 1, explanation: "Trailing whitespace is stripped; use \\\\s for an intentional trailing space." },
+      { level: "Medium", question: "What does backslash line continuation do?", options: ["Inserts a line feed", "Suppresses a source line break in the value", "Escapes every quote", "Adds indentation"], answer: 1, explanation: "It joins source lines in the resulting String." },
+      { level: "Medium", question: "Are text blocks a template/interpolation feature?", options: ["Yes, ${} is automatic", "No, they are string literals", "Only with SQL", "Only with Java 21"], answer: 1, explanation: "They do not interpolate values automatically." },
+      { level: "Medium", question: "Which is the safest choice for dynamic JSON?", options: ["Manual concatenation", "A JSON serializer", "A text block with placeholders", "String escape replacement"], answer: 1, explanation: "A serializer handles correct JSON encoding and types." },
+      { level: "Medium", question: "Which is the safest choice for dynamic SQL values?", options: ["PreparedStatement parameters", "String concatenation", "Text block interpolation", "Manual quote escaping"], answer: 0, explanation: "Use parameterized statements to bind values safely." },
+      { level: "Medium", question: "What is the main benefit of Text Blocks?", options: ["Runtime speedup", "Source readability", "Mutable content", "Automatic validation"], answer: 1, explanation: "The core benefit is readability and maintainability of multiline string source." },
+      { level: "Interview", question: "What is the minimum standard release for Text Blocks?", options: ["Java 13", "Java 14", "Java 15", "Java 17"], answer: 2, explanation: "Java 15 standardized Text Blocks; 13 and 14 were preview releases." },
+      { level: "Interview", question: "What type is created at runtime?", options: ["A special TextBlock type", "String", "StringBuffer", "A template"], answer: 1, explanation: "Text blocks compile to normal String values." },
+      { level: "Interview", question: "Why does closing delimiter placement matter?", options: ["It changes Java package", "It contributes to indentation and can affect final newline", "It enables interpolation", "It determines runtime type"], answer: 1, explanation: "The delimiter placement participates in incidental whitespace processing and line termination." },
+      { level: "Interview", question: "Which escape represents a literal backslash?", options: ["\\\\", "\\\\s", "\\\\n", "\\\\t"], answer: 0, explanation: "The Java escape \\\\\\\\ represents one backslash character." },
+      { level: "Interview", question: "When might an external resource be preferable?", options: ["For short static labels", "For large or localized independently maintained content", "For every String", "Never"], answer: 1, explanation: "Resources or template systems can better support large, localized, or separately owned content." }
+    ];
+
+    const quizRoot = document.getElementById("knowledge-quiz");
+    const quizResult = document.getElementById("quiz-result");
+    let bestQuiz = Number(localStorage.getItem("textblocks-best-quiz") || 0);
+
+    function renderQuiz() {
+      quizRoot.innerHTML = quizQuestions.map((item, index) => `<article class="quiz-item" data-index="${index}">
+        <p>${index + 1}. ${item.question}</p><div class="options">${item.options.map((option, optionIndex) => `<label><input type="radio" name="quiz-${index}" value="${optionIndex}"><span>${option}</span></label>`).join("")}</div><div class="feedback" aria-live="polite"></div></article>`).join("");
+      quizRoot.querySelectorAll('input[type="radio"]').forEach(input => input.addEventListener("change", event => {
+        const index = Number(event.target.name.slice(5));
+        const item = quizQuestions[index];
+        const correct = Number(event.target.value) === item.answer;
+        const feedback = event.target.closest(".quiz-item").querySelector(".feedback");
+        feedback.textContent = `${correct ? "Correct. " : "Not quite. "}${item.explanation}`;
+        feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+        updateQuiz();
+      }));
+      updateQuiz();
+    }
+
+    function updateQuiz() {
+      const selected = quizQuestions.map((_, index) => document.querySelector(`input[name="quiz-${index}"]:checked`));
+      const answered = selected.filter(Boolean).length;
+      const score = selected.reduce((sum, choice, index) => sum + (choice && Number(choice.value) === quizQuestions[index].answer ? 1 : 0), 0);
+      document.getElementById("quiz-score").textContent = `Score: ${score} / ${quizQuestions.length}`;
+      document.getElementById("quiz-progress").textContent = `${answered} / ${quizQuestions.length} answered`;
+      if (answered === quizQuestions.length) {
+        const percent = Math.round(score / quizQuestions.length * 100);
+        quizResult.hidden = false;
+        quizResult.textContent = `Final score: ${score}/${quizQuestions.length} (${percent}%). ${percent >= 80 ? "Strong understanding!" : "Review and retry."}`;
+        if (percent > bestQuiz) {
+          bestQuiz = percent;
+          localStorage.setItem("textblocks-best-quiz", String(bestQuiz));
+          updateAnalytics();
+        }
+        if (percent > 80) showCertificate(percent, "Knowledge check");
+      } else {
+        quizResult.hidden = true;
+      }
+    }
+
+    function renderMcq() {
+      document.getElementById("mcq-list").innerHTML = mcqQuestions.map((item, index) => `<article class="mcq-item">
+        <p>${index + 1}. <span class="chip">${item.level}</span> · ${item.question}</p><div class="options">${item.options.map((option, optionIndex) => `<label><input type="radio" name="mcq-${index}" value="${optionIndex}"><span>${option}</span></label>`).join("")}</div><div class="feedback" id="mcq-feedback-${index}" aria-live="polite"></div></article>`).join("");
+    }
+
+    document.getElementById("mcq-form").addEventListener("submit", event => {
+      event.preventDefault();
+      let score = 0;
+      let unanswered = 0;
+      mcqQuestions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="mcq-${index}"]:checked`);
+        const feedback = document.getElementById(`mcq-feedback-${index}`);
+        if (!selected) {
+          unanswered++;
+          feedback.textContent = `Unanswered. Correct answer: ${item.options[item.answer]}. ${item.explanation}`;
+          feedback.className = "feedback incorrect";
+          return;
+        }
+        const correct = Number(selected.value) === item.answer;
+        score += Number(correct);
+        feedback.textContent = `${correct ? "Correct. " : `Incorrect. Correct answer: ${item.options[item.answer]}. `}${item.explanation}`;
+        feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+      });
+      const percent = Math.round(score / mcqQuestions.length * 100);
+      document.getElementById("mcq-score").hidden = false;
+      document.getElementById("mcq-score").textContent = `Score: ${score}/${mcqQuestions.length} (${percent}%).`;
+      document.getElementById("mcq-result").hidden = false;
+      document.getElementById("mcq-result").textContent = `${unanswered ? `${unanswered} unanswered. ` : ""}${percent >= 60 ? "Pass" : "Keep practicing"}${percent > 80 ? " — excellent work!" : ""}`;
+      if (percent > 80) showCertificate(percent, "MCQ assessment");
+    });
+
+    document.getElementById("mcq-reset").addEventListener("click", () => {
+      document.getElementById("mcq-form").reset();
+      document.querySelectorAll("#mcq-list .feedback").forEach(feedback => { feedback.textContent = ""; feedback.className = "feedback"; });
+      document.getElementById("mcq-score").hidden = true;
+      document.getElementById("mcq-result").hidden = true;
+    });
+
+    function showCertificate(percent, source) {
+      document.getElementById("certificate-score").textContent = `${source}: ${percent}%`;
+      document.getElementById("certificate-modal").classList.remove("hidden");
+      document.getElementById("close-certificate").focus();
+    }
+
+    function closeCertificate() { document.getElementById("certificate-modal").classList.add("hidden"); }
+    document.getElementById("close-certificate").addEventListener("click", closeCertificate);
+    document.getElementById("certificate-modal").addEventListener("click", event => {
+      if (event.target.id === "certificate-modal") closeCertificate();
+    });
+    document.getElementById("quiz-reset").addEventListener("click", renderQuiz);
+
+    let completed;
+    let bookmarks;
+    try {
+      const saved = JSON.parse(localStorage.getItem("textblocks-completed") || "[]");
+      const savedBookmarks = JSON.parse(localStorage.getItem("textblocks-bookmarks") || "[]");
+      const sectionIds = new Set([...document.querySelectorAll(".lesson-section")].map(section => section.id));
+      completed = new Set(Array.isArray(saved) ? saved.filter(id => sectionIds.has(id)) : []);
+      bookmarks = new Set(Array.isArray(savedBookmarks) ? savedBookmarks.filter(id => sectionIds.has(id)) : []);
+    } catch (error) {
+      console.warn("Could not restore Text Blocks learning progress.", error);
+      completed = new Set();
+      bookmarks = new Set();
+    }
+
+    document.querySelectorAll(".lesson-section").forEach(section => {
+      const heading = section.querySelector(".section-heading");
+      const actions = document.createElement("div");
+      const bookmark = document.createElement("button");
+      const toggle = document.createElement("button");
+      const body = section.querySelector(".section-body");
+      const id = section.id;
+      actions.className = "section-actions";
+      bookmark.type = toggle.type = "button";
+      bookmark.className = "bookmark-button";
+      bookmark.textContent = bookmarks.has(id) ? "★ Saved" : "☆ Save";
+      bookmark.setAttribute("aria-pressed", String(bookmarks.has(id)));
+      toggle.className = "section-toggle";
+      toggle.textContent = "Collapse";
+      actions.append(bookmark, toggle);
+      heading.append(actions);
+      bookmark.addEventListener("click", () => {
+        if (bookmarks.has(id)) bookmarks.delete(id); else bookmarks.add(id);
+        bookmark.textContent = bookmarks.has(id) ? "★ Saved" : "☆ Save";
+        bookmark.setAttribute("aria-pressed", String(bookmarks.has(id)));
+        localStorage.setItem("textblocks-bookmarks", JSON.stringify([...bookmarks]));
+        updateAnalytics();
+      });
+      toggle.addEventListener("click", () => {
+        const collapsed = section.classList.toggle("collapsed");
+        body.hidden = collapsed;
+        toggle.textContent = collapsed ? "Expand" : "Collapse";
+        toggle.setAttribute("aria-expanded", String(!collapsed));
+      });
+      const done = document.createElement("label");
+      done.className = "section-completion";
+      done.innerHTML = `<input type="checkbox" ${completed.has(id) ? "checked" : ""} aria-label="Mark ${section.querySelector("h2").textContent} complete"> Complete`;
+      done.querySelector("input").addEventListener("change", event => {
+        if (event.target.checked) completed.add(id); else completed.delete(id);
+        localStorage.setItem("textblocks-completed", JSON.stringify([...completed]));
+        updateProgress();
+        updateAnalytics();
+      });
+      actions.prepend(done);
+    });
+
+    document.getElementById("expand-sections").addEventListener("click", () => {
+      document.querySelectorAll(".lesson-section").forEach(section => {
+        section.classList.remove("collapsed");
+        section.querySelector(".section-body").hidden = false;
+        section.querySelector(".section-toggle").textContent = "Collapse";
+      });
+    });
+    document.getElementById("collapse-sections").addEventListener("click", () => {
+      document.querySelectorAll(".lesson-section").forEach(section => {
+        section.classList.add("collapsed");
+        section.querySelector(".section-body").hidden = true;
+        section.querySelector(".section-toggle").textContent = "Expand";
+      });
+    });
+    document.getElementById("expand-code").addEventListener("click", () => document.querySelectorAll("details.code-card").forEach(card => { card.open = true; }));
+    document.getElementById("collapse-code").addEventListener("click", () => document.querySelectorAll("details.code-card").forEach(card => { card.open = false; }));
+    document.addEventListener("click", async event => {
+      const button = event.target.closest(".copy-button");
+      if (!button) return;
+      const code = button.closest("details").querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = "Copied";
+      } catch (error) {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = "Select and copy";
+      }
+      window.setTimeout(() => { button.textContent = "Copy"; }, 1500);
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", event => {
+      const dark = document.body.classList.toggle("dark");
+      event.currentTarget.textContent = dark ? "☀ Theme" : "☾ Theme";
+      event.currentTarget.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      localStorage.setItem("textblocks-theme", dark ? "dark" : "light");
+    });
+    if (localStorage.getItem("textblocks-theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("theme-toggle").textContent = "☀ Theme";
+      document.getElementById("theme-toggle").setAttribute("aria-label", "Switch to light theme");
+    }
+
+    document.getElementById("print-notes").addEventListener("click", () => {
+      document.querySelectorAll("details.code-card").forEach(card => { card.open = true; });
+      document.querySelectorAll(".lesson-section").forEach(section => {
+        section.classList.remove("collapsed");
+        section.querySelector(".section-body").hidden = false;
+      });
+      window.print();
+    });
+
+    function updateProgress() {
+      const sections = [...document.querySelectorAll(".lesson-section")];
+      const percent = Math.round(completed.size / sections.length * 100);
+      document.getElementById("progress-label").textContent = `${percent}% complete`;
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+      document.querySelector("[role='progressbar']").setAttribute("aria-valuenow", percent);
+      document.getElementById("reading-progress").style.width =
+        `${(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)) * 100}%`;
+    }
+
+    function updateAnalytics() {
+      document.getElementById("analytics-sections").textContent = `${completed.size} / ${document.querySelectorAll(".lesson-section").length}`;
+      document.getElementById("analytics-score").textContent = bestQuiz ? `${bestQuiz}%` : "—";
+      document.getElementById("analytics-bookmarks").textContent = String(bookmarks.size);
+    }
+
+    document.getElementById("lesson-complete").checked = localStorage.getItem("textblocks-lesson-complete") === "true";
+    document.getElementById("lesson-complete").addEventListener("change", event => {
+      const complete = event.target.checked;
+      localStorage.setItem("textblocks-lesson-complete", String(complete));
+      document.querySelectorAll(".section-completion input").forEach(input => {
+        input.checked = complete;
+        const id = input.getAttribute("aria-label");
+        const section = input.closest(".lesson-section");
+        if (complete) completed.add(section.id); else completed.delete(section.id);
+      });
+      localStorage.setItem("textblocks-completed", JSON.stringify([...completed]));
+      document.getElementById("completion-status").textContent = complete ? "All sections marked complete." : "Completion status cleared.";
+      updateProgress();
+      updateAnalytics();
+    });
+
+    document.getElementById("note-search").addEventListener("input", event => {
+      const query = event.target.value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll(".lesson-section").forEach(section => {
+        const matches = !query || section.textContent.toLowerCase().includes(query);
+        section.classList.toggle("hidden-by-search", !matches);
+        if (matches) count++;
+      });
+      document.getElementById("search-status").textContent = query ? `${count} sections found` : "";
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeCertificate();
+      if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+        event.preventDefault();
+        document.getElementById("note-search").focus();
+      }
+      if (document.getElementById("slides").contains(document.activeElement) ||
+          !["INPUT", "TEXTAREA", "BUTTON"].includes(document.activeElement.tagName)) {
+        if (event.key === "ArrowRight") renderSlide(activeSlide + 1);
+        if (event.key === "ArrowLeft") renderSlide(activeSlide - 1);
+        if (event.key === "Home") renderSlide(0);
+        if (event.key === "End") renderSlide(slides.length - 1);
+        if (event.key === "f" || event.key === "F") document.getElementById("fullscreen-slide").click();
+      }
+    });
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    renderQuiz();
+    renderMcq();
+    updateProgress();
+    updateAnalytics();
+  </script>
+</body>
+</html>

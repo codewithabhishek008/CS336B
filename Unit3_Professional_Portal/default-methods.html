@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java interface default methods, inheritance and conflict-resolution rules, with runnable code, OneCompiler, practice challenges, and MCQs.">
+  <title>Default Methods in Java | Unit 3</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <style>
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .practice-list > li {
+      margin-bottom: 1.25rem;
+    }
+
+    .practice-list details {
+      margin-top: .5rem;
+    }
+
+    @media (max-width: 600px) {
+      .compiler-frame {
+        height: 720px;
+        min-height: 0;
+      }
+    }
+  </style>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Default Methods</h1>
+    <p class="lesson-subtitle">Add reusable behavior to interfaces while keeping existing implementing classes compatible.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="stream-api.html">← Previous: Stream API</a>
+      <a class="btn" href="index.html">Unit 3 Home</a>
+      <a class="btn" href="static-methods.html">Next: Static Methods →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to define a default method, explain why Java added it to interfaces, identify how classes inherit or override it, and resolve conflicts when interfaces provide the same default method.</p>
+      <div class="callout">
+        <label><input type="checkbox" class="complete" data-key="default-methods"> Mark this lesson complete</label>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="definition">
+      <h2 id="definition">1. What is a default method?</h2>
+      <p>A <strong>default method</strong> is an interface method with an implementation, declared using the <code>default</code> keyword. Classes that implement the interface inherit that behavior unless they provide their own override.</p>
+      <pre><code>interface Greeting {
+    default void sayHello() {
+        System.out.println("Hello!");
+    }
+}</code></pre>
+      <p>A class implementing <code>Greeting</code> can call <code>sayHello()</code> without writing the method itself. It may also override <code>sayHello()</code> to customize the behavior.</p>
+      <div class="callout">
+        <strong>Key distinction:</strong> Interfaces still define a contract. Abstract methods declare behavior an implementing class must provide; default methods offer optional inherited behavior.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="why">
+      <h2 id="why">2. Why were default methods added?</h2>
+      <p>Default methods were introduced in Java 8. They let library authors add new methods with a sensible implementation to widely implemented interfaces without forcing every existing implementing class to add that method immediately.</p>
+      <p>For example, adding a new abstract method to an interface could break source compatibility: existing classes would fail to compile until they implement it. A default implementation gives those classes behavior automatically, while allowing them to override it when needed.</p>
+      <h3>Common uses</h3>
+      <ul>
+        <li>Evolving an interface while maintaining compatibility with existing implementations.</li>
+        <li>Providing a reusable, optional operation closely related to an interface's core contract.</li>
+        <li>Composing behavior across interfaces, as in APIs such as <code>Iterable</code> and <code>Comparator</code>.</li>
+      </ul>
+      <div class="callout">
+        <strong>Design advice:</strong> Use default methods for small, general behavior that makes sense for the interface. Avoid turning an interface into a large utility class or assuming every implementation has the same hidden state.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="syntax">
+      <h2 id="syntax">3. Syntax and rules</h2>
+      <ul>
+        <li>Declare the method with the <code>default</code> keyword and provide a method body.</li>
+        <li>Default methods are inherited by implementing classes and can be overridden like other instance methods.</li>
+        <li>A default method is an instance method; it can call other instance methods declared by the interface.</li>
+        <li>It is <strong>not</strong> implicitly static. A static interface method is a separate feature and is called using the interface name.</li>
+        <li>Interfaces do not provide instance fields for storing per-object state. Use abstract methods to let a default method obtain implementation-specific data.</li>
+        <li>An interface cannot provide a default implementation that overrides a public method from <code>Object</code>, such as <code>toString()</code>.</li>
+      </ul>
+      <pre><code>interface Describable {
+    String getName();
+
+    default String description() {
+        return "Item: " + getName();
+    }
+}
+
+class Book implements Describable {
+    public String getName() {
+        return "Java Basics";
+    }
+}</code></pre>
+      <p>Here, <code>description()</code> reuses the required <code>getName()</code> operation. The implementing class supplies its own data, while the interface provides the shared algorithm.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="resolution">
+      <h2 id="resolution">4. Inheritance and conflict resolution</h2>
+      <p>Java resolves default methods using these rules:</p>
+      <ol>
+        <li><strong>Class wins:</strong> A matching instance method in the class or a superclass takes precedence over an interface default.</li>
+        <li><strong>More specific interface wins:</strong> If one interface extends another and both provide the method, the implementation from the more specific interface is used.</li>
+        <li><strong>Unrelated-interface conflict:</strong> If a class implements unrelated interfaces that provide the same default method signature, the class must override that method to resolve the conflict.</li>
+      </ol>
+      <p>Inside an override, use <code>InterfaceName.super.methodName()</code> to explicitly call one of the inherited interface defaults:</p>
+      <pre><code>interface Camera {
+    default void start() {
+        System.out.println("Camera starts");
+    }
+}
+
+interface MusicPlayer {
+    default void start() {
+        System.out.println("Music starts");
+    }
+}
+
+class Phone implements Camera, MusicPlayer {
+    @Override
+    public void start() {
+        Camera.super.start();
+        MusicPlayer.super.start();
+    }
+}</code></pre>
+      <p>The explicit override is required because the two unrelated interfaces offer competing implementations of <code>start()</code>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="scenario">
+      <h2 id="scenario">5. Scenario: extending a notification interface</h2>
+      <p>Suppose an application already has many classes implementing a <code>Notifier</code> interface. You want all notifiers to support a standard status message. Adding an abstract method would require every existing implementation to change. A default method supplies a safe baseline, and a particular notifier can override it if it needs specialized output.</p>
+      <pre><code>interface Notifier {
+    void send(String message);
+
+    default void sendStatus(String message) {
+        send("[STATUS] " + message);
+    }
+}</code></pre>
+      <p>Here, the default method reuses the required <code>send</code> operation instead of assuming how a particular notifier delivers messages. Implementations retain control of the actual delivery mechanism.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">6. Complete, runnable Java example</h2>
+      <p>Save the program as <code>Main.java</code>. It demonstrates an inherited default, an overridden default, and resolving a conflict by explicitly calling both interface defaults.</p>
+      <p><strong>Run locally:</strong> In a terminal opened in the folder containing <code>Main.java</code>, run:</p>
+      <pre><code>javac Main.java
+java Main</code></pre>
+      <p>The example uses Java 8 language features and works with Java 8 or later.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('default-method-example')">Copy code</button>
+      </div>
+      <pre id="default-method-example"><code>interface Greeter {
+    default String greet(String name) {
+        return "Hello, " + name;
+    }
+}
+
+interface Logger {
+    default String greet(String name) {
+        return "[LOG] Hello, " + name;
+    }
+}
+
+class FriendlyGreeter implements Greeter {
+    // Inherits Greeter.greet without needing an override.
+}
+
+class CustomGreeter implements Greeter {
+    // Override the interface default for a customized greeting.
+    @Override
+    public String greet(String name) {
+        return "Welcome, " + name + "!";
+    }
+}
+
+class CombinedGreeter implements Greeter, Logger {
+    // Resolve the conflict and explicitly select both interface defaults.
+    @Override
+    public String greet(String name) {
+        return Greeter.super.greet(name)
+                + " " + Logger.super.greet(name);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Greeter inherited = new FriendlyGreeter();
+        Greeter customized = new CustomGreeter();
+        Greeter combined = new CombinedGreeter();
+
+        System.out.println(inherited.greet("Asha"));
+        System.out.println(customized.greet("Ravi"));
+        System.out.println(combined.greet("Mina"));
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code>Hello, Asha
+Welcome, Ravi!
+Hello, Mina [LOG] Hello, Mina</code></pre>
+      <p><strong>What to notice:</strong> <code>FriendlyGreeter</code> inherits a method without declaring it. <code>CustomGreeter</code> replaces that behavior. <code>CombinedGreeter</code> must override <code>greet</code> because <code>Greeter</code> and <code>Logger</code> are unrelated interfaces with the same default signature; <code>InterfaceName.super</code> selects each implementation explicitly.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="playground">
+      <h2 id="playground">7. Run Java code here</h2>
+      <p>Use the embedded OneCompiler editor to edit and run Java without leaving this lesson. The editor starts with its own sample program.</p>
+      <div class="callout">
+        <strong>Run the lesson example:</strong> Click <em>Copy code</em> above, select all code in the embedded editor, paste it, then click <em>Run</em>. The example is named <code>Main.java</code> to match the editor's default file.
+      </div>
+      <p class="callout"><strong>Privacy:</strong> Code you run here is sent to OneCompiler for compilation and execution. Do not enter passwords, API keys, personal information, or other sensitive code.</p>
+      <iframe
+        class="compiler-frame"
+        src="https://onecompiler.com/embed/java"
+        title="Embedded Java code editor and compiler"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <p class="mt-3">Compiler provided by <a href="https://onecompiler.com/" target="_blank" rel="noopener noreferrer">OneCompiler</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="practice">
+      <h2 id="practice">8. Practice challenges</h2>
+      <p>Try each challenge in the embedded editor before opening the suggested solution.</p>
+      <ol class="practice-list">
+        <li>
+          <strong>Default greeting:</strong> Create a <code>Greeter</code> interface with a default <code>greet(String name)</code> method and call it from a class that does not override it.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface Greeter {
+    default String greet(String name) {
+        return "Hello, " + name;
+    }
+}
+
+class BasicGreeter implements Greeter { }
+
+// Use it:
+System.out.println(new BasicGreeter().greet("Asha"));</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Override the default:</strong> Override the previous greeting so it returns <code>"Welcome, "</code> followed by the name and an exclamation mark.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>class CustomGreeter implements Greeter {
+    @Override
+    public String greet(String name) {
+        return "Welcome, " + name + "!";
+    }
+}</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Resolve a collision:</strong> Define two interfaces with the same default <code>describe()</code> signature. Implement both and override <code>describe()</code> in the class to call one chosen implementation with <code>InterfaceName.super</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface Printable {
+    default String describe() { return "Printable"; }
+}
+
+interface Shareable {
+    default String describe() { return "Shareable"; }
+}
+
+class Document implements Printable, Shareable {
+    @Override
+    public String describe() {
+        return Printable.super.describe() + " document";
+    }
+}</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Template behavior:</strong> Make an interface with an abstract <code>getName()</code> method and a default method that returns <code>"Item: "</code> plus the name. Implement only <code>getName()</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface Named {
+    String getName();
+
+    default String label() {
+        return "Item: " + getName();
+    }
+}
+
+class Course implements Named {
+    public String getName() { return "Java"; }
+}</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Specific interface wins:</strong> Create a parent interface with a default <code>status()</code>, extend it in a child interface that overrides <code>status()</code>, then implement only the child and observe which version runs.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>interface ParentStatus {
+    default String status() { return "parent"; }
+}
+
+interface ReadyStatus extends ParentStatus {
+    @Override
+    default String status() { return "ready"; }
+}
+
+class Service implements ReadyStatus { }
+
+// Prints "ready":
+System.out.println(new Service().status());</code></pre>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="knowledge-check">
+      <h2 id="knowledge-check">9. Knowledge check</h2>
+      <ol class="practice-list">
+        <li>
+          <strong>Why are default methods useful when evolving an interface?</strong>
+          <details><summary>Show answer</summary><p>They provide a new behavior that existing implementations inherit, so those classes do not immediately have to implement a newly added abstract method.</p></details>
+        </li>
+        <li>
+          <strong>What happens when a class implements two unrelated interfaces with the same default method signature?</strong>
+          <details><summary>Show answer</summary><p>The class must override the method to resolve the conflict. It can select an implementation using <code>InterfaceName.super.methodName()</code>.</p></details>
+        </li>
+        <li>
+          <strong>Which takes precedence: a matching class method or an interface default?</strong>
+          <details><summary>Show answer</summary><p>The class or superclass method takes precedence over the interface default.</p></details>
+        </li>
+        <li>
+          <strong>How do you call a particular interface default from an overriding class method?</strong>
+          <details><summary>Show answer</summary><p>Use <code>InterfaceName.super.methodName()</code> inside the implementing class.</p></details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mcqs">
+      <h2 id="mcqs">10. Multiple-choice questions</h2>
+      <p>Choose an answer, then expand the question to check your answer and explanation.</p>
+      <ol class="practice-list">
+        <li>
+          Which keyword declares an interface default method?
+          <ol type="A"><li><code>virtual</code></li><li><code>default</code></li><li><code>extension</code></li><li><code>override</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>default</code></strong> introduces a method body in an interface.</p></details>
+        </li>
+        <li>
+          Which Java version introduced default methods?
+          <ol type="A"><li>Java 5</li><li>Java 6</li><li>Java 8</li><li>Java 17</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C. Java 8</strong> introduced default and static interface methods.</p></details>
+        </li>
+        <li>
+          A class implements one interface that defines a default method and does not override it. What happens?
+          <ol type="A"><li>The class inherits the default implementation</li><li>The program always fails to compile</li><li>The method becomes abstract</li><li>The JVM removes the method</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A.</strong> The class can use the inherited default behavior.</p></details>
+        </li>
+        <li>
+          A class method and an interface default have the same signature. Which implementation takes precedence?
+          <ol type="A"><li>The interface default</li><li>The class method</li><li>The first interface alphabetically</li><li>Neither; it is always an error</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A matching class or superclass method takes precedence over an interface default.</p></details>
+        </li>
+        <li>
+          A class implements two unrelated interfaces with conflicting defaults. What must it do?
+          <ol type="A"><li>Nothing; Java picks one at runtime</li><li>Rename one interface</li><li>Override the method to resolve the conflict</li><li>Declare the class abstract in every case</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> The implementing class must override the conflicting method.</p></details>
+        </li>
+        <li>
+          How can an override call a specific interface's default implementation?
+          <ol type="A"><li><code>super.Interface.method()</code></li><li><code>InterfaceName.super.method()</code></li><li><code>InterfaceName.method()</code></li><li><code>this.Interface.method()</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> Java uses the qualified syntax <code>InterfaceName.super.method()</code> in the implementing class.</p></details>
+        </li>
+        <li>
+          Which statement about a default method is true?
+          <ol type="A"><li>It is implicitly static</li><li>It is an instance method with a body</li><li>It must be private</li><li>It cannot be overridden</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A default method is an inheritable instance method. It can be overridden.</p></details>
+        </li>
+        <li>
+          If a child interface overrides a parent interface's default method, which default is inherited by a class implementing the child?
+          <ol type="A"><li>The parent's default always wins</li><li>The child interface's more-specific default</li><li>Neither; the class must always override</li><li>They are both called automatically</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> The more-specific child interface implementation takes precedence.</p></details>
+        </li>
+        <li>
+          Why can default methods help library maintainers?
+          <ol type="A"><li>They let an interface gain behavior without requiring every existing implementation to add it immediately</li><li>They allow interfaces to store per-instance fields</li><li>They eliminate all abstract methods</li><li>They make all methods final</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A.</strong> Existing implementors can inherit the supplied behavior, which helps evolve APIs compatibly.</p></details>
+        </li>
+        <li>
+          Which method cannot be provided as an interface default implementation?
+          <ol type="A"><li>A domain-specific method such as <code>describe()</code></li><li>A method that calls another interface method</li><li>A public <code>Object</code> method such as <code>toString()</code></li><li>A method returning a string</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> An interface cannot declare a default method that overrides a public method of <code>Object</code>.</p></details>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

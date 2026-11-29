@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn the Java Stream API with explanations, a runnable example, OneCompiler, practice challenges, and MCQs.">
+  <title>Stream API in Java | Unit 3</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <style>
+    .compiler-frame {
+      display: block;
+      width: 100%;
+      height: min(820px, 85vh);
+      min-height: 620px;
+      border: 1px solid rgba(148, 163, 184, .3);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .practice-list > li {
+      margin-bottom: 1.25rem;
+    }
+
+    .practice-list details {
+      margin-top: .5rem;
+    }
+
+    @media (max-width: 600px) {
+      .compiler-frame {
+        height: 720px;
+        min-height: 0;
+      }
+    }
+  </style>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unit 3 · Advanced Java Features</p>
+    <h1>Stream API</h1>
+    <p class="lesson-subtitle">Process collections declaratively with readable pipelines for filtering, transforming, sorting, and collecting data.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="method-references.html">← Previous: Method References</a>
+      <a class="btn" href="index.html">Unit 3 Home</a>
+      <a class="btn" href="default-methods.html">Next: Default Methods →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to describe streams, build a pipeline, distinguish intermediate from terminal operations, use common operations such as <code>filter</code>, <code>map</code>, and <code>collect</code>, and recognize when parallel streams are or are not appropriate.</p>
+      <div class="callout">
+        <label><input type="checkbox" class="complete" data-key="stream-api"> Mark this lesson complete</label>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="definition">
+      <h2 id="definition">1. What is the Stream API?</h2>
+      <p>The <strong>Java Stream API</strong> provides a way to process a sequence of values through operations such as filtering, mapping, sorting, and aggregation. A stream is a pipeline for computation; it is <strong>not</strong> a collection and does not store the data.</p>
+      <p>Streams were introduced in Java 8. They work with functional interfaces, lambdas, and method references to express what should happen to data rather than manually managing each loop step.</p>
+      <pre><code>List&lt;String&gt; names = Arrays.asList("Asha", "Ravi", "Mina");
+
+names.stream()
+     .filter(name -&gt; name.length() &gt; 4)
+     .map(String::toUpperCase)
+     .forEach(System.out::println);</code></pre>
+      <p>This pipeline selects names longer than four characters, converts the selected names to uppercase, and prints each result.</p>
+      <div class="callout">
+        <strong>Important:</strong> Streams do not change the source collection by default. A stream is generally single-use: after a terminal operation runs, create a new stream if you need to process the source again.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="pipeline">
+      <h2 id="pipeline">2. Stream pipeline: source, operations, result</h2>
+      <ol>
+        <li><strong>Source:</strong> Create a stream from a collection, array, or another supported source.</li>
+        <li><strong>Intermediate operations:</strong> Describe transformations or selection. They return another stream and are lazy; they do not process elements until a terminal operation is invoked.</li>
+        <li><strong>Terminal operation:</strong> Starts the pipeline and produces a result or side effect. A terminal operation consumes the stream.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Operation</th><th>Category</th><th>Purpose</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>filter</code></td><td>Intermediate</td><td>Keeps elements matching a predicate.</td><td><code>.filter(n -&gt; n &gt; 0)</code></td></tr>
+            <tr><td><code>map</code></td><td>Intermediate</td><td>Transforms each element.</td><td><code>.map(String::toUpperCase)</code></td></tr>
+            <tr><td><code>sorted</code></td><td>Intermediate</td><td>Orders elements.</td><td><code>.sorted()</code></td></tr>
+            <tr><td><code>distinct</code></td><td>Intermediate</td><td>Removes duplicate elements according to equality.</td><td><code>.distinct()</code></td></tr>
+            <tr><td><code>limit</code></td><td>Intermediate</td><td>Restricts the stream to at most a given number of elements.</td><td><code>.limit(3)</code></td></tr>
+            <tr><td><code>collect</code></td><td>Terminal</td><td>Accumulates elements into a collection or another result.</td><td><code>.collect(Collectors.toList())</code></td></tr>
+            <tr><td><code>forEach</code></td><td>Terminal</td><td>Performs an action for each element.</td><td><code>.forEach(System.out::println)</code></td></tr>
+            <tr><td><code>count</code></td><td>Terminal</td><td>Counts elements.</td><td><code>.count()</code></td></tr>
+            <tr><td><code>reduce</code></td><td>Terminal</td><td>Combines elements into one value.</td><td><code>.reduce(0, Integer::sum)</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="collections">
+      <h2 id="collections">3. Streams compared with collections and loops</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Approach</th><th>What it is for</th><th>Good fit</th><th>Watch out for</th></tr></thead>
+          <tbody>
+            <tr><td>Collection</td><td>Stores and manages data.</td><td>Adding, removing, looking up, or reusing elements.</td><td>It does not itself describe a processing pipeline.</td></tr>
+            <tr><td>Loop</td><td>Gives direct control over each iteration.</td><td>Complex branching, early exits, or stateful iteration.</td><td>Several nested loops and conditionals may obscure the data transformation.</td></tr>
+            <tr><td>Stream</td><td>Describes a sequence of data-processing operations.</td><td>Composing stateless filters, transformations, and reductions.</td><td>Debugging and side effects can be harder; a stream is not a reusable data store.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Advantages</h3>
+      <ul>
+        <li>Pipelines make sequences of filtering and transformation operations easy to read.</li>
+        <li>Operations compose naturally and can avoid temporary collections between steps.</li>
+        <li>The same pipeline style can express sequential or parallel processing.</li>
+      </ul>
+      <h3>Limitations and good practice</h3>
+      <ul>
+        <li>For a tiny operation or complicated mutable logic, a loop may be clearer and easier to debug.</li>
+        <li>Avoid modifying shared state inside stream operations; prefer stateless transformations and collectors.</li>
+        <li>Do not assume <code>parallelStream()</code> is faster. Parallel work has overhead and is safest when tasks are substantial, independent, and free of shared mutable state.</li>
+        <li>Use <code>forEach</code> for a deliberate action, not as a substitute for returning a transformed result; use <code>map</code> and <code>collect</code> when creating output data.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="scenario">
+      <h2 id="scenario">4. Scenario: creating a student results report</h2>
+      <p>Imagine a teacher has a list of student records and needs a report containing the names of students who passed, sorted alphabetically. The teacher also needs to know how many passed and the average score of the whole class.</p>
+      <p>Without streams, you might create temporary lists and write separate loops for filtering, sorting, counting, and averaging. A stream pipeline lets each part of the task be expressed as a sequence of operations:</p>
+      <ol>
+        <li><code>filter</code> selects students with a score of at least 60.</li>
+        <li><code>map</code> turns each passing student into the student's name.</li>
+        <li><code>sorted</code> puts the names in alphabetical order.</li>
+        <li><code>collect</code> stores the names in a new list for the report.</li>
+        <li>Separate pipelines calculate the passing count and class average. The source list is unchanged and can be streamed again.</li>
+      </ol>
+      <h3>Runnable scenario</h3>
+      <p>Save as <code>Main.java</code> and run with <code>javac Main.java</code>, then <code>java Main</code>.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('scenario-example')">Copy code</button>
+      </div>
+      <pre id="scenario-example"><code>import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+class Student {
+    private final String name;
+    private final int score;
+
+    Student(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+
+    String getName() {
+        return name;
+    }
+
+    int getScore() {
+        return score;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Student&gt; students = Arrays.asList(
+                new Student("Asha", 84),
+                new Student("Ravi", 52),
+                new Student("Mina", 91),
+                new Student("Omar", 67)
+        );
+
+        List&lt;String&gt; passingNames = students.stream()
+                .filter(student -&gt; student.getScore() &gt;= 60)
+                .map(Student::getName)
+                .sorted()
+                .collect(Collectors.toList());
+
+        long passingCount = students.stream()
+                .filter(student -&gt; student.getScore() &gt;= 60)
+                .count();
+
+        double classAverage = students.stream()
+                .mapToInt(Student::getScore)
+                .average()
+                .orElse(0.0);
+
+        System.out.println("Passing students: " + passingNames);
+        System.out.println("Passing count: " + passingCount);
+        System.out.printf("Class average: %.2f%n", classAverage);
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code>Passing students: [Asha, Mina, Omar]
+Passing count: 3
+Class average: 73.50</code></pre>
+      <p><strong>Why streams fit this scenario:</strong> The report is built from independent, stateless operations over the same source. The pipeline reads from left to right, each operation has one clear job, and the original student list remains available for other reports.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">5. Complete, runnable Java example</h2>
+      <p>Save the program as <code>Main.java</code>. It filters and sorts scores, transforms them, collects a result, and also demonstrates counting and reducing.</p>
+      <p><strong>Run locally:</strong> In a terminal opened in the folder containing <code>Main.java</code>, run:</p>
+      <pre><code>javac Main.java
+java Main</code></pre>
+      <p>The example uses Java 8 APIs and works with Java 8 or later.</p>
+      <div class="callout">
+        <strong>Main.java</strong>
+        <button class="btn" type="button" onclick="copyCode('stream-example')">Copy code</button>
+      </div>
+      <pre id="stream-example"><code>import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; scores =
+                Arrays.asList(72, 90, 58, 90, 83, 67);
+
+        // Keep passing scores, remove duplicates, sort, then collect.
+        List&lt;Integer&gt; passingScores = scores.stream()
+                .filter(score -&gt; score &gt;= 70)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
+
+        System.out.println("Passing scores: " + passingScores);
+
+        // Map each score to a label and print each resulting value.
+        scores.stream()
+                .filter(score -&gt; score &gt;= 80)
+                .map(score -&gt; "High score: " + score)
+                .forEach(System.out::println);
+
+        long passingCount = scores.stream()
+                .filter(score -&gt; score &gt;= 70)
+                .count();
+        System.out.println("Passing count: " + passingCount);
+
+        int total = scores.stream()
+                .reduce(0, Integer::sum);
+        System.out.println("Total: " + total);
+    }
+}</code></pre>
+      <h3>Expected output</h3>
+      <pre><code>Passing scores: [72, 83, 90]
+High score: 90
+High score: 90
+High score: 83
+Passing count: 4
+Total: 460</code></pre>
+      <p><strong>Walk-through:</strong> The first pipeline keeps scores of at least 70, removes duplicate values, sorts them, then collects them into a new list. The second pipeline uses <code>map</code> to transform each high score into a message. The last two pipelines use terminal operations to count and sum the original values.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="playground">
+      <h2 id="playground">6. Run Java code here</h2>
+      <p>Use the embedded OneCompiler editor to edit and run Java without leaving this lesson. The editor starts with its own sample program.</p>
+      <div class="callout">
+        <strong>Run the lesson example:</strong> Click <em>Copy code</em> above, select all code in the embedded editor, paste it, then click <em>Run</em>. The example is named <code>Main.java</code> to match the editor's default file.
+      </div>
+      <p class="callout"><strong>Privacy:</strong> Code you run here is sent to OneCompiler for compilation and execution. Do not enter passwords, API keys, personal information, or other sensitive code.</p>
+      <iframe
+        class="compiler-frame"
+        src="https://onecompiler.com/embed/java"
+        title="Embedded Java code editor and compiler"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <p class="mt-3">Compiler provided by <a href="https://onecompiler.com/" target="_blank" rel="noopener noreferrer">OneCompiler</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="practice">
+      <h2 id="practice">7. Practice challenges</h2>
+      <p>Try each challenge in the embedded editor before opening the suggested solution.</p>
+      <ol class="practice-list">
+        <li>
+          <strong>Filter even numbers:</strong> From <code>[2, 5, 8, 11, 14]</code>, collect only even numbers into a new list.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>List&lt;Integer&gt; even = Arrays.asList(2, 5, 8, 11, 14)
+        .stream()
+        .filter(number -&gt; number % 2 == 0)
+        .collect(Collectors.toList());
+System.out.println(even); // [2, 8, 14]</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Normalize names:</strong> Convert <code>["asha", "RAVI", "Mina"]</code> to uppercase and collect the results.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>List&lt;String&gt; normalized = Arrays.asList("asha", "RAVI", "Mina")
+        .stream()
+        .map(String::toUpperCase)
+        .collect(Collectors.toList());
+System.out.println(normalized); // [ASHA, RAVI, MINA]</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Count long words:</strong> Count the words longer than four characters in <code>["stream", "Java", "pipeline", "map"]</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>long count = Arrays.asList("stream", "Java", "pipeline", "map")
+        .stream()
+        .filter(word -&gt; word.length() &gt; 4)
+        .count();
+System.out.println(count); // 2</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Sum positive numbers:</strong> Use <code>filter</code> and <code>reduce</code> to sum positive values from <code>[-3, 5, 2, -1]</code>.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>int sum = Arrays.asList(-3, 5, 2, -1).stream()
+        .filter(number -&gt; number &gt; 0)
+        .reduce(0, Integer::sum);
+System.out.println(sum); // 7</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Unique sorted values:</strong> From <code>[4, 2, 4, 1, 2]</code>, create a list of distinct values in ascending order.
+          <details>
+            <summary>Show one possible answer</summary>
+            <pre><code>List&lt;Integer&gt; result = Arrays.asList(4, 2, 4, 1, 2).stream()
+        .distinct()
+        .sorted()
+        .collect(Collectors.toList());
+System.out.println(result); // [1, 2, 4]</code></pre>
+          </details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="knowledge-check">
+      <h2 id="knowledge-check">8. Knowledge check</h2>
+      <ol class="practice-list">
+        <li>
+          <strong>Do intermediate operations run as soon as they are written?</strong>
+          <details><summary>Show answer</summary><p>No. Intermediate operations are lazy. Processing starts when a terminal operation is invoked.</p></details>
+        </li>
+        <li>
+          <strong>Can you use a stream again after a terminal operation?</strong>
+          <details><summary>Show answer</summary><p>No. A stream is consumed by its terminal operation. Create another stream from the source for a new pipeline.</p></details>
+        </li>
+        <li>
+          <strong>What is the difference between <code>map</code> and <code>filter</code>?</strong>
+          <details><summary>Show answer</summary><p><code>map</code> transforms each element into another value. <code>filter</code> keeps or rejects elements based on a boolean condition.</p></details>
+        </li>
+        <li>
+          <strong>Should every stream be parallel for better performance?</strong>
+          <details><summary>Show answer</summary><p>No. Parallel execution has overhead and can be slower for small tasks. Use it only when the work is suitable, and measure performance.</p></details>
+        </li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mcqs">
+      <h2 id="mcqs">9. Multiple-choice questions</h2>
+      <p>Choose an answer, then expand the question to check your answer and explanation.</p>
+      <ol class="practice-list">
+        <li>
+          What is a Java stream?
+          <ol type="A"><li>A collection that stores elements permanently</li><li>A pipeline for processing data from a source</li><li>A type of thread</li><li>A replacement for every collection</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A stream describes a computation over elements; it does not store the source data.</p></details>
+        </li>
+        <li>
+          Which operation is intermediate?
+          <ol type="A"><li><code>count</code></li><li><code>collect</code></li><li><code>filter</code></li><li><code>forEach</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C. <code>filter</code></strong> returns another stream and is lazy.</p></details>
+        </li>
+        <li>
+          Which operation starts stream processing and returns a result?
+          <ol type="A"><li><code>map</code></li><li><code>distinct</code></li><li><code>sorted</code></li><li><code>count</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>D. <code>count</code></strong> is a terminal operation.</p></details>
+        </li>
+        <li>
+          Which operation transforms each element?
+          <ol type="A"><li><code>filter</code></li><li><code>map</code></li><li><code>count</code></li><li><code>limit</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B. <code>map</code></strong> applies a transformation to each element.</p></details>
+        </li>
+        <li>
+          What starts a lazy stream pipeline?
+          <ol type="A"><li>Creating the source collection</li><li>Calling an intermediate operation</li><li>Calling a terminal operation</li><li>Importing <code>java.util.stream</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Intermediate operations are lazy; a terminal operation triggers processing.</p></details>
+        </li>
+        <li>
+          Which terminal operation combines elements into one value?
+          <ol type="A"><li><code>reduce</code></li><li><code>filter</code></li><li><code>peek</code></li><li><code>distinct</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A. <code>reduce</code></strong> combines stream elements into a single result.</p></details>
+        </li>
+        <li>
+          What is true about a stream after its terminal operation completes?
+          <ol type="A"><li>It can always be reused</li><li>It is consumed and should not be reused</li><li>It becomes a list automatically</li><li>It changes the source into a stream</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>B.</strong> A stream is single-use; create a new stream for another pipeline.</p></details>
+        </li>
+        <li>
+          Which method collects stream elements into a list in Java 8?
+          <ol type="A"><li><code>Collectors.toList()</code></li><li><code>Stream.toList()</code></li><li><code>List.collect()</code></li><li><code>Arrays.streamList()</code></li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>A. <code>Collectors.toList()</code></strong> is the Java 8 collector used with <code>collect</code>. <code>Stream.toList()</code> was added in a later Java version.</p></details>
+        </li>
+        <li>
+          Which statement about <code>parallelStream()</code> is correct?
+          <ol type="A"><li>It is always faster than a sequential stream</li><li>It should always be used for lists</li><li>It may help suitable workloads, but has overhead and needs care with shared state</li><li>It changes the collection's iteration order permanently</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Parallelism is not automatically faster and shared mutable state can cause incorrect results.</p></details>
+        </li>
+        <li>
+          Which is generally a good stream practice?
+          <ol type="A"><li>Modify shared state inside every <code>map</code></li><li>Use streams to store data for later reuse</li><li>Prefer stateless transformations and avoid unnecessary side effects</li><li>Call a terminal operation after every intermediate operation</li></ol>
+          <details><summary>Answer and explanation</summary><p><strong>C.</strong> Stateless pipelines are easier to reason about and work more safely with parallel execution.</p></details>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

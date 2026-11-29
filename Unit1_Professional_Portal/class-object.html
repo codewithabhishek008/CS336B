@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java classes and objects with detailed notes, examples, an interactive Java runner, interview questions, and MCQs.">
+  <title>Class and Object in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true });</script>
+  <script src="assets/app.js"></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Unit 1 · Java Programming</p>
+    <h1>Classes and Objects in Java</h1>
+    <p class="lesson-subtitle">Understand how classes define structure and behavior, and how objects bring that blueprint to life.</p>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="index.html">← Unit 1 Home</a>
+      <a class="btn" href="index.html">Topic List</a>
+      <a class="btn" href="constructors.html">Next: Constructors →</a>
+      <button class="btn" type="button" onclick="toggleTheme()">Toggle theme</button>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lesson-section" aria-labelledby="outcomes">
+      <h2 id="outcomes">Learning outcomes</h2>
+      <p>After this lesson, you should be able to define a Java class, create and use objects, distinguish object state from behavior, and explain how multiple objects can be created from one class.</p>
+      <label class="completion"><input class="complete" data-key="class-object" type="checkbox"> Mark this lesson complete</label>
+      <div class="callout">
+        <strong>Key idea:</strong> A class defines the common structure and behavior. Each object created from that class has its own identity and instance state.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="class">
+      <h2 id="class">1. What is a class?</h2>
+      <p>A <strong>class</strong> is a programmer-defined reference type that describes a category of objects. It declares the data (fields) and behavior (methods) that its instances can have. A class may also declare constructors, nested types, and other members.</p>
+      <p>For example, a <code>Student</code> class can describe what information every student record stores, such as a name and roll number, and what actions are available, such as displaying that information.</p>
+      <ul>
+        <li><strong>Fields:</strong> variables declared in a class; instance fields store per-object state.</li>
+        <li><strong>Methods:</strong> executable behavior that can read or update state.</li>
+        <li><strong>Constructors:</strong> special declarations used to initialize new instances.</li>
+        <li><strong>Access modifiers:</strong> control where members can be accessed.</li>
+      </ul>
+      <pre><code>class Student {
+    String name;       // instance field
+    int rollNumber;    // instance field
+
+    void displayInfo() {
+        System.out.println(name + " (" + rollNumber + ")");
+    }
+}</code></pre>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="object">
+      <h2 id="object">2. What is an object?</h2>
+      <p>An <strong>object</strong> is a runtime instance of a class. A variable whose type is a class stores a reference to an object; it is not itself the object. When an object is created, its instance fields receive default values first, and then its constructor initializes it.</p>
+      <p>Objects are commonly described by three ideas:</p>
+      <ul>
+        <li><strong>Identity:</strong> distinguishes one object from another, even when their data is equal.</li>
+        <li><strong>State:</strong> the current values held in the object's instance fields.</li>
+        <li><strong>Behavior:</strong> the operations available through the object's methods.</li>
+      </ul>
+      <p>One class can be used to create many objects. Each object has its own instance-field values, while methods describe the behavior offered by instances of that class.</p>
+      <div class="callout">
+        <strong>Reference reminder:</strong> Two variables can refer to the same object. Assigning one object reference to another does not copy the object.
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="comparison">
+      <h2 id="comparison">3. Class vs object</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Class</th><th>Object</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Defines a type's structure and behavior.</td><td>A runtime instance of a class.</td></tr>
+            <tr><td>Describes the fields and methods available to instances.</td><td>Has identity and its own instance-field state.</td></tr>
+            <tr><td>Example: <code>Student</code>.</td><td>Example: a student record with name "Amit" and roll number 101.</td></tr>
+            <tr><td>A class is not an individual instance.</td><td>Created at runtime, commonly with <code>new</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="infographic">
+        <div class="mermaid">
+          classDiagram
+            class Student {
+              String name
+              int rollNumber
+              displayInfo()
+            }
+            class Main
+            Main ..> Student : creates instances
+        </div>
+        <figcaption>The <code>Student</code> class describes the common structure; <code>Main</code> can create and use its objects.</figcaption>
+      </figure>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="creating">
+      <h2 id="creating">4. Creating and using objects</h2>
+      <p>A common way to create an object is with the <code>new</code> operator and a constructor call:</p>
+      <pre><code>Student firstStudent = new Student();</code></pre>
+      <p>This expression creates a <code>Student</code> object and assigns its reference to <code>firstStudent</code>. The class's constructor is called as part of object creation. If no constructor is declared, Java provides a default no-argument constructor; declaring any constructor means Java no longer supplies that default.</p>
+      <p>Use the dot operator to access members allowed by their access modifiers:</p>
+      <pre><code>firstStudent.name = "Amit";
+firstStudent.rollNumber = 101;
+firstStudent.displayInfo();</code></pre>
+      <p>In well-encapsulated code, fields are often declared <code>private</code> and values are set through a constructor or methods rather than assigned directly. The short example below keeps fields visible to make object state easy to observe.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="example">
+      <h2 id="example">5. Sample program: multiple Student objects</h2>
+      <p>This complete program creates two separate objects from one class. Changing one object's fields does not change the other object's fields.</p>
+      <pre><code id="c1">class Student {
+    String name;
+    int rollNumber;
+
+    void displayInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Roll Number: " + rollNumber);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student firstStudent = new Student();
+        Student secondStudent = new Student();
+
+        firstStudent.name = "Amit";
+        firstStudent.rollNumber = 101;
+
+        secondStudent.name = "Priya";
+        secondStudent.rollNumber = 102;
+
+        System.out.println("Student 1:");
+        firstStudent.displayInfo();
+
+        System.out.println("\nStudent 2:");
+        secondStudent.displayInfo();
+    }
+}</code></pre>
+      <p><strong>Expected output</strong></p>
+      <pre><code>Student 1:
+Name: Amit
+Roll Number: 101
+
+Student 2:
+Name: Priya
+Roll Number: 102</code></pre>
+      <p>The constructor-based version below initializes each object at the time it is created:</p>
+      <pre><code>class Employee {
+    String name;
+    int employeeId;
+
+    Employee(String name, int employeeId) {
+        this.name = name;
+        this.employeeId = employeeId;
+    }
+
+    void showDetails() {
+        System.out.println(name + " (" + employeeId + ")");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Employee employee = new Employee("Rahul", 5001);
+        employee.showDetails();
+    }
+}</code></pre>
+      <p>Here, <code>this.name</code> refers to the instance field, while <code>name</code> refers to the constructor parameter. Constructors are covered in more detail in the next lesson.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="runner">
+      <h2 id="runner">6. Run the Java example here</h2>
+      <p>The editor starts with a small Hello World program. Replace it with the Student example from section 5, or type another Java program, then select <strong>Run</strong> to compile and execute it.</p>
+      <div class="runner-frame">
+        <iframe id="java-runner" src="https://onecompiler.com/embed/java" title="Interactive Java code editor and runner" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+      </div>
+      <p class="runner-note">The interactive editor is provided by OneCompiler. Code you enter and run is sent to OneCompiler for compilation and execution under its service and privacy terms. If the editor does not load, <a href="https://onecompiler.com/java" target="_blank" rel="noopener noreferrer">open the Java compiler in a new tab</a>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="key-points">
+      <h2 id="key-points">7. Important points to remember</h2>
+      <ul>
+        <li>A class defines a type; an object is an instance of that type.</li>
+        <li>Use <code>new</code> with a constructor to create an object in common Java code.</li>
+        <li>Each object has its own instance fields; static fields belong to the class itself.</li>
+        <li>A class-typed variable holds an object reference, not the object itself.</li>
+        <li>Multiple references may point to the same object.</li>
+        <li>Constructors initialize new objects, and methods define their behavior.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="interview">
+      <h2 id="interview">Interview questions</h2>
+      <ol class="quiz">
+        <li>What is a class in Java? <span>A class is a reference type that defines members and behavior for its instances.</span></li>
+        <li>What is an object? <span>An object is a runtime instance of a class with identity and state.</span></li>
+        <li>How are a class and an object different? <span>A class defines a type; an object is one instance of that type.</span></li>
+        <li>What does the <code>new</code> operator do? <span>It creates an object and invokes the selected constructor.</span></li>
+        <li>Can a class create multiple objects? <span>Yes. Each new instance has its own identity and instance-field state.</span></li>
+        <li>What is an instance variable? <span>A non-static field associated with each instance of a class.</span></li>
+        <li>What is the purpose of a constructor? <span>To initialize a newly created object.</span></li>
+        <li>What does a class-typed variable contain? <span>A reference to an object, or <code>null</code>.</span></li>
+        <li>Can two variables refer to the same object? <span>Yes. Assigning one reference to another copies the reference, not the object.</span></li>
+        <li>What do identity, state, and behavior mean for an object? <span>Identity distinguishes it, state is its data, and behavior is what its methods do.</span></li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mcqs">
+      <h2 id="mcqs">10 multiple-choice questions</h2>
+      <ol class="quiz">
+        <li>Which describes a class best?<br><span>A. An individual runtime instance &nbsp; B. A definition of a type &nbsp; C. A local variable &nbsp; D. A package</span><span><strong>Answer: B</strong></span></li>
+        <li>Which operator is commonly used to create an object?<br><span>A. <code>class</code> &nbsp; B. <code>new</code> &nbsp; C. <code>this</code> &nbsp; D. <code>static</code></span><span><strong>Answer: B</strong></span></li>
+        <li>What does an instance field represent?<br><span>A. State associated with an object &nbsp; B. A package name &nbsp; C. A method parameter only &nbsp; D. A compiler option</span><span><strong>Answer: A</strong></span></li>
+        <li>How many objects may be created from one class?<br><span>A. Exactly one &nbsp; B. At most two &nbsp; C. Many, subject to available resources &nbsp; D. None</span><span><strong>Answer: C</strong></span></li>
+        <li>What does a class-typed variable hold?<br><span>A. The source code &nbsp; B. An object reference or <code>null</code> &nbsp; C. Only an integer &nbsp; D. A constructor</span><span><strong>Answer: B</strong></span></li>
+        <li>What is the main purpose of a constructor?<br><span>A. To initialize a new object &nbsp; B. To import a package &nbsp; C. To end a loop &nbsp; D. To declare an interface</span><span><strong>Answer: A</strong></span></li>
+        <li>When are instance fields initialized to their default values?<br><span>A. Before the constructor body runs &nbsp; B. Only after a method call &nbsp; C. At compile time only &nbsp; D. Never</span><span><strong>Answer: A</strong></span></li>
+        <li>What happens when one object reference is assigned to another?<br><span>A. The object is always cloned &nbsp; B. The reference is copied &nbsp; C. The class is recompiled &nbsp; D. The constructor runs again</span><span><strong>Answer: B</strong></span></li>
+        <li>Which keyword refers to the current object inside an instance method or constructor?<br><span>A. <code>super</code> &nbsp; B. <code>this</code> &nbsp; C. <code>self</code> &nbsp; D. <code>current</code></span><span><strong>Answer: B</strong></span></li>
+        <li>Which member is shared at the class level rather than stored separately per instance?<br><span>A. Local variable &nbsp; B. Instance field &nbsp; C. Static field &nbsp; D. Constructor parameter</span><span><strong>Answer: C</strong></span></li>
+      </ol>
+      <details class="answer-key">
+        <summary>Show answer key</summary>
+        <p>1-B, 2-B, 3-A, 4-C, 5-B, 6-A, 7-A, 8-B, 9-B, 10-C</p>
+      </details>
+    </section>
+  </main>
+
+</body>
+</html>
