@@ -1,1 +1,732 @@
-<!doctype html><html><head><title>Records</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Records</h1><a class="btn btn-secondary" href="text-blocks.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="sealed-classes.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input type="checkbox" class="complete" data-key="records"> Mark Complete</label><h2>Detailed Notes</h2><p>Professional notes placeholder for Records.</p><div class="mermaid">graph TD; Java-->Feature; Feature-->Example;</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Records example</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="A practical, visual guide to Java records: syntax, constructors, immutability, collections, Spring Boot, and interview questions.">
+  <title>Java Records (JDK 16+) | Unit 3</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+</head>
+<body class="records-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">CS336B <span>· Unit 3</span></a>
+    <div class="nav-links">
+      <a href="text-blocks.html">← Text Blocks</a>
+      <a href="index.html">Unit home</a>
+      <a href="sealed-classes.html">Sealed Classes →</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">☾ <span>Theme</span></button>
+  </nav>
+
+  <header class="records-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Modern Java · Language features</p>
+      <h1>Java Records</h1>
+      <p class="hero-lede">Model data as data. Records remove repetitive class ceremony while keeping your domain explicit, readable, and type-safe.</p>
+      <div class="hero-meta"><span>JDK 16+</span><span>12 min read</span><span>10 runnable examples</span></div>
+      <a class="primary-link" href="#introduction">Start learning <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art" aria-label="A record declaration with its components and generated methods">
+      <svg viewBox="0 0 480 300" role="img" aria-labelledby="hero-svg-title">
+        <title id="hero-svg-title">Record components flow into generated accessors and value methods</title>
+        <defs><linearGradient id="heroGlow" x1="0" x2="1"><stop stop-color="#67e8d1"/><stop offset="1" stop-color="#80b7ff"/></linearGradient></defs>
+        <circle cx="390" cy="68" r="48" fill="#ffffff" opacity=".06"/><circle cx="56" cy="254" r="72" fill="#ffffff" opacity=".045"/>
+        <rect x="34" y="46" width="216" height="202" rx="18" fill="#101c33" stroke="#7ab8ff" stroke-opacity=".48"/>
+        <text x="54" y="78" fill="#8da4c6" font-size="12" font-family="monospace">record declaration</text>
+        <text x="54" y="112" fill="#80b7ff" font-size="15" font-family="monospace">record</text>
+        <text x="111" y="112" fill="#f3f7ff" font-size="15" font-family="monospace">Point(</text>
+        <text x="70" y="141" fill="#67e8d1" font-size="14" font-family="monospace">int x,</text>
+        <text x="70" y="165" fill="#67e8d1" font-size="14" font-family="monospace">int y</text>
+        <text x="54" y="190" fill="#f3f7ff" font-size="15" font-family="monospace">)</text>
+        <path d="M259 146h42m-8-8 8 8-8 8" stroke="url(#heroGlow)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="315" y="54" width="132" height="46" rx="12" fill="#ffffff" fill-opacity=".09" stroke="#ffffff" stroke-opacity=".18"/>
+        <text x="337" y="82" fill="#eaf3ff" font-size="13" font-family="monospace">x() · y()</text>
+        <rect x="315" y="119" width="132" height="46" rx="12" fill="#ffffff" fill-opacity=".09" stroke="#ffffff" stroke-opacity=".18"/>
+        <text x="329" y="147" fill="#eaf3ff" font-size="13" font-family="monospace">equals · hashCode</text>
+        <rect x="315" y="184" width="132" height="46" rx="12" fill="#ffffff" fill-opacity=".09" stroke="#ffffff" stroke-opacity=".18"/>
+        <text x="339" y="212" fill="#eaf3ff" font-size="13" font-family="monospace">toString()</text>
+        <text x="54" y="224" fill="#a5b7d4" font-size="11" font-family="monospace">transparent data carrier</text>
+      </svg>
+    </div>
+  </header>
+
+  <main class="lesson-shell">
+    <aside class="lesson-aside" aria-label="Lesson contents">
+      <p class="aside-label">On this page</p>
+      <a href="#introduction">Introduction</a>
+      <a href="#class-vs-record">Class vs record</a>
+      <a href="#syntax">Syntax &amp; generated API</a>
+      <a href="#constructors">Canonical &amp; compact constructors</a>
+      <a href="#methods">Methods &amp; static members</a>
+      <a href="#restrictions">Restrictions &amp; immutability</a>
+      <a href="#collections">Collections &amp; serialization</a>
+      <a href="#patterns">Nested records &amp; patterns</a>
+      <a href="#spring">Spring Boot</a>
+      <a href="#use-cases">Use cases &amp; performance</a>
+      <a href="#lombok">Records vs Lombok</a>
+      <a href="#best-practices">Best practices</a>
+      <a href="#mistakes">Common mistakes</a>
+      <a href="#interview">Interview Q&amp;A</a>
+      <a href="#takeaways">Key takeaways</a>
+    </aside>
+
+    <article class="lesson-content">
+      <section class="lesson-panel intro-panel" id="introduction">
+        <p class="eyebrow">01 · Start with the why</p>
+        <h2>What is a record?</h2>
+        <p>A <strong>record</strong> is a restricted kind of class intended to be a transparent, shallowly immutable carrier for a fixed set of values. Its header declares its state; the compiler derives the matching fields, accessors, canonical constructor, and value-oriented methods.</p>
+        <div class="callout tip"><span class="callout-icon" aria-hidden="true">i</span><p><strong>In one sentence:</strong> use a record when the identity of an object is its data, rather than a mutable lifecycle or a rich inheritance hierarchy.</p></div>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Why records were introduced</h3><p>Many Java classes exist only to carry data, yet require repeated declarations for fields, constructors, accessors, equality, hashing, and display. Records make this data model explicit and let the language keep the generated API consistent.</p></div>
+          <div class="info-card"><h3>JEP &amp; version support</h3><p><a href="https://openjdk.org/jeps/395" target="_blank" rel="noreferrer">JEP 395</a> finalized records in <strong>JDK 16</strong>. They were previewed in JDK 14 and JDK 15. Use a JDK 16+ compiler, for example <code>javac --release 17 Example.java</code>.</p></div>
+        </div>
+        <h3>The POJO tax: repeated code for a simple value</h3>
+        <p>Traditional POJOs can be entirely appropriate, but a value-only type often repeats the same component list in several places. That duplication makes refactoring noisier and can create inconsistencies between equality, accessors, and constructors.</p>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 230" role="img" aria-labelledby="pojo-title">
+            <title id="pojo-title">A traditional POJO repeats a component across five code areas while a record declares it once</title>
+            <rect x="12" y="17" width="360" height="194" rx="18" class="svg-box"/>
+            <text x="34" y="49" class="svg-title">Traditional POJO</text>
+            <text x="34" y="82" class="svg-copy">fields → constructor → getters</text>
+            <text x="34" y="110" class="svg-copy">equals → hashCode → toString</text>
+            <rect x="402" y="17" width="406" height="194" rx="18" class="svg-box svg-box-accent"/>
+            <text x="424" y="49" class="svg-title">Record</text>
+            <text x="424" y="91" class="svg-code">record User(String name, int age) {}</text>
+            <text x="424" y="128" class="svg-copy">One declaration is the state contract.</text>
+            <text x="424" y="158" class="svg-copy">Compiler provides the value-oriented API.</text>
+            <path d="M360 112h32m-9-8 9 8-9 8" class="svg-arrow"/>
+            <circle cx="58" cy="158" r="9" class="svg-dot"/><circle cx="91" cy="158" r="9" class="svg-dot"/><circle cx="124" cy="158" r="9" class="svg-dot"/><circle cx="157" cy="158" r="9" class="svg-dot"/><circle cx="190" cy="158" r="9" class="svg-dot"/>
+            <text x="219" y="163" class="svg-small">repeated work</text>
+          </svg>
+          <p class="diagram-caption">The record header is both a declaration and a compact description of the public data contract.</p>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="class-vs-record">
+        <p class="eyebrow">02 · See the difference</p>
+        <h2>Traditional class vs record</h2>
+        <p>Both versions represent the same conceptual point. The class spells out the implementation; the record makes the intended value semantics the default.</p>
+        <div class="compare-grid">
+          <div class="compare-card"><div class="card-kicker">Traditional class</div><h3>Explicit, flexible, verbose</h3><pre class="code-block"><code class="language-java">import java.util.Objects;
+
+final class PointClass {
+    private final int x;
+    private final int y;
+
+    PointClass(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    int getX() { return x; }
+    int getY() { return y; }
+
+    @Override public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof PointClass point)) return false;
+        return x == point.x &amp;&amp; y == point.y;
+    }
+
+    @Override public int hashCode() {
+        return Objects.hash(x, y);
+    }
+
+    @Override public String toString() {
+        return "PointClass[x=" + x + ", y=" + y + "]";
+    }
+}</code></pre></div>
+          <div class="compare-card"><div class="card-kicker accent">Record</div><h3>Compact, transparent, value-based</h3><pre class="code-block"><code class="language-java">record Point(int x, int y) {}</code></pre><p>The compiler supplies a canonical constructor, <code>x()</code> and <code>y()</code> accessors, plus <code>equals</code>, <code>hashCode</code>, and <code>toString</code>.</p></div>
+        </div>
+        <div class="table-wrap"><table><caption>What changes when the data carrier becomes a record?</caption><thead><tr><th>Concern</th><th>Traditional POJO</th><th>Record</th></tr></thead><tbody>
+          <tr><td>State declaration</td><td>Usually private fields</td><td>Components in the record header</td></tr>
+          <tr><td>Accessors</td><td>Typically <code>getX()</code></td><td>Component-named methods, e.g. <code>x()</code></td></tr>
+          <tr><td>Equality</td><td>Must be implemented or inherited carefully</td><td>Generated from component values</td></tr>
+          <tr><td>Inheritance</td><td>May extend a class</td><td>Cannot extend another class; can implement interfaces</td></tr>
+          <tr><td>State</td><td>May be mutable</td><td>Component fields are final; references may still point to mutable objects</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="lesson-panel" id="syntax">
+        <p class="eyebrow">03 · Read the declaration</p>
+        <h2>Record syntax and generated API</h2>
+        <p>A record header lists its <strong>components</strong> in order. Each component contributes a private final field, a public accessor with the same name, and a constructor parameter in the canonical constructor.</p>
+        <pre class="code-block"><code class="language-java">record Employee(String name, String department, int level) {}</code></pre>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 280" role="img" aria-labelledby="internals-title">
+            <title id="internals-title">Employee record components map to fields, accessors, canonical constructor, and value methods</title>
+            <rect x="260" y="16" width="300" height="56" rx="14" class="svg-box svg-box-accent"/>
+            <text x="295" y="50" class="svg-code">Employee(name, department, level)</text>
+            <path d="M410 72v29M410 101H144v25M410 101h266v25M410 101v99" class="svg-line"/>
+            <rect x="24" y="128" width="240" height="62" rx="12" class="svg-box"/>
+            <text x="48" y="154" class="svg-title">State components</text><text x="48" y="175" class="svg-copy">private final fields</text>
+            <rect x="290" y="128" width="240" height="62" rx="12" class="svg-box"/>
+            <text x="325" y="154" class="svg-title">Accessors</text><text x="325" y="175" class="svg-copy">name() · department() · level()</text>
+            <rect x="556" y="128" width="240" height="62" rx="12" class="svg-box"/>
+            <text x="592" y="154" class="svg-title">Canonical constructor</text><text x="588" y="175" class="svg-copy">one parameter per component</text>
+            <rect x="192" y="211" width="436" height="54" rx="12" class="svg-box"/>
+            <text x="219" y="244" class="svg-title">equals() · hashCode() · toString()</text>
+          </svg>
+          <p class="diagram-caption">Generated members are derived from the component list; you can override eligible methods when a different behavior is needed.</p>
+        </div>
+        <div class="callout note"><span class="callout-icon" aria-hidden="true">✓</span><p><strong>Accessor naming:</strong> the component <code>name</code> produces <code>name()</code>, not JavaBean-style <code>getName()</code>. This matters when integrating with frameworks that inspect bean conventions.</p></div>
+      </section>
+
+      <section class="lesson-panel" id="constructors">
+        <p class="eyebrow">04 · Build valid values</p>
+        <h2>Canonical and compact constructors</h2>
+        <p>The <strong>canonical constructor</strong> has exactly the record components, in the same order and with matching types. If you declare no constructor, Java provides one that assigns every parameter to its component field.</p>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Explicit canonical constructor</h3><p>Use the full form when you need to normalize values or make assignments explicit. Assign each component field exactly once; a record constructor cannot leave component state uninitialized.</p></div>
+          <div class="info-card"><h3>Compact constructor</h3><p>Use the component names as implicit parameters and validate or normalize them in the body. The compiler performs the component assignments after the compact body completes normally.</p></div>
+        </div>
+        <h3>Example 1 · Validation in a canonical constructor</h3>
+        <pre class="code-block"><code class="language-java">record Money(String currency, long cents) {
+    Money(String currency, long cents) {
+        if (currency == null || !currency.matches("[A-Z]{3}")) {
+            throw new IllegalArgumentException("Use a 3-letter currency code");
+        }
+        if (cents &lt; 0) {
+            throw new IllegalArgumentException("cents must not be negative");
+        }
+        this.currency = currency;
+        this.cents = cents;
+    }
+}
+
+class MoneyDemo {
+    public static void main(String[] args) {
+        Money price = new Money("USD", 1299);
+        System.out.println(price); // Money[currency=USD, cents=1299]
+    }
+}</code></pre>
+        <h3>Example 2 · Compact constructor with normalization</h3>
+        <pre class="code-block"><code class="language-java">record Student(String name, int score) {
+    Student {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name is required");
+        }
+        name = name.strip();
+        if (score &lt; 0 || score &gt; 100) {
+            throw new IllegalArgumentException("score must be 0..100");
+        }
+    }
+}
+
+class StudentDemo {
+    public static void main(String[] args) {
+        Student student = new Student("  Asha  ", 91);
+        System.out.println(student.name()); // Asha
+    }
+}</code></pre>
+        <div class="callout warning"><span class="callout-icon" aria-hidden="true">!</span><p><strong>Validation rule:</strong> validate the complete invariant at the value boundary. Avoid silently replacing invalid input with a success-shaped default; reject it clearly or normalize only when that behavior is part of the type's contract.</p></div>
+      </section>
+
+      <section class="lesson-panel" id="methods">
+        <p class="eyebrow">05 · Add focused behavior</p>
+        <h2>Custom methods and static members</h2>
+        <p>Records can contain instance methods, static methods, static fields, nested types, and permitted overrides. Keep behavior cohesive with the value represented; a record is not a prohibition on useful methods.</p>
+        <h3>Example 3 · Employee record with helper and calculated methods</h3>
+        <pre class="code-block"><code class="language-java">record Employee(String name, String department, int annualSalary) {
+    private static final int MONTHS_PER_YEAR = 12;
+
+    Employee {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name is required");
+        }
+        if (annualSalary &lt; 0) {
+            throw new IllegalArgumentException("salary must be non-negative");
+        }
+    }
+
+    int monthlySalary() {
+        return annualSalary / MONTHS_PER_YEAR;
+    }
+
+    String displayLabel() {
+        return name + " · " + department;
+    }
+
+    static Employee intern(String name, String department) {
+        return new Employee(name, department, 0);
+    }
+}
+
+class EmployeeDemo {
+    public static void main(String[] args) {
+        Employee employee = new Employee("Mina", "Platform", 96000);
+        System.out.println(employee.displayLabel());
+        System.out.println(employee.monthlySalary()); // 8000
+        System.out.println(Employee.intern("Kai", "Platform"));
+    }
+}</code></pre>
+        <p>Static constants and factories are useful when they clarify construction or shared meaning. A record cannot declare extra per-instance fields outside its components: its header is the complete instance state.</p>
+      </section>
+
+      <section class="lesson-panel" id="restrictions">
+        <p class="eyebrow">06 · Know the boundaries</p>
+        <h2>Restrictions, immutability, and thread-safety</h2>
+        <ul class="check-list">
+          <li><strong>Cannot extend a class:</strong> every record implicitly extends <code>java.lang.Record</code>.</li>
+          <li><strong>Implicitly final:</strong> records cannot be subclassed. They may implement interfaces.</li>
+          <li><strong>Fixed instance state:</strong> component fields are private and final. Additional non-static instance fields are not permitted.</li>
+          <li><strong>Not automatically deeply immutable:</strong> final means the component reference cannot be reassigned, not that the referenced object cannot change.</li>
+          <li><strong>Thread-safety is conditional:</strong> immutable, safely published component values reduce shared-state risks, but a record containing mutable collaborators is not automatically thread-safe.</li>
+        </ul>
+        <div class="compare-grid">
+          <div class="info-card"><h3>Shallow immutability</h3><pre class="code-block"><code class="language-java">record Tags(List&lt;String&gt; values) {}</code></pre><p>The reference cannot be changed through the record, but a caller may still mutate the original list or the list returned by <code>values()</code>.</p></div>
+          <div class="info-card"><h3>Defensive boundary</h3><pre class="code-block"><code class="language-java">record Tags(List&lt;String&gt; values) {
+    Tags {
+        values = List.copyOf(values);
+    }
+}</code></pre><p><code>List.copyOf</code> creates an unmodifiable snapshot. Its elements may still be mutable, so choose immutable element types where deep immutability matters.</p></div>
+        </div>
+        <div class="callout warning"><span class="callout-icon" aria-hidden="true">!</span><p><strong>Mutable component pitfall:</strong> arrays, dates, collections, and mutable domain objects can leak mutable state. Copy on input (and, where needed, on output), or prefer immutable component types.</p></div>
+      </section>
+
+      <section class="lesson-panel" id="collections">
+        <p class="eyebrow">07 · Compose data safely</p>
+        <h2>Records with collections and serialization</h2>
+        <p>Collection components are valid record components. Choose the interface that best expresses intent—<code>List</code>, <code>Set</code>, or <code>Map</code>—and make a defensive immutable copy when callers should not mutate the record's collection.</p>
+        <h3>Example 4 · Record with list, set, and map components</h3>
+        <pre class="code-block"><code class="language-java">import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+record Course(String title, List&lt;String&gt; modules,
+              Set&lt;String&gt; tags, Map&lt;String, Integer&gt; scores) {
+    Course {
+        modules = List.copyOf(modules);
+        tags = Set.copyOf(tags);
+        scores = Map.copyOf(scores);
+    }
+}
+
+class CourseDemo {
+    public static void main(String[] args) {
+        Course course = new Course("Java", List.of("Records", "Streams"),
+                Set.of("backend", "java"), Map.of("Asha", 95));
+        System.out.println(course.modules());
+        System.out.println(course.scores().get("Asha"));
+    }
+}</code></pre>
+        <p><code>List.of</code>, <code>Set.of</code>, and <code>Map.of</code> also create unmodifiable collections. They reject null elements/keys/values; select an appropriate validation policy for your domain.</p>
+        <h3>Example 5 · Serializable record</h3>
+        <pre class="code-block"><code class="language-java">import java.io.Serializable;
+
+record Person(String name, int age) implements Serializable {
+    Person {
+        if (name == null || name.isBlank() || age &lt; 0) {
+            throw new IllegalArgumentException("Invalid person");
+        }
+    }
+}
+
+class SerializationDemo {
+    public static void main(String[] args) throws Exception {
+        var file = java.nio.file.Files.createTempFile("person-", ".bin");
+        try {
+            try (var out = new java.io.ObjectOutputStream(
+                    java.nio.file.Files.newOutputStream(file))) {
+                out.writeObject(new Person("Asha", 21));
+            }
+            try (var in = new java.io.ObjectInputStream(
+                    java.nio.file.Files.newInputStream(file))) {
+                Person restored = (Person) in.readObject();
+                System.out.println(restored);
+            }
+        } finally {
+            java.nio.file.Files.deleteIfExists(file);
+        }
+    }
+}</code></pre>
+        <p>A record is serializable only when it implements <code>Serializable</code> (and its component values are serializable for a successful round trip). Java's record serialization uses the canonical constructor when reconstructing a record. For long-lived or untrusted data formats, prefer an explicitly versioned format such as JSON or Protocol Buffers.</p>
+      </section>
+
+      <section class="lesson-panel" id="patterns">
+        <p class="eyebrow">08 · Fit modern Java</p>
+        <h2>Nested records and pattern matching</h2>
+        <p>A nested record is implicitly static, so it does not capture an enclosing instance. This makes it useful for a small value type scoped to the class that uses it.</p>
+        <h3>Example 6 · Nested record for a location</h3>
+        <pre class="code-block"><code class="language-java">class Delivery {
+    record Address(String city, String postalCode) {
+        Address {
+            if (city == null || city.isBlank()) {
+                throw new IllegalArgumentException("city is required");
+            }
+        }
+    }
+
+    private final Address destination;
+
+    Delivery(Address destination) {
+        this.destination = destination;
+    }
+
+    String destinationLabel() {
+        return destination.city() + " " + destination.postalCode();
+    }
+
+    public static void main(String[] args) {
+        var delivery = new Delivery(new Address("Pune", "411001"));
+        System.out.println(delivery.destinationLabel());
+    }
+}</code></pre>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Pattern matching with <code>instanceof</code> · JDK 16</h3><p>Pattern matching for <code>instanceof</code> lets code test a type and bind the matched value in one step. The record's generated accessors remain explicit when reading components.</p></div>
+          <div class="info-card"><h3>Record patterns · JDK 21</h3><p>Record patterns can deconstruct record components directly. They became a permanent feature in JDK 21 (JEP 440), and can be combined with pattern matching for <code>switch</code> (JEP 441).</p></div>
+        </div>
+        <pre class="code-block"><code class="language-java">// JDK 21+
+record Point(int x, int y) {}
+
+static String describe(Object value) {
+    return switch (value) {
+        case Point(int x, int y) when x == y -&gt; "diagonal: " + x;
+        case Point(int x, int y) -&gt; "point at " + x + ", " + y;
+        case null -&gt; "no point";
+        default -&gt; "not a point";
+    };
+}</code></pre>
+        <p>Language features continue to evolve around records: record patterns are now standard, while future Java releases may add further pattern and data-oriented capabilities. Check the target JDK release notes before adopting newer syntax.</p>
+      </section>
+
+      <section class="lesson-panel" id="spring">
+        <p class="eyebrow">09 · Apply it in an application</p>
+        <h2>Records in Spring Boot applications</h2>
+        <p>Records are a natural fit for request/response DTOs and immutable configuration models. A JSON library such as Jackson can bind record components when configured with compatible versions; verify the framework and library versions used by your project.</p>
+        <h3>Example 7 · Spring Boot request and response DTOs</h3>
+        <pre class="code-block"><code class="language-java">import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+record CreateUserRequest(@NotBlank String name,
+                         @Email String email) {}
+record UserResponse(long id, String name, String email) {}
+
+@RestController
+@RequestMapping("/api/users")
+class UserController {
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    UserResponse create(@jakarta.validation.Valid
+                        @RequestBody CreateUserRequest request) {
+        // Replace with an application service / repository call.
+        return new UserResponse(42L, request.name(), request.email());
+    }
+}</code></pre>
+        <p>Enable Bean Validation with the appropriate validation starter and use <code>@Valid</code> at the request boundary. Keep persistence and business workflows in services rather than turning a DTO record into an all-purpose entity.</p>
+        <h3>Example 8 · Immutable configuration properties</h3>
+        <pre class="code-block"><code class="language-java">import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@ConfigurationProperties("catalog")
+public record CatalogProperties(String baseUrl, int pageSize) {
+    public CatalogProperties {
+        if (baseUrl == null || baseUrl.isBlank()) {
+            throw new IllegalArgumentException("catalog.base-url is required");
+        }
+        if (pageSize &lt; 1) {
+            throw new IllegalArgumentException("catalog.page-size must be positive");
+        }
+    }
+}</code></pre>
+        <p>Register configuration properties using your Spring Boot application's configuration-properties scanning or explicit enablement. In Spring Boot 3.x, a single parameterized constructor is generally enough for constructor binding; consult the version-specific reference for exact setup.</p>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 180" role="img" aria-labelledby="spring-flow-title">
+            <title id="spring-flow-title">Spring request flows through JSON binding, a record DTO, service, and response DTO</title>
+            <rect x="14" y="47" width="150" height="72" rx="14" class="svg-box"/>
+            <text x="45" y="78" class="svg-title">HTTP JSON</text><text x="37" y="100" class="svg-copy">request body</text>
+            <rect x="224" y="47" width="150" height="72" rx="14" class="svg-box svg-box-accent"/>
+            <text x="251" y="78" class="svg-title">Request record</text><text x="259" y="100" class="svg-copy">validated data</text>
+            <rect x="434" y="47" width="150" height="72" rx="14" class="svg-box"/>
+            <text x="480" y="78" class="svg-title">Service</text><text x="463" y="100" class="svg-copy">business rules</text>
+            <rect x="644" y="47" width="160" height="72" rx="14" class="svg-box svg-box-accent"/>
+            <text x="670" y="78" class="svg-title">Response record</text><text x="690" y="100" class="svg-copy">response JSON</text>
+            <path d="M165 83h47m-8-7 8 7-8 7M375 83h47m-8-7 8 7-8 7M585 83h47m-8-7 8 7-8 7" class="svg-arrow"/>
+            <text x="258" y="151" class="svg-small">explicit boundary types help keep API contracts readable</text>
+          </svg>
+          <p class="diagram-caption">A record DTO describes data crossing the application boundary; the service remains responsible for behavior and orchestration.</p>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="use-cases">
+        <p class="eyebrow">10 · Choose the right shape</p>
+        <h2>Real-world use cases and performance</h2>
+        <div class="card-grid three">
+          <div class="info-card"><span class="card-icon">↗</span><h3>DTOs &amp; API payloads</h3><p>Represent request and response contracts with explicit components and value equality.</p></div>
+          <div class="info-card"><span class="card-icon">⌁</span><h3>Events</h3><p>Carry immutable event facts between services, queues, and event handlers.</p></div>
+          <div class="info-card"><span class="card-icon">⚙</span><h3>Configuration</h3><p>Capture validated application settings in an immutable, readable shape.</p></div>
+          <div class="info-card"><span class="card-icon">⇄</span><h3>Microservice messages</h3><p>Model service-to-service data contracts, alongside explicit schema-versioning practices.</p></div>
+          <div class="info-card"><span class="card-icon">⊞</span><h3>Query results</h3><p>Return small projections from repositories or analytical operations.</p></div>
+          <div class="info-card"><span class="card-icon">◎</span><h3>Composite values</h3><p>Represent coordinates, ranges, money, and other values whose identity is their components.</p></div>
+        </div>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Performance: measure, don't assume</h3><p>Records are ordinary Java objects, not a special inline or stack-only allocation. Their concise source does not guarantee lower memory use or faster execution than a well-written class. Choose them for modeling clarity and measure performance-sensitive paths with representative workloads.</p></div>
+          <div class="info-card"><h3>Maintainability is a practical gain</h3><p>Generated value semantics reduce repetitive implementation and keep state declaration aligned with equality and display. Fewer handwritten lines can make reviews and refactors easier, but the API shape is intentionally less flexible than a mutable entity.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="lombok">
+        <p class="eyebrow">11 · Compare alternatives</p>
+        <h2>Lombok <code>@Data</code> vs record</h2>
+        <div class="table-wrap"><table><caption>Choose based on the type's semantics, not just line count</caption><thead><tr><th>Capability</th><th>Java record</th><th>Lombok <code>@Data</code></th></tr></thead><tbody>
+          <tr><td>Language support</td><td>Built into Java 16+</td><td>Annotation processor / IDE support required</td></tr>
+          <tr><td>Default mutability</td><td>Final component fields</td><td>Typically mutable fields with setters</td></tr>
+          <tr><td>Accessors</td><td><code>component()</code></td><td>JavaBean-style getter/setter generation</td></tr>
+          <tr><td>Inheritance</td><td>Cannot extend a class</td><td>Ordinary class inheritance rules apply</td></tr>
+          <tr><td>Use when</td><td>Fixed, shallowly immutable value data</td><td>Existing class model needs generated boilerplate, often with mutability</td></tr>
+        </tbody></table></div>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Record · Pros / trade-offs</h3><ul><li>Standard language feature with clear value semantics</li><li>Concise and less dependent on tooling</li><li>Not suited to mutable entities or class inheritance</li><li>Component accessor names may differ from bean conventions</li></ul></div>
+          <div class="info-card"><h3><code>@Data</code> · Pros / trade-offs</h3><ul><li>Works with conventional mutable classes and setters</li><li>Can fit legacy frameworks and inheritance requirements</li><li>Generated behavior depends on build and IDE tooling</li><li>Generated equality over mutable fields can be risky in hash-based collections</li></ul></div>
+        </div>
+        <p><strong>Rule of thumb:</strong> choose a record for a value-shaped type with a fixed component set; choose a class (with or without Lombok) when the type needs mutable state, controlled lifecycle, framework-specific construction, or class inheritance.</p>
+      </section>
+
+      <section class="lesson-panel" id="best-practices">
+        <p class="eyebrow">12 · Keep the model intentional</p>
+        <h2>Best practices</h2>
+        <ul class="check-list">
+          <li>Use records for transparent data carriers and value objects—not as a default replacement for every class.</li>
+          <li>Name components clearly and concisely; record headers are public API documentation.</li>
+          <li>Validate invariants in the canonical or compact constructor so every instance is valid.</li>
+          <li>Prefer immutable component types; defensively copy mutable collection inputs when needed.</li>
+          <li>Keep methods focused on behavior derived from the record's own data.</li>
+          <li>Use DTO records at boundaries; do not conflate an API payload with a database entity without an explicit design reason.</li>
+          <li>Check framework compatibility and serialization/schema evolution requirements before exposing a record as a long-lived contract.</li>
+          <li>Remember that record accessors are named after components and generated equality includes all components.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-panel" id="mistakes">
+        <p class="eyebrow">13 · Avoid common traps</p>
+        <h2>Common mistakes</h2>
+        <div class="mistake-list">
+          <div><strong>Assuming deep immutability</strong><p>A final list reference can still refer to a mutable list. Copy or choose immutable types.</p></div>
+          <div><strong>Putting workflows in a DTO</strong><p>Small derived helpers are fine; orchestration and persistence belong in services or domain objects.</p></div>
+          <div><strong>Skipping edge-case validation</strong><p>Check nullability, range boundaries, blank strings, and cross-component invariants deliberately.</p></div>
+          <div><strong>Expecting JavaBean getters</strong><p>Use <code>email()</code>, not <code>getEmail()</code>, unless you explicitly add an adapter method.</p></div>
+          <div><strong>Using a record as a mutable JPA entity</strong><p>Persistence frameworks often expect mutable state and a no-argument constructor; use a suitable entity class instead.</p></div>
+          <div><strong>Assuming faster or smaller bytecode</strong><p>Records primarily improve modeling and maintainability. Benchmark actual workload behavior.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-panel carousel-panel" id="slideshow">
+        <p class="eyebrow">Guided recap · 10 slides</p>
+        <h2>Understanding Records Step-by-Step</h2>
+        <p class="section-lede">Move through the ideas in order, from the boilerplate problem to a confident design choice.</p>
+        <div class="slide-frame" aria-live="polite">
+          <div class="slide active" data-slide="0">
+            <span class="slide-number">01 / 10</span><h3>Problem with Traditional Classes</h3>
+            <p>Data-only classes repeat fields, constructors, accessors, equality, hashing, and display code. Repetition adds review and maintenance cost.</p>
+            <pre class="code-block"><code class="language-java">private final String name;
+String getName() { return name; }</code></pre>
+            <div class="slide-visual"><span>field</span><b>→</b><span>constructor</span><b>→</b><span>getters</span><b>→</b><span>value methods</span></div>
+            <p class="learning-point"><strong>Key point:</strong> boilerplate exists because the language did not know the class's data model.</p>
+          </div>
+          <div class="slide" data-slide="1">
+            <span class="slide-number">02 / 10</span><h3>Introduction of Records</h3>
+            <p>A record declares a fixed set of values as its primary purpose. Java derives the standard carrier API from that declaration.</p>
+            <pre class="code-block"><code class="language-java">record User(String name, int age) {}</code></pre>
+            <div class="slide-visual"><span>data components</span><b>→</b><span>record value</span></div>
+            <p class="learning-point"><strong>Key point:</strong> records became permanent in JDK 16 through JEP 395.</p>
+          </div>
+          <div class="slide" data-slide="2">
+            <span class="slide-number">03 / 10</span><h3>Record Declaration</h3>
+            <p>The header is the component list. Its order and types define the canonical constructor and component accessors.</p>
+            <pre class="code-block"><code class="language-java">record Range(int start, int end) {}</code></pre>
+            <div class="slide-visual"><span>Range</span><b>·</b><span>start: int</span><b>·</b><span>end: int</span></div>
+            <p class="learning-point"><strong>Key point:</strong> use component names that clearly communicate the public contract.</p>
+          </div>
+          <div class="slide" data-slide="3">
+            <span class="slide-number">04 / 10</span><h3>Generated Methods</h3>
+            <p>Java generates accessors, a canonical constructor, and value-based implementations of equality, hashing, and display.</p>
+            <pre class="code-block"><code class="language-java">range.start();
+range.equals(otherRange);
+range.hashCode();</code></pre>
+            <div class="slide-visual"><span>components</span><b>→</b><span>accessors</span><b>+</b><span>equals / hashCode / toString</span></div>
+            <p class="learning-point"><strong>Key point:</strong> accessors use component names, not <code>getX()</code> naming.</p>
+          </div>
+          <div class="slide" data-slide="4">
+            <span class="slide-number">05 / 10</span><h3>Constructor Behavior</h3>
+            <p>The implicit canonical constructor assigns each argument. An explicit canonical constructor allows custom validation and normalization.</p>
+            <pre class="code-block"><code class="language-java">record Age(int years) {
+    Age(int years) {
+        if (years &lt; 0) throw new IllegalArgumentException();
+        this.years = years;
+    }
+}</code></pre>
+            <div class="slide-visual"><span>arguments</span><b>→</b><span>validate</span><b>→</b><span>valid record</span></div>
+            <p class="learning-point"><strong>Key point:</strong> constructor validation protects every construction path.</p>
+          </div>
+          <div class="slide" data-slide="5">
+            <span class="slide-number">06 / 10</span><h3>Validation with Compact Constructors</h3>
+            <p>Compact syntax names no parameters; the header supplies them. Validate or normalize values before the compiler assigns fields.</p>
+            <pre class="code-block"><code class="language-java">record Email(String value) {
+    Email {
+        if (value == null || !value.contains("@"))
+            throw new IllegalArgumentException("Invalid email");
+    }
+}</code></pre>
+            <div class="slide-visual"><span>input</span><b>→</b><span>invariant check</span><b>→</b><span>component assignment</span></div>
+            <p class="learning-point"><strong>Key point:</strong> reject invalid values at the boundary, with a useful exception.</p>
+          </div>
+          <div class="slide" data-slide="6">
+            <span class="slide-number">07 / 10</span><h3>Real-World Use Cases</h3>
+            <p>Use records for DTOs, events, configuration, projections, and small value objects when data defines identity.</p>
+            <pre class="code-block"><code class="language-java">record OrderPlaced(String orderId, int itemCount) {}</code></pre>
+            <div class="slide-visual"><span>API</span><span>events</span><span>config</span><span>query result</span></div>
+            <p class="learning-point"><strong>Key point:</strong> pick the record because of the type's semantics, not only its short syntax.</p>
+          </div>
+          <div class="slide" data-slide="7">
+            <span class="slide-number">08 / 10</span><h3>Records in Spring Boot</h3>
+            <p>Request/response DTOs and configuration properties can benefit from immutable, explicit component lists.</p>
+            <pre class="code-block"><code class="language-java">record CreateOrder(String customerId) {}
+record OrderView(String id, String status) {}</code></pre>
+            <div class="slide-visual"><span>JSON</span><b>→</b><span>request record</span><b>→</b><span>service</span><b>→</b><span>response record</span></div>
+            <p class="learning-point"><strong>Key point:</strong> check Jackson, validation, and Spring Boot version behavior in your application.</p>
+          </div>
+          <div class="slide" data-slide="8">
+            <span class="slide-number">09 / 10</span><h3>Records vs Lombok</h3>
+            <p>Records are built-in and shallowly immutable; Lombok can generate boilerplate for ordinary mutable or inheritance-based classes.</p>
+            <pre class="code-block"><code class="language-java">record Point(int x, int y) {}
+// Lombok @Data class: mutable by default</code></pre>
+            <div class="slide-visual"><span>record: value data</span><b>or</b><span>Lombok: class flexibility</span></div>
+            <p class="learning-point"><strong>Key point:</strong> match the construct to the required mutability and lifecycle.</p>
+          </div>
+          <div class="slide" data-slide="9">
+            <span class="slide-number">10 / 10</span><h3>Key Takeaways</h3>
+            <p>A record makes data transparent, removes routine boilerplate, and gives components final references with generated value semantics.</p>
+            <pre class="code-block"><code class="language-java">record Choice(String label, int value) {}</code></pre>
+            <div class="slide-visual"><span>clear components</span><b>+</b><span>valid invariants</span><b>+</b><span>immutable values</span></div>
+            <p class="learning-point"><strong>Key point:</strong> remember shallow immutability, no class inheritance, and JDK 16+ support.</p>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" id="previous-slide" aria-label="Previous slide">← Previous</button>
+          <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+          <button type="button" id="next-slide" aria-label="Next slide">Next →</button>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="interview">
+        <p class="eyebrow">14 · Check your understanding</p>
+        <h2>Interview questions and answers</h2>
+        <div class="qa-list">
+          <details><summary>Beginner · What is a Java record?</summary><p>A restricted class form designed to model a fixed set of values. The compiler derives component fields, accessors, the canonical constructor, and value-oriented methods.</p></details>
+          <details><summary>Beginner · Which Java version finalized records?</summary><p>JDK 16, through JEP 395. Records were preview features in JDK 14 and JDK 15.</p></details>
+          <details><summary>Beginner · What accessors does <code>record User(String name)</code> provide?</summary><p>It provides <code>name()</code>, not a generated <code>getName()</code>.</p></details>
+          <details><summary>Intermediate · What is the canonical constructor?</summary><p>The constructor whose parameters correspond one-to-one, in order, to the record components. Java supplies one unless you declare a canonical constructor yourself.</p></details>
+          <details><summary>Intermediate · How is a compact constructor different?</summary><p>It omits the parameter list and assignments. The component names act as parameters; the body can validate or normalize them, then the compiler assigns the fields.</p></details>
+          <details><summary>Intermediate · Are records immutable?</summary><p>The component fields are final, so references cannot be reassigned. The referenced objects can still be mutable; records are shallowly immutable by default.</p></details>
+          <details><summary>Intermediate · Can a record extend a class or implement an interface?</summary><p>A record cannot extend another class because it implicitly extends <code>java.lang.Record</code>. It can implement interfaces.</p></details>
+          <details><summary>Advanced · Can you add an instance field not listed in the header?</summary><p>No. A record cannot declare additional non-static instance fields; the component list defines its complete instance state. Static fields are allowed.</p></details>
+          <details><summary>Advanced · Are records automatically thread-safe?</summary><p>No. Final component references help, but mutable referenced objects and unsafe publication can still introduce concurrency problems. Thread-safety depends on the full object graph and its use.</p></details>
+          <details><summary>Advanced · How do record patterns relate to records?</summary><p>Record patterns deconstruct component values in pattern matching. They became permanent in JDK 21 (JEP 440); the related pattern-matching switch was finalized in JEP 441.</p></details>
+          <details><summary>Advanced · When should you avoid using a record?</summary><p>Choose a class when the type needs mutable state, a custom inheritance hierarchy, identity semantics distinct from its components, or lifecycle/framework behavior that conflicts with record constraints.</p></details>
+        </div>
+      </section>
+
+      <section class="lesson-panel takeaways-panel" id="takeaways">
+        <p class="eyebrow">15 · Wrap up</p>
+        <h2>Summary and key takeaways</h2>
+        <div class="takeaway-grid">
+          <div><span>01</span><p>Records are concise data-centric classes, standard since JDK 16.</p></div>
+          <div><span>02</span><p>The header defines components and drives a generated value-oriented API.</p></div>
+          <div><span>03</span><p>Compact constructors are an effective place for validation and normalization.</p></div>
+          <div><span>04</span><p>Records are shallowly immutable; defensively handle mutable references.</p></div>
+          <div><span>05</span><p>Use records for values and boundary data; use classes when behavior, mutability, or inheritance calls for them.</p></div>
+        </div>
+        <div class="next-step"><div><strong>Ready for the next topic?</strong><p>Continue with sealed classes and learn how Java can constrain a type hierarchy.</p></div><a href="sealed-classes.html">Explore Sealed Classes →</a></div>
+      </section>
+      <footer class="lesson-footer"><a href="index.html">← All Unit 3 topics</a><span>Java Records · Learning notes</span></footer>
+    </article>
+  </main>
+  <script>
+    (() => {
+      const body = document.body;
+      const themeButton = document.getElementById("theme-toggle");
+      try {
+        if (localStorage.getItem("records-theme") === "dark") body.classList.add("dark");
+      } catch {
+        // Theme preferences are optional when storage is unavailable.
+      }
+      const updateThemeLabel = () => {
+        const dark = body.classList.contains("dark");
+        themeButton.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+        themeButton.querySelector("span").textContent = dark ? "Light" : "Dark";
+        themeButton.firstChild.textContent = dark ? "☀ " : "☾ ";
+      };
+      updateThemeLabel();
+      themeButton.addEventListener("click", () => {
+        body.classList.toggle("dark");
+        try {
+          localStorage.setItem("records-theme", body.classList.contains("dark") ? "dark" : "light");
+        } catch {
+          // Theme remains active for the current page view.
+        }
+        updateThemeLabel();
+      });
+
+      document.querySelectorAll(".code-block").forEach((pre, index) => {
+        const button = document.createElement("button");
+        button.className = "copy-code";
+        button.type = "button";
+        button.textContent = "Copy";
+        button.setAttribute("aria-label", `Copy code example ${index + 1}`);
+        pre.classList.add("copyable");
+        pre.append(button);
+      });
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest(".copy-code");
+        if (!button) return;
+        const code = button.parentElement.querySelector("code").innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          button.textContent = "Copied";
+          window.setTimeout(() => { button.textContent = "Copy"; }, 1400);
+        } catch {
+          button.textContent = "Select code";
+          window.setTimeout(() => { button.textContent = "Copy"; }, 1800);
+        }
+      });
+
+      const slides = [...document.querySelectorAll(".slide")];
+      const dots = document.querySelector(".slide-dots");
+      let activeSlide = 0;
+      slides.forEach((slide, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Show slide ${index + 1}`);
+        dot.addEventListener("click", () => showSlide(index));
+        dots.append(dot);
+      });
+      function showSlide(index) {
+        activeSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("active", slideIndex === activeSlide);
+          slide.setAttribute("aria-hidden", String(slideIndex !== activeSlide));
+        });
+        [...dots.children].forEach((dot, dotIndex) => {
+          dot.classList.toggle("active", dotIndex === activeSlide);
+          dot.setAttribute("aria-current", dotIndex === activeSlide ? "step" : "false");
+        });
+      }
+      document.getElementById("previous-slide").addEventListener("click", () => showSlide(activeSlide - 1));
+      document.getElementById("next-slide").addEventListener("click", () => showSlide(activeSlide + 1));
+      showSlide(0);
+
+      const progress = document.getElementById("reading-progress");
+      window.addEventListener("scroll", () => {
+        const available = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = `${available > 0 ? (window.scrollY / available) * 100 : 0}%`;
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
