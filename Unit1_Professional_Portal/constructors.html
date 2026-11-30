@@ -1,1 +1,1183 @@
-<!doctype html><html><head><title>Constructors</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Constructors</h1><a class="btn btn-secondary" href="class-object.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="methods.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="constructors" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Constructors.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Constructors</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="A complete Java constructors guide: object initialization, overloads, this and super chaining, initialization order, Spring injection, design patterns, runnable examples, and interview questions.">
+  <title>Constructors in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/constructors.js" defer></script>
+</head>
+<body class="lesson-page constructors-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+    <h1>Constructors in Java</h1>
+    <p class="lesson-subtitle">Create objects in a valid state. Learn constructor forms, overloads, chaining, inheritance, initialization order, and dependency injection—with runnable Java 17 examples.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>15 min read</span><span>12 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="class-object.html">← Previous: Classes &amp; Objects</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="methods.html">Next: Methods →</a>
+      <button class="btn" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme">Toggle theme</button>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard" id="quest-dashboard" aria-labelledby="quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning game · save progress on this device</p>
+          <h2 id="quest-title">Constructor Quest</h2>
+          <p>Answer four checkpoints to earn XP and unlock Java badges. Retry incorrect answers—there is no penalty.</p>
+        </div>
+        <div class="quest-score" aria-label="Quest score">
+          <strong id="quest-xp">0 XP</strong>
+          <span id="quest-count">0 / 4 checkpoints</span>
+        </div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="quest-progress-bar" max="4" value="0" aria-label="Constructor quest completion">0 of 4</progress>
+        <p id="quest-announcement" role="status" aria-live="polite">Ready when you are. Each correct checkpoint earns 10 XP.</p>
+      </div>
+      <ul class="badge-list" aria-label="Achievement badges">
+        <li class="quest-badge" data-badge="first"><span aria-hidden="true">✦</span><strong>First Build</strong><small>Answer a checkpoint</small></li>
+        <li class="quest-badge" data-badge="chain"><span aria-hidden="true">↻</span><strong>Chain Master</strong><small>Master <code>this()</code></small></li>
+        <li class="quest-badge" data-badge="parent"><span aria-hidden="true">↑</span><strong>Parent First</strong><small>Master <code>super()</code></small></li>
+        <li class="quest-badge" data-badge="spring"><span aria-hidden="true">⚙</span><strong>Injection Ready</strong><small>Master Spring DI</small></li>
+        <li class="quest-badge" data-badge="master"><span aria-hidden="true">★</span><strong>Constructor Pro</strong><small>Complete all four</small></li>
+      </ul>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Build objects that are valid from the start</h2>
+        <p>By the end, you will be able to explain why constructors exist, choose and chain constructor forms, reason about inheritance and initialization order, and apply constructor injection in maintainable applications.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="constructors" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#introduction">Constructor basics</a>
+        <a href="#types">Constructor types</a>
+        <a href="#overloading">Overloading</a>
+        <a href="#this-chaining">this() &amp; chaining</a>
+        <a href="#copy-constructor">Copy constructor</a>
+        <a href="#lifecycle">Creation lifecycle</a>
+        <a href="#inheritance">Inheritance &amp; super()</a>
+        <a href="#initialization-order">Initialization order</a>
+        <a href="#constructor-method">Constructor vs method</a>
+        <a href="#injection">Spring injection</a>
+        <a href="#private-constructors">Private constructors</a>
+        <a href="#validation">Validation &amp; examples</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#performance">Performance &amp; patterns</a>
+        <a href="#quest-challenges">Quest checkpoints</a>
+        <a href="#slideshow">12-slide recap</a>
+        <a href="#interview">Interview Q&amp;A</a>
+        <a href="#revision">Quick revision</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="introduction">
+          <p class="section-kicker">01 · Start with the why</p>
+          <h2>What is a constructor?</h2>
+          <p>A <strong>constructor</strong> is a special declaration that runs as part of creating a class instance. It has the same name as its class, has no return type, and establishes the object's initial state. The constructor is selected by the arguments passed to <code>new</code>.</p>
+          <div class="callout"><strong>Core idea:</strong> make invalid or incomplete objects difficult to create. A well-designed constructor establishes the invariants that every usable instance must satisfy.</div>
+          <h3>What happens in <code>Employee emp = new Employee();</code>?</h3>
+          <ol>
+            <li>The runtime allocates memory for an <code>Employee</code> object; instance fields initially receive default values such as <code>0</code>, <code>false</code>, or <code>null</code>.</li>
+            <li>Class initialization runs first if this is the class's first active use: superclass initialization comes before subclass initialization.</li>
+            <li>The selected constructor chain runs. An implicit <code>super()</code> is inserted only when no explicit constructor invocation appears and the parent has an accessible no-argument constructor.</li>
+            <li>Instance field initializers and instance initializer blocks run in textual order after the superclass constructor returns.</li>
+            <li>The constructor body completes; the resulting reference is assigned to <code>emp</code>.</li>
+          </ol>
+          <p><strong>Initialization is not a later assignment step:</strong> constructor parameters supply the values for the newly created object at its construction boundary. With setter-based setup, the object may exist before required data is supplied.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 840 190" role="img" aria-labelledby="creation-svg-title">
+              <title id="creation-svg-title">Object creation moves from new expression to allocated memory, initialization, constructor body, and a ready reference</title>
+              <rect x="14" y="52" width="145" height="70" rx="14" class="diagram-node"/><text x="43" y="82" class="diagram-heading">new Employee()</text><text x="54" y="105" class="diagram-copy">construction request</text>
+              <path d="M160 87h30m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="194" y="52" width="145" height="70" rx="14" class="diagram-node"/><text x="220" y="82" class="diagram-heading">Allocate</text><text x="215" y="105" class="diagram-copy">default field values</text>
+              <path d="M340 87h30m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="374" y="52" width="145" height="70" rx="14" class="diagram-node"/><text x="400" y="82" class="diagram-heading">Initialize</text><text x="395" y="105" class="diagram-copy">fields + instance blocks</text>
+              <path d="M520 87h30m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="554" y="52" width="126" height="70" rx="14" class="diagram-node diagram-node-accent"/><text x="578" y="82" class="diagram-heading">Constructor</text><text x="584" y="105" class="diagram-copy">enforce invariants</text>
+              <path d="M681 87h30m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="714" y="52" width="112" height="70" rx="14" class="diagram-node"/><text x="731" y="82" class="diagram-heading">Ready</text><text x="727" y="105" class="diagram-copy">usable reference</text>
+              <text x="201" y="157" class="diagram-note">Allocation precedes constructor execution; each constructor then initializes state before exposing a usable object.</text>
+            </svg>
+            <figcaption>Conceptual object lifecycle for an ordinary class instance. Exact initialization ordering across parent and child classes is detailed below.</figcaption>
+          </figure>
+          <div class="card-grid two">
+            <div class="info-card"><h3>Encapsulation at the boundary</h3><p>Keep fields private and validate constructor inputs before storing them. Callers use a stable public constructor instead of knowing internal setup steps.</p></div>
+            <div class="info-card"><h3>Business value</h3><p>Employee, student, account, and order objects should not circulate in a half-configured state. Constructor invariants reduce defensive checks throughout the system.</p></div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="characteristics">
+          <p class="section-kicker">02 · Recognize the rules</p>
+          <h2>Constructor characteristics</h2>
+          <ul>
+            <li>The constructor name must exactly match the class name, including case.</li>
+            <li>A constructor has no return type—not even <code>void</code>. A declaration with a return type is a method instead.</li>
+            <li>It is invoked by the object-creation expression, not called as a normal method.</li>
+            <li>Constructors can take parameters and can be overloaded with distinct parameter lists.</li>
+            <li>Constructors are not inherited and cannot be overridden; a subclass declares its own constructors and can call a superclass constructor.</li>
+            <li>They can have access modifiers, including <code>private</code>; they cannot be <code>static</code>, <code>abstract</code>, or <code>final</code>.</li>
+          </ul>
+          <pre><code class="language-java">class Employee {
+    private final int id;
+
+    Employee(int id) {        // same name as the class
+        this.id = id;         // no return type
+    }
+
+    int id() { return id; }   // this is a method with a return type
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="types">
+          <p class="section-kicker">03 · Choose the constructor shape</p>
+          <h2>Default, no-argument, and parameterized constructors</h2>
+          <h3>Compiler-provided default constructor</h3>
+          <p>If and only if a class declares <strong>no constructor at all</strong>, the compiler supplies a default no-argument constructor. It delegates to the superclass no-argument constructor and does not add custom validation or initialize fields to domain-specific values. Fields still receive Java defaults.</p>
+          <p>As soon as you declare any constructor, the compiler stops generating the default one. If callers still need a no-argument constructor, declare it explicitly. The generated constructor has the same accessibility as the class.</p>
+          <h3>Example 1 · Default constructor (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Employee {
+    int employeeId;
+    String name;
+}
+
+class DefaultConstructorDemo {
+    public static void main(String[] args) {
+        Employee employee = new Employee();
+        System.out.println(employee.employeeId);
+        System.out.println(employee.name);
+    }
+}</code></pre>
+          <p>Expected output is <code>0</code> and <code>null</code>. These values are language defaults, not useful employee data—production models should make required values explicit.</p>
+          <h3>User-defined no-argument constructor</h3>
+          <p>A no-argument constructor has an empty parameter list. Unlike the compiler-generated default, it is written by the developer and can set meaningful defaults, validate configuration, or delegate to another overload.</p>
+          <h3>Example 2 · Explicit no-argument constructor (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Student {
+    private final String enrollmentStatus;
+
+    Student() {
+        enrollmentStatus = "PENDING";
+    }
+
+    String enrollmentStatus() {
+        return enrollmentStatus;
+    }
+}
+
+class NoArgConstructorDemo {
+    public static void main(String[] args) {
+        Student student = new Student();
+        System.out.println(student.enrollmentStatus());
+    }
+}</code></pre>
+          <h3>Parameterized constructor</h3>
+          <p>Parameters let the caller supply required state at creation time. A declaration such as <code>new Employee(101, "John", 50000)</code> is only useful if the constructor validates and stores those values.</p>
+          <h3>Example 3 · Parameterized constructor (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Employee {
+    private final int id;
+    private final String name;
+    private final long salaryCents;
+
+    Employee(int id, String name, long salaryCents) {
+        this.id = id;
+        this.name = name;
+        this.salaryCents = salaryCents;
+    }
+
+    String summary() {
+        return id + " · " + name + " · " + salaryCents + " cents";
+    }
+}
+
+class ParameterizedConstructorDemo {
+    public static void main(String[] args) {
+        Employee employee = new Employee(101, "John", 5_000_000);
+        System.out.println(employee.summary());
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="overloading">
+          <p class="section-kicker">04 · Support meaningful creation paths</p>
+          <h2>Constructor overloading</h2>
+          <p>A class may declare multiple constructors when their parameter lists differ by number, type, or order of parameter types. The compiler selects the most specific applicable overload from the arguments at the call site. Return type alone cannot distinguish overloads.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="overload-svg-title">
+              <title id="overload-svg-title">The compiler examines constructor argument count and types to choose a matching overload</title>
+              <rect x="24" y="78" width="178" height="70" rx="14" class="diagram-node diagram-node-accent"/><text x="60" y="108" class="diagram-heading">new Product(...)</text><text x="58" y="131" class="diagram-copy">arguments at call site</text>
+              <path d="M203 113h54m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="262" y="78" width="190" height="70" rx="14" class="diagram-node"/><text x="290" y="108" class="diagram-heading">Resolve overload</text><text x="293" y="131" class="diagram-copy">arity + types + specificity</text>
+              <path d="M452 113h64M516 113V48m0 65v64M516 48h38m-8-8 8 8-8 8M516 113h38m-8-8 8 8-8 8M516 178h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="558" y="22" width="230" height="52" rx="12" class="diagram-node"/><text x="581" y="54" class="diagram-code">Product()</text>
+              <rect x="558" y="87" width="230" height="52" rx="12" class="diagram-node"/><text x="581" y="119" class="diagram-code">Product(String name)</text>
+              <rect x="558" y="152" width="230" height="52" rx="12" class="diagram-node"/><text x="581" y="184" class="diagram-code">Product(String, int)</text>
+            </svg>
+            <figcaption>Overloads can offer convenience, but each should create the same kind of valid object and ideally delegate to one canonical constructor.</figcaption>
+          </figure>
+          <h3>Example 4 · Product overloads with a single initialization path (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Product {
+    private final String name;
+    private final int priceCents;
+
+    Product() {
+        this("Unnamed", 0);
+    }
+
+    Product(String name) {
+        this(name, 0);
+    }
+
+    Product(String name, int priceCents) {
+        this.name = name;
+        this.priceCents = priceCents;
+    }
+
+    String description() {
+        return name + " costs " + priceCents + " cents";
+    }
+}
+
+class ConstructorOverloadingDemo {
+    public static void main(String[] args) {
+        Product sample = new Product();
+        Product named = new Product("Notebook");
+        Product priced = new Product("Pen", 250);
+        System.out.println(sample.description());
+        System.out.println(named.description());
+        System.out.println(priced.description());
+    }
+}</code></pre>
+          <div class="card-grid three">
+            <div class="info-card"><h3>Student</h3><p>Offer a required-details constructor and a convenience overload with a clearly defined enrollment default.</p></div>
+            <div class="info-card"><h3>Product</h3><p>Accept a name alone for a draft product, or name and price when publishing a priced item.</p></div>
+            <div class="info-card"><h3>Employee</h3><p>Provide overloads only when they represent valid creation modes—not to accumulate arbitrary optional parameters.</p></div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="this-chaining">
+          <p class="section-kicker">05 · Reuse construction logic</p>
+          <h2><code>this()</code> and constructor chaining</h2>
+          <p><code>this(...)</code> invokes another constructor in the <strong>same class</strong>. It avoids repeating assignments and validation across overloads. In Java 17, an explicit <code>this(...)</code> or <code>super(...)</code> invocation must be the first statement of a constructor; a constructor can use one or the other, not both.</p>
+          <ul>
+            <li>The argument list must match an accessible constructor in the same class.</li>
+            <li>A chain must eventually reach a constructor that invokes a superclass constructor.</li>
+            <li>Direct or indirect recursive constructor invocation is a compile-time error.</li>
+            <li>Use one full constructor as the canonical initialization path and let convenience overloads delegate to it.</li>
+          </ul>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="this-svg-title">
+              <title id="this-svg-title">A no-argument Employee constructor delegates through the id overload to the full id and name constructor</title>
+              <rect x="22" y="62" width="205" height="72" rx="14" class="diagram-node"/><text x="58" y="92" class="diagram-code">Employee()</text><text x="61" y="116" class="diagram-copy">this(0, "Unknown")</text>
+              <path d="M228 98h68m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="302" y="62" width="205" height="72" rx="14" class="diagram-node"/><text x="343" y="92" class="diagram-code">Employee(int id)</text><text x="342" y="116" class="diagram-copy">this(id, "Unknown")</text>
+              <path d="M508 98h68m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="582" y="62" width="216" height="72" rx="14" class="diagram-node diagram-node-accent"/><text x="617" y="92" class="diagram-code">Employee(id, name)</text><text x="619" y="116" class="diagram-copy">assign + validate once</text>
+              <text x="253" y="169" class="diagram-note">Delegation runs from the selected overload toward the canonical constructor.</text>
+            </svg>
+            <figcaption>Constructor bodies do not all execute independently: delegated calls form one chain, then the target constructor completes first.</figcaption>
+          </figure>
+          <h3>Example 5 · Employee constructor chain (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Employee {
+    private final int id;
+    private final String name;
+
+    Employee() {
+        this(0);
+    }
+
+    Employee(int id) {
+        this(id, "Unassigned");
+    }
+
+    Employee(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    String label() { return id + ": " + name; }
+}
+
+class ThisChainingDemo {
+    public static void main(String[] args) {
+        System.out.println(new Employee().label());
+        System.out.println(new Employee(42).label());
+        System.out.println(new Employee(7, "Mina").label());
+    }
+}</code></pre>
+          <h3>Understanding <code>this</code></h3>
+          <p>Inside an instance constructor, <code>this</code> refers to the object being initialized. It resolves a field/parameter name collision (<code>this.id = id</code>) and, with parentheses, delegates to another constructor (<code>this(...)</code>). These are related but distinct uses.</p>
+          <pre><code class="language-java">Employee(int id) {
+    this.id = id;   // current object's field
+}
+
+Employee() {
+    this(0);        // another constructor in this class
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="copy-constructor">
+          <p class="section-kicker">06 · Copy state intentionally</p>
+          <h2>Copy constructor concept</h2>
+          <p>Java does not automatically provide a copy constructor. The familiar <code>Student(Student source)</code> form is a convention—often borrowed from C++—that you implement yourself. Decide whether the copy should be shallow (references are shared) or deep (mutable nested state is independently copied).</p>
+          <pre><code class="language-java">Student(Student source) {
+    this(source.id, source.name);
+}</code></pre>
+          <p>Null handling, mutability, and ownership are part of the copy contract. Copying an object is not the same as assigning a second reference to that same object.</p>
+          <h3>Example 6 · Explicit Student copy constructor (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">import java.util.Objects;
+
+class Student {
+    private final int id;
+    private final String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    Student(Student source) {
+        Objects.requireNonNull(source, "source");
+        this.id = source.id;
+        this.name = source.name;
+    }
+
+    String summary() { return id + " " + name; }
+}
+
+class CopyConstructorDemo {
+    public static void main(String[] args) {
+        Student original = new Student(10, "Asha");
+        Student copy = new Student(original);
+        System.out.println(original.summary());
+        System.out.println(copy.summary());
+        System.out.println(original == copy);
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="business-model-examples">
+          <p class="section-kicker">06 · Model everyday domain data</p>
+          <h2>Employee and student constructor examples</h2>
+          <h3>Example 7 · Validated employee model (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Employee {
+    private final int id;
+    private final String name;
+    private final int annualSalary;
+
+    Employee(int id, String name, int annualSalary) {
+        if (id &lt;= 0) throw new IllegalArgumentException("id must be positive");
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name is required");
+        }
+        if (annualSalary &lt; 0) {
+            throw new IllegalArgumentException("salary cannot be negative");
+        }
+        this.id = id;
+        this.name = name;
+        this.annualSalary = annualSalary;
+    }
+
+    String summary() {
+        return id + " " + name + " earns " + annualSalary;
+    }
+}
+
+class EmployeeConstructorDemo {
+    public static void main(String[] args) {
+        Employee employee = new Employee(18, "Nora", 84_000);
+        System.out.println(employee.summary());
+    }
+}</code></pre>
+          <h3>Example 8 · Student model with score validation (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Student {
+    private final String studentId;
+    private final String name;
+    private final int score;
+
+    Student(String studentId, String name, int score) {
+        if (studentId == null || studentId.isBlank()) {
+            throw new IllegalArgumentException("student id is required");
+        }
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name is required");
+        }
+        if (score &lt; 0 || score &gt; 100) {
+            throw new IllegalArgumentException("score must be between 0 and 100");
+        }
+        this.studentId = studentId;
+        this.name = name;
+        this.score = score;
+    }
+
+    String result() { return studentId + ": " + name + " scored " + score; }
+}
+
+class StudentConstructorDemo {
+    public static void main(String[] args) {
+        Student student = new Student("S-23", "Asha", 94);
+        System.out.println(student.result());
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="lifecycle">
+          <p class="section-kicker">07 · Follow the call stack</p>
+          <h2>Constructor invocation flow</h2>
+          <p>Object allocation and constructor execution are connected but distinct. Fields are first zero-initialized by the JVM; constructors then participate in initializing the object according to the superclass chain and initializer rules.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="invocation-svg-title">
+              <title id="invocation-svg-title">Construction starts at the most specific constructor, follows this and super calls, and returns as constructors complete</title>
+              <rect x="22" y="34" width="180" height="60" rx="13" class="diagram-node diagram-node-accent"/><text x="57" y="70" class="diagram-code">new Manager()</text>
+              <path d="M203 64h58m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="266" y="34" width="160" height="60" rx="13" class="diagram-node"/><text x="301" y="70" class="diagram-code">this(...)?</text>
+              <path d="M427 64h58m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="490" y="34" width="160" height="60" rx="13" class="diagram-node"/><text x="521" y="70" class="diagram-code">super(...)</text>
+              <path d="M651 64h48m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="704" y="34" width="104" height="60" rx="13" class="diagram-node"/><text x="722" y="70" class="diagram-code">Object</text>
+              <path d="M756 97v72H110V98" class="diagram-arrow"/>
+              <text x="294" y="157" class="diagram-note">Superclass construction completes first; control then returns down the chain.</text>
+              <text x="306" y="187" class="diagram-note">Instance initializers run once per class before that class's constructor body.</text>
+            </svg>
+            <figcaption>Constructor calls descend toward <code>Object</code>; completed constructor bodies then return toward the originally constructed class.</figcaption>
+          </figure>
+          <h3>Four-step mental model</h3>
+          <ol>
+            <li><strong>Memory allocation:</strong> the whole object gets space and default field values.</li>
+            <li><strong>Superclass chain:</strong> each constructor first delegates to another constructor or its direct superclass.</li>
+            <li><strong>Per-class initialization:</strong> after the superclass constructor returns, that class's instance field initializers and initializer blocks run in source order.</li>
+            <li><strong>Constructor body:</strong> the current class's remaining constructor body executes; then control returns to the caller.</li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="inheritance">
+          <p class="section-kicker">08 · Construct parent state first</p>
+          <h2>Constructors and inheritance</h2>
+          <p>Constructors are <strong>not inherited</strong>. A subclass constructor must initialize its superclass portion by invoking a superclass constructor, explicitly with <code>super(...)</code> or implicitly with <code>super()</code>. In Java 17, a constructor invocation must be its first statement.</p>
+          <p>If you omit a constructor invocation, Java inserts <code>super()</code>. This compiles only if the direct superclass has an accessible no-argument constructor. If the parent only has parameterized constructors, the child must explicitly call one.</p>
+          <h3>Example 9 · Explicit <code>super()</code> and <code>super(id)</code> (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Person {
+    private final int id;
+
+    Person() {
+        this(0);
+    }
+
+    Person(int id) {
+        this.id = id;
+        System.out.println("Person constructor");
+    }
+
+    int id() { return id; }
+}
+
+class Employee extends Person {
+    Employee() {
+        super();
+        System.out.println("Employee no-arg constructor");
+    }
+
+    Employee(int id) {
+        super(id);
+        System.out.println("Employee with id " + id);
+    }
+}
+
+class SuperConstructorDemo {
+    public static void main(String[] args) {
+        new Employee();
+        new Employee(23);
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="super-svg-title">
+              <title id="super-svg-title">A child constructor invokes its parent constructor before running the child's own constructor body</title>
+              <rect x="26" y="48" width="214" height="70" rx="14" class="diagram-node diagram-node-accent"/><text x="66" y="78" class="diagram-heading">Employee(...)</text><text x="85" y="101" class="diagram-code">super(id)</text>
+              <path d="M241 83h96m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="342" y="48" width="214" height="70" rx="14" class="diagram-node"/><text x="387" y="78" class="diagram-heading">Person(id)</text><text x="393" y="101" class="diagram-copy">initialize parent state</text>
+              <path d="M557 83h94m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="656" y="48" width="144" height="70" rx="14" class="diagram-node"/><text x="690" y="78" class="diagram-heading">Object()</text><text x="685" y="101" class="diagram-copy">root constructor</text>
+              <path d="M728 119v38H124V119" class="diagram-arrow"/>
+              <text x="304" y="177" class="diagram-note">Parent finishes first; then the Employee constructor body resumes.</text>
+            </svg>
+            <figcaption><code>super(...)</code> selects a constructor in the direct superclass. It does not refer to a grandparent constructor directly.</figcaption>
+          </figure>
+          <h3>Example 10 · Multi-level inheritance: Person → Employee → Manager (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Person {
+    Person(String name) {
+        System.out.println("Person: " + name);
+    }
+}
+
+class Employee extends Person {
+    Employee(String name, int id) {
+        super(name);
+        System.out.println("Employee: " + id);
+    }
+}
+
+class Manager extends Employee {
+    Manager(String name, int id, String team) {
+        super(name, id);
+        System.out.println("Manager: " + team);
+    }
+}
+
+class MultiLevelInheritanceDemo {
+    public static void main(String[] args) {
+        new Manager("Leah", 71, "Platform");
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="multi-svg-title">
+              <title id="multi-svg-title">Manager creation calls Employee, which calls Person; output order is Person, Employee, Manager</title>
+              <rect x="24" y="26" width="220" height="56" rx="12" class="diagram-node diagram-node-accent"/><text x="88" y="60" class="diagram-code">Manager()</text>
+              <path d="M245 54h57m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="307" y="26" width="220" height="56" rx="12" class="diagram-node"/><text x="381" y="60" class="diagram-code">Employee()</text>
+              <path d="M528 54h57m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="590" y="26" width="205" height="56" rx="12" class="diagram-node"/><text x="659" y="60" class="diagram-code">Person()</text>
+              <path d="M691 83v48H132V83" class="diagram-arrow"/>
+              <text x="267" y="159" class="diagram-note">Execution output: Person → Employee → Manager</text>
+            </svg>
+            <figcaption>Calls travel up toward the base class; constructor bodies complete back down from parent to child.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="initialization-order">
+          <p class="section-kicker">09 · Know exactly when values exist</p>
+          <h2>Java initialization order</h2>
+          <p>For a class's first active use, static initialization happens once. For each new object, instance initialization happens once. In inheritance, superclass class-initialization precedes subclass class-initialization, and superclass instance construction precedes subclass instance initialization.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 230" role="img" aria-labelledby="order-svg-title">
+              <title id="order-svg-title">Static superclass initialization precedes subclass static initialization; object construction then runs parent fields and blocks, parent constructor, child fields and blocks, child constructor</title>
+              <text x="28" y="32" class="diagram-heading">Class initialization (once)</text>
+              <rect x="28" y="46" width="170" height="48" rx="11" class="diagram-node"/><text x="54" y="76" class="diagram-code">Parent static fields</text>
+              <path d="M199 70h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="240" y="46" width="165" height="48" rx="11" class="diagram-node"/><text x="264" y="76" class="diagram-code">Parent static block</text>
+              <path d="M406 70h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="447" y="46" width="164" height="48" rx="11" class="diagram-node"/><text x="471" y="76" class="diagram-code">Child static fields</text>
+              <path d="M612 70h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="653" y="46" width="150" height="48" rx="11" class="diagram-node"/><text x="675" y="76" class="diagram-code">Child static block</text>
+              <text x="28" y="130" class="diagram-heading">Each instance (new)</text>
+              <rect x="28" y="145" width="170" height="50" rx="11" class="diagram-node diagram-node-accent"/><text x="50" y="176" class="diagram-code">Parent instance init</text>
+              <path d="M199 170h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="240" y="145" width="165" height="50" rx="11" class="diagram-node"/><text x="266" y="176" class="diagram-code">Parent constructor</text>
+              <path d="M406 170h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="447" y="145" width="164" height="50" rx="11" class="diagram-node diagram-node-accent"/><text x="467" y="176" class="diagram-code">Child instance init</text>
+              <path d="M612 170h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="653" y="145" width="150" height="50" rx="11" class="diagram-node"/><text x="676" y="176" class="diagram-code">Child constructor</text>
+            </svg>
+            <figcaption>Within each class, field initializers and instance initializer blocks run in textual order. Static field initializers and static blocks also follow textual order.</figcaption>
+          </figure>
+          <h3>Example · Observe static, field, initializer, and constructor order</h3>
+          <pre><code class="language-java">class OrderDemo {
+    static int staticValue = print("1. static field");
+    int instanceValue = print("3. instance field");
+
+    static {
+        print("2. static initializer");
+    }
+    {
+        print("4. instance initializer");
+    }
+
+    OrderDemo() {
+        print("5. constructor body");
+    }
+
+    static int print(String message) {
+        System.out.println(message);
+        return 1;
+    }
+
+    public static void main(String[] args) {
+        new OrderDemo();
+        new OrderDemo();
+    }
+}</code></pre>
+          <p>The static messages appear once when the class initializes. Instance messages repeat for each object. In a subclass, the parent constructor body runs before the subclass's instance initializers and constructor body.</p>
+        </section>
+
+        <section class="lesson-section" id="constructor-method">
+          <p class="section-kicker">10 · Compare similar-looking declarations</p>
+          <h2>Constructor vs method</h2>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 175" role="img" aria-labelledby="compare-svg-title">
+              <title id="compare-svg-title">A constructor runs once during object creation to initialize state; a method runs when explicitly called to perform behavior</title>
+              <rect x="28" y="35" width="330" height="90" rx="15" class="diagram-node diagram-node-accent"/><text x="68" y="68" class="diagram-heading">Constructor</text><text x="68" y="94" class="diagram-code">new Employee(42)</text><text x="68" y="113" class="diagram-copy">create + initialize</text>
+              <rect x="462" y="35" width="330" height="90" rx="15" class="diagram-node"/><text x="502" y="68" class="diagram-heading">Method</text><text x="502" y="94" class="diagram-code">employee.pay()</text><text x="502" y="113" class="diagram-copy">perform behavior on an object</text>
+              <path d="M359 80h102m-9-8 9 8-9 8" class="diagram-arrow"/>
+              <text x="376" y="151" class="diagram-note">creation</text>
+            </svg>
+            <figcaption>The constructor establishes state at creation; methods express behavior after an object exists.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <div class="table-tools" role="group" aria-label="Emphasize a comparison column">
+              <span>Emphasize:</span>
+              <button type="button" class="table-focus" data-table="constructor-method-table" data-column="1" aria-pressed="false">Constructor</button>
+              <button type="button" class="table-focus" data-table="constructor-method-table" data-column="2" aria-pressed="false">Method</button>
+            </div>
+            <table id="constructor-method-table" class="interactive-table">
+              <caption>Both are declarations inside a class, but serve different jobs.</caption>
+              <thead><tr><th>Concern</th><th>Constructor</th><th>Method</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Purpose</th><td>Establish initial object state</td><td>Perform an operation or return information</td></tr>
+                <tr><th scope="row">Name</th><td>Must match class name exactly</td><td>Any valid identifier</td></tr>
+                <tr><th scope="row">Return type</th><td>None—not even <code>void</code></td><td>Must declare a return type, including <code>void</code></td></tr>
+                <tr><th scope="row">Invocation</th><td>Selected during object creation</td><td>Called through an object or class</td></tr>
+                <tr><th scope="row">Timing</th><td>Runs as part of each construction</td><td>Runs when explicitly invoked</td></tr>
+                <tr><th scope="row">Inheritance</th><td>Not inherited or overridden</td><td>May be inherited and overridden (if allowed)</td></tr>
+                <tr><th scope="row">Example</th><td><code>new Employee(12)</code></td><td><code>employee.pay()</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code class="language-java">class Account {
+    Account(long openingCents) { /* initialize state */ } // constructor
+    long balanceCents() { return 0L; }                    // method
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="injection">
+          <p class="section-kicker">11 · Compose services through required dependencies</p>
+          <h2>Constructor injection and Spring Boot</h2>
+          <p>Constructor injection passes required collaborators when an object is created. The service can keep its dependency in a <code>final</code> field, and cannot be created in an incomplete state. This is straightforward to test because dependencies are explicit arguments.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Constructor injection compared with setter injection</caption>
+              <thead><tr><th>Concern</th><th>Constructor injection</th><th>Setter injection</th></tr></thead>
+              <tbody>
+                <tr><td>Required dependency</td><td>Must be provided at creation</td><td>May be absent until setter is called</td></tr>
+                <tr><td>Immutability</td><td>Can use a final field</td><td>Usually requires a mutable field</td></tr>
+                <tr><td>Testing</td><td>Dependencies are visible in test setup</td><td>Tests may forget a setter call</td></tr>
+                <tr><td>Best fit</td><td>Mandatory collaborators</td><td>Rare optional/reconfigurable dependency</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="spring-svg-title">
+              <title id="spring-svg-title">Spring creates a repository bean, passes it through the service constructor, and injects the service into a controller</title>
+              <rect x="20" y="48" width="205" height="68" rx="14" class="diagram-node"/><text x="61" y="78" class="diagram-heading">Repository bean</text><text x="60" y="101" class="diagram-copy">data access</text>
+              <path d="M226 82h54m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="285" y="48" width="245" height="68" rx="14" class="diagram-node diagram-node-accent"/><text x="335" y="78" class="diagram-heading">Service constructor</text><text x="336" y="101" class="diagram-code">new Service(repo)</text>
+              <path d="M531 82h54m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="590" y="48" width="205" height="68" rx="14" class="diagram-node"/><text x="633" y="78" class="diagram-heading">Controller bean</text><text x="636" y="101" class="diagram-copy">HTTP boundary</text>
+              <text x="228" y="150" class="diagram-note">The container resolves and supplies each required dependency through constructors.</text>
+            </svg>
+            <figcaption>Spring detects a single constructor and uses it for injection without requiring <code>@Autowired</code>.</figcaption>
+          </figure>
+          <h3>Example 12 · Spring Boot constructor injection</h3>
+          <p>This complete single-file application runs inside a Spring Boot project with <code>spring-boot-starter</code> on the classpath. The repository and service are Spring-managed beans; the container supplies the required repository to the service constructor.</p>
+          <pre><code class="language-xml">&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+          <pre><code class="language-java">package com.example.constructors;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
+import org.springframework.stereotype.Service;
+
+@SpringBootApplication
+class ConstructorInjectionApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(ConstructorInjectionApplication.class, args);
+    }
+}
+
+interface EmployeeRepository {
+    String findNameById(int id);
+}
+
+@Repository
+class InMemoryEmployeeRepository implements EmployeeRepository {
+    public String findNameById(int id) {
+        return id == 5 ? "Nora" : "Unknown";
+    }
+}
+
+@Service
+class SpringEmployeeService {
+    private final EmployeeRepository repository;
+
+    SpringEmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+
+    String displayName(int id) {
+        return repository.findNameById(id);
+    }
+}
+
+@Component
+class StartupMessage implements CommandLineRunner {
+    private final SpringEmployeeService service;
+
+    StartupMessage(SpringEmployeeService service) {
+        this.service = service;
+    }
+
+    @Override
+    public void run(String... args) {
+        System.out.println(service.displayName(5));
+    }
+}</code></pre>
+          <p>Run it with <code>./mvnw spring-boot:run</code> from the Spring Boot Maven project containing this source. With a single constructor, <code>@Autowired</code> is unnecessary. The Java-only demo below can be compiled without Spring dependencies.</p>
+          <h3>Example 13 · Constructor injection in plain Java (standalone runnable)</h3>
+          <p>This dependency-free example makes the same injection contract testable without a framework.</p>
+          <pre class="code-example" data-runnable><code class="language-java">interface EmployeeRepository {
+    String findNameById(int id);
+}
+
+class InMemoryEmployeeRepository implements EmployeeRepository {
+    public String findNameById(int id) {
+        return id == 5 ? "Nora" : "Unknown";
+    }
+}
+
+class EmployeeService {
+    private final EmployeeRepository repository;
+
+    EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+
+    String displayName(int id) {
+        return repository.findNameById(id);
+    }
+}
+
+class ConstructorInjectionDemo {
+    public static void main(String[] args) {
+        EmployeeRepository repository = new InMemoryEmployeeRepository();
+        EmployeeService service = new EmployeeService(repository);
+        System.out.println(service.displayName(5));
+    }
+}</code></pre>
+          <h3>Spring Boot service, repository, and controller</h3>
+          <pre><code class="language-java">@Repository
+class EmployeeRepository {
+    Employee findById(long id) { /* query a database */ return null; }
+}
+
+@Service
+class EmployeeService {
+    private final EmployeeRepository repository;
+
+    // Single constructor: @Autowired is optional in modern Spring.
+    EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+}
+
+@RestController
+@RequestMapping("/employees")
+class EmployeeController {
+    private final EmployeeService service;
+
+    EmployeeController(EmployeeService service) {
+        this.service = service;
+    }
+}</code></pre>
+          <p>Use constructor injection for required dependencies. Avoid field injection when it hides the class's required collaborators and makes direct unit tests harder. Multiple constructors may require a clear Spring selection annotation; check the framework version and bean configuration.</p>
+        </section>
+
+        <section class="lesson-section" id="private-constructors">
+          <p class="section-kicker">12 · Restrict or centralize creation</p>
+          <h2>Private constructors, singleton, and utility classes</h2>
+          <p>A private constructor prevents construction from outside the declaring class. Common uses include static-only utility classes, controlled factory methods, and singleton implementations. It is not a universal guarantee against reflection, serialization, or multiple class loaders.</p>
+          <h3>Example 11 · Lazy-holder singleton (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">final class ApplicationConfig {
+    private ApplicationConfig() {}
+
+    private static class Holder {
+        private static final ApplicationConfig INSTANCE =
+                new ApplicationConfig();
+    }
+
+    static ApplicationConfig instance() {
+        return Holder.INSTANCE;
+    }
+
+    String environment() { return "production"; }
+}
+
+class SingletonDemo {
+    public static void main(String[] args) {
+        ApplicationConfig first = ApplicationConfig.instance();
+        ApplicationConfig second = ApplicationConfig.instance();
+        System.out.println(first == second);
+        System.out.println(first.environment());
+    }
+}</code></pre>
+          <p>The holder class is initialized on first access, and Java class initialization is synchronized by the runtime. In many applications an enum singleton or, preferably, a dependency-injection container is a clearer lifecycle owner.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="singleton-svg-title">
+              <title id="singleton-svg-title">A private constructor prevents direct creation; a static accessor returns the one shared instance</title>
+              <rect x="22" y="50" width="190" height="66" rx="14" class="diagram-node"/><text x="53" y="79" class="diagram-heading">Caller</text><text x="42" y="102" class="diagram-code">instance()</text>
+              <path d="M213 83h76m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="294" y="50" width="210" height="66" rx="14" class="diagram-node diagram-node-accent"/><text x="335" y="79" class="diagram-heading">Private constructor</text><text x="366" y="102" class="diagram-copy">one controlled path</text>
+              <path d="M505 83h76m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="586" y="50" width="210" height="66" rx="14" class="diagram-node"/><text x="633" y="79" class="diagram-heading">Shared instance</text><text x="650" y="102" class="diagram-code">static final</text>
+              <text x="239" y="150" class="diagram-note">Private construction + controlled accessor; prefer DI when application lifecycle is already managed.</text>
+            </svg>
+            <figcaption>Singletons centralize instance creation but also introduce shared state and global access—use them deliberately.</figcaption>
+          </figure>
+          <h3>Utility classes and factory methods</h3>
+          <pre><code class="language-java">final class MathUtils {
+    private MathUtils() {
+        throw new AssertionError("No instances");
+    }
+
+    static int square(int value) {
+        return value * value;
+    }
+}
+
+final class EmployeeFactory {
+    private EmployeeFactory() {}
+
+    static Employee createHourly(int id, String name, int hourlyRate) {
+        return new Employee(id, name, hourlyRate);
+    }
+}</code></pre>
+          <p>A factory method can name the creation intent, select an implementation, or return a cached/shared object. Utility classes should not be instantiated and should expose only cohesive static behavior.</p>
+        </section>
+
+        <section class="lesson-section" id="validation">
+          <p class="section-kicker">13 · Make invalid state hard to represent</p>
+          <h2>Constructor validation and real-world models</h2>
+          <p>Validate at the point where data enters the object. Reject invalid required values with a clear exception; do not silently substitute success-shaped defaults. Constructor validation is a useful local invariant, not a replacement for full authorization, database constraints, or workflow policy.</p>
+          <h3>Employee, student, and bank account invariants</h3>
+          <pre><code class="language-java">class BankAccount {
+    private final String accountNumber;
+    private long balanceCents;
+
+    BankAccount(String accountNumber, long openingBalanceCents) {
+        if (accountNumber == null || accountNumber.isBlank()) {
+            throw new IllegalArgumentException("account number is required");
+        }
+        if (openingBalanceCents < 0) {
+            throw new IllegalArgumentException("opening balance cannot be negative");
+        }
+        this.accountNumber = accountNumber;
+        this.balanceCents = openingBalanceCents;
+    }
+}</code></pre>
+          <div class="card-grid three">
+            <div class="info-card"><h3>Employee management</h3><p>Require a valid employee ID and nonblank name; keep compensation in a suitable money type and validate currency/range.</p></div>
+            <div class="info-card"><h3>Student management</h3><p>Require an enrollment ID and validate a score range; avoid constructing a student with a malformed identifier.</p></div>
+            <div class="info-card"><h3>Banking application</h3><p>Validate account identity and nonnegative opening balance; protect later balance changes with explicit domain operations.</p></div>
+            <div class="info-card"><h3>E-commerce product</h3><p>Require a product code and valid price/stock values; distinguish a draft product from one ready to sell.</p></div>
+            <div class="info-card"><h3>Order processing</h3><p>Require a customer and at least one line item; copy mutable collections to protect ownership boundaries.</p></div>
+            <div class="info-card"><h3>Library management</h3><p>Require an ISBN and title; model availability or loan state with explicit operations rather than constructor side effects.</p></div>
+          </div>
+          <h3>Validation examples to avoid</h3>
+          <pre><code class="language-java">// Avoid: return type makes this a method, not a constructor.
+// void Employee() { ... }
+
+// Avoid: accepts invalid state without explanation.
+// Employee(int age) { this.age = age; }
+
+// Prefer clear validation:
+// if (age < 0) throw new IllegalArgumentException("age must be non-negative");</code></pre>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">14 · Avoid common traps</p>
+          <h2>Common constructor mistakes</h2>
+          <div class="mistake-grid">
+            <div><strong>Giving a constructor a return type</strong><p><code>void Employee()</code> is a method named Employee. Remove the return type to declare a constructor.</p></div>
+            <div><strong>Wrong capitalization or name</strong><p>The constructor name must match the class exactly; otherwise the compiler treats it as an unrelated method.</p></div>
+            <div><strong>Assuming constructors are inherited</strong><p>A child does not receive parent constructors as overloads. It must declare its own and call <code>super(...)</code> as needed.</p></div>
+            <div><strong>Missing an available parent constructor</strong><p>An implicit <code>super()</code> fails if the parent has no accessible no-argument constructor. Add an explicit matching call.</p></div>
+            <div><strong>Recursive constructor chaining</strong><p><code>this(...)</code> calls that eventually cycle back to the same constructor are rejected; ensure every chain reaches a <code>super(...)</code> call.</p></div>
+            <div><strong>Ambiguous or confusing overloads</strong><p>Use distinct, meaningful parameter types and avoid overload sets whose behavior depends on surprising null or primitive widening resolution.</p></div>
+            <div><strong>Doing heavy work in a constructor</strong><p>A constructor that performs network I/O or complex orchestration is hard to test and can leak a partially initialized object if it fails.</p></div>
+            <div><strong>Leaking <code>this</code> before construction completes</strong><p>Do not publish the reference from a constructor to another thread, callback, or registry before invariants are established.</p></div>
+          </div>
+          <pre><code class="language-java">class Broken {
+    // Invalid: recursive constructor invocation.
+    // Broken() { this(1); }
+    // Broken(int value) { this(); }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="best-practices">
+          <p class="section-kicker">15 · Design for maintainability</p>
+          <h2>Constructor best practices</h2>
+          <ul>
+            <li>Validate mandatory arguments at the boundary and throw specific, useful exceptions for invalid values.</li>
+            <li>Keep constructors small and deterministic; avoid database calls, remote I/O, thread startup, and complex business workflows.</li>
+            <li>Assign required state once, preferably to <code>final</code> fields where the object's lifecycle permits it.</li>
+            <li>Use <code>this(...)</code> to centralize initialization; make overloads delegate to one canonical constructor.</li>
+            <li>Use constructor injection for required service dependencies; design optional dependencies explicitly rather than hiding them in setters.</li>
+            <li>Use a static factory when construction needs a descriptive name, cached instance, subtype selection, or clearer failure handling.</li>
+            <li>Use a builder for many optional parameters or complex staged configuration instead of a long ambiguous constructor.</li>
+            <li>Document shallow/deep copy semantics and defensively copy mutable input collections when the class owns them.</li>
+            <li>Avoid exposing <code>this</code> from constructors and keep side effects outside object setup.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="performance">
+          <p class="section-kicker">16 · Performance in context</p>
+          <h2>Performance considerations</h2>
+          <div class="card-grid three">
+            <div class="info-card"><h3>Object creation</h3><p>Allocation and initialization have a cost, but ordinary constructors are not automatically slow. The cost depends on allocated data and executed code.</p></div>
+            <div class="info-card"><h3>Constructor complexity</h3><p>Keep work proportional to establishing invariants. Expensive parsing, remote calls, or eager loading can make object creation a latency hotspot.</p></div>
+            <div class="info-card"><h3>Garbage collection</h3><p>Short-lived objects contribute to allocation pressure. Profile representative workloads before changing object models or introducing unsafe object reuse.</p></div>
+          </div>
+          <p>Constructors do not require a separate per-object runtime dispatch mechanism beyond normal object initialization. Prefer clear invariants and measure actual allocation/latency with a profiler rather than optimizing based on source appearance.</p>
+        </section>
+
+        <section class="lesson-section" id="patterns">
+          <p class="section-kicker">17 · Put construction behind the right abstraction</p>
+          <h2>Constructor-related design patterns</h2>
+          <div class="card-grid two">
+            <div class="info-card"><h3>Singleton</h3><p>Private construction and a controlled access point provide one instance per defined lifecycle/class-loader boundary. Consider enum singletons or dependency injection.</p></div>
+            <div class="info-card"><h3>Factory Method</h3><p>A named method decides which concrete type to construct, validates creation inputs, or reuses instances. Use it when <code>new</code> does not communicate intent.</p></div>
+            <div class="info-card"><h3>Builder</h3><p>Separate the creation process from a complex product's representation. Builders help when many options exist, especially when constructors would become long and ambiguous.</p></div>
+            <div class="info-card"><h3>Dependency Injection</h3><p>Pass collaborators from a container or caller through constructors, making dependency requirements explicit and test setup straightforward.</p></div>
+          </div>
+          <h3>When a builder is a better fit</h3>
+          <pre><code class="language-java">Order order = new Order.Builder("customer-17")
+        .addItem("book", 2)
+        .shippingAddress(address)
+        .giftWrapped(true)
+        .build();</code></pre>
+          <p>Keep constructor overloads for a small number of genuinely distinct creation forms. If callers must remember the meaning of many adjacent primitive arguments, use named value types or a builder.</p>
+        </section>
+
+        <section class="lesson-section" id="quest-challenges">
+          <p class="section-kicker">18 · Earn your badges</p>
+          <h2>Constructor Quest checkpoints</h2>
+          <p>Use what you have learned to unlock four checkpoints. Correct answers award 10 XP once; incorrect answers give a hint and can be retried.</p>
+          <div class="challenge-grid">
+            <form class="challenge-card" data-challenge="default" data-answer="none">
+              <fieldset>
+                <legend>Checkpoint 1 · Default constructor <span>+10 XP</span></legend>
+                <p>When does the compiler provide a default constructor?</p>
+                <label><input type="radio" name="challenge-default" value="always"> Whenever a class is declared</label>
+                <label><input type="radio" name="challenge-default" value="none"> Only when the class declares no constructors</label>
+                <label><input type="radio" name="challenge-default" value="abstract"> Only for abstract classes</label>
+                <button type="submit" class="challenge-submit">Check answer</button>
+                <p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+            <form class="challenge-card" data-challenge="chain" data-answer="same-class">
+              <fieldset>
+                <legend>Checkpoint 2 · Constructor chaining <span>+10 XP</span></legend>
+                <p>What does <code>this(42)</code> call from a constructor?</p>
+                <label><input type="radio" name="challenge-chain" value="method"> A method named <code>this</code></label>
+                <label><input type="radio" name="challenge-chain" value="parent"> A constructor in the parent class</label>
+                <label><input type="radio" name="challenge-chain" value="same-class"> Another matching constructor in this class</label>
+                <button type="submit" class="challenge-submit">Check answer</button>
+                <p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+            <form class="challenge-card" data-challenge="parent" data-answer="accessible-noarg">
+              <fieldset>
+                <legend>Checkpoint 3 · Parent construction <span>+10 XP</span></legend>
+                <p>When can an omitted constructor call safely use implicit <code>super()</code>?</p>
+                <label><input type="radio" name="challenge-parent" value="any-parent"> Whenever the parent has any constructor</label>
+                <label><input type="radio" name="challenge-parent" value="accessible-noarg"> When the direct parent has an accessible no-argument constructor</label>
+                <label><input type="radio" name="challenge-parent" value="private"> Only when the parent constructor is private</label>
+                <button type="submit" class="challenge-submit">Check answer</button>
+                <p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+            <form class="challenge-card" data-challenge="spring" data-answer="single-constructor">
+              <fieldset>
+                <legend>Checkpoint 4 · Spring dependency injection <span>+10 XP</span></legend>
+                <p>For a Spring bean with one constructor, what is normally needed to inject its dependency?</p>
+                <label><input type="radio" name="challenge-spring" value="field"> A field annotated with <code>@Autowired</code></label>
+                <label><input type="radio" name="challenge-spring" value="single-constructor"> A single constructor; Spring can inject it without <code>@Autowired</code></label>
+                <label><input type="radio" name="challenge-spring" value="setter"> A public setter on every dependency</label>
+                <button type="submit" class="challenge-submit">Check answer</button>
+                <p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+          </div>
+        </section>
+
+        <section class="lesson-section carousel-panel" id="slideshow">
+          <p class="section-kicker">Guided recap · 12 slides</p>
+          <h2>Mastering Constructors Step-by-Step</h2>
+          <p>Review the concept, code, flow, real-world context, and key takeaway on each slide.</p>
+          <div class="slide-frame" aria-live="polite">
+            <div class="slide active" data-slide="0">
+              <span class="slide-number">01 / 12</span><h3>Why Constructors Exist</h3>
+              <p>Constructors initialize required state at the object boundary so callers receive a meaningful instance.</p>
+              <pre><code class="language-java">Employee emp = new Employee(101, "John");</code></pre>
+              <div class="slide-visual"><span>input</span><b>→</b><span>invariants</span><b>→</b><span>valid employee</span></div>
+              <p><strong>Real world:</strong> require employee identity before creating a payroll record.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> initialize first; use the object afterward.</p>
+            </div>
+            <div class="slide" data-slide="1">
+              <span class="slide-number">02 / 12</span><h3>Object Creation Lifecycle</h3>
+              <p>Allocation and default values come before superclass construction, field initialization, and constructor bodies.</p>
+              <pre><code class="language-java">new Account("A-1", 500);</code></pre>
+              <div class="slide-visual"><span>allocate</span><b>→</b><span>initialize</span><b>→</b><span>construct</span></div>
+              <p><strong>Real world:</strong> an account should be usable immediately after creation.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> do not confuse default values with valid domain values.</p>
+            </div>
+            <div class="slide" data-slide="2">
+              <span class="slide-number">03 / 12</span><h3>Default Constructor</h3>
+              <p>The compiler supplies a default no-arg constructor only when no constructor is declared.</p>
+              <pre><code class="language-java">class Employee {}
+new Employee();</code></pre>
+              <div class="slide-visual"><span>no declared constructors</span><b>→</b><span>compiler provides default</span></div>
+              <p><strong>Real world:</strong> useful for simple types when default state is genuinely valid.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> adding any constructor removes the implicit default.</p>
+            </div>
+            <div class="slide" data-slide="3">
+              <span class="slide-number">04 / 12</span><h3>No-Arg Constructor</h3>
+              <p>A developer-written no-arg constructor can set explicit defaults or delegate to a canonical constructor.</p>
+              <pre><code class="language-java">Student() {
+    this("PENDING");
+}</code></pre>
+              <div class="slide-visual"><span>no input</span><b>→</b><span>explicit initialization</span></div>
+              <p><strong>Real world:</strong> a draft object where a pending status is part of the domain.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> distinguish generated default from user-defined no-arg.</p>
+            </div>
+            <div class="slide" data-slide="4">
+              <span class="slide-number">05 / 12</span><h3>Parameterized Constructor</h3>
+              <p>Required values are supplied together when the object is created.</p>
+              <pre><code class="language-java">Employee(int id, String name) {
+    this.id = id;
+    this.name = name;
+}</code></pre>
+              <div class="slide-visual"><span>required data</span><b>→</b><span>valid object</span></div>
+              <p><strong>Real world:</strong> create an order with a customer and at least one item.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> validate and assign the object’s required state.</p>
+            </div>
+            <div class="slide" data-slide="5">
+              <span class="slide-number">06 / 12</span><h3>Constructor Overloading</h3>
+              <p>Offer a few clear creation forms using distinct parameter lists.</p>
+              <pre><code class="language-java">Product()
+Product(String name)
+Product(String name, int cents)</code></pre>
+              <div class="slide-visual"><span>arguments</span><b>→</b><span>matching overload</span></div>
+              <p><strong>Real world:</strong> create a product draft or a fully priced catalog item.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> avoid overloads that make call sites ambiguous.</p>
+            </div>
+            <div class="slide" data-slide="6">
+              <span class="slide-number">07 / 12</span><h3><code>this()</code> Chaining</h3>
+              <p>Delegate convenience constructors to one canonical constructor in the same class.</p>
+              <pre><code class="language-java">Employee() { this(0, "Unknown"); }</code></pre>
+              <div class="slide-visual"><span>short constructor</span><b>→</b><span>canonical initialization</span></div>
+              <p><strong>Real world:</strong> avoid repeating validation and field assignment.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> <code>this(...)</code> must be the first constructor statement.</p>
+            </div>
+            <div class="slide" data-slide="7">
+              <span class="slide-number">08 / 12</span><h3><code>super()</code> Chaining</h3>
+              <p>A child constructor selects a constructor in its direct parent.</p>
+              <pre><code class="language-java">Employee(int id) { super(id); }</code></pre>
+              <div class="slide-visual"><span>child constructor</span><b>→</b><span>parent constructor</span></div>
+              <p><strong>Real world:</strong> initialize common Person identity before Employee fields.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> implicit <code>super()</code> requires an accessible parent no-arg constructor.</p>
+            </div>
+            <div class="slide" data-slide="8">
+              <span class="slide-number">09 / 12</span><h3>Inheritance Flow</h3>
+              <p>Constructor calls travel up the hierarchy first; constructor bodies complete down the hierarchy.</p>
+              <pre><code class="language-java">Person → Employee → Manager</code></pre>
+              <div class="slide-visual"><span>call parent</span><b>→</b><span>initialize child</span><b>→</b><span>run child body</span></div>
+              <p><strong>Real world:</strong> reuse identity setup across domain types.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> constructors are not inherited or overridden.</p>
+            </div>
+            <div class="slide" data-slide="9">
+              <span class="slide-number">10 / 12</span><h3>Constructor Injection</h3>
+              <p>Required collaborators become explicit constructor parameters and can be stored in final fields.</p>
+              <pre><code class="language-java">EmployeeService(EmployeeRepository repo) {
+    this.repo = repo;
+}</code></pre>
+              <div class="slide-visual"><span>repository</span><b>→</b><span>service constructor</span><b>→</b><span>ready service</span></div>
+              <p><strong>Real world:</strong> Spring creates a service with its repository dependency.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> a single Spring constructor needs no <code>@Autowired</code>.</p>
+            </div>
+            <div class="slide" data-slide="10">
+              <span class="slide-number">11 / 12</span><h3>Singleton Pattern</h3>
+              <p>A private constructor limits ordinary construction; an accessor returns the shared instance.</p>
+              <pre><code class="language-java">private Config() {}
+static Config instance() { ... }</code></pre>
+              <div class="slide-visual"><span>private construction</span><b>→</b><span>controlled access</span></div>
+              <p><strong>Real world:</strong> use for a process-wide immutable configuration only when appropriate.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> account for global state and lifecycle; DI may be better.</p>
+            </div>
+            <div class="slide" data-slide="11">
+              <span class="slide-number">12 / 12</span><h3>Best Practices &amp; Takeaways</h3>
+              <p>Keep constructors focused on establishing invariants and required dependencies.</p>
+              <pre><code class="language-java">validate → assign → return valid instance</code></pre>
+              <div class="slide-visual"><span>validate</span><b>+</b><span>delegate</span><b>+</b><span>stay small</span></div>
+              <p><strong>Real world:</strong> use a builder when optional configuration grows complex.</p>
+              <p class="learning-point"><strong>Takeaway:</strong> object creation is a key part of API and domain design.</p>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" id="previous-slide" aria-label="Previous slide">← Previous</button>
+            <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+            <button type="button" id="next-slide" aria-label="Next slide">Next →</button>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">18 · Prepare to explain your choices</p>
+          <h2>Constructor interview questions and answers</h2>
+          <div class="qa-list">
+            <details><summary>Beginner · What is a constructor?</summary><p>A special declaration with the same name as its class and no return type. It is selected during object creation and initializes the new instance.</p></details>
+            <details><summary>Beginner · Can a constructor be private?</summary><p>Yes. Private constructors restrict normal external construction and are used for utility classes, controlled factories, and some singleton patterns.</p></details>
+            <details><summary>Beginner · Are constructors inherited?</summary><p>No. A subclass declares its own constructors and invokes a superclass constructor through <code>super(...)</code> or an implicit <code>super()</code>.</p></details>
+            <details><summary>Intermediate · What is the difference between a constructor and a method?</summary><p>A constructor initializes an instance and has no return type; a method performs an operation and declares a return type. Constructors run as part of object creation, while methods are called explicitly.</p></details>
+            <details><summary>Intermediate · Explain constructor chaining.</summary><p>One constructor delegates to another using <code>this(...)</code> in the same class or calls a superclass constructor using <code>super(...)</code>. In Java 17, the invocation is the first statement.</p></details>
+            <details><summary>Intermediate · What does <code>super()</code> do?</summary><p>It invokes the no-argument constructor of the direct superclass. Java inserts it when no explicit constructor invocation is present; it fails if no accessible parent no-arg constructor exists.</p></details>
+            <details><summary>Advanced · Explain initialization order for a subclass instance.</summary><p>Class initialization runs superclass before subclass on first active use. During object creation, default values are assigned; constructor delegation reaches the superclass; then each class's instance field initializers and initializer blocks run before that class's constructor body, from parent to child.</p></details>
+            <details><summary>Advanced · Constructor injection vs setter injection?</summary><p>Constructor injection makes required dependencies explicit, supports final fields, and prevents creation of an incomplete service. Setter injection allows post-construction changes and may suit truly optional dependencies, but requires additional mutability and setup.</p></details>
+            <details><summary>Advanced · How does Spring use constructors?</summary><p>Spring's container resolves beans and passes required dependencies into constructors. With a single constructor, modern Spring does not require <code>@Autowired</code>. Constructor injection also keeps objects easy to instantiate in tests.</p></details>
+            <details><summary>Advanced · When would you use a builder instead of overloads?</summary><p>Use a builder when construction has many optional parameters, needs named configuration, or benefits from staged validation. Avoid long overload lists that are hard to read at call sites.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section takeaways-section" id="revision">
+          <p class="section-kicker">19 · Quick revision sheet</p>
+          <h2>Constructor rules to remember</h2>
+          <div class="revision-grid">
+            <div><span>01</span><p><strong>Constructor rules:</strong> class name, no return type; compiler default exists only when no constructor is declared.</p></div>
+            <div><span>02</span><p><strong><code>this()</code>:</strong> delegates within the same class and is the first statement in Java 17.</p></div>
+            <div><span>03</span><p><strong><code>super()</code>:</strong> invokes a direct parent constructor; implicit form needs an accessible no-arg parent constructor.</p></div>
+            <div><span>04</span><p><strong>Chaining:</strong> centralize initialization and avoid recursive constructor calls.</p></div>
+            <div><span>05</span><p><strong>Injection:</strong> pass required dependencies through constructors; prefer final fields where appropriate.</p></div>
+            <div><span>06</span><p><strong>Best practice:</strong> validate, assign, and keep constructors small; use factories or builders for complex creation.</p></div>
+          </div>
+          <div class="callout"><strong>Decision guideline:</strong> if a value is required for every valid instance, accept it in the constructor. If construction has many optional choices, use a named factory or builder.</div>
+        </section>
+      </article>
+    </div>
+    <footer class="lesson-footer">
+      <a href="class-object.html">← Classes &amp; Objects</a>
+      <span>CS336B · Unit 1 · Constructors</span>
+      <a href="methods.html">Methods →</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,1 +1,738 @@
-<!doctype html><html><head><title>Sealed Classes</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Sealed Classes</h1><a class="btn btn-secondary" href="records.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="index.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input type="checkbox" class="complete" data-key="sealed-classes"> Mark Complete</label><h2>Detailed Notes</h2><p>Professional notes placeholder for Sealed Classes.</p><div class="mermaid">graph TD; Java-->Feature; Feature-->Example;</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Sealed Classes example</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="A visual, practical guide to Java sealed classes and interfaces in JDK 17: permits, hierarchy design, records, pattern matching, Spring Boot, and interview questions.">
+  <title>Java Sealed Classes &amp; Interfaces (JDK 17) | Unit 3</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="records-page sealed-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a class="brand" href="index.html">CS336B <span>· Unit 3</span></a>
+    <div class="nav-links">
+      <a href="records.html">← Records</a>
+      <a href="index.html">Unit home</a>
+      <a href="switch-expressions.html">Switch Expressions →</a>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">☾ <span>Theme</span></button>
+  </nav>
+
+  <header class="records-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Modern Java · JDK 17 LTS · JEP 409</p>
+      <h1>Sealed Classes<br>&amp; Interfaces</h1>
+      <p class="hero-lede">Make inheritance intentional. Define the complete set of direct subtypes your model allows—then let the compiler help you reason about the hierarchy.</p>
+      <div class="hero-meta"><span>JDK 17 final feature</span><span>18 min read</span><span>10 runnable demos</span><span>12-slide recap</span></div>
+      <a class="primary-link" href="#introduction">Start learning <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 300" role="img" aria-labelledby="hero-title">
+        <title id="hero-title">A sealed Vehicle type explicitly permits three direct subtypes</title>
+        <defs><linearGradient id="sealedGlow" x1="0" x2="1"><stop stop-color="#67e8d1"/><stop offset="1" stop-color="#80b7ff"/></linearGradient></defs>
+        <circle cx="405" cy="50" r="52" fill="#fff" opacity=".06"/>
+        <rect x="134" y="24" width="212" height="62" rx="16" fill="#101c33" stroke="#80b7ff" stroke-opacity=".6"/>
+        <text x="171" y="51" fill="#80b7ff" font-size="12" font-family="monospace">sealed interface</text>
+        <text x="195" y="72" fill="#f3f7ff" font-size="16" font-family="monospace">Vehicle</text>
+        <path d="M240 87v49M82 136h316M82 136v26m158-26v26m158-26v26" fill="none" stroke="url(#sealedGlow)" stroke-width="2.5"/>
+        <rect x="20" y="164" width="124" height="66" rx="14" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".2"/>
+        <rect x="178" y="164" width="124" height="66" rx="14" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".2"/>
+        <rect x="336" y="164" width="124" height="66" rx="14" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-opacity=".2"/>
+        <text x="62" y="194" fill="#eaf3ff" font-size="15" font-family="monospace">Car</text><text x="52" y="215" fill="#a5b7d4" font-size="11" font-family="monospace">final</text>
+        <text x="217" y="194" fill="#eaf3ff" font-size="15" font-family="monospace">Bike</text><text x="210" y="215" fill="#a5b7d4" font-size="11" font-family="monospace">final</text>
+        <text x="369" y="194" fill="#eaf3ff" font-size="15" font-family="monospace">Truck</text><text x="367" y="215" fill="#a5b7d4" font-size="11" font-family="monospace">final</text>
+        <text x="92" y="267" fill="#b9d8ff" font-size="12" font-family="monospace">declared possibilities</text>
+        <text x="333" y="267" fill="#67e8d1" font-size="12" font-family="monospace">known to the compiler</text>
+      </svg>
+    </div>
+  </header>
+
+  <main class="lesson-shell">
+    <aside class="lesson-aside" aria-label="Lesson contents">
+      <p class="aside-label">On this page</p>
+      <a href="#introduction">Why sealed types?</a>
+      <a href="#inheritance-problem">Unrestricted inheritance</a>
+      <a href="#syntax">Syntax &amp; permits</a>
+      <a href="#subclasses">Subclass rules</a>
+      <a href="#interfaces">Sealed interfaces</a>
+      <a href="#records">Records &amp; patterns</a>
+      <a href="#exhaustive-switch">Exhaustive switches</a>
+      <a href="#examples">10 runnable examples</a>
+      <a href="#enterprise">Enterprise use cases</a>
+      <a href="#spring">Spring Boot</a>
+      <a href="#comparisons">Compare the constructs</a>
+      <a href="#best-practices">Best practices</a>
+      <a href="#mistakes">Common mistakes</a>
+      <a href="#performance">Performance</a>
+      <a href="#slideshow">12-slide recap</a>
+      <a href="#interview">Interview Q&amp;A</a>
+      <a href="#takeaways">Key takeaways</a>
+    </aside>
+
+    <article class="lesson-content">
+      <section class="lesson-panel intro-panel" id="introduction">
+        <p class="eyebrow">01 · Start with the why</p>
+        <h2>What are sealed classes?</h2>
+        <p>A <strong>sealed class or interface</strong> explicitly controls which types may directly extend or implement it. It gives the owner of a type a middle ground between an open hierarchy (anyone may extend it) and a closed one (nobody may extend it).</p>
+        <div class="callout tip"><span class="callout-icon" aria-hidden="true">i</span><p><strong>In one sentence:</strong> sealed types make the permitted direct subtype set part of the type's design contract; each permitted subtype then chooses whether to close, continue controlling, or reopen its own branch.</p></div>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Why Java added them</h3><p>Many domains have a finite, meaningful set of alternatives—payments, events, shapes, or workflow states. Before sealed types, Java had no direct way to express that allowed set in the type system.</p></div>
+          <div class="info-card"><h3>JEP 409 · JDK 17</h3><p><a href="https://openjdk.org/jeps/409" target="_blank" rel="noreferrer">JEP 409</a> finalized sealed classes in Java 17. They were previewed in JDK 15 and 16. Use <code>javac --release 17</code> for production sealed-type code; no preview flag is required for the feature itself.</p></div>
+        </div>
+        <h3>Inheritance in Java: from open to intentionally bounded</h3>
+        <p>Java traditionally allowed a non-final class to be extended by any accessible type. <code>final</code> closed that door entirely; <code>sealed</code> lets an API author name the permitted direct subtypes and retain a controlled extension path.</p>
+        <div class="table-wrap"><table><caption>How Java's inheritance controls evolved</caption><thead><tr><th>Declaration</th><th>Who can extend / implement it?</th><th>Typical intent</th></tr></thead><tbody>
+          <tr><td>Ordinary class / interface</td><td>Any otherwise-valid type</td><td>Open extension point</td></tr>
+          <tr><td><code>final</code> class</td><td>Nobody</td><td>Closed implementation</td></tr>
+          <tr><td><code>sealed</code> type</td><td>Only explicitly permitted direct subtypes</td><td>Controlled alternatives</td></tr>
+          <tr><td><code>non-sealed</code> subtype</td><td>Any otherwise-valid type below that branch</td><td>Intentional open extension branch</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="lesson-panel" id="inheritance-problem">
+        <p class="eyebrow">02 · Recognize the design problem</p>
+        <h2>What unrestricted inheritance makes difficult</h2>
+        <p>Open inheritance is valuable for frameworks and plugin APIs, but accidental openness creates costs when the set of meaningful cases is actually known.</p>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Unlimited extension</h3><p>Any consumer can create a subtype, including one that violates assumptions about invariants, lifecycle, equality, or security.</p></div>
+          <div class="info-card"><h3>Hierarchy growth</h3><p>New subclasses can appear in separate modules or teams without the original owner knowing; behavior becomes distributed and harder to discover.</p></div>
+          <div class="info-card"><h3>Maintenance and evolution</h3><p>Adding a new domain case may silently leave old consumers with incomplete handling. Refactoring a base contract can break subclasses the author cannot see.</p></div>
+          <div class="info-card"><h3>Enterprise and security risk</h3><p>Extension points can bypass intended policy checks or create unsupported states. This is a design-control feature—not a substitute for authorization, validation, or sandboxing.</p></div>
+        </div>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 250" role="img" aria-labelledby="open-sealed-title">
+            <title id="open-sealed-title">Traditional inheritance permits unknown external subclasses while a sealed hierarchy lists known permitted branches</title>
+            <text x="40" y="31" class="svg-title">Traditional · open-ended</text>
+            <rect x="54" y="53" width="170" height="52" rx="12" class="svg-box"/><text x="91" y="85" class="svg-code">Payment</text>
+            <path d="M139 105v34M139 139H55v21M139 139h89v21M139 139v52" class="svg-line"/>
+            <rect x="12" y="161" width="126" height="42" rx="10" class="svg-box"/><text x="43" y="188" class="svg-copy">Card</text>
+            <rect x="164" y="161" width="126" height="42" rx="10" class="svg-box"/><text x="190" y="188" class="svg-copy">Wallet</text>
+            <rect x="84" y="208" width="110" height="34" rx="10" class="svg-box"/><text x="96" y="231" class="svg-small">unknown plugins…</text>
+            <path d="M224 80h65" class="svg-arrow"/><text x="304" y="84" class="svg-small">or any external subclass</text>
+            <text x="460" y="31" class="svg-title">Sealed · bounded direct types</text>
+            <rect x="500" y="53" width="170" height="52" rx="12" class="svg-box svg-box-accent"/><text x="536" y="85" class="svg-code">Payment</text>
+            <path d="M585 105v34M585 139H492v21M585 139h92v21M585 139v52" class="svg-line"/>
+            <rect x="434" y="161" width="126" height="42" rx="10" class="svg-box"/><text x="465" y="188" class="svg-copy">Card</text>
+            <rect x="608" y="161" width="126" height="42" rx="10" class="svg-box"/><text x="628" y="188" class="svg-copy">Wallet</text>
+            <rect x="520" y="208" width="130" height="34" rx="10" class="svg-box"/><text x="536" y="231" class="svg-small">BankTransfer</text>
+            <text x="687" y="231" class="svg-small">permitted set</text>
+          </svg>
+          <p class="diagram-caption">Sealing limits the direct subtype set. A permitted <code>non-sealed</code> branch can still intentionally allow unknown descendants.</p>
+        </div>
+        <h3>Before: a consumer can invent an unsupported subtype</h3>
+        <pre class="code-block"><code class="language-java">abstract class Transaction {
+    abstract void execute();
+}
+
+// Any consumer can extend the public API, even with unsupported semantics.
+class MysteryTransaction extends Transaction {
+    @Override void execute() {
+        System.out.println("Unreviewed transaction behavior");
+    }
+}</code></pre>
+        <h3>After: the owner declares recognized transaction kinds</h3>
+        <pre class="code-block"><code class="language-java">sealed interface Transaction
+        permits Deposit, Withdrawal, Transfer {}
+
+record Deposit(long cents) implements Transaction {}
+record Withdrawal(long cents) implements Transaction {}
+record Transfer(String toAccount, long cents) implements Transaction {}</code></pre>
+        <p>A sealed design helps reviewers and consumers see the intended variants. In a banking system, it does not itself enforce account permissions, transaction limits, or fraud checks—those remain explicit business rules.</p>
+      </section>
+
+      <section class="lesson-panel" id="syntax">
+        <p class="eyebrow">03 · Read the declaration</p>
+        <h2><code>sealed</code>, <code>permits</code>, and compiler checks</h2>
+        <p>The <code>sealed</code> modifier appears on a class or interface. The optional-but-usually-explicit <code>permits</code> clause identifies its permitted <em>direct</em> subtypes. When those types are declared in the same compilation unit, Java can infer the list and the clause may be omitted.</p>
+        <h3>Example 1 · Basic sealed class (complete, runnable)</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed abstract class Result permits Success, Failure {
+    abstract String message();
+}
+
+final class Success extends Result {
+    @Override String message() { return "Completed"; }
+}
+
+final class Failure extends Result {
+    @Override String message() { return "Could not complete"; }
+}
+
+class BasicSealedDemo {
+    public static void main(String[] args) {
+        Result result = new Success();
+        System.out.println(result.message());
+    }
+}</code></pre>
+        <div class="callout note"><span class="callout-icon" aria-hidden="true">✓</span><p><strong>Line by line:</strong> <code>sealed</code> restricts direct inheritance; <code>abstract</code> prevents constructing the base type; <code>permits Success, Failure</code> names its direct children; each child declares how its own inheritance continues.</p></div>
+        <h3>Permits mechanics</h3>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 220" role="img" aria-labelledby="permits-title">
+            <title id="permits-title">The permits clause names direct subtypes and javac verifies that each child follows its parent's rules</title>
+            <rect x="28" y="70" width="226" height="76" rx="14" class="svg-box svg-box-accent"/>
+            <text x="56" y="100" class="svg-title">sealed interface</text><text x="64" y="126" class="svg-code">Command permits A, B</text>
+            <path d="M255 108h76m-10-8 10 8-10 8" class="svg-arrow"/>
+            <rect x="342" y="70" width="190" height="76" rx="14" class="svg-box"/>
+            <text x="374" y="100" class="svg-title">Compiler checks</text><text x="362" y="126" class="svg-copy">direct subtype + modifier</text>
+            <path d="M533 108h72m-10-8 10 8-10 8" class="svg-arrow"/>
+            <rect x="616" y="36" width="174" height="54" rx="12" class="svg-box"/><text x="664" y="69" class="svg-code">A: final</text>
+            <rect x="616" y="126" width="174" height="54" rx="12" class="svg-box"/><text x="658" y="159" class="svg-code">B: sealed</text>
+            <text x="40" y="190" class="svg-small">Omitting permits is allowed when direct children are declared in the same source file.</text>
+          </svg>
+          <p class="diagram-caption">The clause names direct children, not every descendant. Compilation fails if the declaration and actual inheritance disagree.</p>
+        </div>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Valid list</h3><p>Each permitted type must directly extend or implement the sealed parent, be accessible under Java's rules, and declare <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>.</p></div>
+          <div class="info-card"><h3>Invalid declarations</h3><p>A listed class that does not inherit from the parent, an unlisted direct child, or a child with no required modifier is rejected by the compiler. Compiler messages are useful; treat them as design feedback.</p></div>
+        </div>
+        <pre class="code-block"><code class="language-java">// Valid: the direct subtype list is explicit.
+sealed interface Message permits TextMessage, BinaryMessage {}
+final class TextMessage implements Message {}
+non-sealed class BinaryMessage implements Message {}
+
+// Invalid: UnlistedMessage is not permitted by Message.
+// class UnlistedMessage implements Message {}
+//
+// Invalid: a permitted direct subtype needs a continuation modifier.
+// class TextMessage implements Message {}</code></pre>
+      </section>
+
+      <section class="lesson-panel" id="subclasses">
+        <p class="eyebrow">04 · Choose how each branch behaves</p>
+        <h2>Every permitted subtype is final, sealed, or non-sealed</h2>
+        <p>A permitted child must make an explicit inheritance decision. This rule ensures there is no ambiguity about whether that branch terminates, continues under control, or becomes open.</p>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 245" role="img" aria-labelledby="modifier-title">
+            <title id="modifier-title">A permitted child has three choices: final ends the branch, sealed permits named descendants, non-sealed reopens descendants</title>
+            <rect x="326" y="12" width="168" height="54" rx="13" class="svg-box svg-box-accent"/><text x="360" y="45" class="svg-code">sealed Node</text>
+            <path d="M410 66v34M410 100H141v19M410 100v19M410 100h269v19" class="svg-line"/>
+            <rect x="33" y="120" width="216" height="54" rx="12" class="svg-box"/><text x="108" y="153" class="svg-code">final</text>
+            <rect x="302" y="120" width="216" height="54" rx="12" class="svg-box"/><text x="379" y="153" class="svg-code">sealed</text>
+            <rect x="571" y="120" width="216" height="54" rx="12" class="svg-box"/><text x="639" y="153" class="svg-code">non-sealed</text>
+            <path d="M141 174v28M410 174v28M679 174v28" class="svg-line"/>
+            <text x="71" y="224" class="svg-copy">branch stops</text><text x="330" y="224" class="svg-copy">named descendants</text><text x="624" y="224" class="svg-copy">open descendants</text>
+          </svg>
+          <p class="diagram-caption">A sealed parent controls the immediate children. A non-sealed descendant reopens only its own branch, not its siblings.</p>
+        </div>
+        <div class="card-grid three">
+          <div class="info-card"><span class="card-icon">■</span><h3><code>final</code> · terminate</h3><p>The type has no subclasses. Use it for leaf variants with stable behavior such as <code>CashPayment</code> or a specific immutable value.</p><pre class="code-block"><code class="language-java">final class CashPayment
+        extends Payment {}</code></pre></div>
+          <div class="info-card"><span class="card-icon">↳</span><h3><code>sealed</code> · continue control</h3><p>The type itself permits a new, explicit set of direct descendants. This supports a multi-level taxonomy owned by the domain.</p><pre class="code-block"><code class="language-java">sealed class CardPayment
+        extends Payment
+        permits DebitCard, CreditCard {}</code></pre></div>
+          <div class="info-card"><span class="card-icon">↗</span><h3><code>non-sealed</code> · reopen</h3><p>Descendants become open under ordinary inheritance rules. Choose this deliberately for a supported plugin or customization branch.</p><pre class="code-block"><code class="language-java">non-sealed class CustomPayment
+        extends Payment {}</code></pre></div>
+        </div>
+        <h3>Multi-level control: sealed subclass</h3>
+        <pre class="code-block"><code class="language-java">sealed interface Payment permits CardPayment, WalletPayment {}
+sealed abstract class CardPayment implements Payment
+        permits DebitCard, CreditCard {}
+final class DebitCard extends CardPayment {}
+final class CreditCard extends CardPayment {}
+final class WalletPayment implements Payment {}</code></pre>
+        <p>In a named module, permitted subclasses must be in the same module. In an unnamed module (the common classpath setup), they must be in the same package. These placement rules make the hierarchy boundary explicit and compilable.</p>
+      </section>
+
+      <section class="lesson-panel" id="interfaces">
+        <p class="eyebrow">05 · Model capabilities and alternatives</p>
+        <h2>Sealed interfaces</h2>
+        <p>Interfaces can be sealed just like classes. This is especially useful when a value may implement a behavioral contract but the set of supported variants should remain known. A sealed interface can be implemented by a final, sealed, or non-sealed class, and records are implicitly final so can be direct permitted implementations.</p>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 245" role="img" aria-labelledby="interface-title">
+            <title id="interface-title">A sealed Payment interface has record implementations for card, wallet, and bank transfer</title>
+            <rect x="295" y="16" width="230" height="58" rx="14" class="svg-box svg-box-accent"/><text x="330" y="42" class="svg-title">sealed interface</text><text x="360" y="62" class="svg-code">Payment</text>
+            <path d="M410 74v43M410 117H145v30M410 117v30M410 117h265v30" class="svg-line"/>
+            <rect x="36" y="148" width="218" height="66" rx="13" class="svg-box"/><text x="93" y="177" class="svg-code">CardPayment</text><text x="91" y="198" class="svg-small">record · final</text>
+            <rect x="301" y="148" width="218" height="66" rx="13" class="svg-box"/><text x="347" y="177" class="svg-code">WalletPayment</text><text x="355" y="198" class="svg-small">record · final</text>
+            <rect x="566" y="148" width="218" height="66" rx="13" class="svg-box"/><text x="606" y="177" class="svg-code">BankTransfer</text><text x="620" y="198" class="svg-small">record · final</text>
+          </svg>
+          <p class="diagram-caption">The interface declares the alternatives; each record carries the data for one payment form.</p>
+        </div>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Payment and transaction contracts</h3><p>Constrain known payment methods or transaction outcomes while keeping processing behavior in focused services.</p></div>
+          <div class="info-card"><h3>Notifications and events</h3><p>Represent a fixed set of message kinds such as email, SMS, or push—or event facts such as order placed and order cancelled.</p></div>
+          <div class="info-card"><h3>Authentication and authorization</h3><p>Model authentication outcomes or policy decision types. Treat them as data, and still enforce access decisions at trusted boundaries.</p></div>
+          <div class="info-card"><h3>Transport and workflow</h3><p>Represent a controlled set of transport vehicles, result variants, workflow states, or state transition commands.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="records">
+        <p class="eyebrow">06 · Compose modern Java features</p>
+        <h2>Sealed types, records, and pattern matching</h2>
+        <p>Records are implicitly <code>final</code>, so they naturally work as leaf variants in a sealed hierarchy. Their concise, data-focused shape is a strong fit for alternatives whose identity is their values.</p>
+        <h3>Record + sealed relationship</h3>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 205" role="img" aria-labelledby="record-sealed-title">
+            <title id="record-sealed-title">A sealed Shape interface controls Circle and Rectangle record leaves; record components carry the shape data</title>
+            <rect x="270" y="15" width="280" height="58" rx="14" class="svg-box svg-box-accent"/><text x="305" y="42" class="svg-title">sealed interface Shape</text><text x="316" y="62" class="svg-small">permits Circle, Rectangle</text>
+            <path d="M410 73v40M410 113H216v21M410 113h194v21" class="svg-line"/>
+            <rect x="52" y="134" width="328" height="54" rx="13" class="svg-box"/><text x="90" y="167" class="svg-code">record Circle(double radius)</text>
+            <rect x="438" y="134" width="330" height="54" rx="13" class="svg-box"/><text x="462" y="167" class="svg-code">record Rectangle(double w, double h)</text>
+          </svg>
+          <p class="diagram-caption">The sealed interface owns the variant set; each record owns the data needed by one variant.</p>
+        </div>
+        <h3>Example 8 · Sealed + records (complete, runnable)</h3>
+        <pre class="code-block"><code class="language-java">sealed interface Shape permits Circle, Rectangle {}
+record Circle(double radius) implements Shape {}
+record Rectangle(double length, double width) implements Shape {}
+
+class ShapeDemo {
+    static double area(Shape shape) {
+        if (shape instanceof Circle circle) {
+            return Math.PI * circle.radius() * circle.radius();
+        }
+        if (shape instanceof Rectangle rectangle) {
+            return rectangle.length() * rectangle.width();
+        }
+        throw new IllegalStateException("Unknown shape: " + shape);
+    }
+
+    public static void main(String[] args) {
+        System.out.printf("%.2f%n", area(new Circle(2)));
+        System.out.println(area(new Rectangle(3, 4)));
+    }
+}</code></pre>
+        <p><code>instanceof</code> pattern matching is permanent in JDK 17 (JEP 394). Type-pattern <code>switch</code> was still a <strong>preview feature</strong> in JDK 17 (JEP 406); it became permanent in JDK 21 (JEP 441). Do not label JDK 21 switch syntax as ordinary JDK 17 syntax.</p>
+        <h3>Pattern matching: runtime dispatch, statically understood alternatives</h3>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 200" role="img" aria-labelledby="pattern-flow-title">
+            <title id="pattern-flow-title">A Shape value is tested against permitted variants and matching data is bound for the chosen branch</title>
+            <rect x="24" y="62" width="150" height="64" rx="13" class="svg-box svg-box-accent"/><text x="64" y="91" class="svg-title">Shape value</text><text x="66" y="113" class="svg-code">shape</text>
+            <path d="M175 94h58m-9-8 9 8-9 8" class="svg-arrow"/>
+            <rect x="241" y="62" width="178" height="64" rx="13" class="svg-box"/><text x="276" y="91" class="svg-title">type pattern</text><text x="271" y="113" class="svg-code">instanceof Circle c</text>
+            <path d="M420 94h52m-9-8 9 8-9 8" class="svg-arrow"/>
+            <rect x="480" y="25" width="300" height="56" rx="12" class="svg-box"/><text x="506" y="59" class="svg-code">match → bind c → use radius()</text>
+            <rect x="480" y="109" width="300" height="56" rx="12" class="svg-box"/><text x="506" y="143" class="svg-code">no match → try next known type</text>
+          </svg>
+          <p class="diagram-caption">Pattern matching tests the runtime variant and introduces a typed variable only along the successful branch.</p>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="exhaustive-switch">
+        <p class="eyebrow">07 · Make missing cases visible</p>
+        <h2>Exhaustive switch expressions</h2>
+        <p>A switch over a sealed hierarchy can be exhaustive when every possible variant is handled. In JDK 17, type-pattern switch is preview-only and must be compiled with preview enabled; in JDK 21+ the feature is final. A switch expression must produce a value on every path.</p>
+        <h3>Vehicle hierarchy · JDK 17 preview syntax</h3>
+        <pre class="code-block"><code class="language-java">sealed interface Vehicle permits Car, Bike, Truck {}
+record Car(int seats) implements Vehicle {}
+record Bike(boolean electric) implements Vehicle {}
+record Truck(int payloadKg) implements Vehicle {}
+
+class VehicleDemo {
+    static String describe(Vehicle vehicle) {
+        return switch (vehicle) {
+            case Car car -&gt; car.seats() + " seats";
+            case Bike bike -&gt; bike.electric() ? "electric bike" : "bike";
+            case Truck truck -&gt; truck.payloadKg() + " kg capacity";
+        };
+    }
+
+    public static void main(String[] args) {
+        System.out.println(describe(new Car(5)));
+    }
+}</code></pre>
+        <div class="callout warning"><span class="callout-icon" aria-hidden="true">!</span><p><strong>Compile this example on JDK 17 only with preview enabled:</strong> <code>javac --enable-preview --release 17 VehicleDemo.java</code>, then <code>java --enable-preview VehicleDemo</code>. For JDK 21+, type-pattern switch is final and the preview flag is not needed. Adding a new permitted variant can make an exhaustive switch fail compilation, prompting the consumer to reconsider its logic.</p></div>
+        <div class="table-wrap"><table><caption>Why an exhaustive switch expression is useful</caption><thead><tr><th>Traditional open type</th><th>Sealed type + exhaustive switch</th></tr></thead><tbody>
+          <tr><td>New subtype may be unknown to consumers</td><td>Compiler knows permitted direct alternatives</td></tr>
+          <tr><td>Default branch can hide forgotten cases</td><td>Case omission can be diagnosed at compile time</td></tr>
+          <tr><td>Handling and return paths can drift</td><td>Expression requires a result for every alternative</td></tr>
+        </tbody></table></div>
+        <p>Even with exhaustiveness, design the default/null behavior intentionally where applicable. Null is not a permitted subtype, and switch behavior for null depends on the Java version and exact form.</p>
+      </section>
+
+      <section class="lesson-panel" id="examples">
+        <p class="eyebrow">08 · Learn by running code</p>
+        <h2>10 complete runnable Java examples</h2>
+        <p>Each example below is a self-contained Java source file. Save a block as the class name indicated, then compile with <code>javac --release 17 Name.java</code> and run with <code>java Name</code>. Example 9 uses JDK 17 preview switch patterns, as noted.</p>
+        <h3>Example 2 · Vehicle hierarchy</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface Vehicle permits Car, Bike, Truck {
+    String kind();
+}
+record Car(int seats) implements Vehicle {
+    public String kind() { return "car with " + seats + " seats"; }
+}
+record Bike(boolean electric) implements Vehicle {
+    public String kind() { return electric ? "electric bike" : "bike"; }
+}
+record Truck(int payloadKg) implements Vehicle {
+    public String kind() { return "truck: " + payloadKg + " kg"; }
+}
+
+class VehicleHierarchyDemo {
+    public static void main(String[] args) {
+        Vehicle vehicle = new Truck(8000);
+        System.out.println(vehicle.kind());
+    }
+}</code></pre>
+        <h3>Example 3 · Employee hierarchy</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface Employee permits Salaried, Contractor {
+    String name();
+    double monthlyCost();
+}
+record Salaried(String name, double annualSalary) implements Employee {
+    public double monthlyCost() { return annualSalary / 12.0; }
+}
+record Contractor(String name, double hourlyRate, int hours) implements Employee {
+    public double monthlyCost() { return hourlyRate * hours; }
+}
+
+class EmployeeHierarchyDemo {
+    public static void main(String[] args) {
+        Employee employee = new Salaried("Riya", 96000);
+        System.out.printf("%s: %.2f%n", employee.name(), employee.monthlyCost());
+    }
+}</code></pre>
+        <h3>Example 4 · Payment system</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface Payment permits CardPayment, WalletPayment, BankTransfer {
+    long cents();
+}
+record CardPayment(long cents, String lastFour) implements Payment {}
+record WalletPayment(long cents, String walletId) implements Payment {}
+record BankTransfer(long cents, String accountRef) implements Payment {}
+
+class PaymentDemo {
+    static String receipt(Payment payment) {
+        if (payment instanceof CardPayment card) return "Card •••• " + card.lastFour();
+        if (payment instanceof WalletPayment wallet) return "Wallet " + wallet.walletId();
+        if (payment instanceof BankTransfer transfer) return "Bank ref " + transfer.accountRef();
+        throw new IllegalStateException("Unsupported payment");
+    }
+    public static void main(String[] args) {
+        Payment payment = new CardPayment(2599, "4821");
+        System.out.println(receipt(payment) + " charged " + payment.cents() + " cents");
+    }
+}</code></pre>
+        <h3>Example 5 · Authentication outcomes</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface AuthResult permits Authenticated, Rejected, MfaRequired {}
+record Authenticated(String subject) implements AuthResult {}
+record Rejected(String reason) implements AuthResult {}
+record MfaRequired(String challengeId) implements AuthResult {}
+
+class AuthenticationDemo {
+    static String message(AuthResult result) {
+        if (result instanceof Authenticated ok) return "Welcome " + ok.subject();
+        if (result instanceof Rejected denied) return "Denied: " + denied.reason();
+        if (result instanceof MfaRequired mfa) return "Verify challenge " + mfa.challengeId();
+        throw new IllegalStateException("Unhandled authentication result");
+    }
+    public static void main(String[] args) {
+        System.out.println(message(new MfaRequired("challenge-17")));
+    }
+}</code></pre>
+        <h3>Example 6 · Workflow state machine</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface OrderState permits Draft, Paid, Shipped, Cancelled {}
+record Draft() implements OrderState {}
+record Paid(String paymentId) implements OrderState {}
+record Shipped(String trackingCode) implements OrderState {}
+record Cancelled(String reason) implements OrderState {}
+
+class WorkflowDemo {
+    static OrderState pay(OrderState state, String paymentId) {
+        if (state instanceof Draft) return new Paid(paymentId);
+        throw new IllegalStateException("Only a draft can be paid");
+    }
+    static OrderState ship(OrderState state, String trackingCode) {
+        if (state instanceof Paid) return new Shipped(trackingCode);
+        throw new IllegalStateException("Only a paid order can ship");
+    }
+    public static void main(String[] args) {
+        OrderState state = ship(pay(new Draft(), "pay-81"), "track-22");
+        System.out.println(state);
+    }
+}</code></pre>
+        <h3>Example 7 · Sealed notification interface with an open plugin branch</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface Notification permits EmailNotice, SmsNotice, PluginNotice {}
+record EmailNotice(String address, String subject) implements Notification {}
+record SmsNotice(String phone, String text) implements Notification {}
+non-sealed interface PluginNotice extends Notification {}
+record ChatNotice(String room, String text) implements PluginNotice {}
+
+class NotificationDemo {
+    static String channel(Notification notification) {
+        if (notification instanceof EmailNotice) return "email";
+        if (notification instanceof SmsNotice) return "sms";
+        if (notification instanceof PluginNotice) return "plugin channel";
+        throw new IllegalStateException("Unhandled notification");
+    }
+    public static void main(String[] args) {
+        System.out.println(channel(new ChatNotice("dev", "Build passed")));
+    }
+}</code></pre>
+        <h3>Example 8 · Shape variants with records</h3>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface Shape permits Circle, Rectangle {}
+record Circle(double radius) implements Shape {}
+record Rectangle(double width, double height) implements Shape {}
+
+class ShapeRecordDemo {
+    static double area(Shape shape) {
+        if (shape instanceof Circle c) return Math.PI * c.radius() * c.radius();
+        if (shape instanceof Rectangle r) return r.width() * r.height();
+        throw new IllegalStateException("Unknown shape");
+    }
+    public static void main(String[] args) {
+        System.out.println(area(new Rectangle(4, 5)));
+    }
+}</code></pre>
+        <h3>Example 9 · Pattern matching and exhaustive type switch (JDK 17 preview)</h3>
+        <pre class="code-block" data-runnable data-preview><code class="language-java">sealed interface Command permits Create, Delete {}
+record Create(String name) implements Command {}
+record Delete(long id) implements Command {}
+
+class PatternMatchingDemo {
+    static String describe(Command command) {
+        return switch (command) {
+            case Create create -&gt; "create " + create.name();
+            case Delete delete -&gt; "delete #" + delete.id();
+        };
+    }
+    public static void main(String[] args) {
+        System.out.println(describe(new Create("report")));
+    }
+}</code></pre>
+        <p><strong>JDK 17 preview commands:</strong> <code>javac --enable-preview --release 17 PatternMatchingDemo.java</code> and <code>java --enable-preview PatternMatchingDemo</code>.</p>
+        <h3>Example 10 · Spring Boot domain model (standalone-compilable core)</h3>
+        <p>This dependency-free model compiles and runs on JDK 17 by itself. In a Spring Boot app, a controller can accept a request DTO, call the application service, and map each result to an HTTP response.</p>
+        <pre class="code-block" data-runnable><code class="language-java">sealed interface CreateOrderResult permits OrderCreated, OrderRejected {}
+record OrderCreated(String orderId, String status) implements CreateOrderResult {}
+record OrderRejected(String reason) implements CreateOrderResult {}
+record CreateOrderRequest(String customerId, int itemCount) {}
+
+class OrderService {
+    CreateOrderResult create(CreateOrderRequest request) {
+        if (request.customerId() == null || request.customerId().isBlank()) {
+            return new OrderRejected("Customer is required");
+        }
+        if (request.itemCount() &lt; 1) return new OrderRejected("Order is empty");
+        return new OrderCreated("ORD-1042", "ACCEPTED");
+    }
+}
+
+class SpringBootDomainModelDemo {
+    public static void main(String[] args) {
+        CreateOrderResult result = new OrderService()
+                .create(new CreateOrderRequest("C-18", 2));
+        if (result instanceof OrderCreated created) {
+            System.out.println(created.orderId() + " " + created.status());
+        } else if (result instanceof OrderRejected rejected) {
+            System.out.println("Rejected: " + rejected.reason());
+        }
+    }
+}</code></pre>
+        <p>Example controller boundary (requires Spring Boot Web; shown as integration context, not part of the standalone demo):</p>
+        <pre class="code-block"><code class="language-java">@RestController
+@RequestMapping("/orders")
+class OrderController {
+    private final OrderService service;
+    OrderController(OrderService service) { this.service = service; }
+
+    @PostMapping
+    ResponseEntity&lt;?&gt; create(@RequestBody CreateOrderRequest request) {
+        CreateOrderResult result = service.create(request);
+        if (result instanceof OrderCreated created) {
+            return ResponseEntity.status(201).body(created);
+        }
+        OrderRejected rejected = (OrderRejected) result;
+        return ResponseEntity.badRequest().body(rejected);
+    }
+}</code></pre>
+      </section>
+
+      <section class="lesson-panel" id="enterprise">
+        <p class="eyebrow">09 · Apply it to a domain</p>
+        <h2>Real-world enterprise use cases</h2>
+        <div class="card-grid three">
+          <div class="info-card"><h3>Banking</h3><p>Represent deposit, withdrawal, transfer, and a typed transaction result. Keep authorization, limits, and idempotency in the service/domain policy.</p></div>
+          <div class="info-card"><h3>Payments</h3><p>Model card, wallet, and bank-transfer instructions; use explicit processors and a separate failure/result hierarchy.</p></div>
+          <div class="info-card"><h3>Insurance claims</h3><p>Use a finite set of claim states or decision outcomes, while treating workflow transitions as validated operations.</p></div>
+          <div class="info-card"><h3>Orders &amp; workflows</h3><p>Represent accepted/rejected commands and states such as draft, paid, shipped, or cancelled. Make legal transitions explicit.</p></div>
+          <div class="info-card"><h3>Event-driven systems</h3><p>Define in-process event families with explicit records. For cross-service contracts, also plan schema compatibility and versioning.</p></div>
+          <div class="info-card"><h3>Authorization &amp; state machines</h3><p>Model decisions and states as alternatives; do not treat sealedness as a security boundary or as a full state-machine engine.</p></div>
+        </div>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 220" role="img" aria-labelledby="domain-title">
+            <title id="domain-title">A sealed domain model distinguishes command, result, and event families consumed by application services</title>
+            <rect x="18" y="20" width="230" height="68" rx="13" class="svg-box svg-box-accent"/><text x="53" y="49" class="svg-title">sealed Command</text><text x="48" y="72" class="svg-small">Create · Cancel · Refund</text>
+            <rect x="294" y="20" width="230" height="68" rx="13" class="svg-box"/><text x="341" y="49" class="svg-title">Application service</text><text x="345" y="72" class="svg-small">validate · authorize · act</text>
+            <rect x="570" y="20" width="230" height="68" rx="13" class="svg-box svg-box-accent"/><text x="612" y="49" class="svg-title">sealed Result</text><text x="608" y="72" class="svg-small">Success · Rejected · Pending</text>
+            <path d="M249 54h42m-8-7 8 7-8 7M525 54h42m-8-7 8 7-8 7" class="svg-arrow"/>
+            <rect x="293" y="132" width="230" height="58" rx="13" class="svg-box"/><text x="344" y="158" class="svg-title">sealed DomainEvent</text><text x="359" y="179" class="svg-small">OrderPlaced · OrderPaid</text>
+            <path d="M409 89v40m-8-9 8 9 8-9" class="svg-arrow"/>
+          </svg>
+          <p class="diagram-caption">Domain types communicate a closed vocabulary. Keep orchestration and infrastructure outside data-only variants.</p>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="spring">
+        <p class="eyebrow">10 · Fit the framework boundary</p>
+        <h2>Sealed types in Spring Boot</h2>
+        <p>Spring applications can use sealed interfaces for domain outcomes, events, request-processing results, and strategy categories. Use ordinary dependency injection for collaborators; the sealed type describes the variants, not how Spring discovers beans.</p>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 190" role="img" aria-labelledby="spring-sealed-title">
+            <title id="spring-sealed-title">Spring request flows through controller, request record, service and sealed result, then is mapped to HTTP response</title>
+            <rect x="12" y="48" width="142" height="68" rx="13" class="svg-box"/><text x="43" y="77" class="svg-title">HTTP JSON</text><text x="42" y="99" class="svg-small">request</text>
+            <rect x="177" y="48" width="142" height="68" rx="13" class="svg-box svg-box-accent"/><text x="198" y="77" class="svg-title">Controller</text><text x="206" y="99" class="svg-small">bind + validate</text>
+            <rect x="342" y="48" width="142" height="68" rx="13" class="svg-box"/><text x="370" y="77" class="svg-title">Service</text><text x="365" y="99" class="svg-small">domain operation</text>
+            <rect x="507" y="48" width="142" height="68" rx="13" class="svg-box svg-box-accent"/><text x="522" y="77" class="svg-title">sealed Result</text><text x="528" y="99" class="svg-small">Created / Rejected</text>
+            <rect x="672" y="48" width="136" height="68" rx="13" class="svg-box"/><text x="695" y="77" class="svg-title">HTTP response</text><text x="700" y="99" class="svg-small">status + body</text>
+            <path d="M155 82h20m-7-7 7 7-7 7M320 82h20m-7-7 7 7-7 7M485 82h20m-7-7 7 7-7 7M650 82h20m-7-7 7 7-7 7" class="svg-arrow"/>
+            <text x="219" y="154" class="svg-small">keep transport mapping at the web boundary</text>
+          </svg>
+          <p class="diagram-caption">A sealed result makes service outcomes explicit; the controller translates them into protocol-specific responses.</p>
+        </div>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Domain models and events</h3><p>Use records for immutable command/result/event payloads, and a sealed interface to define the finite variant family.</p></div>
+          <div class="info-card"><h3>API response hierarchies</h3><p>Keep public JSON compatibility in mind. Jackson and Spring versions/configuration matter; test serialization and schema evolution in the actual app.</p></div>
+          <div class="info-card"><h3>Request processing</h3><p>Validate at the HTTP boundary, invoke an application service, then map known result variants to status codes. Avoid leaking persistence entities as API contracts.</p></div>
+          <div class="info-card"><h3>Strategy implementations</h3><p>When Spring injects a collection of strategy beans, a sealed strategy contract is not automatically a runtime registry. Keep bean registration and exhaustive domain decisions distinct.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="comparisons">
+        <p class="eyebrow">11 · Pick the right construct</p>
+        <h2>Sealed types compared</h2>
+        <h3>Sealed vs traditional inheritance</h3>
+        <div class="table-wrap"><table><caption>Open extension or a known subtype vocabulary?</caption><thead><tr><th>Quality</th><th>Traditional open inheritance</th><th>Sealed hierarchy</th></tr></thead><tbody>
+          <tr><td>Maintainability</td><td>Subtypes may live far from the API owner</td><td>Direct alternatives are discoverable and bounded</td></tr>
+          <tr><td>Type safety</td><td>Consumers may add unsupported cases</td><td>Compiler validates permitted direct subtypes</td></tr>
+          <tr><td>Readability</td><td>Variants require searching the codebase</td><td><code>permits</code> documents the first level</td></tr>
+          <tr><td>Design control</td><td>Low by default</td><td>Explicit; each child selects final/sealed/non-sealed</td></tr>
+          <tr><td>Flexibility</td><td>Highest for plugin APIs</td><td>Controlled, with intentional non-sealed branches</td></tr>
+          <tr><td>Security</td><td>Subclass behavior can be unanticipated</td><td>Reduces extension surface; not an authorization boundary</td></tr>
+          <tr><td>Extensibility</td><td>External extension is straightforward</td><td>External subtype extensions are constrained by module/package rules</td></tr>
+        </tbody></table></div>
+        <h3>Sealed vs abstract classes and interfaces</h3>
+        <div class="table-wrap"><table><caption>These constructs solve different parts of a design</caption><thead><tr><th>Construct</th><th>Purpose</th><th>Inheritance control</th><th>Use it when…</th></tr></thead><tbody>
+          <tr><td>Abstract class</td><td>Share state or implementation; prevent direct instantiation</td><td>Open unless additionally sealed/final</td><td>Related classes need a common base implementation or state</td></tr>
+          <tr><td>Interface</td><td>Define a capability/contract; allow multiple implementation</td><td>Open unless sealed</td><td>Types need to share a contract without sharing class ancestry</td></tr>
+          <tr><td>Sealed class/interface</td><td>Declare an intentional direct subtype set</td><td>Explicit; each child chooses its branch behavior</td><td>Domain alternatives are known and exhaustive reasoning helps</td></tr>
+        </tbody></table></div>
+        <h3>Sealed vs records vs enums</h3>
+        <div class="table-wrap"><table><caption>Use one feature—or combine them—based on what varies</caption><thead><tr><th>Feature</th><th>Represents</th><th>Can carry distinct data/behavior?</th><th>Best fit</th></tr></thead><tbody>
+          <tr><td>Sealed type</td><td>A controlled family of subtypes</td><td>Yes, via classes, records, or enum</td><td>Variants have different shapes or behavior</td></tr>
+          <tr><td>Record</td><td>A transparent data carrier</td><td>Yes, as components and methods</td><td>A variant's identity is its data</td></tr>
+          <tr><td>Enum</td><td>A fixed set of singleton constants</td><td>Can have fields/methods per constant, but constants are instances</td><td>Simple named values such as status or direction</td></tr>
+        </tbody></table></div>
+        <div class="callout tip"><span class="callout-icon" aria-hidden="true">✓</span><p><strong>Combine sealed + records</strong> when you need several fixed alternatives with different data shapes: <code>sealed interface Shape permits Circle, Rectangle</code>, then <code>record Circle(double radius)</code>. Choose an enum when each alternative is a simple singleton; choose sealed variants when alternatives carry structurally different data or behavior.</p></div>
+      </section>
+
+      <section class="lesson-panel" id="best-practices">
+        <p class="eyebrow">12 · Keep the model intentional</p>
+        <h2>Best practices</h2>
+        <ul class="check-list">
+          <li>Seal a hierarchy when the domain has a meaningful finite set of direct variants—not just to decorate a class.</li>
+          <li>Prefer a sealed interface for alternative data shapes and multiple capabilities; use an abstract sealed class when shared state or implementation is valuable.</li>
+          <li>Choose <code>final</code>, <code>sealed</code>, or <code>non-sealed</code> deliberately for each permitted child. Keep open branches narrow and documented.</li>
+          <li>Combine records with sealed interfaces when variants are immutable value data; use regular classes where lifecycle, identity, or mutable state is needed.</li>
+          <li>Use exhaustive pattern switches when targeting a Java version with final switch patterns (JDK 21+). On JDK 17, label the preview feature and compiler flags accurately.</li>
+          <li>Keep business invariants and transition rules in domain operations; sealedness records possible types, not valid transitions.</li>
+          <li>For public libraries, consider module/package placement, binary compatibility, and the impact of adding a new permitted subtype on downstream exhaustive switches.</li>
+          <li>In clean architecture, keep sealed domain types free of web, database, and framework concerns; map them at application boundaries.</li>
+        </ul>
+      </section>
+
+      <section class="lesson-panel" id="mistakes">
+        <p class="eyebrow">13 · Avoid common traps</p>
+        <h2>Common mistakes</h2>
+        <div class="mistake-list">
+          <div><strong>Forgetting to list a direct child</strong><p>An unlisted direct implementation/extension does not compile. Keep <code>permits</code> and declarations aligned.</p></div>
+          <div><strong>Missing child modifier</strong><p>Every permitted direct subtype must be <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>; records are implicitly final.</p></div>
+          <div><strong>Confusing direct children with all descendants</strong><p>The parent permits only immediate children. A sealed child controls its own next level.</p></div>
+          <div><strong>Using <code>non-sealed</code> by accident</strong><p>This intentionally reopens that branch. It can undermine exhaustive reasoning below the branch.</p></div>
+          <div><strong>Assuming sealed means secure</strong><p>It limits inheritance, not who may call a method, mutate state, or access a resource.</p></div>
+          <div><strong>Overengineering an enum-like set</strong><p>Use a straightforward enum for simple singleton choices; use sealed variants when data shapes or behavior differ.</p></div>
+          <div><strong>Mixing DTO and workflow responsibilities</strong><p>Keep variant records focused on data. Put orchestration and persistence in services/domain behavior.</p></div>
+          <div><strong>Using final switch syntax on JDK 17 without flags</strong><p>Type-pattern switch is preview in 17; it is final in JDK 21. Match the syntax and build flags to your target.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="performance">
+        <p class="eyebrow">14 · Separate runtime cost from design value</p>
+        <h2>Performance considerations</h2>
+        <div class="card-grid two">
+          <div class="info-card"><h3>Runtime impact</h3><p>Sealed types are ordinary Java classes/interfaces with class-file metadata. Sealing does not add a per-instance field or require a runtime lookup each time a value is used. Measure actual workloads rather than assuming a speedup.</p></div>
+          <div class="info-card"><h3>Compiler and JIT</h3><p>A known subtype set can enable stronger static analysis and may help optimization in some contexts, but no particular optimization is guaranteed by the source modifier. HotSpot behavior depends on call sites, compilation, and runtime conditions.</p></div>
+          <div class="info-card"><h3>Memory</h3><p>Sealing does not make instances smaller. Memory use is determined by the concrete objects, their fields, and runtime layout; records are still ordinary objects on JDK 17.</p></div>
+          <div class="info-card"><h3>Practical payoff</h3><p>The reliable benefit is maintainability: explicit variants, compiler feedback, and clearer APIs. These reduce missed cases and review effort, which can matter more than micro-optimizations.</p></div>
+        </div>
+      </section>
+
+      <section class="lesson-panel carousel-panel" id="slideshow">
+        <p class="eyebrow">Guided recap · 12 slides</p>
+        <h2>Mastering Sealed Classes Step-by-Step</h2>
+        <p class="section-lede">A focused walkthrough: one concept, code sample, visual, practical example, and takeaway on each slide.</p>
+        <div class="slide-frame" aria-live="polite">
+          <div class="slide active" data-slide="0"><span class="slide-number">01 / 12</span><h3>Why unrestricted inheritance is dangerous</h3><p>Unknown extensions can violate assumptions and make complete handling difficult.</p><pre class="code-block"><code class="language-java">abstract class Result {}
+// Anyone may add an unexpected subtype.</code></pre><div class="slide-visual"><span>open base</span><b>→</b><span>known child</span><b>+</b><span>unknown extensions</span></div><p><strong>Real world:</strong> transaction engines need supported outcomes to be discoverable.</p><p class="learning-point"><strong>Takeaway:</strong> openness is useful, but should be a conscious API decision.</p></div>
+          <div class="slide" data-slide="1"><span class="slide-number">02 / 12</span><h3>Introduction to Sealed Classes</h3><p>A sealed type limits its immediate subtypes to an explicit set.</p><pre class="code-block"><code class="language-java">sealed interface Result permits Ok, Error {}</code></pre><div class="slide-visual"><span>Result</span><b>→</b><span>Ok</span><b>+</b><span>Error</span></div><p><strong>Real world:</strong> API results with known success and failure shapes.</p><p class="learning-point"><strong>Takeaway:</strong> JEP 409 finalized sealed types in JDK 17.</p></div>
+          <div class="slide" data-slide="2"><span class="slide-number">03 / 12</span><h3>The <code>sealed</code> keyword</h3><p>Mark a class or interface sealed to declare that direct inheritance is restricted.</p><pre class="code-block"><code class="language-java">sealed interface Vehicle
+        permits Car, Bike {}</code></pre><div class="slide-visual"><span>sealed</span><b>→</b><span>controlled contract</span></div><p><strong>Real world:</strong> a transport product catalog with a known taxonomy.</p><p class="learning-point"><strong>Takeaway:</strong> sealed controls direct inheritance, not all descendants automatically.</p></div>
+          <div class="slide" data-slide="3"><span class="slide-number">04 / 12</span><h3>The <code>permits</code> keyword</h3><p>Name the direct subclasses or implementors permitted by the parent.</p><pre class="code-block"><code class="language-java">sealed interface Shape
+        permits Circle, Rectangle {}</code></pre><div class="slide-visual"><span>parent declaration</span><b>→</b><span>compiler validates child list</span></div><p><strong>Real world:</strong> shape variants can be reviewed where the domain contract is declared.</p><p class="learning-point"><strong>Takeaway:</strong> same-source-file children can allow inferred permits.</p></div>
+          <div class="slide" data-slide="4"><span class="slide-number">05 / 12</span><h3><code>final</code> subclasses</h3><p>A final child closes that branch and cannot be extended further.</p><pre class="code-block"><code class="language-java">final class CashPayment
+        implements Payment {}</code></pre><div class="slide-visual"><span>Payment</span><b>→</b><span>CashPayment</span><b>⊣</b><span>no descendants</span></div><p><strong>Real world:</strong> a reviewed concrete payment implementation.</p><p class="learning-point"><strong>Takeaway:</strong> final is a leaf decision.</p></div>
+          <div class="slide" data-slide="5"><span class="slide-number">06 / 12</span><h3><code>sealed</code> subclasses</h3><p>A permitted subtype may establish a second controlled level.</p><pre class="code-block"><code class="language-java">sealed class CardPayment
+        extends Payment
+        permits Debit, Credit {}</code></pre><div class="slide-visual"><span>Payment</span><b>→</b><span>CardPayment</span><b>→</b><span>Debit / Credit</span></div><p><strong>Real world:</strong> classify payment methods by family, then concrete form.</p><p class="learning-point"><strong>Takeaway:</strong> every sealed level owns its own permits list.</p></div>
+          <div class="slide" data-slide="6"><span class="slide-number">07 / 12</span><h3><code>non-sealed</code> subclasses</h3><p>A non-sealed child reopens inheritance below that point.</p><pre class="code-block"><code class="language-java">non-sealed class PluginPayment
+        implements Payment {}</code></pre><div class="slide-visual"><span>sealed parent</span><b>→</b><span>open branch</span><b>→</b><span>custom extensions</span></div><p><strong>Real world:</strong> a documented, supported provider extension point.</p><p class="learning-point"><strong>Takeaway:</strong> reopening one branch does not reopen siblings.</p></div>
+          <div class="slide" data-slide="7"><span class="slide-number">08 / 12</span><h3>Sealed Interfaces</h3><p>Interfaces can define a finite family while allowing records and unrelated class trees to implement variants.</p><pre class="code-block"><code class="language-java">sealed interface Notice
+        permits Email, Sms {}</code></pre><div class="slide-visual"><span>Notice</span><b>↙</b><span>Email</span><b>·</b><span>Sms</span></div><p><strong>Real world:</strong> event and notification vocabularies.</p><p class="learning-point"><strong>Takeaway:</strong> sealed interfaces are especially useful for alternative shapes.</p></div>
+          <div class="slide" data-slide="8"><span class="slide-number">09 / 12</span><h3>Sealed Classes + Records</h3><p>Records are implicitly final and make concise data-oriented leaves.</p><pre class="code-block"><code class="language-java">sealed interface Shape permits Circle {}
+record Circle(double radius) implements Shape {}</code></pre><div class="slide-visual"><span>Shape</span><b>→</b><span>Circle(radius)</span><b>→</b><span>value data</span></div><p><strong>Real world:</strong> API results, domain events, and geometry.</p><p class="learning-point"><strong>Takeaway:</strong> combine them when variants have distinct data components.</p></div>
+          <div class="slide" data-slide="9"><span class="slide-number">10 / 12</span><h3>Pattern Matching Integration</h3><p>Pattern matching checks a type and binds a typed variable for the successful path.</p><pre class="code-block"><code class="language-java">if (value instanceof Circle circle) {
+    return circle.radius();
+}</code></pre><div class="slide-visual"><span>value</span><b>→</b><span>test type</span><b>→</b><span>bind data</span></div><p><strong>Real world:</strong> safely process heterogeneous domain results.</p><p class="learning-point"><strong>Takeaway:</strong> instanceof patterns are final in JDK 17; type switch is preview in 17.</p></div>
+          <div class="slide" data-slide="10"><span class="slide-number">11 / 12</span><h3>Enterprise Use Cases</h3><p>Closed type families fit known outcomes, states, commands, and event variants.</p><pre class="code-block"><code class="language-java">sealed interface OrderResult
+        permits Accepted, Rejected {}</code></pre><div class="slide-visual"><span>command</span><b>→</b><span>service</span><b>→</b><span>typed outcome</span></div><p><strong>Real world:</strong> order workflows and payment processing.</p><p class="learning-point"><strong>Takeaway:</strong> explicit alternatives do not replace business validation.</p></div>
+          <div class="slide" data-slide="11"><span class="slide-number">12 / 12</span><h3>Best Practices &amp; Takeaways</h3><p>Seal only meaningful finite hierarchies; preserve intentional extension points.</p><pre class="code-block"><code class="language-java">final | sealed | non-sealed</code></pre><div class="slide-visual"><span>close</span><b>·</b><span>control</span><b>·</b><span>reopen</span></div><p><strong>Real world:</strong> keep domain types stable and framework boundaries explicit.</p><p class="learning-point"><strong>Takeaway:</strong> model the domain, target the right JDK, and test compiler behavior.</p></div>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" id="previous-slide" aria-label="Previous slide">← Previous</button>
+          <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+          <button type="button" id="next-slide" aria-label="Next slide">Next →</button>
+        </div>
+      </section>
+
+      <section class="lesson-panel" id="interview">
+        <p class="eyebrow">15 · Check your understanding</p>
+        <h2>Interview questions and answers</h2>
+        <div class="qa-list">
+          <details><summary>Beginner · What is a sealed class?</summary><p>A class or interface that restricts its direct subclasses or implementors to a declared set. Each permitted direct subtype must decide whether to be final, sealed, or non-sealed.</p></details>
+          <details><summary>Beginner · Why did Java introduce sealed classes?</summary><p>To let API and domain designers represent controlled inheritance hierarchies, balancing fully open inheritance with completely closed final types. This improves reasoning about known alternatives.</p></details>
+          <details><summary>Beginner · Which JDK finalized sealed classes?</summary><p>JDK 17, under JEP 409. The feature does not require preview flags in JDK 17.</p></details>
+          <details><summary>Intermediate · How is a sealed class different from an abstract class?</summary><p>Abstract prevents direct instantiation and can share state/implementation; it does not by itself restrict subclasses. Sealed controls direct subtypes. A class can be both abstract and sealed.</p></details>
+          <details><summary>Intermediate · What does <code>permits</code> mean?</summary><p>It lists the direct subtypes allowed to extend or implement the sealed type. If the permitted children are declared in the same source file, the list may be inferred.</p></details>
+          <details><summary>Intermediate · What are the permitted subtype modifiers?</summary><p>Each direct subtype is <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>. A record is implicitly final.</p></details>
+          <details><summary>Advanced · How do sealed classes improve pattern matching?</summary><p>They provide a statically constrained set of direct alternatives. A type-pattern switch can be checked for exhaustiveness, so a newly added permitted alternative may expose incomplete consumers during compilation.</p></details>
+          <details><summary>Advanced · Can records implement a sealed interface?</summary><p>Yes. A record is implicitly final, so it can be a permitted direct implementation; the interface can permit one or more record types.</p></details>
+          <details><summary>Advanced · Is type-pattern switch final in JDK 17?</summary><p>No. It was a preview feature in JDK 17 (JEP 406), requiring <code>--enable-preview --release 17</code>. It became permanent in JDK 21 (JEP 441). instanceof pattern matching is final in JDK 17.</p></details>
+          <details><summary>Advanced · How do sealed types help in Domain-Driven Design?</summary><p>They can express a bounded domain vocabulary—such as typed results, events, commands, or states—so invalid or unknown variants are more visible. They do not enforce invariants or legal transitions by themselves.</p></details>
+          <details><summary>Advanced · What is the relation between permitted classes and modules/packages?</summary><p>For named modules, permitted subclasses must be in the same module. For an unnamed module, they must be in the same package. These rules allow the compiler/runtime to validate the hierarchy.</p></details>
+        </div>
+      </section>
+
+      <section class="lesson-panel takeaways-panel" id="takeaways">
+        <p class="eyebrow">16 · Revision in one minute</p>
+        <h2>Summary and key takeaways</h2>
+        <div class="takeaway-grid">
+          <div><span>01</span><p><strong>Sealed</strong> declares the permitted direct subtype set; JDK 17 feature is final.</p></div>
+          <div><span>02</span><p><strong>Permitted children</strong> choose <code>final</code>, <code>sealed</code>, or <code>non-sealed</code>.</p></div>
+          <div><span>03</span><p><strong>Records</strong> are implicit final leaves and work naturally for value-shaped variants.</p></div>
+          <div><span>04</span><p><strong>Pattern switch:</strong> preview in JDK 17, final in JDK 21; instanceof patterns are final in 17.</p></div>
+          <div><span>05</span><p><strong>Choose sealed</strong> for controlled domain alternatives; choose enum for simple singleton choices and open types for real plugin needs.</p></div>
+          <div><span>06</span><p><strong>Boundaries matter:</strong> sealing is not authorization, validation, or a complete workflow engine.</p></div>
+          <div><span>→</span><p><strong>Decision guideline:</strong> if adding a subtype is a domain/API change that should be reviewed, sealed types make that design boundary explicit.</p></div>
+        </div>
+        <div class="next-step"><div><strong>Continue your Java journey</strong><p>Review records, then connect exhaustive switches to controlled type hierarchies.</p></div><a href="records.html">← Review Records</a></div>
+      </section>
+      <footer class="lesson-footer"><a href="records.html">← Java Records</a><span>CS336B · Unit 3 · JDK 17 LTS</span><a href="switch-expressions.html">Switch Expressions →</a></footer>
+    </article>
+  </main>
+</body>
+</html>

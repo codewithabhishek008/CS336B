@@ -156,7 +156,16 @@ final class PointClass {
         <p class="eyebrow">03 · Read the declaration</p>
         <h2>Record syntax and generated API</h2>
         <p>A record header lists its <strong>components</strong> in order. Each component contributes a private final field, a public accessor with the same name, and a constructor parameter in the canonical constructor.</p>
-        <pre class="code-block"><code class="language-java">record Employee(String name, String department, int level) {}</code></pre>
+        <h3>Example 1 · Basic runnable record</h3>
+        <pre class="code-block"><code class="language-java">record Point(int x, int y) {}
+
+class BasicRecordDemo {
+    public static void main(String[] args) {
+        Point point = new Point(3, 4);
+        System.out.println(point.x() + ", " + point.y());
+        System.out.println(point); // Point[x=3, y=4]
+    }
+}</code></pre>
         <div class="diagram-card">
           <svg viewBox="0 0 820 280" role="img" aria-labelledby="internals-title">
             <title id="internals-title">Employee record components map to fields, accessors, canonical constructor, and value methods</title>
@@ -185,7 +194,7 @@ final class PointClass {
           <div class="info-card"><h3>Explicit canonical constructor</h3><p>Use the full form when you need to normalize values or make assignments explicit. Assign each component field exactly once; a record constructor cannot leave component state uninitialized.</p></div>
           <div class="info-card"><h3>Compact constructor</h3><p>Use the component names as implicit parameters and validate or normalize them in the body. The compiler performs the component assignments after the compact body completes normally.</p></div>
         </div>
-        <h3>Example 1 · Validation in a canonical constructor</h3>
+        <h3>Example 3 · Validation in a canonical constructor</h3>
         <pre class="code-block"><code class="language-java">record Money(String currency, long cents) {
     Money(String currency, long cents) {
         if (currency == null || !currency.matches("[A-Z]{3}")) {
@@ -205,7 +214,7 @@ class MoneyDemo {
         System.out.println(price); // Money[currency=USD, cents=1299]
     }
 }</code></pre>
-        <h3>Example 2 · Compact constructor with normalization</h3>
+        <h3>Example 4 · Student record with compact validation</h3>
         <pre class="code-block"><code class="language-java">record Student(String name, int score) {
     Student {
         if (name == null || name.isBlank()) {
@@ -224,6 +233,25 @@ class StudentDemo {
         System.out.println(student.name()); // Asha
     }
 }</code></pre>
+        <h3>Record value lifecycle</h3>
+        <div class="diagram-card">
+          <svg viewBox="0 0 820 190" role="img" aria-labelledby="lifecycle-title">
+            <title id="lifecycle-title">A record is created from arguments, validated by its canonical constructor, assigned component values, then used as a value</title>
+            <rect x="12" y="46" width="145" height="76" rx="14" class="svg-box"/>
+            <text x="42" y="76" class="svg-title">Arguments</text><text x="32" y="99" class="svg-copy">new Student(...)</text>
+            <rect x="178" y="46" width="145" height="76" rx="14" class="svg-box"/>
+            <text x="205" y="76" class="svg-title">Constructor</text><text x="203" y="99" class="svg-copy">canonical entry</text>
+            <rect x="344" y="46" width="145" height="76" rx="14" class="svg-box svg-box-accent"/>
+            <text x="371" y="76" class="svg-title">Validate</text><text x="366" y="99" class="svg-copy">check invariants</text>
+            <rect x="510" y="46" width="145" height="76" rx="14" class="svg-box"/>
+            <text x="534" y="76" class="svg-title">Components set</text><text x="540" y="99" class="svg-copy">final references</text>
+            <rect x="676" y="46" width="132" height="76" rx="14" class="svg-box svg-box-accent"/>
+            <text x="699" y="76" class="svg-title">Use value</text><text x="693" y="99" class="svg-copy">read / compare</text>
+            <path d="M158 84h17m-7-6 7 6-7 6M324 84h17m-7-6 7 6-7 6M490 84h17m-7-6 7 6-7 6M656 84h17m-7-6 7 6-7 6" class="svg-arrow"/>
+            <text x="165" y="157" class="svg-small">compact constructor assignment occurs after its body completes normally</text>
+          </svg>
+          <p class="diagram-caption">The canonical constructor is the single construction boundary for enforcing the record's invariants.</p>
+        </div>
         <div class="callout warning"><span class="callout-icon" aria-hidden="true">!</span><p><strong>Validation rule:</strong> validate the complete invariant at the value boundary. Avoid silently replacing invalid input with a success-shaped default; reject it clearly or normalize only when that behavior is part of the type's contract.</p></div>
       </section>
 
@@ -231,7 +259,7 @@ class StudentDemo {
         <p class="eyebrow">05 · Add focused behavior</p>
         <h2>Custom methods and static members</h2>
         <p>Records can contain instance methods, static methods, static fields, nested types, and permitted overrides. Keep behavior cohesive with the value represented; a record is not a prohibition on useful methods.</p>
-        <h3>Example 3 · Employee record with helper and calculated methods</h3>
+        <h3>Example 2 · Employee record with helper and calculated methods</h3>
         <pre class="code-block"><code class="language-java">record Employee(String name, String department, int annualSalary) {
     private static final int MONTHS_PER_YEAR = 12;
 
@@ -266,6 +294,26 @@ class EmployeeDemo {
     }
 }</code></pre>
         <p>Static constants and factories are useful when they clarify construction or shared meaning. A record cannot declare extra per-instance fields outside its components: its header is the complete instance state.</p>
+<h3>Example 5 · Static members and calculated methods</h3>
+<pre class="code-block"><code class="language-java">record Coordinate(int x, int y) {
+    static final Coordinate ORIGIN = new Coordinate(0, 0);
+
+    static Coordinate of(int x, int y) {
+return new Coordinate(x, y);
+    }
+
+    int manhattanDistance() {
+return Math.abs(x) + Math.abs(y);
+    }
+}
+
+class CoordinateDemo {
+    public static void main(String[] args) {
+Coordinate point = Coordinate.of(3, -4);
+System.out.println(Coordinate.ORIGIN);
+System.out.println(point.manhattanDistance()); // 7
+    }
+}</code></pre>
       </section>
 
       <section class="lesson-panel" id="restrictions">
@@ -293,7 +341,7 @@ class EmployeeDemo {
         <p class="eyebrow">07 · Compose data safely</p>
         <h2>Records with collections and serialization</h2>
         <p>Collection components are valid record components. Choose the interface that best expresses intent—<code>List</code>, <code>Set</code>, or <code>Map</code>—and make a defensive immutable copy when callers should not mutate the record's collection.</p>
-        <h3>Example 4 · Record with list, set, and map components</h3>
+        <h3>Example 6 · Record with list, set, and map components</h3>
         <pre class="code-block"><code class="language-java">import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -316,7 +364,7 @@ class CourseDemo {
     }
 }</code></pre>
         <p><code>List.of</code>, <code>Set.of</code>, and <code>Map.of</code> also create unmodifiable collections. They reject null elements/keys/values; select an appropriate validation policy for your domain.</p>
-        <h3>Example 5 · Serializable record</h3>
+        <h3>Example 7 · Serializable record</h3>
         <pre class="code-block"><code class="language-java">import java.io.Serializable;
 
 record Person(String name, int age) implements Serializable {
@@ -352,7 +400,7 @@ class SerializationDemo {
         <p class="eyebrow">08 · Fit modern Java</p>
         <h2>Nested records and pattern matching</h2>
         <p>A nested record is implicitly static, so it does not capture an enclosing instance. This makes it useful for a small value type scoped to the class that uses it.</p>
-        <h3>Example 6 · Nested record for a location</h3>
+        <h3>Example 8 · Nested record for a location</h3>
         <pre class="code-block"><code class="language-java">class Delivery {
     record Address(String city, String postalCode) {
         Address {
@@ -399,7 +447,7 @@ static String describe(Object value) {
         <p class="eyebrow">09 · Apply it in an application</p>
         <h2>Records in Spring Boot applications</h2>
         <p>Records are a natural fit for request/response DTOs and immutable configuration models. A JSON library such as Jackson can bind record components when configured with compatible versions; verify the framework and library versions used by your project.</p>
-        <h3>Example 7 · Spring Boot request and response DTOs</h3>
+        <h3>Example 9 · Spring Boot request and response DTOs</h3>
         <pre class="code-block"><code class="language-java">import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
@@ -421,7 +469,7 @@ class UserController {
     }
 }</code></pre>
         <p>Enable Bean Validation with the appropriate validation starter and use <code>@Valid</code> at the request boundary. Keep persistence and business workflows in services rather than turning a DTO record into an all-purpose entity.</p>
-        <h3>Example 8 · Immutable configuration properties</h3>
+        <h3>Example 10 · Immutable configuration properties</h3>
         <pre class="code-block"><code class="language-java">import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @ConfigurationProperties("catalog")

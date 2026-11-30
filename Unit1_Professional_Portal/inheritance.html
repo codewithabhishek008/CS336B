@@ -1,1 +1,1105 @@
-<!doctype html><html><head><title>Inheritance</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Inheritance</h1><a class="btn btn-secondary" href="abstraction.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="encapsulation.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="inheritance" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Inheritance.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Inheritance</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Master Java inheritance with class hierarchies, super, constructor chaining, overriding, JVM dispatch, 30 runnable examples, quizzes, design challenges, and interview prep.">
+  <title>Inheritance in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/inheritance.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/inheritance.js" defer></script>
+</head>
+<body class="lesson-page inheritance-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="inheritance-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Inheritance in Java</h1>
+    <p class="lesson-subtitle">Build valid IS-A hierarchies, reuse behavior carefully, and follow constructor and method dispatch at runtime. Learn with simulations, enterprise design decisions, and runnable Java 17 examples.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>30 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="abstraction.html">← Previous: Abstraction</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="encapsulation.html">Next: Encapsulation →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard inheritance-scoreboard" aria-labelledby="inheritance-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="inheritance-quest-title">Inheritance Hierarchy Lab</h2>
+          <p>Earn XP with checkpoints, animate object construction, and practice choosing inheritance, composition, or an interface.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="inheritance-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="inheritance-quiz-progress" max="25" value="0" aria-label="Inheritance quiz progress">0 of 25</progress>
+        <p id="inheritance-quiz-announcement" role="status" aria-live="polite">Start with the employee duplication scenario. Correct answers are saved on this device.</p>
+      </div>
+      <div class="inheritance-xp-row"><span id="inheritance-xp">0 XP</span><span id="inheritance-decision-count">0 / 20 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Reuse common behavior only where the subtype relationship is real</h2>
+        <p>Follow inheritance from a repeated employee model through Java's class rules, constructors, overriding, runtime dispatch, and enterprise architecture.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="inheritance" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Employee duplication problem</a>
+        <a href="#definition">What inheritance is</a>
+        <a href="#is-a">IS-A relationship</a>
+        <a href="#parent-child">Parent and child classes</a>
+        <a href="#types">Inheritance types</a>
+        <a href="#multiple">Multiple inheritance</a>
+        <a href="#creation">Object creation &amp; memory</a>
+        <a href="#constructors">Constructor chaining</a>
+        <a href="#super">super keyword</a>
+        <a href="#overriding">Method overriding</a>
+        <a href="#polymorphism">Runtime polymorphism</a>
+        <a href="#composition">Composition comparison</a>
+        <a href="#encapsulation">Encapsulation &amp; abstraction</a>
+        <a href="#protected">protected access</a>
+        <a href="#spring">Spring Boot</a>
+        <a href="#enterprise">Enterprise hierarchies</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#jvm">JVM &amp; performance</a>
+        <a href="#examples">30 runnable examples</a>
+        <a href="#scenarios">Scenario explorer</a>
+        <a href="#quizzes">25 quizzes</a>
+        <a href="#predictions">20 predictions</a>
+        <a href="#decisions">20 design challenges</a>
+        <a href="#debugging">20 debug exercises</a>
+        <a href="#mini-project">Employee project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a maintainability problem</p>
+          <h2>Four employee types, one repeated model</h2>
+          <p>Imagine <code>Employee</code>, <code>Manager</code>, <code>Developer</code>, and <code>Tester</code> each declaring the same ID, name, email, salary, and display logic. A correction to validation now has four copies to update—and those copies can drift.</p>
+          <pre><code class="language-java">class Manager { int id; String name; String email; double salary; }
+class Developer { int id; String name; String email; double salary; }
+class Tester { int id; String name; String email; double salary; }</code></pre>
+          <div class="inheritance-risk-flow" aria-label="Duplicated code leads to maintenance problems and motivates shared behavior">
+            <span>Duplicated fields</span><b aria-hidden="true">→</b><span>Fixes repeated N times</span><b aria-hidden="true">→</b><span>Behavior drifts</span><b aria-hidden="true">→</b><span>Model a true shared type</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="inheritance-overview-title inheritance-overview-desc">
+              <title id="inheritance-overview-title">Employee details are factored into a parent type and specialized roles extend it</title>
+              <desc id="inheritance-overview-desc">A shared Employee base contains id, name, email, and display behavior. Manager, Developer, and Tester inherit those members and add role-specific behavior.</desc>
+              <rect x="22" y="46" width="228" height="130" rx="14" class="diagram-node diagram-node-danger"/><text x="76" y="76" class="diagram-heading">Before</text><text x="47" y="108" class="diagram-copy">Manager: id, name, email</text><text x="47" y="133" class="diagram-copy">Developer: id, name, email</text><text x="47" y="158" class="diagram-copy">Tester: id, name, email</text>
+              <path d="M253 111h67m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="328" y="31" width="245" height="83" rx="14" class="diagram-node diagram-node-accent"/><text x="414" y="60" class="diagram-heading">Employee</text><text x="357" y="90" class="diagram-code">id · name · display()</text>
+              <path d="M450 116v26m0 0H366v14m84-14h85v14" class="diagram-arrow"/>
+              <rect x="302" y="160" width="128" height="43" rx="10" class="diagram-node"/><text x="328" y="188" class="diagram-copy">Manager</text>
+              <rect x="437" y="160" width="128" height="43" rx="10" class="diagram-node"/><text x="454" y="188" class="diagram-copy">Developer</text>
+              <rect x="581" y="160" width="128" height="43" rx="10" class="diagram-node"/><text x="621" y="188" class="diagram-copy">Tester</text>
+              <path d="M573 73h53m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <text x="638" y="55" class="diagram-note">one shared definition</text>
+              <text x="197" y="219" class="diagram-note">Reuse is valuable only when each specialized type is genuinely an Employee.</text>
+            </svg>
+            <figcaption>Inheritance can centralize common state and behavior—but reuse alone is not enough to justify an IS-A relationship.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Learn the relationship</p>
+          <h2>What is inheritance?</h2>
+          <p>Inheritance lets a class derive from another class. The <strong>subclass</strong> (child/derived class) inherits accessible members and may add state or behavior, specialize eligible methods, or implement abstract requirements. The <strong>superclass</strong> (parent/base class) provides the common type and behavior.</p>
+          <pre><code class="language-java">class Animal {
+    void breathe() { System.out.println("breathing"); }
+}
+
+class Dog extends Animal {
+    void bark() { System.out.println("woof"); }
+}</code></pre>
+          <p><code>Dog</code> inherits <code>breathe()</code> and adds <code>bark()</code>. Java classes have one direct superclass (other than <code>Object</code>); a class may implement several interfaces.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="parent-child-title">
+              <title id="parent-child-title">Dog extends Animal and inherits accessible Animal behavior</title>
+              <rect x="287" y="16" width="246" height="64" rx="13" class="diagram-node diagram-node-accent"/><text x="363" y="44" class="diagram-heading">Animal</text><text x="337" y="67" class="diagram-code">breathe()</text>
+              <path d="M410 82v35m0 0v12" class="diagram-arrow"/>
+              <rect x="287" y="132" width="246" height="42" rx="11" class="diagram-node"/><text x="367" y="160" class="diagram-code">Dog extends Animal</text>
+              <text x="557" y="64" class="diagram-note">Dog also declares bark()</text>
+            </svg>
+            <figcaption>An instance of Dog is also an Animal and may be used where an Animal is expected.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="is-a">
+          <p class="section-kicker">03 · Check substitutability before extending</p>
+          <h2>The IS-A test</h2>
+          <p>Ask whether every instance of the proposed child can sensibly be used as the parent without breaking the parent's promises.</p>
+          <div class="card-grid two">
+            <article class="info-card relationship-good"><h3>Dog IS-A Animal</h3><p>Valid subtype: a Dog can be treated as an Animal and honors the expected animal behavior.</p></article>
+            <article class="info-card relationship-good"><h3>SavingsAccount IS-A Account</h3><p>Potentially valid when it preserves the Account contract and its balance/transaction invariants.</p></article>
+            <article class="info-card relationship-good"><h3>Car IS-A Vehicle</h3><p>Useful when Vehicle describes real common behavior rather than forcing irrelevant methods on every type.</p></article>
+            <article class="info-card relationship-bad"><h3>Car IS-A Engine</h3><p>Usually false: a Car HAS-A Engine. Model that ownership with composition.</p></article>
+          </div>
+          <div class="decision-box"><strong>Interactive check:</strong> “Can a child be substituted for the parent in every client that relies on the parent contract?” A “no” answer is a warning to use composition or a different abstraction.</div>
+          <div class="quiz-slot" data-quiz-group="is-a" aria-label="IS-A relationship quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="parent-child">
+          <p class="section-kicker">04 · Know what crosses the boundary</p>
+          <h2>Parent and child classes: inherited members</h2>
+          <p>A subclass inherits accessible instance members, including eligible public, protected, and package-private members according to package rules. Private members are part of the parent implementation but cannot be directly named by subclass source. Constructors are not inherited; a child constructor invokes a parent constructor.</p>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>How superclass declarations behave for subclasses</caption>
+              <thead><tr><th scope="col">Superclass member</th><th scope="col">Inherited/usable by child?</th><th scope="col">Important detail</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>public</code> method</th><td>Yes, when the class is accessible</td><td>May be overridden unless final/static/private</td></tr>
+                <tr><th scope="row"><code>protected</code> member</th><td>Yes, subject to package and cross-package receiver rules</td><td>Designed for package/subclass access</td></tr>
+                <tr><th scope="row">Package-private member</th><td>Only accessible to code in the same package</td><td>Package names determine access</td></tr>
+                <tr><th scope="row"><code>private</code> member</th><td>No direct subclass access</td><td>Expose validated behavior through superclass methods</td></tr>
+                <tr><th scope="row">Constructor</th><td>No, not inherited</td><td>Runs through constructor chaining via <code>super(...)</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="member-boundary-title">
+              <title id="member-boundary-title">A child can use accessible parent operations, but private state remains behind the parent boundary</title>
+              <rect x="35" y="27" width="337" height="127" rx="15" class="diagram-node diagram-node-accent"/><text x="148" y="58" class="diagram-heading">Parent: Account</text><text x="67" y="91" class="diagram-code">private balance</text><text x="67" y="119" class="diagram-code">protected validate()</text><text x="67" y="143" class="diagram-code">public deposit()</text>
+              <path d="M374 91h67m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="449" y="27" width="337" height="127" rx="15" class="diagram-node"/><text x="565" y="58" class="diagram-heading">Child: SavingsAccount</text><text x="487" y="91" class="diagram-copy">can call deposit()</text><text x="487" y="119" class="diagram-copy">can use protected hook*</text><text x="487" y="143" class="diagram-copy">cannot name private balance</text>
+              <text x="201" y="178" class="diagram-note">*subject to ordinary package/subclass access rules.</text>
+            </svg>
+            <figcaption>Inheritance should not break encapsulation. Keep state private and provide operations that preserve invariants.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="types">
+          <p class="section-kicker">05 · Visualize the supported shapes</p>
+          <h2>Types of inheritance in Java</h2>
+          <h3>Single inheritance</h3>
+          <p>One class extends one direct superclass: <code>Dog extends Animal</code>. This keeps class-based behavior in a single parent chain.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 145" role="img" aria-labelledby="single-inheritance-title">
+              <title id="single-inheritance-title">Single inheritance has one parent class and one child class</title>
+              <rect x="285" y="13" width="250" height="49" rx="12" class="diagram-node diagram-node-accent"/><text x="371" y="44" class="diagram-code">Animal</text>
+              <path d="M410 64v28" class="diagram-arrow"/>
+              <rect x="285" y="98" width="250" height="40" rx="11" class="diagram-node"/><text x="379" y="125" class="diagram-code">Dog</text>
+            </svg>
+            <figcaption>Single inheritance: one direct class parent.</figcaption>
+          </figure>
+          <h3>Multilevel inheritance</h3>
+          <p>A chain can specialize behavior across levels: <code>Animal → Dog → Labrador</code>. Each level adds a more specific contract; keep the chain shallow enough to understand.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="multilevel-title">
+              <title id="multilevel-title">Multilevel inheritance extends from Animal to Dog to Labrador</title>
+              <rect x="285" y="13" width="250" height="42" rx="11" class="diagram-node"/><text x="375" y="41" class="diagram-code">Animal</text>
+              <path d="M410 57v22" class="diagram-arrow"/>
+              <rect x="285" y="84" width="250" height="42" rx="11" class="diagram-node diagram-node-accent"/><text x="383" y="112" class="diagram-code">Dog</text>
+              <path d="M410 128v20" class="diagram-arrow"/>
+              <rect x="285" y="151" width="250" height="25" rx="9" class="diagram-node"/><text x="369" y="170" class="diagram-copy">Labrador</text>
+            </svg>
+            <figcaption>Use each layer only when it represents a meaningful subtype and stable responsibility.</figcaption>
+          </figure>
+          <h3>Hierarchical inheritance</h3>
+          <p>Several classes can extend the same parent: <code>Dog</code>, <code>Cat</code>, and <code>Cow</code> can all extend <code>Animal</code> when they honor its contract.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 175" role="img" aria-labelledby="hierarchy-title">
+              <title id="hierarchy-title">Hierarchical inheritance branches from Animal into Dog, Cat, and Cow</title>
+              <rect x="300" y="12" width="220" height="47" rx="11" class="diagram-node diagram-node-accent"/><text x="364" y="42" class="diagram-code">Animal</text>
+              <path d="M410 61v25M410 86H143v18m267-18v18m0-18h267v18" class="diagram-arrow"/>
+              <rect x="63" y="108" width="160" height="47" rx="11" class="diagram-node"/><text x="121" y="138" class="diagram-code">Dog</text>
+              <rect x="330" y="108" width="160" height="47" rx="11" class="diagram-node"/><text x="386" y="138" class="diagram-code">Cat</text>
+              <rect x="597" y="108" width="160" height="47" rx="11" class="diagram-node"/><text x="649" y="138" class="diagram-code">Cow</text>
+            </svg>
+            <figcaption>Hierarchical inheritance shares a parent contract across several siblings.</figcaption>
+          </figure>
+          <div class="callout"><strong>Hybrid hierarchies:</strong> Java can combine one class-extends chain with multiple interface implementations. This provides multiple capabilities without multiple class inheritance.</div>
+        </section>
+
+        <section class="lesson-section" id="multiple">
+          <p class="section-kicker">06 · Avoid ambiguous class state</p>
+          <h2>Why Java classes cannot extend two classes</h2>
+          <p>Java does not allow <code>class C extends A, B</code>. If both parents supplied the same inherited implementation or state, choosing which one wins could be ambiguous and complicate initialization and method resolution. This classic ambiguity is called the <strong>diamond problem</strong>.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="diamond-title">
+              <title id="diamond-title">The diamond problem occurs when a child could inherit the same method through two parent classes</title>
+              <rect x="300" y="13" width="220" height="43" rx="11" class="diagram-node diagram-node-accent"/><text x="398" y="41" class="diagram-code">A</text>
+              <path d="M330 58 215 104m275-46 115 46" class="diagram-arrow"/>
+              <rect x="103" y="106" width="220" height="43" rx="11" class="diagram-node"/><text x="201" y="134" class="diagram-code">B : value()</text>
+              <rect x="497" y="106" width="220" height="43" rx="11" class="diagram-node"/><text x="595" y="134" class="diagram-code">C : value()</text>
+              <path d="M212 151 360 177m250-26-148 26" class="diagram-arrow"/>
+              <rect x="300" y="165" width="220" height="35" rx="10" class="diagram-node diagram-node-danger"/><text x="398" y="189" class="diagram-code">D ?</text>
+              <text x="569" y="51" class="diagram-note">Which value() wins?</text>
+            </svg>
+            <figcaption>Java avoids this ambiguity for classes. Interface default-method conflicts are explicit: the implementing class must resolve unrelated defaults.</figcaption>
+          </figure>
+          <div class="diamond-lab">
+            <button type="button" id="diamond-run" aria-pressed="false">Animate the ambiguous paths</button>
+            <p id="diamond-status" role="status" aria-live="polite">Java does not permit a class to extend both branches.</p>
+          </div>
+          <h3>Multiple and hybrid inheritance through interfaces</h3>
+          <pre><code class="language-java">interface Printable { void print(); }
+interface Auditable { void audit(); }
+class Invoice implements Printable, Auditable {
+    public void print() { }
+    public void audit() { }
+}</code></pre>
+          <p>A class can implement many interfaces and still extend one class. If two unrelated interfaces provide conflicting default methods, the class must override the method and select/compose behavior explicitly.</p>
+          <div class="quiz-slot" data-quiz-group="types" aria-label="Inheritance types quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="creation">
+          <p class="section-kicker">07 · Follow one object from allocation to readiness</p>
+          <h2>Object creation and the inheritance memory model</h2>
+          <p>Creating <code>new Dog()</code> allocates one Dog object with the instance state declared along its class hierarchy. It is not a separate Animal object embedded next to a Dog object. Initialization runs from superclass state/constructor toward subclass state/constructor.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="heap-parent-child-title">
+              <title id="heap-parent-child-title">One heap object for Dog contains inherited Animal state and Dog-specific state</title>
+              <rect x="274" y="24" width="282" height="160" rx="15" class="diagram-node diagram-node-accent"/><text x="366" y="55" class="diagram-heading">Heap object @D1</text>
+              <rect x="302" y="69" width="226" height="48" rx="10" class="diagram-node"/><text x="338" y="99" class="diagram-code">Animal state: name</text>
+              <rect x="302" y="125" width="226" height="43" rx="10" class="diagram-node"/><text x="339" y="153" class="diagram-code">Dog state: breed</text>
+              <rect x="38" y="75" width="180" height="62" rx="12" class="diagram-node"/><text x="77" y="103" class="diagram-heading">Stack reference</text><text x="79" y="126" class="diagram-code">dog → @D1</text>
+              <path d="M220 107h48m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <text x="574" y="100" class="diagram-note">one object identity</text><text x="574" y="127" class="diagram-note">inherited + own fields</text>
+            </svg>
+            <figcaption>Instance fields from the superclass and subclass belong to the same most-derived object.</figcaption>
+          </figure>
+          <div class="simulation-panel">
+            <button type="button" id="creation-run" aria-pressed="false">Step through new Dog()</button>
+            <p id="creation-status" role="status" aria-live="polite">One object is allocated; parent initialization happens before child initialization.</p>
+            <ol class="creation-steps" id="creation-steps">
+              <li>Allocate one Dog object; fields start at default values.</li>
+              <li>Initialize Animal fields and execute the Animal constructor.</li>
+              <li>Initialize Dog fields and execute the Dog constructor.</li>
+              <li>Return the ready Dog reference to the caller.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="constructors">
+          <p class="section-kicker">08 · Understand initialization order</p>
+          <h2>Constructor chaining: parent before child</h2>
+          <p>A constructor is not inherited or overridden. A child constructor calls a superclass constructor using <code>super(...)</code>; if omitted, Java inserts <code>super()</code> only when an accessible no-argument superclass constructor exists. An explicit constructor invocation must be first in a Java 17 constructor body.</p>
+          <pre><code class="language-java">class Person {
+    Person(String name) { System.out.println("Person: " + name); }
+}
+class Employee extends Person {
+    Employee(String name, int id) {
+        super(name); // first statement
+        System.out.println("Employee: " + id);
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="constructor-flow-title">
+              <title id="constructor-flow-title">Constructing an Employee invokes the Person constructor before the Employee constructor body</title>
+              <rect x="31" y="48" width="175" height="72" rx="13" class="diagram-node"/><text x="75" y="77" class="diagram-heading">new Employee</text><text x="79" y="103" class="diagram-copy">constructor call</text>
+              <path d="M208 84h40m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="254" y="48" width="175" height="72" rx="13" class="diagram-node diagram-node-accent"/><text x="291" y="77" class="diagram-heading">super(name)</text><text x="300" y="103" class="diagram-copy">Person setup</text>
+              <path d="M431 84h40m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="477" y="48" width="175" height="72" rx="13" class="diagram-node"/><text x="517" y="77" class="diagram-heading">Employee body</text><text x="523" y="103" class="diagram-copy">child setup</text>
+              <path d="M654 84h40m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="700" y="48" width="93" height="72" rx="13" class="diagram-node diagram-node-accent"/><text x="720" y="91" class="diagram-copy">ready</text>
+              <text x="206" y="156" class="diagram-note">Superclass initialization completes before subclass initialization continues.</text>
+            </svg>
+            <figcaption>Constructor chaining initializes the parent portion of the object before child-specific state.</figcaption>
+          </figure>
+          <div class="simulation-panel">
+            <button type="button" id="constructor-run">Play constructor timeline</button>
+            <p id="constructor-status" role="status" aria-live="polite">Order: Object → Person → Employee.</p>
+            <div class="constructor-timeline" aria-label="Constructor sequence">
+              <span data-constructor-step="0">Object</span><b aria-hidden="true">→</b>
+              <span data-constructor-step="1">Person</span><b aria-hidden="true">→</b>
+              <span data-constructor-step="2">Employee</span>
+            </div>
+          </div>
+          <div class="quiz-slot" data-quiz-group="constructors" aria-label="Constructor chaining quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="super">
+          <p class="section-kicker">09 · Refer to the direct parent implementation</p>
+          <h2>The <code>super</code> keyword</h2>
+          <div class="super-tabs" role="tablist" aria-label="super keyword examples">
+            <button type="button" role="tab" id="super-tab-constructor" aria-selected="true" aria-controls="super-panel-constructor">Constructor</button>
+            <button type="button" role="tab" id="super-tab-method" aria-selected="false" aria-controls="super-panel-method">Method</button>
+            <button type="button" role="tab" id="super-tab-field" aria-selected="false" aria-controls="super-panel-field">Field</button>
+          </div>
+          <div class="super-panel" id="super-panel-constructor" role="tabpanel" aria-labelledby="super-tab-constructor">
+            <p>Call a chosen superclass constructor. It must be the first statement in the constructor body in Java 17.</p>
+            <pre><code class="language-java">Employee(String name) {
+    super(name);
+}</code></pre>
+          </div>
+          <div class="super-panel" id="super-panel-method" role="tabpanel" aria-labelledby="super-tab-method" hidden>
+            <p>Invoke the superclass version of an overridable instance method, often to extend rather than replace behavior.</p>
+            <pre><code class="language-java">void display() {
+    super.display();
+    System.out.println("employee details");
+}</code></pre>
+          </div>
+          <div class="super-panel" id="super-panel-field" role="tabpanel" aria-labelledby="super-tab-field" hidden>
+            <p>Refer to a hidden accessible superclass field explicitly. Prefer avoiding field hiding because it can confuse readers.</p>
+            <pre><code class="language-java">String label() {
+    return super.name + " / " + this.name;
+}</code></pre>
+          </div>
+          <div class="callout"><strong>Remember:</strong> <code>super</code> refers to the immediate superclass view. It is not a reference to a separate parent object.</div>
+          <div class="quiz-slot" data-quiz-group="super" aria-label="super keyword quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="overriding">
+          <p class="section-kicker">10 · Specialize inherited behavior</p>
+          <h2>Method overriding and its rules</h2>
+          <p>A subclass overrides an inherited instance method by providing a compatible method with the same signature. Use <code>@Override</code>: the compiler then catches misspelled names or mismatched parameters.</p>
+          <pre><code class="language-java">class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println("bark"); }
+}</code></pre>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Java method overriding rules at a glance</caption>
+              <thead><tr><th scope="col">Rule</th><th scope="col">What to remember</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Signature</th><td>Same method name and parameter types; return type must be same or covariant</td></tr>
+                <tr><th scope="row">Access</th><td>Cannot reduce visibility compared with the overridden method</td></tr>
+                <tr><th scope="row">Checked exceptions</th><td>Cannot broaden checked exceptions beyond the parent contract</td></tr>
+                <tr><th scope="row">Static methods</th><td>Hidden, not overridden; selection is based on the qualifying type</td></tr>
+                <tr><th scope="row">Final/private methods</th><td>Final cannot be overridden; private methods are not inherited as override targets</td></tr>
+                <tr><th scope="row">Constructors</th><td>Not inherited and not overridden; they chain during construction</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 175" role="img" aria-labelledby="override-title">
+              <title id="override-title">An Animal reference to a Dog object dispatches sound to Dog's overriding implementation</title>
+              <rect x="34" y="41" width="212" height="88" rx="14" class="diagram-node"/><text x="91" y="71" class="diagram-heading">Reference</text><text x="69" y="104" class="diagram-code">Animal a</text>
+              <path d="M248 85h72m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="326" y="41" width="212" height="88" rx="14" class="diagram-node diagram-node-accent"/><text x="387" y="71" class="diagram-heading">Runtime object</text><text x="376" y="104" class="diagram-code">new Dog()</text>
+              <path d="M540 85h72m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="618" y="41" width="174" height="88" rx="14" class="diagram-node"/><text x="657" y="71" class="diagram-heading">Dispatch</text><text x="657" y="104" class="diagram-code">Dog.sound()</text>
+              <text x="242" y="159" class="diagram-note">Declared type checks the call; runtime object chooses the override.</text>
+            </svg>
+            <figcaption>Fields are not dynamically dispatched like overridden instance methods. Avoid field hiding.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="overriding" aria-label="Overriding quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="polymorphism">
+          <p class="section-kicker">11 · Separate reference type from object type</p>
+          <h2>Runtime polymorphism and dynamic dispatch</h2>
+          <p>With <code>Animal a = new Dog();</code>, the declared reference type controls which members are available at compile time. For an overridden instance method, the runtime object selects the implementation.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="dispatch-internals-title">
+              <title id="dispatch-internals-title">A method call uses the Animal reference contract and resolves to Dog sound implementation based on the runtime class</title>
+              <rect x="24" y="57" width="191" height="78" rx="13" class="diagram-node"/><text x="67" y="88" class="diagram-heading">Source call</text><text x="61" y="115" class="diagram-code">a.sound()</text>
+              <path d="M217 96h48m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="269" y="45" width="238" height="103" rx="14" class="diagram-node diagram-node-accent"/><text x="323" y="77" class="diagram-heading">Runtime class</text><text x="348" y="109" class="diagram-code">Dog</text><text x="294" y="135" class="diagram-copy">overrides sound()</text>
+              <path d="M509 96h48m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="561" y="57" width="232" height="78" rx="13" class="diagram-node"/><text x="623" y="88" class="diagram-heading">Resolved body</text><text x="630" y="115" class="diagram-code">Dog.sound()</text>
+              <text x="212" y="180" class="diagram-note">JVM implementations commonly use method metadata/tables; the specification does not mandate a literal vtable.</text>
+            </svg>
+            <figcaption>Dynamic dispatch is the runtime selection of an overridden instance method based on the actual object class.</figcaption>
+          </figure>
+          <div class="simulation-panel">
+            <label for="animal-choice">Create an Animal reference to:</label>
+            <select id="animal-choice"><option value="Dog">Dog</option><option value="Cat">Cat</option><option value="Cow">Cow</option></select>
+            <button type="button" id="dispatch-run">Run sound() call</button>
+            <p id="dispatch-status" role="status" aria-live="polite">Animal a = new Dog(); a.sound() dispatches to Dog.sound().</p>
+            <div class="dispatch-track"><span>Animal reference</span><b aria-hidden="true">→</b><span>runtime object</span><b aria-hidden="true">→</b><strong id="dispatch-result">Dog.sound()</strong></div>
+          </div>
+          <div class="quiz-slot" data-quiz-group="polymorphism" aria-label="Runtime polymorphism quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="composition">
+          <p class="section-kicker">12 · Compare reuse with ownership</p>
+          <h2>Inheritance vs composition</h2>
+          <p>Inheritance models an IS-A relationship. Composition models a HAS-A relationship: a <code>Car</code> has an <code>Engine</code>. Composition often makes behavior easier to replace independently and avoids fragile base-class coupling.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="composition-title">
+              <title id="composition-title">A Dog inherits from Animal while a Car contains an Engine collaborator</title>
+              <rect x="31" y="47" width="170" height="74" rx="13" class="diagram-node"/><text x="78" y="77" class="diagram-heading">Animal</text><text x="69" y="103" class="diagram-copy">general behavior</text>
+              <path d="M204 84h56m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="266" y="47" width="156" height="74" rx="13" class="diagram-node diagram-node-accent"/><text x="321" y="77" class="diagram-heading">Dog</text><text x="297" y="103" class="diagram-copy">IS-A</text>
+              <rect x="470" y="47" width="150" height="74" rx="13" class="diagram-node"/><text x="511" y="77" class="diagram-heading">Car</text><text x="503" y="103" class="diagram-copy">HAS-A</text>
+              <path d="M622 84h51m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="680" y="47" width="120" height="74" rx="13" class="diagram-node diagram-node-accent"/><text x="700" y="90" class="diagram-heading">Engine</text>
+              <text x="154" y="159" class="diagram-note">Use inheritance for substitutable subtypes; use composition for collaborators and independently variable behavior.</text>
+            </svg>
+            <figcaption>Composition can still reuse behavior, but the owner delegates through a collaborator rather than becoming a subtype.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>When to choose inheritance or composition</caption>
+              <thead><tr><th scope="col">Concern</th><th scope="col">Inheritance</th><th scope="col">Composition</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Relationship</th><td>IS-A; subtype must honor parent contract</td><td>HAS-A / uses; owner delegates to a collaborator</td></tr>
+                <tr><th scope="row">Coupling</th><td>Subclass is coupled to base behavior and protected hooks</td><td>Collaborator contract can be replaced independently</td></tr>
+                <tr><th scope="row">Flexibility</th><td>Fixed class hierarchy at compile time</td><td>Behavior can be assembled or substituted</td></tr>
+                <tr><th scope="row">Good example</th><td>Dog extends Animal when subtype semantics hold</td><td>Car contains Engine</td></tr>
+                <tr><th scope="row">Warning sign</th><td>“I only want to copy a method”</td><td>Too many tiny collaborators without a useful boundary</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="encapsulation">
+          <p class="section-kicker">13 · Preserve object invariants</p>
+          <h2>Inheritance with encapsulation and abstraction</h2>
+          <p>Inheritance should extend a contract without exposing or weakening the parent's invariants. Keep fields private where possible, expose protected hooks only when subclasses are intended extension points, and use an abstract parent to define a shared template only when its common behavior is real.</p>
+          <div class="card-grid three">
+            <article class="info-card"><h3>Encapsulation</h3><p>Private state remains controlled by methods, including in child classes.</p></article>
+            <article class="info-card"><h3>Abstraction</h3><p>An abstract parent can define common behavior and required operations.</p></article>
+            <article class="info-card"><h3>Polymorphism</h3><p>Callers use a parent/interface reference and receive subtype behavior at runtime.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="protected">
+          <p class="section-kicker">14 · Use subclass access deliberately</p>
+          <h2><code>protected</code> and inheritance access</h2>
+          <p>A protected member is accessible in its package and through qualifying subclass access in another package. It does not mean “public to every subclass caller everywhere.” In a cross-package subclass, protected instance access through a receiver is restricted to the subclass type (or a subtype), not an arbitrary superclass instance.</p>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Visibility from a child class</caption>
+              <thead><tr><th scope="col">Parent member</th><th scope="col">Child in same package</th><th scope="col">Child in another package</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>public</code></th><td>Accessible</td><td>Accessible if declaring type is visible</td></tr>
+                <tr><th scope="row"><code>protected</code></th><td>Accessible</td><td>Accessible through subclass context/receiver rules</td></tr>
+                <tr><th scope="row">package-private</th><td>Accessible</td><td>Not accessible</td></tr>
+                <tr><th scope="row"><code>private</code></th><td>Not directly accessible</td><td>Not directly accessible</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>Design guidance:</strong> protected members create coupling to subclasses. Prefer private state and a narrow protected hook only when extension is intentional.</div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">15 · Apply hierarchies at the persistence boundary</p>
+          <h2>Inheritance in Spring Boot applications</h2>
+          <p>Spring/JPA models sometimes share audited fields in a mapped superclass. Keep the hierarchy focused: persistence inheritance should reflect shared mapping and domain meaning, not serve as a dumping ground for every common field.</p>
+          <pre><code class="language-java">@MappedSuperclass
+abstract class AuditEntity {
+    @CreatedDate
+    private Instant createdAt;
+    @LastModifiedDate
+    private Instant updatedAt;
+}
+
+@Entity
+class ProductEntity extends AuditEntity {
+    @Id
+    private Long id;
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="spring-entity-title">
+              <title id="spring-entity-title">A mapped audit superclass provides created and updated fields to entity subclasses</title>
+              <rect x="280" y="13" width="260" height="55" rx="12" class="diagram-node diagram-node-accent"/><text x="324" y="47" class="diagram-code">AuditEntity</text>
+              <path d="M410 70v28m0 0H177v17m233-17h233v17" class="diagram-arrow"/>
+              <rect x="45" y="119" width="263" height="47" rx="11" class="diagram-node"/><text x="81" y="149" class="diagram-code">UserEntity</text>
+              <rect x="512" y="119" width="263" height="47" rx="11" class="diagram-node"/><text x="545" y="149" class="diagram-code">ProductEntity</text>
+              <text x="252" y="184" class="diagram-note">Use @MappedSuperclass for shared mapping metadata, not necessarily a standalone table.</text>
+            </svg>
+            <figcaption>JPA inheritance strategies affect schema and queries; choose them deliberately and validate with the actual provider/database.</figcaption>
+          </figure>
+          <div class="card-grid two">
+            <article class="info-card"><h3>BaseEntity</h3><p>Consider shared identifier/version fields only if lifecycle and mapping semantics genuinely align.</p></article>
+            <article class="info-card"><h3>AuditEntity</h3><p>A mapped superclass can supply created/updated metadata to concrete entities.</p></article>
+            <article class="info-card"><h3>Service layer</h3><p>Favor injected collaborators and contracts over deep service inheritance trees.</p></article>
+            <article class="info-card"><h3>Base controller</h3><p>Use a shared web base only for stable cross-cutting behavior; avoid coupling controllers to unrelated routes.</p></article>
+          </div>
+          <div class="callout callout-important"><strong>Runnable examples:</strong> the entity hierarchy in the code lab is a plain-Java model so all examples compile with JDK 17. JPA annotations require the application's Spring Boot/Jakarta Persistence dependencies.</div>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">16 · Model business families responsibly</p>
+          <h2>Enterprise hierarchy examples</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Banking</h3><p><code>Account → SavingsAccount / CurrentAccount</code> can share identity and validated operations. Keep product-specific rules explicit and preserve transaction invariants.</p></article>
+            <article class="info-card"><h3>Employees</h3><p><code>Employee → Developer / Manager / Architect</code> may share identifiers and common behavior; use roles/composition if responsibilities overlap dynamically.</p></article>
+            <article class="info-card"><h3>E-commerce</h3><p><code>Product → PhysicalProduct / DigitalProduct / SubscriptionProduct</code> can share catalog behavior, but avoid forcing shipping behavior onto non-shippable products.</p></article>
+            <article class="info-card"><h3>Vehicles</h3><p><code>Vehicle → Car / Bike / Truck</code> can share common vehicle behavior while capabilities such as towing or passenger capacity may be separate interfaces.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="enterprise-tree-title">
+              <title id="enterprise-tree-title">An enterprise domain hierarchy shares stable common facts and leaves product-specific rules to subtypes</title>
+              <rect x="295" y="12" width="230" height="49" rx="12" class="diagram-node diagram-node-accent"/><text x="358" y="43" class="diagram-code">Account</text>
+              <path d="M410 63v23M410 86H172v16m238-16h238v16" class="diagram-arrow"/>
+              <rect x="50" y="105" width="245" height="47" rx="11" class="diagram-node"/><text x="80" y="135" class="diagram-code">SavingsAccount</text>
+              <rect x="525" y="105" width="245" height="47" rx="11" class="diagram-node"/><text x="559" y="135" class="diagram-code">CurrentAccount</text>
+              <text x="222" y="179" class="diagram-note">One shared contract · subtype-specific rules · no public state</text>
+            </svg>
+            <figcaption>A domain hierarchy is valuable only when child behavior remains substitutable under the parent contract.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">17 · Avoid fragile hierarchies</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Inheritance anti-patterns and design responses</caption>
+              <thead><tr><th scope="col">Mistake</th><th scope="col">Why it hurts</th><th scope="col">Better direction</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Inherit only to reuse a method</th><td>Creates a false IS-A relationship and exposes unrelated behavior</td><td>Extract a collaborator or utility with a focused contract</td></tr>
+                <tr><th scope="row">Wrong IS-A relationship</th><td>Child cannot honor parent promises</td><td>Use composition or a smaller interface</td></tr>
+                <tr><th scope="row">Deep hierarchy</th><td>Behavior and initialization become difficult to trace</td><td>Keep it shallow; compose independent capabilities</td></tr>
+                <tr><th scope="row">Overridden method breaks invariant</th><td>Base class assumptions fail in a subtype</td><td>Design contracts and extension hooks deliberately; favor composition for variation</td></tr>
+                <tr><th scope="row">Protected mutable fields</th><td>Subclass can change base state without invariant checks</td><td>Keep fields private; expose behavior or narrow hooks</td></tr>
+                <tr><th scope="row">Fragile base class</th><td>Changes in parent internals unexpectedly break subclasses</td><td>Minimize protected API and test extension behavior</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="check-list">
+            <li>Prefer composition over inheritance unless the subtype relationship is strong.</li>
+            <li>Keep hierarchies shallow and parent contracts small.</li>
+            <li>Favor interfaces for cross-cutting capabilities.</li>
+            <li>Apply SOLID principles, especially substitutability and dependency inversion.</li>
+            <li>Design extension points intentionally; document behavior and invariants.</li>
+          </ul>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="decision-tree-title">
+              <title id="decision-tree-title">Decision path: true substitutable IS-A relation supports inheritance; otherwise prefer composition or a capability interface</title>
+              <rect x="295" y="12" width="230" height="48" rx="12" class="diagram-node diagram-node-accent"/><text x="344" y="42" class="diagram-copy">Is child truly a parent?</text>
+              <path d="M346 62 218 101m257-39 128 39" class="diagram-arrow"/>
+              <rect x="70" y="106" width="260" height="52" rx="11" class="diagram-node"/><text x="131" y="138" class="diagram-code">Yes → Inheritance</text>
+              <rect x="490" y="106" width="260" height="52" rx="11" class="diagram-node"/><text x="532" y="138" class="diagram-code">No → Compose / Interface</text>
+              <text x="182" y="177" class="diagram-note">Does it honor the parent contract? If unsure, start with composition.</text>
+            </svg>
+            <figcaption>Design decision tree: prefer the smallest relationship that expresses behavior without accidental coupling.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">18 · Understand dispatch without implementation myths</p>
+          <h2>JVM perspective: object layout and method resolution</h2>
+          <p>A subclass object contains state from its superclass chain and its own fields. For an overridden instance method, the JVM resolves the concrete implementation from the runtime class. Many JVMs use internal method tables or similar metadata, but the Java specification does not require a literal vtable layout.</p>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Object state</h3><p>One object has one identity and storage for the instance fields in its class hierarchy.</p></article>
+            <article class="info-card"><h3>Method metadata</h3><p>Methods are associated with class metadata/code, not copied into every object as executable bodies.</p></article>
+            <article class="info-card"><h3>Reference and runtime type</h3><p>The declared type constrains compile-time access; runtime type controls overridden instance-method dispatch.</p></article>
+            <article class="info-card"><h3>Fields are different</h3><p>Field access is resolved from the compile-time reference type; fields do not use virtual dispatch.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="jvm" aria-label="JVM perspective quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="performance">
+          <p class="section-kicker">19 · Keep performance claims measured</p>
+          <h2>Performance considerations</h2>
+          <p>Virtual method lookup is generally efficient, and JIT compilers may inline or devirtualize calls when runtime profiling makes it safe. There is no universal rule that inheritance is faster or slower than composition. Prefer clear, maintainable contracts and benchmark the actual workload.</p>
+          <div class="card-grid three">
+            <article class="info-card"><h3>Dispatch cost</h3><p>Usually small relative to I/O, allocation, and business work; measure if it is truly hot.</p></article>
+            <article class="info-card"><h3>JIT optimization</h3><p>Profiling and speculative optimization can improve polymorphic call sites with deoptimization safeguards.</p></article>
+            <article class="info-card"><h3>Architecture cost</h3><p>Fragile hierarchies can increase maintenance and defect costs even when runtime overhead is negligible.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">20 · Learn by compiling</p>
+          <h2>30 runnable Java 17 examples</h2>
+          <p>Each snippet is a self-contained source unit with an entry point and uses only the JDK. The Spring/JPA-shaped example is a plain Java hierarchy because the real annotations require external dependencies.</p>
+          <div class="example-toolbar"><span>Compile independently with <code>javac --release 17</code>.</span><span class="example-count">30 demos</span></div>
+          <h3>Examples 1–8 · Basic forms and inheritance types</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class BasicInheritanceDemo {
+    static class Parent {
+        String message() { return "shared behavior"; }
+    }
+    static class Child extends Parent { }
+    public static void main(String[] args) {
+        System.out.println(new Child().message());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class AnimalDogDemo {
+    static class Animal { void sound() { System.out.println("animal sound"); } }
+    static class Dog extends Animal { void bark() { System.out.println("woof"); } }
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.sound();
+        dog.bark();
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class VehicleDemo {
+    static class Vehicle { void move() { System.out.println("moving"); } }
+    static class Car extends Vehicle { void openTrunk() { System.out.println("trunk open"); } }
+    public static void main(String[] args) {
+        Car car = new Car();
+        car.move();
+        car.openTrunk();
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class BankingDemo {
+    static class Account {
+        private long cents;
+        void deposit(long amount) { if (amount &gt; 0) cents += amount; }
+        long balance() { return cents; }
+    }
+    static class SavingsAccount extends Account {
+        String productName() { return "Savings"; }
+    }
+    public static void main(String[] args) {
+        SavingsAccount account = new SavingsAccount();
+        account.deposit(2500);
+        System.out.println(account.productName() + ": " + account.balance());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SingleInheritanceDemo {
+    static class Animal { String kind() { return "animal"; } }
+    static class Dog extends Animal { String sound() { return "bark"; } }
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        System.out.println(dog.kind() + " says " + dog.sound());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class MultilevelInheritanceDemo {
+    static class Animal { String breathe() { return "breathing"; } }
+    static class Dog extends Animal { String bark() { return "bark"; } }
+    static class Labrador extends Dog { String breed() { return "Labrador"; } }
+    public static void main(String[] args) {
+        Labrador dog = new Labrador();
+        System.out.println(dog.breed() + " " + dog.bark() + " " + dog.breathe());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class HierarchicalInheritanceDemo {
+    static class Animal { String eat() { return "eating"; } }
+    static class Dog extends Animal { String sound() { return "woof"; } }
+    static class Cat extends Animal { String sound() { return "meow"; } }
+    public static void main(String[] args) {
+        System.out.println(new Dog().eat() + "/" + new Cat().sound());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class InterfaceMultipleInheritanceDemo {
+    interface Printable { String print(); }
+    interface Auditable { String audit(); }
+    static class Invoice implements Printable, Auditable {
+        public String print() { return "print"; }
+        public String audit() { return "audit"; }
+    }
+    public static void main(String[] args) {
+        Invoice invoice = new Invoice();
+        System.out.println(invoice.print() + " " + invoice.audit());
+    }
+}</code></pre>
+          <h3>Examples 9–14 · super, constructors, overriding, dispatch</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class SuperVariableDemo {
+    static class Parent { String name = "parent"; }
+    static class Child extends Parent {
+        String name = "child";
+        String names() { return super.name + "/" + this.name; }
+    }
+    public static void main(String[] args) { System.out.println(new Child().names()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SuperMethodDemo {
+    static class Parent { String describe() { return "base"; } }
+    static class Child extends Parent {
+        @Override String describe() { return super.describe() + " + child"; }
+    }
+    public static void main(String[] args) { System.out.println(new Child().describe()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SuperConstructorDemo {
+    static class Parent {
+        Parent(String name) { System.out.println("parent " + name); }
+    }
+    static class Child extends Parent {
+        Child(String name) { super(name); System.out.println("child"); }
+    }
+    public static void main(String[] args) { new Child("Kai"); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class ConstructorChainingDemo {
+    static class A { A() { System.out.println("A"); } }
+    static class B extends A { B() { System.out.println("B"); } }
+    static class C extends B { C() { System.out.println("C"); } }
+    public static void main(String[] args) { new C(); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class MethodOverridingDemo {
+    static class Animal { void sound() { System.out.println("sound"); } }
+    static class Dog extends Animal {
+        @Override void sound() { System.out.println("bark"); }
+    }
+    public static void main(String[] args) { new Dog().sound(); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class RuntimePolymorphismDemo {
+    static class Animal { String sound() { return "generic"; } }
+    static class Dog extends Animal { String sound() { return "bark"; } }
+    static class Cat extends Animal { String sound() { return "meow"; } }
+    public static void main(String[] args) {
+        Animal[] animals = {new Dog(), new Cat()};
+        for (Animal animal : animals) System.out.println(animal.sound());
+    }
+}</code></pre>
+          <h3>Examples 15–21 · Enterprise-shaped domain examples</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class EmployeeExample {
+    static class Employee {
+        private final String name;
+        Employee(String name) { this.name = name; }
+        String summary() { return "employee " + name; }
+    }
+    static class Manager extends Employee {
+        Manager(String name) { super(name); }
+        String lead() { return summary() + " leads a team"; }
+    }
+    public static void main(String[] args) { System.out.println(new Manager("Ari").lead()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class ProductExample {
+    static class Product {
+        private final String sku;
+        Product(String sku) { this.sku = sku; }
+        String sku() { return sku; }
+    }
+    static class DigitalProduct extends Product {
+        DigitalProduct(String sku) { super(sku); }
+        String delivery() { return "download"; }
+    }
+    public static void main(String[] args) {
+        DigitalProduct product = new DigitalProduct("BOOK-1");
+        System.out.println(product.sku() + " " + product.delivery());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class StudentExample {
+    static class Person {
+        private final String name;
+        Person(String name) { this.name = name; }
+        String name() { return name; }
+    }
+    static class Student extends Person {
+        private final int grade;
+        Student(String name, int grade) { super(name); this.grade = grade; }
+        String report() { return name() + " grade " + grade; }
+    }
+    public static void main(String[] args) { System.out.println(new Student("Noor", 10).report()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class AccountExample {
+    static class Account {
+        private long cents;
+        void deposit(long amount) { if (amount &gt; 0) cents += amount; }
+        long balance() { return cents; }
+    }
+    static class CurrentAccount extends Account {
+        String type() { return "current"; }
+    }
+    public static void main(String[] args) {
+        CurrentAccount account = new CurrentAccount();
+        account.deposit(500);
+        System.out.println(account.type() + ":" + account.balance());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class ProtectedAccessExample {
+    static class Parent { protected String code = "P-1"; }
+    static class Child extends Parent {
+        String readParentCode() { return code; }
+    }
+    public static void main(String[] args) { System.out.println(new Child().readParentCode()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class AbstractParentExample {
+    static abstract class Report {
+        abstract String render();
+        String header() { return "REPORT: " + render(); }
+    }
+    static class SalesReport extends Report {
+        String render() { return "sales"; }
+    }
+    public static void main(String[] args) { System.out.println(new SalesReport().header()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class InterfaceExample {
+    interface Exporter { String export(String data); }
+    static class JsonExporter implements Exporter {
+        public String export(String data) { return "{\"value\":\"" + data + "\"}"; }
+    }
+    public static void main(String[] args) {
+        Exporter exporter = new JsonExporter();
+        System.out.println(exporter.export("ok"));
+    }
+}</code></pre>
+          <h3>Examples 22–30 · Spring-style, composition, and complete designs</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class SpringBootEntityHierarchyExample {
+    static class BaseEntity { private long id; long id() { return id; } }
+    static class AuditEntity extends BaseEntity { private String createdBy; }
+    static class UserEntity extends AuditEntity { private String username = "sam"; }
+    static class ProductEntity extends AuditEntity { private String sku = "P-1"; }
+    public static void main(String[] args) {
+        System.out.println(new UserEntity().id() + " and " + new ProductEntity().id());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class AuditEntityExample {
+    static class AuditEntity {
+        private final String createdBy;
+        AuditEntity(String createdBy) { this.createdBy = createdBy; }
+        String createdBy() { return createdBy; }
+    }
+    static class Order extends AuditEntity {
+        Order(String actor) { super(actor); }
+    }
+    public static void main(String[] args) { System.out.println(new Order("system").createdBy()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class ServiceLayerDesignExample {
+    interface OrderStore { String find(long id); }
+    static class MemoryOrderStore implements OrderStore {
+        public String find(long id) { return "order-" + id; }
+    }
+    static class OrderService {
+        private final OrderStore store;
+        OrderService(OrderStore store) { this.store = store; }
+        String view(long id) { return store.find(id); }
+    }
+    public static void main(String[] args) {
+        System.out.println(new OrderService(new MemoryOrderStore()).view(5));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class BaseControllerExample {
+    static class BaseController {
+        String response(String body) { return "200: " + body; }
+    }
+    static class HealthController extends BaseController {
+        String health() { return response("UP"); }
+    }
+    public static void main(String[] args) { System.out.println(new HealthController().health()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class CompositionComparisonExample {
+    static class Engine { String start() { return "engine started"; } }
+    static class Car {
+        private final Engine engine;
+        Car(Engine engine) { this.engine = engine; }
+        String start() { return engine.start(); }
+    }
+    public static void main(String[] args) { System.out.println(new Car(new Engine()).start()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class DiamondProblemExample {
+    interface A { default String name() { return "A"; } }
+    interface B { default String name() { return "B"; } }
+    static class C implements A, B {
+        public String name() { return A.super.name() + "+" + B.super.name(); }
+    }
+    public static void main(String[] args) { System.out.println(new C().name()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class DynamicDispatchExample {
+    static class Animal { String sound() { return "animal"; } }
+    static class Dog extends Animal { String sound() { return "dog"; } }
+    static String play(Animal animal) { return animal.sound(); }
+    public static void main(String[] args) { System.out.println(play(new Dog())); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class EnterpriseArchitectureExample {
+    interface PaymentGateway { String charge(int cents); }
+    static class FakeGateway implements PaymentGateway {
+        public String charge(int cents) { return "approved:" + cents; }
+    }
+    static class Checkout {
+        private final PaymentGateway gateway;
+        Checkout(PaymentGateway gateway) { this.gateway = gateway; }
+        String pay(int cents) { return gateway.charge(cents); }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Checkout(new FakeGateway()).pay(2500));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class CompleteInheritanceProject {
+    static abstract class Employee {
+        private final int id;
+        private final String name;
+        Employee(int id, String name) {
+            if (id &lt;= 0 || name == null || name.isBlank()) throw new IllegalArgumentException("invalid employee");
+            this.id = id;
+            this.name = name;
+        }
+        int id() { return id; }
+        String name() { return name; }
+        abstract long annualPayCents();
+        String summary() { return id + ":" + name + " earns " + annualPayCents(); }
+    }
+    static final class Developer extends Employee {
+        private final long salaryCents;
+        Developer(int id, String name, long salaryCents) {
+            super(id, name);
+            this.salaryCents = salaryCents;
+        }
+        @Override long annualPayCents() { return salaryCents; }
+    }
+    static final class Manager extends Employee {
+        private final long salaryCents;
+        Manager(int id, String name, long salaryCents) {
+            super(id, name);
+            this.salaryCents = salaryCents;
+        }
+        @Override long annualPayCents() { return salaryCents; }
+    }
+    public static void main(String[] args) {
+        Employee[] team = {new Developer(1, "Ari", 8_000_000), new Manager(2, "Bo", 10_000_000)};
+        for (Employee employee : team) System.out.println(employee.summary());
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">21 · Explore a domain relationship</p>
+          <h2>Real-life scenario explorer</h2>
+          <p>Open each card to compare good subtype candidates with behavior that should be composed or modeled separately.</p>
+          <div class="scenario-grid" id="scenario-explorer"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">22 · Check understanding</p>
+          <div class="section-title-row">
+            <div><h2>25 interactive quizzes</h2><p>Earn 10 XP for each correct answer. Progress is saved locally in this browser.</p></div>
+            <button type="button" class="inheritance-reset-button" id="reset-quiz-progress">Reset quiz progress</button>
+          </div>
+          <div class="quiz-summary"><strong id="quiz-summary-score">0 / 25 correct</strong><span id="quiz-summary-xp">0 XP</span></div>
+          <div class="quiz-slot" data-quiz-group="is-a" aria-label="IS-A quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="types" aria-label="Inheritance types quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="constructors" aria-label="Constructor quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="super" aria-label="super keyword quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="overriding" aria-label="Overriding quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="polymorphism" aria-label="Polymorphism quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="composition" aria-label="Composition quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="protected" aria-label="Protected access quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="spring" aria-label="Spring quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="jvm" aria-label="JVM quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="best-practices" aria-label="Best practice quiz group"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">23 · Predict before running</p>
+          <h2>20 code prediction games</h2>
+          <p>Choose the compile/runtime outcome for each example, then reveal a short reasoning path.</p>
+          <div class="interactive-card-grid" id="prediction-games"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">24 · Choose the right relationship</p>
+          <h2>20 enterprise design challenges</h2>
+          <p>Pick inheritance, composition, or an interface. Good decisions depend on substitutability and the direction in which behavior varies.</p>
+          <p id="decision-feedback" class="challenge-status" role="status" aria-live="polite">Challenge completion is saved on this device.</p>
+          <div class="interactive-card-grid" id="design-challenges"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">25 · Diagnose the hierarchy</p>
+          <h2>20 bug-fixing challenges</h2>
+          <p>Inspect each inheritance snippet, identify its compile-time or design problem, and reveal the repair.</p>
+          <div class="interactive-card-grid" id="debug-exercises"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">26 · Design a real hierarchy</p>
+          <h2>Mini project: Employee Management System</h2>
+          <div class="project-brief">
+            <h3>Challenge requirements</h3>
+            <ul>
+              <li>Create an abstract <code>Employee</code> parent with private validated identity fields.</li>
+              <li>Implement <code>Developer</code> and <code>Manager</code> with their own pay calculation.</li>
+              <li>Override an abstract or virtual operation and use <code>@Override</code>.</li>
+              <li>Store both subtypes in one <code>List&lt;Employee&gt;</code> and dispatch polymorphically.</li>
+              <li>Explain one behavior that should be composed instead of inherited.</li>
+            </ul>
+            <button type="button" class="reveal-button" data-reveal="employee-reference" aria-expanded="false">Reveal reference implementation</button>
+            <div class="revealed-panel" id="employee-reference" hidden>
+              <pre><code class="language-java">import java.util.List;
+
+abstract class Employee {
+    private final String name;
+    Employee(String name) {
+        if (name == null || name.isBlank()) throw new IllegalArgumentException("name required");
+        this.name = name;
+    }
+    String name() { return name; }
+    abstract long annualPayCents();
+    String summary() { return name + " earns " + annualPayCents() + " cents"; }
+}
+
+final class Developer extends Employee {
+    private final long salaryCents;
+    Developer(String name, long salaryCents) { super(name); this.salaryCents = salaryCents; }
+    @Override long annualPayCents() { return salaryCents; }
+}
+
+final class Manager extends Employee {
+    private final long salaryCents;
+    Manager(String name, long salaryCents) { super(name); this.salaryCents = salaryCents; }
+    @Override long annualPayCents() { return salaryCents; }
+}
+
+class EmployeeApp {
+    public static void main(String[] args) {
+        List&lt;Employee&gt; team = List.of(
+            new Developer("Ari", 8_000_000),
+            new Manager("Bo", 10_000_000)
+        );
+        team.forEach(employee -&gt; System.out.println(employee.summary()));
+    }
+}</code></pre>
+              <p>In production, salary policy and team membership may change independently; inject a compensation policy and compose team/permissions rather than growing the Employee hierarchy for every role.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">27 · Review the ideas visually</p>
+          <h2>Mastering Inheritance Step-by-Step</h2>
+          <p>Ten slides combine a concise concept, code, a diagram, a real-world example, and an interview tip.</p>
+          <div class="slideshow" aria-label="Inheritance learning slideshow">
+            <div class="slides" id="inheritance-slides" tabindex="0" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="slide-control" id="previous-slide" aria-label="Previous slide">← Previous</button>
+              <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+              <button type="button" class="slide-control" id="next-slide" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">28 · Practice a clear technical explanation</p><h2>Common interview questions</h2><p>Turn Interview Mode on to reveal model answers, follow-ups, and common traps.</p></div>
+            <button type="button" class="interview-toggle" id="interview-mode-toggle" aria-pressed="false">🎯 Interview Mode: Off</button>
+          </div>
+          <div class="faq-list">
+            <details><summary>What is inheritance and why is it used?</summary><div class="interview-extra"><p>Inheritance creates a subtype from a superclass so a child can reuse accessible behavior and specialize it while remaining usable as the parent type.</p><p><strong>Follow-up:</strong> When is composition better? <strong>Trap:</strong> Saying the only purpose is code reuse.</p></div></details>
+            <details><summary>What is a superclass and subclass?</summary><div class="interview-extra"><p>The superclass is the parent/base type; a subclass extends it and inherits accessible members, adds behavior, and may override eligible methods.</p><p><strong>Follow-up:</strong> Are constructors inherited? No. <strong>Trap:</strong> Confusing inherited members with constructor chaining.</p></div></details>
+            <details><summary>What inheritance forms does Java support?</summary><div class="interview-extra"><p>Classes support single, multilevel, and hierarchical inheritance. Java avoids multiple class inheritance, but a class can implement multiple interfaces; interface combinations can form hybrid designs.</p><p><strong>Follow-up:</strong> How do default-method conflicts resolve? <strong>Trap:</strong> Claiming Java has no multiple inheritance of any kind.</p></div></details>
+            <details><summary>Why does Java not allow extending two classes?</summary><div class="interview-extra"><p>It avoids ambiguous inherited state and behavior such as the classic diamond problem and keeps class construction/resolution simpler. Multiple capabilities can be modeled with interfaces and composition.</p><p><strong>Follow-up:</strong> What if two interfaces have the same default? <strong>Trap:</strong> Saying the compiler picks randomly.</p></div></details>
+            <details><summary>Explain method overriding.</summary><div class="interview-extra"><p>A subclass provides a compatible implementation of an inherited instance method. Same signature, same or covariant return, no weaker access; use @Override to let the compiler verify intent.</p><p><strong>Follow-up:</strong> Are static methods overridden? No, they are hidden. <strong>Trap:</strong> Including constructors as override candidates.</p></div></details>
+            <details><summary>What does super do?</summary><div class="interview-extra"><p>It invokes a superclass constructor or refers to an accessible superclass field/method implementation. An explicit superclass constructor call appears first in a Java 17 constructor body.</p><p><strong>Follow-up:</strong> Is the parent a separate embedded object? No. <strong>Trap:</strong> Using super as an object reference.</p></div></details>
+            <details><summary>Explain runtime polymorphism and dynamic dispatch.</summary><div class="interview-extra"><p>The compiler checks the call against the declared reference type; at runtime, the actual object's class determines which overridden instance method body executes.</p><p><strong>Follow-up:</strong> Are fields dynamically dispatched? No. <strong>Trap:</strong> Saying the reference type chooses the override.</p></div></details>
+            <details><summary>Compare inheritance and composition.</summary><div class="interview-extra"><p>Inheritance means IS-A and promises substitutability. Composition means HAS-A or uses; the owner delegates to a collaborator. Prefer composition for independently variable behavior and to avoid fragile base coupling.</p><p><strong>Follow-up:</strong> Can composition still reuse code? Yes. <strong>Trap:</strong> Treating composition as only object aggregation with no behavior delegation.</p></div></details>
+            <details><summary>How is inheritance used in Spring Boot/JPA?</summary><div class="interview-extra"><p>JPA mapped superclasses can supply common mapping such as audit fields; entity inheritance strategies can map real entity subtypes. Choose based on domain meaning and schema/query requirements.</p><p><strong>Follow-up:</strong> Is a mapped superclass necessarily a table? No. <strong>Trap:</strong> Assuming all inheritance strategies have identical mapping behavior.</p></div></details>
+            <details><summary>Does JVM dispatch literally use a vtable?</summary><div class="interview-extra"><p>Many JVM implementations use internal method tables or related metadata to resolve virtual calls, but the Java specification does not mandate a specific object layout or literal vtable.</p><p><strong>Follow-up:</strong> How can JIT optimize calls? Profiling, devirtualization, and inlining. <strong>Trap:</strong> Presenting implementation details as a language guarantee.</p></div></details>
+          </div>
+        </section>
+
+        <section class="lesson-section final-takeaways" id="takeaways">
+          <p class="section-kicker">29 · Quick revision</p>
+          <h2>Key takeaways</h2>
+          <ul class="check-list">
+            <li>Inheritance models a substitutable IS-A relationship; reuse alone is not enough.</li>
+            <li>Java classes have one direct superclass but may implement multiple interfaces.</li>
+            <li>Parent constructors run before child constructors; constructors are not inherited or overridden.</li>
+            <li><code>super</code> accesses the direct superclass constructor, method, or accessible field.</li>
+            <li>Overridden instance methods dispatch by runtime object type; fields and static methods do not.</li>
+            <li>Keep hierarchies shallow, parent contracts stable, and mutable state encapsulated.</li>
+            <li>Prefer composition when behavior varies independently or the IS-A test fails.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <nav class="nav lesson-footer-nav" aria-label="End of lesson navigation">
+      <a class="btn" href="abstraction.html">← Previous: Abstraction</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="encapsulation.html">Next: Encapsulation →</a>
+    </nav>
+  </main>
+</body>
+</html>

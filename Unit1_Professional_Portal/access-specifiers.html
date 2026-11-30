@@ -1,1 +1,1015 @@
-<!doctype html><html><head><title>Access Specifiers</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Access Specifiers</h1><a class="btn btn-secondary" href="methods.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="static-members.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="access-specifiers" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Access Specifiers.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Access Specifiers</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java access modifiers with visual explanations, package and inheritance simulators, 20 runnable examples, quizzes, debugging games, and enterprise scenarios.">
+  <title>Access Specifiers in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/access-specifiers.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/access-specifiers.js" defer></script>
+</head>
+<body class="lesson-page access-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="access-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Access Specifiers in Java</h1>
+    <p class="lesson-subtitle">Design clear boundaries around data and behavior. Explore public, protected, package-private, and private access through visuals, simulators, coding examples, and enterprise decisions.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>20 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="methods.html">← Previous: Methods</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="static-members.html">Next: Static Members →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard access-scoreboard" aria-labelledby="access-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="access-quest-title">Access Control Field Guide</h2>
+          <p>Answer the checkpoint quizzes, explore the simulators, and collect practice points as you learn Java's visibility rules.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="quiz-score">0 / 20</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="quiz-progress" max="20" value="0" aria-label="Access specifier quiz progress">0 of 20</progress>
+        <p id="quiz-announcement" role="status" aria-live="polite">Start with the ATM scenario. Each correct answer is saved on this device.</p>
+      </div>
+      <div class="access-xp-row"><span id="access-xp">0 XP</span><span id="access-streak">0 / 15 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Expose only what callers need</h2>
+        <p>Follow one design idea from an unsafe bank account to package boundaries, inheritance, Spring components, and enterprise APIs.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="access-specifiers" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">ATM problem</a>
+        <a href="#definition">What access means</a>
+        <a href="#why">Why Java needs it</a>
+        <a href="#access-matrix">Access matrix</a>
+        <a href="#public">public</a>
+        <a href="#private">private</a>
+        <a href="#package-private">Package-private</a>
+        <a href="#protected">protected</a>
+        <a href="#comparison">Compare modifiers</a>
+        <a href="#encapsulation">Encapsulation</a>
+        <a href="#package-simulator">Package simulator</a>
+        <a href="#inheritance-simulator">Inheritance simulator</a>
+        <a href="#design-challenges">Design decisions</a>
+        <a href="#memory">Object memory</a>
+        <a href="#enterprise">Real-world scenarios</a>
+        <a href="#spring">Spring Boot</a>
+        <a href="#oop">OOP principles</a>
+        <a href="#mistakes">Mistakes</a>
+        <a href="#best-practices">Best practices</a>
+        <a href="#examples">Runnable examples</a>
+        <a href="#quiz-foundations">Checkpoint quizzes</a>
+        <a href="#predictions">Code predictions</a>
+        <a href="#debugging">Debug challenges</a>
+        <a href="#mini-project">Mini project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a real design problem</p>
+          <h2>The ATM should not let a customer edit the balance</h2>
+          <p>Imagine an account whose balance is a public field. Any code with an account reference could change it directly, bypassing validation, audit trails, transaction limits, and authorization.</p>
+          <pre><code class="language-java">account.balance = 1_000_000; // What rule checked this change?</code></pre>
+          <div class="problem-flow" aria-label="Problem, security risk, need for access control, access specifiers">
+            <span>Unrestricted field</span><b aria-hidden="true">→</b><span>Security &amp; integrity risk</span><b aria-hidden="true">→</b><span>Controlled operations</span><b aria-hidden="true">→</b><span>Access specifiers</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="atm-title atm-desc">
+              <title id="atm-title">From exposed ATM balance to controlled account operations</title>
+              <desc id="atm-desc">A public balance lets any caller change money. Private balance and a validated withdraw method route access through rules.</desc>
+              <rect x="20" y="58" width="205" height="90" rx="14" class="diagram-node diagram-node-danger"/><text x="69" y="89" class="diagram-heading">Public balance</text><text x="45" y="119" class="diagram-code">account.balance = ...</text>
+              <path d="M227 103h72m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="307" y="58" width="206" height="90" rx="14" class="diagram-node"/><text x="348" y="89" class="diagram-heading">Risk: bypass rules</text><text x="331" y="119" class="diagram-copy">no validation or audit</text>
+              <path d="M515 103h72m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="595" y="40" width="205" height="58" rx="13" class="diagram-node diagram-node-accent"/><text x="639" y="76" class="diagram-code">private balance</text>
+              <rect x="595" y="113" width="205" height="58" rx="13" class="diagram-node diagram-node-accent"/><text x="624" y="149" class="diagram-code">public withdraw(...)</text>
+              <path d="M697 100v10m-7-7 7 7 7-7" class="diagram-arrow"/>
+              <text x="188" y="196" class="diagram-note">Access control defines who may name a member; methods enforce valid business behavior.</text>
+            </svg>
+            <figcaption>Visibility is not a substitute for authorization, but it is a first boundary: hide state and expose intentional operations.</figcaption>
+          </figure>
+          <div class="callout"><strong>Design question:</strong> callers should request <code>withdraw(amount)</code>, not write the balance. The object can then protect its own invariants.</div>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Learn the vocabulary</p>
+          <h2>What are access specifiers?</h2>
+          <p>Access specifiers (also called <strong>access modifiers</strong>) control where a class, constructor, field, or method may be accessed. Java's four member-access levels are <code>public</code>, <code>protected</code>, package-private (no keyword), and <code>private</code>.</p>
+          <div class="card-grid four access-level-cards">
+            <article class="info-card"><span class="access-level public-level">public</span><h3>Broad API</h3><p>Accessible wherever the declaring type itself is accessible.</p></article>
+            <article class="info-card"><span class="access-level protected-level">protected</span><h3>Package + subtype</h3><p>Accessible in the package and through qualifying subclass access across packages.</p></article>
+            <article class="info-card"><span class="access-level package-level">package-private</span><h3>Package boundary</h3><p>No keyword. Accessible only within the declaring package.</p></article>
+            <article class="info-card"><span class="access-level private-level">private</span><h3>Declaring type</h3><p>Accessible within the top-level class body that declares the member.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 255" role="img" aria-labelledby="pyramid-title pyramid-desc">
+              <title id="pyramid-title">Java access levels from broadest to most restricted</title>
+              <desc id="pyramid-desc">Public is broadest. Protected includes package access and subclass access. Package-private stays in the package. Private stays in the declaring class.</desc>
+              <path d="M410 18 670 84H150z" class="pyramid-public"/><text x="367" y="70" class="diagram-heading">public</text>
+              <path d="m150 92 520 0 75 58H75z" class="pyramid-protected"/><text x="365" y="130" class="diagram-heading">protected</text>
+              <path d="m75 158 670 0 70 58H5z" class="pyramid-package"/><text x="349" y="197" class="diagram-heading">package-private</text>
+              <path d="m5 224 810 0-55 27H60z" class="pyramid-private"/><text x="390" y="247" class="diagram-heading">private</text>
+            </svg>
+            <figcaption>Think in terms of the narrowest boundary that supports the intended API. A top-level class can be public or package-private, not private or protected.</figcaption>
+          </figure>
+          <div class="callout callout-important"><strong>Default is not a keyword:</strong> if a class member has no access modifier, Java gives it package-private access. Do not write <code>default int count;</code>.</div>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Understand the value</p>
+          <h2>Why Java needs access control</h2>
+          <p>As software grows, public implementation details become accidental contracts. A field that every module can edit is difficult to validate, evolve, test, or secure. Access control helps teams reduce coupling and make ownership explicit.</p>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Banking</h3><p>Prevent arbitrary edits to balances; route changes through validated, audited operations.</p></article>
+            <article class="info-card"><h3>Hospital systems</h3><p>Limit direct mutation of patient records and expose workflows with appropriate authorization.</p></article>
+            <article class="info-card"><h3>E-commerce</h3><p>Keep payment tokens and order state behind a small, reviewable API.</p></article>
+            <article class="info-card"><h3>Payroll</h3><p>Make salary data available only to the right domain operations and application boundaries.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="scope-title">
+              <title id="scope-title">A Java member's visibility is constrained by its declaring type and access modifier</title>
+              <rect x="20" y="43" width="180" height="90" rx="14" class="diagram-node"/><text x="65" y="78" class="diagram-heading">Declaring type</text><text x="52" y="105" class="diagram-copy">class / interface</text>
+              <path d="M202 88h50m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="260" y="43" width="180" height="90" rx="14" class="diagram-node diagram-node-accent"/><text x="313" y="78" class="diagram-heading">Modifier</text><text x="301" y="105" class="diagram-code">private → public</text>
+              <path d="M442 88h50m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="500" y="43" width="300" height="90" rx="14" class="diagram-node"/><text x="577" y="78" class="diagram-heading">Accessible call sites</text><text x="558" y="105" class="diagram-copy">class · package · subtype · API</text>
+              <text x="239" y="163" class="diagram-note">A public member cannot be used if its enclosing type is itself inaccessible.</text>
+            </svg>
+            <figcaption>Effective access is the intersection of member visibility and the visibility of every enclosing type.</figcaption>
+          </figure>
+          <div class="quiz-slot" id="quiz-foundations" data-quiz-group="foundation" aria-label="Access foundations checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="access-matrix">
+          <p class="section-kicker">04 · Compare the actual rules</p>
+          <h2>Access overview: who can reach the member?</h2>
+          <p>The table describes a member declared in a visible class. “Different-package child” means code in a subclass in another package; for <code>protected</code>, the receiver must satisfy Java's subclass qualification rule.</p>
+          <div class="table-wrap access-matrix-wrap">
+            <div class="table-tools" role="group" aria-label="Access matrix display controls">
+              <button type="button" class="matrix-mode" data-mode="accessible" aria-pressed="false">Highlight accessible areas</button>
+              <button type="button" class="matrix-mode" data-mode="restricted" aria-pressed="false">Highlight restricted areas</button>
+              <button type="button" id="interview-notes-toggle" aria-pressed="false">Interview notes mode</button>
+            </div>
+            <table id="access-matrix-table" class="interactive-table">
+              <caption>Java member access from different locations</caption>
+              <thead><tr><th scope="col">Modifier</th><th scope="col">Same class</th><th scope="col">Same package</th><th scope="col">Other package, not child</th><th scope="col">Child in other package</th><th scope="col" class="interview-note">Interview note</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>public</code></th><td class="accessible-cell">Yes</td><td class="accessible-cell">Yes</td><td class="accessible-cell">Yes</td><td class="accessible-cell">Yes</td><td class="interview-note">Still requires an accessible enclosing type.</td></tr>
+                <tr><th scope="row"><code>protected</code></th><td class="accessible-cell">Yes</td><td class="accessible-cell">Yes</td><td class="restricted-cell">No</td><td class="qualified-cell">Yes, with subclass receiver rule</td><td class="interview-note">Cross-package protected access is not “anywhere in a child.”</td></tr>
+                <tr><th scope="row">package-private</th><td class="accessible-cell">Yes</td><td class="accessible-cell">Yes</td><td class="restricted-cell">No</td><td class="restricted-cell">No</td><td class="interview-note">Also called default access; there is no <code>default</code> modifier.</td></tr>
+                <tr><th scope="row"><code>private</code></th><td class="accessible-cell">Yes</td><td class="restricted-cell">No</td><td class="restricted-cell">No</td><td class="restricted-cell">No</td><td class="interview-note">Nested types can access private members of enclosing types under Java's rules.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-status" id="matrix-status" role="status" aria-live="polite">Choose a display mode to emphasize cells; the rules remain visible.</p>
+          <div class="quiz-slot" data-quiz-group="matrix" aria-label="Access matrix checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="public">
+          <p class="section-kicker">05 · Publish an intentional contract</p>
+          <h2><code>public</code>: accessible wherever the type is visible</h2>
+          <p>A public class or member forms part of an API that other packages may call. This is appropriate for stable entry points, framework-discovered components, and operations intended for broad use—not for every implementation detail.</p>
+          <pre><code class="language-java">public class Employee {
+    public String displayName() {
+        return "Ari";
+    }
+}</code></pre>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Typical public APIs</h3><p>Library entry points, controller request handlers, service interfaces, and utility methods with a clear contract.</p></article>
+            <article class="info-card"><h3>Public does not mean safe</h3><p>Visibility only controls compile-time access. Authentication, authorization, validation, and data protection remain separate responsibilities.</p></article>
+          </div>
+          <h3>Examples 1–2 · Public field and public method</h3>
+          <p>The public-field example compiles but is intentionally unsafe. Compare it with the method-based API.</p>
+          <pre class="code-example" data-runnable><code class="language-java">class PublicFieldDemo {
+    static class Employee {
+        public double salary;
+    }
+
+    public static void main(String[] args) {
+        Employee employee = new Employee();
+        employee.salary = 50_000;
+        System.out.println(employee.salary);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class PublicMethodDemo {
+    static class Employee {
+        public String summary() {
+            return "Employee profile";
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new Employee().summary());
+    }
+}</code></pre>
+          <div class="quiz-slot" data-quiz-group="public" aria-label="Public access checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="private">
+          <p class="section-kicker">06 · Keep implementation details local</p>
+          <h2><code>private</code>: the strongest member boundary</h2>
+          <p>A private field or method can be used within the declaring top-level type. It keeps implementation choices local, enabling the class to validate changes and evolve without asking every caller to change.</p>
+          <pre><code class="language-java">class Employee {
+    private String passwordHash;
+
+    public boolean matchesHash(String candidateHash) {
+        return passwordHash.equals(candidateHash);
+    }
+}</code></pre>
+          <p>Private members are not inherited as accessible API. A subclass cannot directly name a superclass's private field; it can only use an accessible method or constructor the superclass provides. Reflection and runtime access rules are separate from ordinary Java source access.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 195" role="img" aria-labelledby="private-diagram-title">
+              <title id="private-diagram-title">Private employee data remains inside the class boundary while public methods expose selected behavior</title>
+              <rect x="38" y="35" width="310" height="125" rx="16" class="diagram-node diagram-node-accent"/><text x="133" y="65" class="diagram-heading">Employee boundary</text><rect x="65" y="83" width="255" height="52" rx="10" class="diagram-node"/><text x="101" y="115" class="diagram-code">private passwordHash</text>
+              <path d="M351 97h110m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="473" y="35" width="309" height="125" rx="16" class="diagram-node"/><text x="570" y="65" class="diagram-heading">Public operation</text><rect x="500" y="83" width="255" height="52" rx="10" class="diagram-node diagram-node-accent"/><text x="538" y="115" class="diagram-code">matchesHash(candidate)</text>
+              <text x="234" y="185" class="diagram-note">Callers can request a supported operation without editing private state.</text>
+            </svg>
+            <figcaption>“Private” is about source-level access and encapsulation, not encryption of the object in memory.</figcaption>
+          </figure>
+          <h3>Examples 3–4 · Private field and private helper</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class PrivateFieldDemo {
+    static class Employee {
+        private int salary = 50_000;
+        int monthlySalary() { return salary / 12; }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new Employee().monthlySalary());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class PrivateMethodDemo {
+    static class Credential {
+        private boolean validFormat(String value) {
+            return value != null && value.length() >= 8;
+        }
+
+        public String describe(String value) {
+            return validFormat(value) ? "accepted format" : "rejected format";
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new Credential().describe("sample-value"));
+    }
+}</code></pre>
+          <div class="quiz-slot" data-quiz-group="private" aria-label="Private access checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="package-private">
+          <p class="section-kicker">07 · Use a package as a design boundary</p>
+          <h2>Package-private: no modifier means package-only</h2>
+          <p>A member or top-level class with no access modifier is visible only to code in the same package. It is useful for collaborating implementation types that should not become part of a library's public API.</p>
+          <pre><code class="language-java">class InternalEmployeeMapper { // package-private top-level class
+    EmployeeEntity map(EmployeeRow row) { ... }
+}</code></pre>
+          <p>Top-level classes can be <code>public</code> or package-private. A source file may contain several package-private top-level types, but at most one public top-level type, whose name must match the file.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="package-svg-title">
+              <title id="package-svg-title">Package-private access stays inside package com.example.hr and is unavailable from com.example.api</title>
+              <rect x="25" y="30" width="370" height="145" rx="16" class="diagram-node diagram-node-accent"/><text x="118" y="59" class="diagram-heading">package com.example.hr</text><rect x="57" y="83" width="135" height="60" rx="10" class="diagram-node"/><text x="78" y="118" class="diagram-code">Employee</text><rect x="222" y="83" width="135" height="60" rx="10" class="diagram-node"/><text x="237" y="118" class="diagram-code">PayrollRules</text>
+              <path d="M397 108h80m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="484" y="30" width="310" height="145" rx="16" class="diagram-node"/><text x="564" y="59" class="diagram-heading">package com.example.api</text><rect x="558" y="83" width="160" height="60" rx="10" class="diagram-node-danger"/><text x="583" y="118" class="diagram-code">Controller</text>
+              <text x="215" y="198" class="diagram-note">Same package: package-private works. Different package: use an intentional public API.</text>
+            </svg>
+            <figcaption>Package names, not folder proximity or module names, determine package-private access.</figcaption>
+          </figure>
+          <h3>Examples 5 and 12 · Package-private classes and collaboration</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class PackagePrivateDemo {
+    static class EmployeeRecord {
+        int id; // package-private member
+        EmployeeRecord(int id) { this.id = id; }
+    }
+
+    public static void main(String[] args) {
+        EmployeeRecord employee = new EmployeeRecord(42);
+        System.out.println(employee.id);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class PackageAccessDemo {
+    static class Employee {
+        String department = "Engineering"; // same-package implementation detail
+    }
+
+    static class Manager {
+        String team(Employee employee) {
+            return employee.department;
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new Manager().team(new Employee()));
+    }
+}</code></pre>
+          <div class="quiz-slot" data-quiz-group="package" aria-label="Package-private checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="protected">
+          <p class="section-kicker">08 · Enable extension deliberately</p>
+          <h2><code>protected</code>: package access plus subclass access</h2>
+          <p>A protected member is accessible to code in the same package and to subclasses in other packages, subject to a receiver-type restriction. In a different-package subclass, protected instance access must be through an expression whose type is that subclass (or its subtype), not an arbitrary superclass instance.</p>
+          <pre><code class="language-java">package company.people;
+
+public class Person {
+    protected String displayName;
+}</code></pre>
+          <pre><code class="language-java">package company.staff;
+
+public class Employee extends Person {
+    String label() {
+        return displayName; // legal: this is an Employee subclass context
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="inherit-svg-title">
+              <title id="inherit-svg-title">A Person superclass exposes protected members to Employee and Manager subclasses, but not unrelated classes in another package</title>
+              <rect x="294" y="15" width="230" height="55" rx="12" class="diagram-node diagram-node-accent"/><text x="362" y="49" class="diagram-code">Person</text>
+              <path d="M409 71v27M409 98H204v20m205-20h205v20" class="diagram-arrow"/>
+              <rect x="76" y="124" width="260" height="55" rx="12" class="diagram-node"/><text x="118" y="158" class="diagram-code">Employee extends Person</text>
+              <rect x="484" y="124" width="260" height="55" rx="12" class="diagram-node"/><text x="536" y="158" class="diagram-code">Manager extends Employee</text>
+              <text x="269" y="196" class="diagram-note">Subclass access is allowed; unrelated code in another package is not.</text>
+            </svg>
+            <figcaption>Protected access is an extension hook. Prefer composition or public interfaces when inheritance is not a deliberate design contract.</figcaption>
+          </figure>
+          <h3>Examples 6 and 11 · Protected member access</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class ProtectedExample {
+    static class Person {
+        protected int employeeNumber = 1001;
+    }
+
+    static class Employee extends Person {
+        int number() { return employeeNumber; }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new Employee().number());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class InheritanceAccessDemo {
+    static class Person {
+        protected String name = "Noor";
+        private String nationalId = "hidden";
+    }
+
+    static class Employee extends Person {
+        String greeting() {
+            return "Hello, " + name;
+        }
+        // nationalId cannot be named here: it is private in Person.
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new Employee().greeting());
+    }
+}</code></pre>
+          <div class="quiz-slot" data-quiz-group="protected" aria-label="Protected access checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="comparison">
+          <p class="section-kicker">09 · Select by intent</p>
+          <h2>Modifier trade-offs: scope, security, and API design</h2>
+          <p>Choose the narrowest access that still lets the intended callers do their work. Java visibility limits compile-time access; it does not replace runtime security checks.</p>
+          <div class="table-wrap">
+            <div class="table-tools" role="group" aria-label="Filter access modifier comparison">
+              <button type="button" class="comparison-filter" data-filter="all" aria-pressed="true">All dimensions</button>
+              <button type="button" class="comparison-filter" data-filter="scope" aria-pressed="false">Scope</button>
+              <button type="button" class="comparison-filter" data-filter="security" aria-pressed="false">Security</button>
+              <button type="button" class="comparison-filter" data-filter="enterprise" aria-pressed="false">Enterprise usage</button>
+            </div>
+            <table id="modifier-comparison" class="interactive-table">
+              <caption>Compare visibility modifiers by practical design concern</caption>
+              <thead><tr><th>Modifier</th><th>Scope</th><th>Security / encapsulation</th><th>Common enterprise use</th></tr></thead>
+              <tbody>
+                <tr><th><code>public</code></th><td>Visible wherever the enclosing type is visible</td><td>Broad surface; each operation still needs validation and authorization</td><td>Stable APIs, controllers, service contracts, library entry points</td></tr>
+                <tr><th><code>protected</code></th><td>Same package plus qualifying subclass access</td><td>Creates an inheritance extension point; can couple parent and child</td><td>Framework hooks and designed-for-extension base classes</td></tr>
+                <tr><th>package-private</th><td>Same package only</td><td>Limits implementation exposure inside an architectural package</td><td>Package collaborators, internal adapters, implementation classes</td></tr>
+                <tr><th><code>private</code></th><td>Declaring top-level type</td><td>Strongest ordinary source boundary for fields and helpers</td><td>Mutable state, validation helpers, secrets and internal algorithms</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 170" role="img" aria-labelledby="public-private-title">
+              <title id="public-private-title">Public API surface is broad while private implementation remains inside the class boundary</title>
+              <rect x="28" y="28" width="350" height="110" rx="16" class="diagram-node diagram-node-accent"/><text x="142" y="61" class="diagram-heading">Public contract</text><text x="103" y="96" class="diagram-code">deposit(amount)</text><text x="124" y="119" class="diagram-copy">stable caller-facing operation</text>
+              <rect x="442" y="28" width="350" height="110" rx="16" class="diagram-node"/><text x="554" y="61" class="diagram-heading">Private details</text><text x="528" y="96" class="diagram-code">balanceCents</text><text x="525" y="119" class="diagram-copy">representation can change safely</text>
+              <path d="M380 82h58m-9-9 9 9-9 9" class="diagram-arrow"/>
+            </svg>
+            <figcaption>Stable public behavior lets an implementation evolve behind a smaller, private representation.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="comparison" aria-label="Modifier comparison checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="encapsulation">
+          <p class="section-kicker">10 · Make valid states easier to preserve</p>
+          <h2>Access modifiers make encapsulation practical</h2>
+          <p>Encapsulation combines hidden representation with a deliberate API. A common pattern is private fields plus public behavior. Getters and setters are tools—not a requirement to expose a read/write method for every field.</p>
+          <pre><code class="language-java">class Employee {
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 195" role="img" aria-labelledby="encapsulation-title">
+              <title id="encapsulation-title">A public setter request passes validation before private employee state changes</title>
+              <rect x="20" y="53" width="165" height="70" rx="13" class="diagram-node"/><text x="56" y="82" class="diagram-heading">Caller</text><text x="44" y="105" class="diagram-code">setName(input)</text>
+              <path d="M187 88h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="232" y="53" width="170" height="70" rx="13" class="diagram-node diagram-node-accent"/><text x="259" y="82" class="diagram-heading">Validate</text><text x="263" y="105" class="diagram-copy">nonblank?</text>
+              <path d="M404 88h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="449" y="53" width="170" height="70" rx="13" class="diagram-node"/><text x="479" y="82" class="diagram-heading">Private field</text><text x="482" y="105" class="diagram-code">this.name</text>
+              <path d="M621 88h38m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="666" y="53" width="140" height="70" rx="13" class="diagram-node diagram-node-accent"/><text x="691" y="82" class="diagram-heading">Invariant</text><text x="688" y="105" class="diagram-copy">preserved</text>
+              <text x="248" y="166" class="diagram-note">A domain method can be safer than a generic setter when the change has business meaning.</text>
+            </svg>
+            <figcaption>Expose a query or command that communicates intent. Reject invalid transitions at the object's API boundary.</figcaption>
+          </figure>
+          <h3>Examples 7–9 · Getter, validating setter, and encapsulation</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class GetterExample {
+    static class Employee {
+        private final String name;
+        Employee(String name) { this.name = name; }
+        public String getName() { return name; }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new Employee("Lea").getName());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SetterExample {
+    static class Employee {
+        private String name;
+        public void setName(String name) {
+            if (name == null || name.isBlank()) {
+                throw new IllegalArgumentException("name is required");
+            }
+            this.name = name;
+        }
+        public String getName() { return name; }
+    }
+
+    public static void main(String[] args) {
+        Employee employee = new Employee();
+        employee.setName("Ira");
+        System.out.println(employee.getName());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class EncapsulationExample {
+    static class BankAccount {
+        private long balanceCents;
+        public void deposit(long cents) {
+            if (cents &lt;= 0) throw new IllegalArgumentException("positive amount required");
+            balanceCents += cents;
+        }
+        public long balanceCents() { return balanceCents; }
+    }
+
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount();
+        account.deposit(2500);
+        System.out.println(account.balanceCents());
+    }
+}</code></pre>
+          <div class="quiz-slot" data-quiz-group="encapsulation" aria-label="Encapsulation checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="package-simulator">
+          <p class="section-kicker">11 · Try a package access simulation</p>
+          <h2>Package access simulator</h2>
+          <p>Choose a caller location and a member modifier. The simulator applies Java's source access rules for a member on an otherwise accessible class.</p>
+          <div class="simulator-panel">
+            <div class="simulator-controls">
+              <label for="package-caller">Caller</label>
+              <select id="package-caller">
+                <option value="same-class">Employee itself (Package A)</option>
+                <option value="same-package">Manager (same Package A)</option>
+                <option value="other-package">Admin (different Package B)</option>
+                <option value="child-other-package">Employee subclass in Package B</option>
+              </select>
+              <label for="package-modifier">Member modifier</label>
+              <select id="package-modifier">
+                <option value="public">public</option>
+                <option value="protected">protected</option>
+                <option value="package">package-private (no keyword)</option>
+                <option value="private">private</option>
+              </select>
+              <button type="button" id="package-check" class="btn">Check access</button>
+            </div>
+            <div id="package-result" class="simulator-result" role="status" aria-live="polite">Choose a caller and modifier to test whether Java permits access.</div>
+            <button type="button" class="reveal-button" data-reveal="package-rules" aria-expanded="false">Reveal the full package rules</button>
+            <div class="revealed-panel" id="package-rules" hidden><p><strong>Package A:</strong> <code>Employee</code> and <code>Manager</code>. <strong>Package B:</strong> <code>Admin</code> and an <code>Employee</code> subclass. Public is broad, protected permits the same package and qualifying subclass access, package-private stays in Package A, and private stays within the declaring type.</p></div>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="package-map-title">
+              <title id="package-map-title">Employee and Manager live in Package A; Admin and a child class live in Package B</title>
+              <rect x="20" y="25" width="340" height="128" rx="16" class="diagram-node diagram-node-accent"/><text x="132" y="54" class="diagram-heading">Package A</text><text x="73" y="91" class="diagram-code">Employee · Manager</text><text x="91" y="120" class="diagram-copy">package-private visible here</text>
+              <rect x="460" y="25" width="340" height="128" rx="16" class="diagram-node"/><text x="574" y="54" class="diagram-heading">Package B</text><text x="517" y="91" class="diagram-code">Admin · ChildEmployee</text><text x="512" y="120" class="diagram-copy">needs public or protected rules</text>
+              <path d="M364 87h92m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <text x="289" y="176" class="diagram-note">Package-private cannot cross this boundary, even when the caller is a subclass.</text>
+            </svg>
+            <figcaption>Packages are namespaces and access boundaries; a subclass does not gain access to package-private members across packages.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="inheritance-simulator">
+          <p class="section-kicker">12 · Trace access down the class tree</p>
+          <h2>Inheritance access simulator</h2>
+          <p>Follow <code>Person → Employee → Manager</code>. Select the caller context, then inspect which inherited member is directly accessible. The <code>private</code> field remains inside <code>Person</code>; protected cross-package access has its own receiver rule.</p>
+          <div class="hierarchy-strip" aria-label="Person is the parent of Employee, which is the parent of Manager">
+            <span>Person</span><b>↓</b><span>Employee</span><b>↓</b><span>Manager</span>
+          </div>
+          <div class="simulator-panel">
+            <label for="inheritance-context">Code location</label>
+            <select id="inheritance-context">
+              <option value="declaring">Inside Person</option>
+              <option value="same-package">Unrelated class in Person's package</option>
+              <option value="subclass-same">Inside Employee, same package</option>
+              <option value="subclass-other">Inside Employee, different package</option>
+              <option value="unrelated-other">Unrelated class in another package</option>
+            </select>
+            <div class="inheritance-checklist" id="inheritance-outcomes" aria-live="polite"></div>
+            <p class="simulator-note">For a cross-package subclass, protected instance access through <code>this</code> or a qualifying subclass-typed reference is allowed. Access through an arbitrary <code>Person</code> reference is not.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="inheritance" aria-label="Inheritance checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="design-challenges">
+          <p class="section-kicker">13 · Make production-minded choices</p>
+          <h2>Design decision challenge</h2>
+          <p>Choose the visibility for the described member. Prefer the least permissive option that supports its real callers. These are design defaults, not automatic laws: consider the actual module and extension contract.</p>
+          <div class="challenge-toolbar"><span id="decision-count">0 / 15 answered</span><span id="decision-feedback" role="status" aria-live="polite">Select a modifier and check your reasoning.</span></div>
+          <div id="decision-challenges" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="memory">
+          <p class="section-kicker">14 · Separate data location from visibility</p>
+          <h2>Private fields and object memory</h2>
+          <p>When an object is created, its instance fields are part of that object's state. <code>private</code> does not encrypt, relocate, or hide those bytes from the JVM; it controls ordinary source-level access. The caller uses a method to request a value or change.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 235" role="img" aria-labelledby="memory-title">
+              <title id="memory-title">A stack reference points to a heap Employee object containing a private salary field; a getter reads it through the class API</title>
+              <rect x="26" y="52" width="175" height="100" rx="14" class="diagram-node"/><text x="72" y="83" class="diagram-heading">Stack frame</text><text x="69" y="114" class="diagram-code">employee ref</text>
+              <path d="M203 102h55m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="266" y="30" width="330" height="147" rx="16" class="diagram-node diagram-node-accent"/><text x="382" y="60" class="diagram-heading">Heap · Employee object</text><rect x="294" y="80" width="270" height="42" rx="9" class="diagram-node"/><text x="335" y="107" class="diagram-code">private double salary</text><rect x="294" y="132" width="270" height="31" rx="8" class="diagram-node"/><text x="342" y="153" class="diagram-copy">public getSalary()</text>
+              <path d="M600 147h68m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="675" y="110" width="126" height="70" rx="12" class="diagram-node"/><text x="697" y="140" class="diagram-heading">Caller gets</text><text x="714" y="160" class="diagram-copy">a value</text>
+              <text x="226" y="213" class="diagram-note">The compiler blocks employee.salary; the accessor is a visible route, not a memory lock.</text>
+            </svg>
+            <figcaption>Do not describe <code>private</code> as physical memory protection. Use it to prevent accidental coupling in source code.</figcaption>
+          </figure>
+          <button type="button" id="memory-toggle" class="btn" aria-pressed="false">Animate reference and getter flow</button>
+          <div class="memory-animation" id="memory-animation" aria-live="polite"><span class="memory-step">caller reference</span><b aria-hidden="true">→</b><span class="memory-step">private field</span><b aria-hidden="true">→</b><span class="memory-step">public getter</span><b aria-hidden="true">→</b><span class="memory-step">returned value</span></div>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">15 · Apply visibility to real domain boundaries</p>
+          <h2>Enterprise scenarios and recommended access</h2>
+          <p>Open a scenario to see a reasonable default design. The correct boundary depends on deployment modules, domain ownership, extension needs, and security policy.</p>
+          <div id="scenario-explorer" class="scenario-grid"></div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="bank-svg-title">
+              <title id="bank-svg-title">Banking callers request a transfer through a public service API, while the private account balance changes only through validated methods</title>
+              <rect x="18" y="62" width="155" height="72" rx="13" class="diagram-node"/><text x="58" y="92" class="diagram-heading">Client</text><text x="45" y="115" class="diagram-copy">authenticated</text>
+              <path d="M175 98h37m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="218" y="62" width="188" height="72" rx="13" class="diagram-node diagram-node-accent"/><text x="256" y="92" class="diagram-heading">Public service</text><text x="247" y="115" class="diagram-code">transfer(...)</text>
+              <path d="M408 98h37m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="451" y="62" width="173" height="72" rx="13" class="diagram-node"/><text x="495" y="92" class="diagram-heading">Account</text><text x="474" y="115" class="diagram-code">private balance</text>
+              <path d="M626 98h37m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="669" y="62" width="135" height="72" rx="13" class="diagram-node diagram-node-accent"/><text x="699" y="92" class="diagram-heading">Audit</text><text x="688" y="115" class="diagram-copy">authorized</text>
+              <text x="250" y="175" class="diagram-note">Visibility is one layer; authenticate and authorize each external request separately.</text>
+            </svg>
+            <figcaption>Private state plus explicit commands improves integrity; it does not replace server-side authorization or secure storage.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="enterprise" aria-label="Enterprise checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">16 · Apply the same rules in Spring Boot</p>
+          <h2>Access modifiers in a Spring application</h2>
+          <p>Spring's dependency injection does not remove Java's access rules. Components are typically public when they form an externally used application contract. Keep internal collaborators and mutable state narrow; use constructor injection and public behavior rather than public fields.</p>
+          <div class="table-wrap">
+            <table><caption>Typical visibility decisions by Spring layer</caption><thead><tr><th>Layer</th><th>Common visibility</th><th>Reason</th></tr></thead><tbody>
+              <tr><td>Controller</td><td>Public class and mapped handler</td><td>Clear application boundary; framework invocation requires an accessible method under ordinary setups.</td></tr>
+              <tr><td>Service</td><td>Public service API; private dependencies and helpers</td><td>Defines an operation contract while protecting orchestration details.</td></tr>
+              <tr><td>Repository</td><td>Public interface when shared across packages</td><td>Provides a persistence contract to application services.</td></tr>
+              <tr><td>DTO</td><td>Public type and intended accessors</td><td>Transfers data across an API boundary without exposing entity internals.</td></tr>
+              <tr><td>Entity</td><td>Private fields, protected no-arg constructor, public domain access</td><td>Supports persistence frameworks while maintaining controlled state.</td></tr>
+              <tr><td>Configuration</td><td>Public configuration class and bean methods when cross-package</td><td>Allows component scanning and explicit bean registration.</td></tr>
+            </tbody></table>
+          </div>
+          <h3>Example 15 · Entity access-control core (JDK-runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class EmployeeEntityDemo {
+    static class EmployeeEntity {
+        private final long id;
+        private String displayName;
+        EmployeeEntity(long id, String displayName) {
+            this.id = id;
+            this.displayName = displayName;
+        }
+        public long getId() { return id; }
+        public String getDisplayName() { return displayName; }
+        public void rename(String value) {
+            if (value == null || value.isBlank()) throw new IllegalArgumentException("name required");
+            displayName = value;
+        }
+    }
+    public static void main(String[] args) {
+        EmployeeEntity employee = new EmployeeEntity(7, "Tariq");
+        employee.rename("Tariq Khan");
+        System.out.println(employee.getDisplayName());
+    }
+}</code></pre>
+          <p>In a Spring Boot project with <code>spring-boot-starter-data-jpa</code>, annotate the entity with <code>@Entity</code>, mark its identifier with <code>@Id</code>, and provide a protected no-argument constructor as required by the persistence provider.</p>
+          <pre><code class="language-java">import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
+@Entity
+class EmployeeRecord {
+    @Id @GeneratedValue
+    private Long id;
+    private String displayName;
+
+    protected EmployeeRecord() { }
+    public EmployeeRecord(String displayName) { this.displayName = displayName; }
+    public Long getId() { return id; }
+    public String getDisplayName() { return displayName; }
+}</code></pre>
+          <h3>Example 16 · DTO (record)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class EmployeeDtoDemo {
+    record EmployeeDto(long id, String name) {}
+    public static void main(String[] args) {
+        EmployeeDto dto = new EmployeeDto(7, "Tariq");
+        System.out.println(dto.id() + ": " + dto.name());
+    }
+}</code></pre>
+          <h3>Example 17 · Service API</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class ServiceExample {
+    static class EmployeeService {
+        private final String prefix;
+        EmployeeService(String prefix) { this.prefix = prefix; }
+        public String findLabel(long id) { return prefix + id; }
+        private boolean validId(long id) { return id &gt; 0; }
+    }
+    public static void main(String[] args) {
+        EmployeeService service = new EmployeeService("employee-");
+        System.out.println(service.findLabel(23));
+    }
+}</code></pre>
+          <h3>Example 18 · Configuration factory (JDK-runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class ConfigurationExample {
+    static final class AppConfig {
+        private AppConfig() {}
+        public static String applicationName() { return "People Portal"; }
+    }
+    public static void main(String[] args) {
+        System.out.println(AppConfig.applicationName());
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="spring-access-title">
+              <title id="spring-access-title">A public Spring controller delegates to a public service contract which uses a repository, while implementation state remains private</title>
+              <rect x="15" y="48" width="180" height="74" rx="13" class="diagram-node diagram-node-accent"/><text x="52" y="78" class="diagram-heading">Controller</text><text x="39" y="102" class="diagram-code">public handler</text>
+              <path d="M197 85h34m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="237" y="48" width="180" height="74" rx="13" class="diagram-node"/><text x="284" y="78" class="diagram-heading">Service</text><text x="266" y="102" class="diagram-code">public use case</text>
+              <path d="M419 85h34m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="459" y="48" width="180" height="74" rx="13" class="diagram-node"/><text x="509" y="78" class="diagram-heading">Repository</text><text x="497" y="102" class="diagram-code">data contract</text>
+              <rect x="662" y="48" width="145" height="74" rx="13" class="diagram-node diagram-node-accent"/><text x="686" y="78" class="diagram-heading">Private</text><text x="680" y="102" class="diagram-copy">state/helpers</text>
+              <text x="220" y="165" class="diagram-note">Cross-package contracts are explicit; each component keeps its internal state hidden.</text>
+            </svg>
+            <figcaption>Spring calls Java methods through framework mechanisms; follow the framework's visibility and proxy requirements for the feature in use.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="oop">
+          <p class="section-kicker">17 · Connect visibility to object-oriented design</p>
+          <h2>Access modifiers and the four OOP principles</h2>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="oop-title">
+              <title id="oop-title">Access control supports encapsulation, abstraction, inheritance, and polymorphism with a deliberate public contract</title>
+              <rect x="285" y="15" width="250" height="54" rx="13" class="diagram-node diagram-node-accent"/><text x="357" y="49" class="diagram-heading">Access control</text>
+              <path d="M410 71v22M410 93H110v18m300-18v18m0-18h300v18" class="diagram-arrow"/>
+              <rect x="15" y="118" width="190" height="67" rx="12" class="diagram-node"/><text x="45" y="149" class="diagram-heading">Encapsulation</text><text x="41" y="171" class="diagram-copy">private state + API</text>
+              <rect x="220" y="118" width="190" height="67" rx="12" class="diagram-node"/><text x="274" y="149" class="diagram-heading">Abstraction</text><text x="246" y="171" class="diagram-copy">expose essentials</text>
+              <rect x="425" y="118" width="190" height="67" rx="12" class="diagram-node"/><text x="473" y="149" class="diagram-heading">Inheritance</text><text x="452" y="171" class="diagram-copy">protected carefully</text>
+              <rect x="630" y="118" width="175" height="67" rx="12" class="diagram-node"/><text x="678" y="149" class="diagram-heading">Polymorphism</text><text x="654" y="171" class="diagram-copy">public contracts</text>
+              <text x="217" y="213" class="diagram-note">Visibility shapes the API; it does not replace sound responsibilities or runtime authorization.</text>
+            </svg>
+            <figcaption>Access design supports OOP when boundaries represent meaningful responsibilities rather than arbitrary restrictions.</figcaption>
+          </figure>
+          <div class="callout"><strong>Useful distinction:</strong> abstraction hides complexity at a conceptual API; encapsulation protects representation. Access modifiers help implement both, but they are not synonyms.</div>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">18 · Catch compiler errors and design smells</p>
+          <h2>Common mistakes</h2>
+          <div class="mistake-grid">
+            <div><strong>Public mutable fields</strong><p>Callers can create invalid states without a validation path.</p></div>
+            <div><strong>Protected everywhere</strong><p>Every subclass becomes coupled to implementation details and may depend on internals.</p></div>
+            <div><strong>Default means public</strong><p>Package-private is narrower: only the same package can access it.</p></div>
+            <div><strong>Private means secure memory</strong><p>Private is a Java language access rule, not encryption or authorization.</p></div>
+            <div><strong>Subclass can use private parent fields</strong><p>A subclass cannot directly name a private field declared by its parent.</p></div>
+            <div><strong>Top-level private class</strong><p>A top-level class can be public or package-private; private applies to members and nested types.</p></div>
+          </div>
+          <h3>Compiler-error examples</h3>
+          <pre><code class="language-java">class Employee {
+    private int salary = 50_000;
+}
+
+class Test {
+    void update(Employee employee) {
+        // Compile-time error: salary has private access in Employee
+        // employee.salary = 1_000;
+    }
+}</code></pre>
+          <pre><code class="language-java">class Parent {
+    private String id = "P-1";
+}
+
+class Child extends Parent {
+    void print() {
+        // Compile-time error: id is private in Parent
+        // System.out.println(id);
+    }
+}</code></pre>
+          <div class="callout"><strong>Protected trap:</strong> a subclass in another package cannot use a protected member through an arbitrary <code>Parent</code> reference. Use <code>this</code> or a qualifying subclass-typed reference.</div>
+        </section>
+
+        <section class="lesson-section" id="best-practices">
+          <p class="section-kicker">19 · Build APIs that age well</p>
+          <h2>Enterprise best practices</h2>
+          <ul class="practice-list">
+            <li><strong>Keep fields private.</strong> Expose business operations and read APIs rather than writable representation.</li>
+            <li><strong>Prefer the narrowest useful modifier.</strong> Start private; widen only when a real caller needs access.</li>
+            <li><strong>Use package-private intentionally.</strong> Group implementation collaborators in a well-designed package.</li>
+            <li><strong>Use protected sparingly.</strong> Treat it as a supported extension contract and document the intended subclass behavior.</li>
+            <li><strong>Avoid public mutable state.</strong> Immutable objects and validated commands reduce accidental invalid states.</li>
+            <li><strong>Separate visibility from authorization.</strong> An HTTP endpoint can be public in Java and still require an authenticated, authorized request.</li>
+            <li><strong>Do not generate setters mechanically.</strong> A domain method such as <code>approve()</code> can enforce more than <code>setStatus(...)</code>.</li>
+          </ul>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="checklist-title">
+              <title id="checklist-title">Best practice checklist: private state, narrow API, validation, package boundary, deliberate inheritance</title>
+              <rect x="44" y="25" width="732" height="152" rx="16" class="diagram-node diagram-node-accent"/>
+              <text x="90" y="65" class="diagram-code">✓ private mutable state</text><text x="430" y="65" class="diagram-code">✓ narrow public API</text>
+              <text x="90" y="105" class="diagram-code">✓ validate state changes</text><text x="430" y="105" class="diagram-code">✓ package internals stay internal</text>
+              <text x="90" y="145" class="diagram-code">✓ protected only by design</text><text x="430" y="145" class="diagram-code">✓ authorize external requests</text>
+              <text x="242" y="198" class="diagram-note">Visibility choices should make the architecture easier to understand and change.</text>
+            </svg>
+            <figcaption>Review public and protected members as API commitments during code review.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">20 · Compile and run the patterns</p>
+          <h2>Runnable Java examples</h2>
+          <p>Each example below is a standalone Java 17 source file with its own <code>main</code> method. The JPA-annotated Spring snippet earlier requires a Spring Boot project and its persistence dependency; these twenty core examples need only the JDK.</p>
+          <h3>Examples 10 and 13 · Banking account and employee profile</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class BankingExample {
+    static class Account {
+        private long cents;
+        public void deposit(long amount) {
+            if (amount &lt;= 0) throw new IllegalArgumentException("positive amount required");
+            cents += amount;
+        }
+        public long balanceCents() { return cents; }
+    }
+    public static void main(String[] args) {
+        Account account = new Account();
+        account.deposit(12_500);
+        System.out.println(account.balanceCents());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class EmployeeExample {
+    static class Employee {
+        private final long id;
+        private final String name;
+        Employee(long id, String name) { this.id = id; this.name = name; }
+        public long id() { return id; }
+        public String name() { return name; }
+    }
+    public static void main(String[] args) {
+        Employee employee = new Employee(18, "Rin");
+        System.out.println(employee.id() + " " + employee.name());
+    }
+}</code></pre>
+          <h3>Example 14 · Student model</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class StudentExample {
+    static class Student {
+        private final String name;
+        private final int score;
+        Student(String name, int score) {
+            if (score &lt; 0 || score &gt; 100) throw new IllegalArgumentException("invalid score");
+            this.name = name;
+            this.score = score;
+        }
+        public String name() { return name; }
+        public int score() { return score; }
+    }
+    public static void main(String[] args) {
+        Student student = new Student("Ava", 94);
+        System.out.println(student.name() + ": " + student.score());
+    }
+}</code></pre>
+          <h3>Example 19 · Credential access boundary</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class SecurityExample {
+    static class Credential {
+        private final String passwordHash;
+        Credential(String passwordHash) { this.passwordHash = passwordHash; }
+        public boolean matchesHash(String candidateHash) {
+            return passwordHash.equals(candidateHash);
+        }
+    }
+    public static void main(String[] args) {
+        Credential credential = new Credential("demo-hash");
+        System.out.println(credential.matchesHash("demo-hash"));
+    }
+}</code></pre>
+          <p class="callout"><strong>Security note:</strong> this tiny example demonstrates visibility only. Production authentication must use a vetted password-hashing scheme, constant-time comparison where appropriate, secret handling, and authorization controls.</p>
+          <h3>Example 20 · Complete enterprise-style composition</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class EnterpriseAccessExample {
+    static class Employee {
+        private final long id;
+        private String name;
+        Employee(long id, String name) { this.id = id; this.name = name; }
+        public long id() { return id; }
+        public String name() { return name; }
+        public void rename(String value) {
+            if (value == null || value.isBlank()) throw new IllegalArgumentException("name required");
+            name = value;
+        }
+    }
+    static class EmployeeDirectory {
+        private final Employee employee = new Employee(31, "Mira");
+        public Employee findById(long id) {
+            return employee.id() == id ? employee : null;
+        }
+    }
+    static class EmployeeService {
+        private final EmployeeDirectory directory;
+        EmployeeService(EmployeeDirectory directory) { this.directory = directory; }
+        public String updateName(long id, String name) {
+            Employee employee = directory.findById(id);
+            if (employee == null) throw new IllegalArgumentException("employee not found");
+            employee.rename(name);
+            return employee.name();
+        }
+    }
+    public static void main(String[] args) {
+        EmployeeService service = new EmployeeService(new EmployeeDirectory());
+        System.out.println(service.updateName(31, "Mira Chen"));
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="quiz-center">
+          <p class="section-kicker">21 · Check your understanding</p>
+          <h2>20 checkpoint quizzes</h2>
+          <p>These short checks are also placed after related lessons above. Correct answers count once and persist locally; retry a missed question after reading the explanation.</p>
+          <div class="quiz-summary" aria-live="polite"><strong id="quiz-summary-score">0 / 20 correct</strong><span>·</span><span id="quiz-summary-xp">0 XP</span></div>
+          <p>Checkpoints appear beside the related topics above. Use the contents links to revisit a rule; your correct answers are saved locally.</p>
+          <button type="button" id="reset-quiz-progress" class="reveal-button">Reset quiz progress</button>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">22 · Predict the compiler</p>
+          <h2>15 code-prediction games</h2>
+          <p>Read the snippet before revealing the answer. These cover compilation, package rules, inheritance, and common access traps.</p>
+          <div id="prediction-games" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">23 · Find and explain the bug</p>
+          <h2>15 access-control debugging exercises</h2>
+          <p>Identify the broken access or design choice first; then reveal a fix and the reasoning behind it.</p>
+          <div id="debug-exercises" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">24 · Put the boundaries together</p>
+          <h2>Mini project: Employee Management System</h2>
+          <div class="project-brief">
+            <h3>Challenge requirements</h3>
+            <ol>
+              <li>Organize code in <code>com.example.employee.domain</code>, <code>.application</code>, and <code>.api</code> packages.</li>
+              <li>Give <code>Employee</code> private fields and validate changes through public domain methods.</li>
+              <li>Use protected inheritance only for an intentional extension point; explain why composition might be better.</li>
+              <li>Keep implementation helpers package-private and expose a small service contract across packages.</li>
+              <li>Add tests proving callers cannot bypass salary and name validation through a public field.</li>
+            </ol>
+          </div>
+          <button type="button" class="reveal-button" data-reveal="project-reference" aria-expanded="false">Reveal a reference implementation sketch</button>
+          <div class="revealed-panel" id="project-reference" hidden>
+            <pre><code class="language-java">package com.example.employee.domain;
+
+public final class Employee {
+    private final long id;
+    private String name;
+    private long salaryCents;
+
+    public Employee(long id, String name, long salaryCents) {
+        if (id &lt;= 0 || name == null || name.isBlank() || salaryCents &lt; 0) {
+            throw new IllegalArgumentException("invalid employee");
+        }
+        this.id = id;
+        this.name = name;
+        this.salaryCents = salaryCents;
+    }
+
+    public long id() { return id; }
+    public String name() { return name; }
+    public long salaryCents() { return salaryCents; }
+
+    public void changeName(String value) {
+        if (value == null || value.isBlank()) throw new IllegalArgumentException("name required");
+        name = value;
+    }
+}</code></pre>
+            <p>The application service can be public if another package calls it; internal domain helpers can remain package-private. Keep salary-change authorization in the application/domain workflow rather than assuming that a Java modifier grants or denies business permission.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section carousel-panel" id="slideshow">
+          <p class="section-kicker">Guided recap · 10 slides</p>
+          <h2>Mastering Access Specifiers Step-by-Step</h2>
+          <p>Each slide pairs a rule with a code cue, a visual, an analogy, and an interview tip.</p>
+          <div id="access-slides" class="slide-frame" aria-live="polite"></div>
+          <div class="carousel-controls">
+            <button type="button" id="previous-slide" aria-label="Previous slide">← Previous</button>
+            <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+            <button type="button" id="next-slide" aria-label="Next slide">Next →</button>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">25 · Prepare to explain the rules</p>
+          <div class="interview-heading">
+            <div><h2>Interview questions and answers</h2><p>Switch on Interview Mode to reveal concise answers, follow-ups, and common traps.</p></div>
+            <button type="button" id="interview-mode-toggle" class="btn" aria-pressed="false">🎯 Interview Mode: Off</button>
+          </div>
+          <div class="qa-list">
+            <details><summary>Beginner · What are Java access specifiers?</summary><div class="interview-extra"><p>They define where types and members can be accessed in source code: public, protected, package-private (no keyword), and private.</p><p><strong>Follow-up:</strong> Does public override the visibility of an inaccessible enclosing class? No.</p><p><strong>Trap:</strong> Saying access modifiers alone provide runtime authorization.</p></div></details>
+            <details><summary>Beginner · What is the difference between private and protected?</summary><div class="interview-extra"><p>Private is accessible within the declaring top-level type. Protected is available in the same package and to qualifying subclasses, including across packages under a receiver restriction.</p><p><strong>Follow-up:</strong> Can an unrelated class in another package access protected? No.</p><p><strong>Trap:</strong> Describing protected as simply “public to children.”</p></div></details>
+            <details><summary>Intermediate · Protected vs package-private?</summary><div class="interview-extra"><p>Both are visible within the package. Protected additionally supports subclass access from another package; package-private never crosses the package boundary.</p><p><strong>Follow-up:</strong> Does a child class get package-private parent members from another package? No.</p><p><strong>Trap:</strong> Assuming inheritance changes a member's declared visibility.</p></div></details>
+            <details><summary>Intermediate · Can private members be inherited?</summary><div class="interview-extra"><p>Private members are not accessible as inherited members in a subclass. The parent object still has its state; subclasses may interact through accessible parent methods.</p><p><strong>Follow-up:</strong> Can a nested class access a private member of its enclosing class? Yes, under Java's nested-class access rules.</p><p><strong>Trap:</strong> Confusing object state existing with source-level member accessibility.</p></div></details>
+            <details><summary>Advanced · Explain protected access across packages.</summary><div class="interview-extra"><p>A subclass in another package can access an inherited protected instance member through itself or an appropriate subtype expression. It cannot access that member through an arbitrary superclass-typed reference.</p><p><strong>Follow-up:</strong> Why? The Java language restricts protected access outside the declaring package to the subclass context.</p><p><strong>Trap:</strong> Claiming any object of the parent class is accessible inside the child.</p></div></details>
+            <details><summary>Advanced · Why are fields usually private?</summary><div class="interview-extra"><p>Private fields prevent callers from depending on representation or bypassing invariants. Public methods can validate, audit, preserve immutability, and allow implementation changes.</p><p><strong>Follow-up:</strong> Should every field have a setter? No; expose only valid operations.</p><p><strong>Trap:</strong> Equating getters/setters with complete encapsulation.</p></div></details>
+            <details><summary>Advanced · How are access specifiers used in Spring Boot?</summary><div class="interview-extra"><p>They define Java API boundaries between controllers, services, repositories, DTOs, entities, and configuration. Component scanning and proxies add framework-specific constraints, so follow the relevant Spring feature's requirements.</p><p><strong>Follow-up:</strong> Does a public controller method authorize a user? No; configure request security separately.</p><p><strong>Trap:</strong> Treating public visibility as authentication.</p></div></details>
+          </div>
+        </section>
+
+        <section class="lesson-section takeaways-section" id="revision">
+          <p class="section-kicker">26 · Keep the rules handy</p>
+          <h2>Quick revision sheet</h2>
+          <ul>
+            <li><code>public</code>: broad access, constrained by enclosing-type visibility.</li>
+            <li><code>protected</code>: same package plus qualifying subclass access in another package.</li>
+            <li>Package-private: no keyword; same package only.</li>
+            <li><code>private</code>: declaring top-level type; useful for state and implementation helpers.</li>
+            <li>Top-level types can be public or package-private.</li>
+            <li>Encapsulation hides representation and exposes intentional behavior.</li>
+            <li>Access control is not encryption, authentication, or authorization.</li>
+            <li>Default to the narrowest access that serves real callers.</li>
+          </ul>
+          <div class="callout"><strong>Decision rule:</strong> If the intended caller cannot explain why it needs the member, do not widen the member's visibility yet.</div>
+        </section>
+      </article>
+    </div>
+
+    <footer class="lesson-footer">
+      <a href="methods.html">← Previous: Methods</a>
+      <a href="index.html">Unit 1 Home</a>
+      <a href="static-members.html">Next: Static Members →</a>
+    </footer>
+  </main>
+</body>
+</html>

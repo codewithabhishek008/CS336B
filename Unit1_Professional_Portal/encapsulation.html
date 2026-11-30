@@ -1,1 +1,602 @@
-<!doctype html><html><head><title>Encapsulation</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Encapsulation</h1><a class="btn btn-secondary" href="inheritance.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="polymorphism.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="encapsulation" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Encapsulation.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Encapsulation</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Master Java encapsulation with data hiding, validation, immutable objects, JVM diagrams, 30 runnable examples, interactive quizzes, challenges, and interview preparation.">
+  <title>Encapsulation in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/encapsulation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/encapsulation.js" defer></script>
+</head>
+<body class="lesson-page encapsulation-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="encapsulation-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Encapsulation in Java</h1>
+    <p class="lesson-subtitle">Protect object state, make invalid changes difficult, and expose a small, meaningful API. Learn through memory diagrams, banking scenarios, enterprise examples, and runnable Java 17 code.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>30 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="inheritance.html">← Previous: Inheritance</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="polymorphism.html">Next: Polymorphism →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard encapsulation-scoreboard" aria-labelledby="encapsulation-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="encapsulation-quest-title">Encapsulation Protection Lab</h2>
+          <p>Earn XP by protecting object invariants, validating state changes, and choosing safe boundaries for real systems.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="encapsulation-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="encapsulation-quiz-progress" max="25" value="0" aria-label="Encapsulation quiz progress">0 of 25</progress>
+        <p id="encapsulation-quiz-announcement" role="status" aria-live="polite">Start with the bank account: who should be allowed to change its balance?</p>
+      </div>
+      <div class="encapsulation-xp-row"><span id="encapsulation-xp">0 XP</span><span id="encapsulation-decision-count">0 / 20 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Make valid state easy to preserve—and invalid state hard to create</h2>
+        <p>Move from uncontrolled public fields to intentional APIs, validation, immutable data, and robust domain models used in enterprise Java.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="encapsulation" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Bank balance problem</a>
+        <a href="#definition">What encapsulation means</a>
+        <a href="#why">Why it matters</a>
+        <a href="#scenarios">Real-life scenario explorer</a>
+        <a href="#data-hiding">Data hiding</a>
+        <a href="#building">Build an encapsulated class</a>
+        <a href="#getters-setters">Getters, setters &amp; validation</a>
+        <a href="#security">Security &amp; data integrity</a>
+        <a href="#maintainability">Maintainability</a>
+        <a href="#oop">OOP relationships</a>
+        <a href="#comparison">Encapsulation comparisons</a>
+        <a href="#inheritance">Encapsulation &amp; inheritance</a>
+        <a href="#spring">Spring Boot &amp; JavaBeans</a>
+        <a href="#immutable">Immutability &amp; records</a>
+        <a href="#enterprise">Enterprise scenarios</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#jvm">JVM &amp; performance</a>
+        <a href="#examples">30 runnable examples</a>
+        <a href="#quizzes">25 checkpoint quizzes</a>
+        <a href="#predictions">20 prediction games</a>
+        <a href="#decisions">20 design challenges</a>
+        <a href="#debugging">20 debug exercises</a>
+        <a href="#mini-project">Bank account project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a business risk</p>
+          <h2>Would you let every caller rewrite an account balance?</h2>
+          <p>Imagine every part of a banking application can assign a balance directly. One typo, stale calculation, or unauthorized code path can put the account into an impossible state.</p>
+          <div class="danger-code-grid">
+            <pre><code class="language-java">account.balance = -50000;
+account.balance = 100000000;</code></pre>
+            <div class="risk-list" aria-label="Risks of unrestricted account access">
+              <span>Data corruption</span><span>Unauthorized updates</span><span>Business rules bypassed</span><span>Hard-to-trace defects</span>
+            </div>
+          </div>
+          <div class="encapsulation-risk-flow" aria-label="Unrestricted access leads to invalid state and motivates encapsulation">
+            <span>Public mutable data</span><b aria-hidden="true">→</b><span>Uncontrolled changes</span><b aria-hidden="true">→</b><span>Broken invariants</span><b aria-hidden="true">→</b><span>Encapsulate state</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 235" role="img" aria-labelledby="bank-risk-title bank-risk-desc">
+              <title id="bank-risk-title">Encapsulation protects a bank account balance from arbitrary updates</title>
+              <desc id="bank-risk-desc">Untrusted callers should not write directly to the balance. A controlled account API validates deposit and withdrawal operations before changing private state.</desc>
+              <rect x="22" y="58" width="170" height="106" rx="14" class="diagram-node diagram-node-danger"/><text x="66" y="91" class="diagram-heading">Any caller</text><text x="43" y="122" class="diagram-code">balance = -50000</text><text x="68" y="147" class="diagram-copy">no rule checks</text>
+              <path d="M194 112h48m-9-9 9 9-9 9" class="diagram-arrow diagram-arrow-danger"/>
+              <rect x="252" y="38" width="294" height="146" rx="16" class="diagram-node diagram-node-accent"/><text x="335" y="70" class="diagram-heading">BankAccount</text><text x="293" y="103" class="diagram-code">private balance</text><text x="291" y="132" class="diagram-code">deposit(amount)</text><text x="293" y="160" class="diagram-code">withdraw(amount)</text>
+              <path d="M550 112h49m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="608" y="43" width="190" height="57" rx="11" class="diagram-node diagram-node-muted"/><text x="638" y="78" class="diagram-copy">validate request</text>
+              <rect x="608" y="112" width="190" height="57" rx="11" class="diagram-node diagram-node-good"/><text x="644" y="147" class="diagram-copy">preserve invariant</text>
+              <text x="190" y="215" class="diagram-note">Expose meaningful operations, not unrestricted writes to internal fields.</text>
+            </svg>
+            <figcaption>Encapsulation cannot prevent every security threat, but it gives the owning object control over how its state changes.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Define the design principle</p>
+          <h2>What is encapsulation?</h2>
+          <p><strong>Encapsulation</strong> groups state and the behavior that manages it behind a deliberate boundary. In Java, a class commonly keeps fields private and exposes operations that read or change state while preserving the class's rules.</p>
+          <div class="encapsulation-equation" aria-label="State and behavior behind a controlled API">
+            <span>State</span><b aria-hidden="true">+</b><span>Behavior</span><b aria-hidden="true">+</b><span>Controlled API</span><b aria-hidden="true">=</b><strong>Encapsulation</strong>
+          </div>
+          <div class="before-after-grid">
+            <article class="comparison-card comparison-bad"><h3>Before · exposed representation</h3><pre><code class="language-java">class Account {
+    public double balance;
+}</code></pre><p>Every caller can assign any value; the object cannot enforce a consistent rule.</p></article>
+            <article class="comparison-card comparison-good"><h3>After · protected invariant</h3><pre><code class="language-java">class Account {
+    private long cents;
+    public void deposit(long amount) {
+        if (amount &gt; 0) cents += amount;
+    }
+}</code></pre><p>The account owns its state and only changes it through an operation with a clear meaning.</p></article>
+          </div>
+          <div class="callout"><strong>Useful distinction:</strong> “Data + methods” is a shorthand. The important part is protecting an object's invariants through a clear API—not mechanically adding getters and setters for every field.</div>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Connect encapsulation to quality</p>
+          <h2>Why Java applications need encapsulation</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Protect invariants</h3><p>Keep related values valid together—for example, a nonnegative balance and a transaction that does not overdraw it.</p></article>
+            <article class="info-card"><h3>Control access</h3><p>Expose only operations that callers need instead of every internal representation detail.</p></article>
+            <article class="info-card"><h3>Change implementation safely</h3><p>Replace a field, cache a derived value, or change storage without rewriting clients that use the public contract.</p></article>
+            <article class="info-card"><h3>Improve testability</h3><p>Test state transitions through operations and assert meaningful outcomes rather than relying on arbitrary mutation.</p></article>
+            <article class="info-card"><h3>Reduce coupling</h3><p>Callers depend on behavior rather than field layout or internal collection choices.</p></article>
+            <article class="info-card"><h3>Support least privilege</h3><p>Make the intended surface area explicit. Access modifiers help with design boundaries, not authentication by themselves.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="foundation" aria-label="Encapsulation foundation quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">04 · Discover the hidden rules</p>
+          <h2>Real-life encapsulation explorer</h2>
+          <p>Select a system to see what the user can do, what the object protects, and the kind of operation it should expose.</p>
+          <div id="scenario-grid" class="scenario-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="lesson-section" id="data-hiding">
+          <p class="section-kicker">05 · Hide representation; expose intent</p>
+          <h2>Understanding data hiding</h2>
+          <p>A <code>private</code> field is directly accessible only inside its declaring top-level class (including its nested code). Other classes must use an allowed API. That is a language access rule; it does not encrypt data or replace authentication and authorization.</p>
+          <pre><code class="language-java">class User {
+    private String passwordHash;
+
+    public boolean verifyPassword(String candidate) {
+        return PasswordHasher.matches(candidate, passwordHash);
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="hiding-title hiding-desc">
+              <title id="hiding-title">Private state is reached through validated public behavior</title>
+              <desc id="hiding-desc">A caller invokes an account operation; the operation checks its input and updates private fields inside the object on the heap.</desc>
+              <rect x="24" y="64" width="160" height="85" rx="13" class="diagram-node"/><text x="68" y="98" class="diagram-heading">Caller</text><text x="46" y="127" class="diagram-code">deposit(25)</text>
+              <path d="M186 106h59m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="251" y="43" width="276" height="127" rx="15" class="diagram-node diagram-node-accent"/><text x="323" y="74" class="diagram-heading">BankAccount API</text><text x="278" y="108" class="diagram-code">validate amount</text><text x="278" y="140" class="diagram-code">update private state</text>
+              <path d="M529 106h60m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="594" y="53" width="202" height="105" rx="13" class="diagram-node diagram-node-muted"/><text x="648" y="83" class="diagram-heading">Heap object</text><text x="625" y="114" class="diagram-code">balanceCents</text><text x="652" y="140" class="diagram-copy">not caller-writable</text>
+              <text x="229" y="203" class="diagram-note">The public operation is the controlled path to private object state.</text>
+            </svg>
+            <figcaption>Private controls direct access in Java code. Sensitive-data security also needs safe storage, authorization, transport protection, and operational controls.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="hiding" aria-label="Data hiding quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="building">
+          <p class="section-kicker">06 · Build the boundary progressively</p>
+          <h2>A well-encapsulated class has an owner and a contract</h2>
+          <div class="walkthrough">
+            <ol>
+              <li><strong>Declare representation:</strong> keep mutable state private.</li>
+              <li><strong>Define invariants:</strong> write down what must always remain true.</li>
+              <li><strong>Expose intent:</strong> prefer <code>deposit</code> and <code>withdraw</code> to a generic <code>setBalance</code>.</li>
+              <li><strong>Validate at the boundary:</strong> reject invalid input before mutating state.</li>
+              <li><strong>Return safe views:</strong> do not hand callers a mutable reference to owned internals.</li>
+            </ol>
+            <div class="walkthrough-class" aria-label="Encapsulated class structure">
+              <div><small>class</small><strong>Employee</strong></div>
+              <p><code>private String name</code></p><p><code>private long salaryCents</code></p>
+              <hr><p><code>name()</code> <span>read a value</span></p><p><code>adjustSalary(...)</code> <span>validate a transition</span></p>
+            </div>
+          </div>
+          <pre><code class="language-java">public final class Employee {
+    private final String name;
+    private long salaryCents;
+
+    public Employee(String name, long salaryCents) {
+        this.name = Objects.requireNonNull(name);
+        if (salaryCents &lt; 0) throw new IllegalArgumentException("salary");
+        this.salaryCents = salaryCents;
+    }
+
+    public String name() { return name; }
+
+    public void adjustSalary(long deltaCents) {
+        if (salaryCents + deltaCents &lt; 0) throw new IllegalArgumentException("salary");
+        salaryCents += deltaCents;
+    }
+}</code></pre>
+          <p>There is deliberately no general setter for salary: the domain operation enforces the rule and describes the intent.</p>
+        </section>
+
+        <section class="lesson-section" id="getters-setters">
+          <p class="section-kicker">07 · Choose accessors with purpose</p>
+          <h2>Getters, setters, and validation</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Getter · controlled read</h3><p>A getter returns information the API intends to expose. It need not mirror a field or reveal sensitive representation such as a password hash.</p><pre><code class="language-java">public String getName() {
+    return name;
+}</code></pre></article>
+            <article class="info-card"><h3>Setter · controlled transition</h3><p>A setter can normalize or validate input. If changing a value has business meaning, a domain method is often clearer than a generic setter.</p><pre><code class="language-java">public void setAge(int age) {
+    if (age &lt; 0) throw new IllegalArgumentException();
+    this.age = age;
+}</code></pre></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="validation-title validation-desc">
+              <title id="validation-title">Input is validated before state changes</title>
+              <desc id="validation-desc">A requested value enters a setter, passes a validation gate, then updates object state only if it satisfies the invariant. Invalid input is rejected with state unchanged.</desc>
+              <rect x="24" y="65" width="145" height="67" rx="12" class="diagram-node"/><text x="62" y="105" class="diagram-code">age = -2</text>
+              <path d="M171 99h48m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="225" y="55" width="175" height="88" rx="13" class="diagram-node diagram-node-accent"/><text x="269" y="89" class="diagram-heading">setter / API</text><text x="251" y="118" class="diagram-code">validate range</text>
+              <path d="M402 99h49m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <path d="M481 50l51 49-51 49-51-49z" class="diagram-node diagram-node-muted"/><text x="454" y="103" class="diagram-copy">valid?</text>
+              <path d="M533 75h58m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="595" y="46" width="194" height="56" rx="11" class="diagram-node diagram-node-good"/><text x="635" y="81" class="diagram-copy">update private state</text>
+              <path d="M481 150v27h113" class="diagram-arrow diagram-arrow-danger"/>
+              <text x="605" y="183" class="diagram-copy">reject; state unchanged</text>
+            </svg>
+            <figcaption>Validate before mutation; failed operations should not leave a partially updated object.</figcaption>
+          </figure>
+          <div class="validation-lab" id="validation-lab">
+            <div class="simulator-controls">
+              <label for="validation-input">Try setting account age</label>
+              <input id="validation-input" type="number" value="28" min="-100" max="150">
+              <button class="btn" type="button" id="validation-run">Validate update</button>
+            </div>
+            <p id="validation-result" class="simulator-result" role="status" aria-live="polite">Current age: 28 · choose a value to see the validation rule.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="validation" aria-label="Getter, setter, and validation quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="security">
+          <p class="section-kicker">08 · Separate access control from security</p>
+          <h2>Encapsulation supports security; it is not security by itself</h2>
+          <p>Private fields reduce accidental misuse inside an application. They do not decide whether a logged-in user is authorized to withdraw funds, and they do not encrypt secrets. Enforce authorization at the appropriate application boundary and avoid exposing secrets at all.</p>
+          <div class="security-grid">
+            <article><span aria-hidden="true">01</span><h3>Bank balance</h3><p>Private amount; public deposit and withdrawal operations check amount, ownership, and account policy.</p></article>
+            <article><span aria-hidden="true">02</span><h3>Password</h3><p>Never provide a password getter. Store a suitable password hash and expose verification behavior through a secure authentication flow.</p></article>
+            <article><span aria-hidden="true">03</span><h3>Salary</h3><p>Limit access by role and purpose in the service layer; a private field alone does not grant or deny business authorization.</p></article>
+            <article><span aria-hidden="true">04</span><h3>Medical record</h3><p>Encapsulate updates and audit them; enforce patient and clinician access policies at the system boundary.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="security" aria-label="Security and integrity quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="maintainability">
+          <p class="section-kicker">09 · Keep implementation details changeable</p>
+          <h2>Encapsulation makes maintenance and refactoring safer</h2>
+          <p>If callers reach into a class's fields, representation changes ripple outward. A stable API lets the implementation evolve behind the same contract.</p>
+          <div class="encapsulation-flow" aria-label="Callers depend on behavior while representation can change">
+            <span>Caller</span><b aria-hidden="true">→</b><span>Stable account API</span><b aria-hidden="true">→</b><span>Private representation</span>
+          </div>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Today</h3><p>Store money as integer cents to avoid floating-point rounding in monetary arithmetic.</p></article>
+            <article class="info-card"><h3>Later</h3><p>Change persistence, add audit metadata, or compute a derived value without changing clients that call <code>balance()</code>.</p></article>
+          </div>
+          <div class="callout"><strong>Maintainability payoff:</strong> one owner for a rule means one place to update and one cohesive place to test.</div>
+        </section>
+
+        <section class="lesson-section" id="oop">
+          <p class="section-kicker">10 · Place encapsulation among the OOP principles</p>
+          <h2>Encapsulation works alongside abstraction, inheritance, and polymorphism</h2>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 250" role="img" aria-labelledby="oop-title oop-desc">
+              <title id="oop-title">Four object-oriented ideas support well-designed Java objects</title>
+              <desc id="oop-desc">Encapsulation protects state, abstraction defines useful contracts, inheritance models a valid subtype, and polymorphism dispatches behavior by runtime type.</desc>
+              <rect x="29" y="50" width="176" height="130" rx="15" class="diagram-node diagram-node-accent"/><text x="58" y="84" class="diagram-heading">Encapsulation</text><text x="51" y="119" class="diagram-copy">protect state</text><text x="46" y="146" class="diagram-code">private + API</text>
+              <rect x="224" y="50" width="176" height="130" rx="15" class="diagram-node"/><text x="263" y="84" class="diagram-heading">Abstraction</text><text x="253" y="119" class="diagram-copy">define essentials</text><text x="244" y="146" class="diagram-code">useful contract</text>
+              <rect x="419" y="50" width="176" height="130" rx="15" class="diagram-node"/><text x="460" y="84" class="diagram-heading">Inheritance</text><text x="446" y="119" class="diagram-copy">valid IS-A type</text><text x="445" y="146" class="diagram-code">extends / implements</text>
+              <rect x="614" y="50" width="176" height="130" rx="15" class="diagram-node diagram-node-good"/><text x="648" y="84" class="diagram-heading">Polymorphism</text><text x="649" y="119" class="diagram-copy">vary behavior</text><text x="643" y="146" class="diagram-code">runtime dispatch</text>
+              <path d="M116 188v24h584v-24" class="diagram-arrow"/>
+              <text x="274" y="238" class="diagram-note">Together: clear boundaries, protected state, and replaceable behavior.</text>
+            </svg>
+            <figcaption>These principles solve related but different design problems; none requires exposing every field through accessors.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="comparison">
+          <p class="section-kicker">11 · Distinguish interview concepts</p>
+          <h2>Encapsulation vs abstraction vs data hiding</h2>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead><tr><th>Concept</th><th>Main question</th><th>Focus</th><th>Java example</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Encapsulation</th><td>How do we own state and its valid transitions?</td><td>Bundle data/behavior behind a controlled API</td><td><code>private balance</code> + <code>deposit()</code></td></tr>
+                <tr><th scope="row">Data hiding</th><td>Which representation details are inaccessible directly?</td><td>Restrict visibility</td><td><code>private</code> field</td></tr>
+                <tr><th scope="row">Abstraction</th><td>What essential behavior should callers depend on?</td><td>Useful contract; hide incidental complexity</td><td>Interface such as <code>PaymentService</code></td></tr>
+                <tr><th scope="row">Inheritance</th><td>Is this type a substitutable subtype?</td><td>Reuse and specialization in a type relationship</td><td><code>class SavingsAccount extends Account</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="compare-interaction" aria-label="Encapsulation and abstraction examples">
+            <button type="button" class="btn compare-choice" data-compare="encapsulation" aria-pressed="true">Encapsulation</button>
+            <button type="button" class="btn compare-choice" data-compare="abstraction" aria-pressed="false">Abstraction</button>
+            <p id="comparison-result" role="status" aria-live="polite">An Account keeps its balance private and changes it through validated operations.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="concepts" aria-label="OOP concept comparison quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="inheritance">
+          <p class="section-kicker">12 · Keep subclass boundaries intentional</p>
+          <h2>Encapsulation and inheritance</h2>
+          <p>A subclass does not directly access a superclass's private field. It can use accessible superclass methods; protected members are visible to subclasses but broaden the extension surface and can expose invariants to child implementations.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="inherit-access-title">
+              <title id="inherit-access-title">A subclass uses a parent operation rather than directly changing its private state</title>
+              <rect x="260" y="20" width="300" height="92" rx="14" class="diagram-node diagram-node-accent"/><text x="344" y="53" class="diagram-heading">Account</text><text x="300" y="82" class="diagram-code">private balance</text><text x="294" y="103" class="diagram-code">protected deposit()</text>
+              <path d="M410 114v32m0 0v9" class="diagram-arrow"/>
+              <rect x="260" y="160" width="300" height="42" rx="11" class="diagram-node"/><text x="335" y="187" class="diagram-code">SavingsAccount</text>
+              <text x="585" y="68" class="diagram-note">field: not directly accessible</text><text x="585" y="95" class="diagram-note">method: use the API</text>
+            </svg>
+            <figcaption>Prefer private state with carefully designed protected hooks only when subclasses are a supported extension point.</figcaption>
+          </figure>
+          <div class="callout"><strong>Design rule:</strong> do not make a field protected merely to avoid writing an accessor. Let the parent preserve its own invariants.</div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">13 · Apply the boundary in a web application</p>
+          <h2>Encapsulation in Spring Boot and JavaBeans</h2>
+          <p>Entities, request models, response models, services, and configuration objects all use deliberate state boundaries. Framework conventions do not mean every business object should expose unrestricted setters.</p>
+          <div class="architecture-flow" aria-label="Spring request to domain object to response flow">
+            <span>Request DTO</span><b aria-hidden="true">→</b><span>Controller validation</span><b aria-hidden="true">→</b><span>Service policy</span><b aria-hidden="true">→</b><span>Domain operation</span><b aria-hidden="true">→</b><span>Response DTO</span>
+          </div>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Entities</h3><p>Keep invariants in domain methods. Use persistence-friendly constructors/accessors only as required by the chosen mapping approach.</p></article>
+            <article class="info-card"><h3>DTOs</h3><p>Request DTOs carry untrusted input; validate them at the boundary. Response DTOs should expose only intended data.</p></article>
+            <article class="info-card"><h3>Services</h3><p>Encapsulate use-case coordination and authorization decisions; avoid leaking persistence entities to every layer.</p></article>
+            <article class="info-card"><h3>JavaBeans</h3><p>Conventional private fields and public getters/setters support introspection and some frameworks. Bean conventions are interoperability rules, not a requirement for every POJO.</p></article>
+          </div>
+          <pre><code class="language-java">public final class TransferRequest {
+    private String destination;
+    private long amountCents;
+
+    public String getDestination() { return destination; }
+    public void setDestination(String destination) {
+        this.destination = Objects.requireNonNull(destination).trim();
+    }
+    public long getAmountCents() { return amountCents; }
+    public void setAmountCents(long amountCents) {
+        if (amountCents &lt;= 0) throw new IllegalArgumentException("amount");
+        this.amountCents = amountCents;
+    }
+}</code></pre>
+          <p>For public HTTP APIs, validation annotations can complement domain checks, but they do not replace enforcement of core invariants in the domain model.</p>
+        </section>
+
+        <section class="lesson-section" id="immutable">
+          <p class="section-kicker">14 · Make state stable by construction</p>
+          <h2>Immutable objects and records</h2>
+          <p>An immutable object exposes no operation that changes its observable state after construction. A common pattern uses a final class, private final fields, constructor validation, and no setters. Records are concise, shallowly immutable data carriers with private final component fields and public accessors.</p>
+          <div class="before-after-grid">
+            <article class="comparison-card"><h3>Traditional immutable type</h3><pre><code class="language-java">final class Coordinates {
+    private final int x;
+    private final int y;
+    Coordinates(int x, int y) {
+        this.x = x; this.y = y;
+    }
+    int x() { return x; }
+}</code></pre></article>
+            <article class="comparison-card"><h3>Record (Java 16+)</h3><pre><code class="language-java">record Coordinates(int x, int y) {
+    Coordinates {
+        if (x &lt; 0 || y &lt; 0) throw new IllegalArgumentException();
+    }
+}</code></pre></article>
+          </div>
+          <div class="callout callout-important"><strong>Important:</strong> records are only shallowly immutable. A record component that refers to a mutable collection or object can still expose mutable state unless you defensively copy it.</div>
+          <div class="quiz-slot" data-quiz-group="immutable" aria-label="Immutability and records quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">15 · See the pattern across domains</p>
+          <h2>Enterprise encapsulation scenarios</h2>
+          <div class="scenario-summary-grid">
+            <article><h3>Banking</h3><p>Account operations own balance changes, enforce transaction limits, and coordinate audit records.</p></article>
+            <article><h3>Hospital</h3><p>Patient records validate transitions and work with explicit access policies and audit trails.</p></article>
+            <article><h3>Payroll</h3><p>Salary adjustments use authorized workflows; reports reveal only role-appropriate information.</p></article>
+            <article><h3>E-commerce</h3><p>Inventory exposes reserve/release/sell behavior instead of public stock mutation.</p></article>
+            <article><h3>Student system</h3><p>Marks and grades remain consistent through validated updates and derived calculations.</p></article>
+            <article><h3>Configuration</h3><p>Immutable, validated settings prevent runtime code from mutating shared configuration unexpectedly.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="enterprise" aria-label="Enterprise application quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">16 · Prevent common leaks</p>
+          <h2>Common mistakes and better alternatives</h2>
+          <div class="mistake-list">
+            <article><h3>Public mutable fields</h3><pre><code class="language-java">public int stock;</code></pre><p>Callers can bypass checks. Keep state private and model stock transitions.</p></article>
+            <article><h3>Setters with no rules</h3><pre><code class="language-java">public void setBalance(long value) {
+    balance = value;
+}</code></pre><p>A setter can erase business meaning. Prefer <code>deposit</code>, <code>withdraw</code>, or a validated transition.</p></article>
+            <article><h3>Leaking mutable collections</h3><pre><code class="language-java">public List&lt;String&gt; getRoles() {
+    return roles;
+}</code></pre><p>The caller can mutate internal state. Return an immutable copy or expose safe operations.</p></article>
+            <article><h3>Returning internal mutable objects</h3><p>A getter exposing a mutable date, array, or nested object lets callers alter state indirectly. Copy on input/output or use immutable value types.</p></article>
+            <article><h3>Overengineering accessors</h3><p>Generating a getter/setter for every field can create a public API that exposes representation rather than behavior.</p></article>
+            <article><h3>Confusing privacy with authorization</h3><p>Private is a compile-time access modifier, not a user permission system. Check identity and authorization at the relevant application boundary.</p></article>
+          </div>
+          <h3>Best-practice checklist</h3>
+          <ul class="check-list">
+            <li>Keep fields private by default.</li><li>Validate constructor input and state transitions.</li>
+            <li>Expose behavior and meaningful read operations—not representation by default.</li>
+            <li>Return immutable views or defensive copies for mutable internals.</li>
+            <li>Prefer immutability when the domain allows it.</li><li>Enforce authorization separately from language visibility.</li>
+          </ul>
+          <div class="quiz-slot" data-quiz-group="best-practices" aria-label="Best-practice quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">17 · Follow references and calls</p>
+          <h2>JVM perspective: fields live with objects; methods enforce behavior</h2>
+          <p>For a typical Java object, instance fields are part of the object's state on the heap. A local reference points to that object. The JVM enforces Java access rules during compilation and runtime linkage; private does not mean “stored in a separate secure memory region.” JVM object layout is implementation-dependent.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 245" role="img" aria-labelledby="heap-title heap-desc">
+              <title id="heap-title">A stack reference points to an object whose private fields and methods are grouped on the heap</title>
+              <desc id="heap-desc">A local variable named account points to a heap BankAccount object. Its balance field is private, and public deposit and balance methods define the allowed API.</desc>
+              <rect x="26" y="46" width="215" height="152" rx="14" class="diagram-node diagram-node-muted"/><text x="93" y="78" class="diagram-heading">Thread stack</text><rect x="52" y="100" width="164" height="65" rx="10" class="diagram-node"/><text x="83" y="128" class="diagram-code">account</text><text x="81" y="151" class="diagram-copy">reference →</text>
+              <path d="M218 132h95m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="320" y="31" width="468" height="184" rx="16" class="diagram-node diagram-node-accent"/><text x="491" y="63" class="diagram-heading">Heap · BankAccount object</text>
+              <rect x="346" y="83" width="196" height="91" rx="11" class="diagram-node diagram-node-muted"/><text x="398" y="113" class="diagram-copy">private state</text><text x="376" y="145" class="diagram-code">balanceCents</text>
+              <rect x="558" y="83" width="202" height="91" rx="11" class="diagram-node diagram-node-good"/><text x="600" y="113" class="diagram-copy">public behavior</text><text x="578" y="145" class="diagram-code">deposit() · balance()</text>
+              <text x="154" y="232" class="diagram-note">Access control governs code access; it does not create cryptographic isolation.</text>
+            </svg>
+            <figcaption>Memory layout details vary across JVM implementations; use this diagram as a conceptual object/reference model.</figcaption>
+          </figure>
+          <div class="memory-lab">
+            <h3>Try the access path</h3>
+            <div class="simulator-controls" role="group" aria-label="Choose how to access an account">
+              <button class="btn memory-action" type="button" data-memory-action="field">Direct field write</button>
+              <button class="btn memory-action" type="button" data-memory-action="getter">Read through getter</button>
+              <button class="btn memory-action" type="button" data-memory-action="operation">Validated operation</button>
+            </div>
+            <div class="memory-state" id="memory-state" role="status" aria-live="polite">Heap object: <strong>balance = $120.00</strong> · API: <code>balance()</code>, <code>deposit(amount)</code></div>
+          </div>
+          <div class="callout"><strong>Performance note:</strong> getters and setters are ordinary method calls semantically. JIT compilers may inline small methods; use accessors for a sound API, not as a performance bottleneck by default.</div>
+          <div class="quiz-slot" data-quiz-group="jvm" aria-label="JVM and performance quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">18 · Compile and run these</p>
+          <h2>30 runnable Java 17 examples</h2>
+          <p>Each example is a complete, dependency-free Java source file with a <code>main</code> method. Save one snippet as the matching public class filename, then run <code>javac --release 17 ExampleName.java &amp;&amp; java ExampleName</code>.</p>
+          <div id="example-list" class="example-list" aria-live="polite"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">19 · Check your understanding</p>
+          <h2>25 interactive checkpoint quizzes</h2>
+          <p>Retry questions until correct. Your correct answers and progress are saved on this device.</p>
+          <div id="quiz-list" class="quiz-list"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">20 · Predict before you reveal</p>
+          <h2>20 code prediction games</h2>
+          <p>For each snippet, decide whether it compiles, fails at compile time, or throws at runtime. Then compare your reasoning.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">21 · Practice the design trade-off</p>
+          <h2>20 enterprise design decision challenges</h2>
+          <p>Choose the safer or more maintainable design. Good encapsulation protects rules without exposing unnecessary knobs.</p>
+          <div id="decision-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">22 · Find the leak or invariant bug</p>
+          <h2>20 bug-fixing challenges</h2>
+          <p>Inspect each short example, identify the design or correctness issue, then reveal a focused fix.</p>
+          <div id="debug-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">23 · Put the pieces together</p>
+          <h2>Mini project: Bank Account Management System</h2>
+          <div class="project-brief">
+            <h3>Challenge requirements</h3>
+            <ul>
+              <li>Keep account identity and balance private.</li>
+              <li>Validate the opening balance and every transaction.</li>
+              <li>Expose a read-only balance query and meaningful deposit/withdraw methods.</li>
+              <li>Reject non-positive transactions and overdrafts without changing state.</li>
+              <li>Write a small main program that demonstrates success and rejected operations.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">public final class BankAccount {
+    private final String accountId;
+    private long balanceCents;
+
+    public BankAccount(String accountId, long openingCents) {
+        if (accountId == null || accountId.isBlank()) throw new IllegalArgumentException("accountId");
+        if (openingCents &lt; 0) throw new IllegalArgumentException("opening balance");
+        this.accountId = accountId;
+        this.balanceCents = openingCents;
+    }
+
+    public String accountId() { return accountId; }
+    public long balanceCents() { return balanceCents; }
+
+    public void deposit(long cents) {
+        if (cents &lt;= 0) throw new IllegalArgumentException("deposit must be positive");
+        balanceCents = Math.addExact(balanceCents, cents);
+    }
+
+    public void withdraw(long cents) {
+        if (cents &lt;= 0) throw new IllegalArgumentException("withdrawal must be positive");
+        if (cents &gt; balanceCents) throw new IllegalStateException("insufficient funds");
+        balanceCents -= cents;
+    }
+
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount("A-104", 10_000);
+        account.deposit(2_500);
+        account.withdraw(3_000);
+        System.out.println(account.accountId() + " balance cents: " + account.balanceCents());
+    }
+}</code></pre>
+            <p>Production banking systems also need authentication, authorization, concurrency control, transactionality, idempotency, audit, and secure storage; this example demonstrates object-level invariants only.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">24 · Review with a guided recap</p>
+          <h2>Mastering Encapsulation Step-by-Step</h2>
+          <div class="slideshow" aria-roledescription="carousel" aria-label="Encapsulation lesson slideshow">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter" aria-live="polite">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">25 · Switch to interview practice</p>
+          <div class="interview-heading">
+            <div><h2>Interview questions and answers</h2><p>Use interview mode to surface concise answers, follow-ups, and common traps.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+        </section>
+
+        <section class="lesson-section revision-section" id="revision">
+          <p class="section-kicker">Quick revision</p>
+          <h2>Key takeaways</h2>
+          <ul class="check-list">
+            <li>Encapsulation groups state and behavior behind an intentional API.</li>
+            <li>Private fields protect direct access; domain operations protect valid transitions.</li>
+            <li>Getters and setters should be purposeful, not generated mechanically.</li>
+            <li>Defensive copies and immutable values prevent mutable-reference leaks.</li>
+            <li>Records are shallowly immutable data carriers; mutable components still need care.</li>
+            <li>Java visibility is not authentication, authorization, or encryption.</li>
+          </ul>
+          <div class="callout callout-important"><strong>Decision guide:</strong> start with private state, define invariants, expose only required behavior, and validate at the boundary where the rule belongs.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

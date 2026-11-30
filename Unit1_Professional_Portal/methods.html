@@ -1,1 +1,1105 @@
-<!doctype html><html><head><title>Methods</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Methods</h1><a class="btn btn-secondary" href="constructors.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="access-specifiers.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="methods" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Methods.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Methods</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="A complete Java methods tutorial: declarations, parameters, returns, static and instance methods, overloading, overriding, recursion, Spring Boot, 17 runnable demos, and interview prep.">
+  <title>Methods in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/methods.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/methods.js" defer></script>
+</head>
+<body class="lesson-page methods-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="methods-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Methods in Java</h1>
+    <p class="lesson-subtitle">Turn behavior into reusable, testable units. Learn declarations, parameters, returns, dispatch, recursion, modern Java APIs, and Spring service design.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>20 min read</span><span>17 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="constructors.html">← Previous: Constructors</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="access-specifiers.html">Next: Access Specifiers →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard" id="quest-dashboard" aria-labelledby="quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning game · save progress on this device</p>
+          <h2 id="quest-title">Method Mastery Quest</h2>
+          <p>Clear four short checkpoints to earn XP and badges. Wrong answers give a hint and can be retried.</p>
+        </div>
+        <div class="quest-score" aria-label="Quest score"><strong id="quest-xp">0 XP</strong><span id="quest-count">0 / 4 checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="quest-progress-bar" max="4" value="0" aria-label="Method quest completion">0 of 4</progress>
+        <p id="quest-announcement" role="status" aria-live="polite">Ready when you are. Each correct checkpoint earns 10 XP.</p>
+      </div>
+      <ul class="badge-list" aria-label="Achievement badges">
+        <li class="quest-badge" data-badge="first"><span aria-hidden="true">✦</span><strong>First Call</strong><small>Answer a checkpoint</small></li>
+        <li class="quest-badge" data-badge="overload"><span aria-hidden="true">≋</span><strong>Overload Pro</strong><small>Master signatures</small></li>
+        <li class="quest-badge" data-badge="dispatch"><span aria-hidden="true">↗</span><strong>Dispatch Ready</strong><small>Master overriding</small></li>
+        <li class="quest-badge" data-badge="value"><span aria-hidden="true">◇</span><strong>Value Semantics</strong><small>Master argument passing</small></li>
+        <li class="quest-badge" data-badge="master"><span aria-hidden="true">★</span><strong>Method Master</strong><small>Complete all four</small></li>
+      </ul>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Make behavior clear, reusable, and testable</h2>
+        <p>Learn how Java methods are declared, invoked, composed, and selected—from a small helper function to polymorphic service behavior in an enterprise application.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="methods" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#introduction">What is a method?</a>
+        <a href="#anatomy">Method anatomy</a>
+        <a href="#declaration">Declaration &amp; invocation</a>
+        <a href="#method-types">Method types</a>
+        <a href="#parameters-returns">Parameters &amp; returns</a>
+        <a href="#static-instance">Static vs instance</a>
+        <a href="#overloading">Overloading</a>
+        <a href="#overriding">Overriding</a>
+        <a href="#varargs-recursion">Varargs &amp; recursion</a>
+        <a href="#call-stack">Call stack animation</a>
+        <a href="#pass-by-value">Pass by value</a>
+        <a href="#objects-accessors">Objects, getters &amp; setters</a>
+        <a href="#chaining">Method chaining</a>
+        <a href="#interfaces-functional">Interfaces &amp; functional Java</a>
+        <a href="#spring">Spring Boot &amp; real-world methods</a>
+        <a href="#quest-challenges">Quest checkpoints</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#performance-patterns">Performance &amp; patterns</a>
+        <a href="#slideshow">15-slide recap</a>
+        <a href="#interview">Interview Q&amp;A</a>
+        <a href="#revision">Quick revision</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="introduction">
+          <p class="section-kicker">01 · Start with the why</p>
+          <h2>What is a method?</h2>
+          <p>A <strong>method</strong> is a named block of behavior declared in a class, interface, record, or enum. It can accept input, perform work, and optionally return a result. Methods give a program its vocabulary: a caller asks for an operation without needing to duplicate its implementation.</p>
+          <div class="callout"><strong>Everyday analogy:</strong> pressing a TV remote's <em>volumeUp</em> button requests one operation; using an ATM's <em>withdraw</em> action performs a banking operation; a shopping service's <em>placeOrder</em> coordinates a business workflow.</div>
+          <div class="card-grid two">
+            <div class="info-card"><h3>Reusability</h3><p>Write an operation once and call it from many places. A shared validation method keeps the rule consistent.</p></div>
+            <div class="info-card"><h3>Modularity</h3><p>Give each method a focused responsibility and a clear input/output contract.</p></div>
+            <div class="info-card"><h3>Maintainability</h3><p>Fix behavior at its source instead of searching for duplicated code throughout an application.</p></div>
+            <div class="info-card"><h3>Testability</h3><p>Small methods with explicit inputs and outputs are easier to test in isolation.</p></div>
+          </div>
+          <h3>Before and after: one calculation, one source of truth</h3>
+          <div class="compare-grid">
+            <div class="compare-card"><div class="card-kicker">Repeated logic</div><h3>Copy-paste rules drift</h3><pre><code class="language-java">double invoiceTotal =
+        subtotal + subtotal * 0.08;
+double cartTotal =
+        cartSubtotal + cartSubtotal * 0.08;</code></pre></div>
+            <div class="compare-card"><div class="card-kicker accent">A named method</div><h3>One reusable rule</h3><pre><code class="language-java">static double addTax(double subtotal) {
+    return subtotal * 1.08;
+}
+double invoiceTotal = addTax(subtotal);
+double cartTotal = addTax(cartSubtotal);</code></pre></div>
+          </div>
+          <h3>Example 1 · A simple method (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class SimpleMethodDemo {
+    static void greet() {
+        System.out.println("Welcome to Java methods");
+    }
+
+    public static void main(String[] args) {
+        greet();
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="anatomy">
+          <p class="section-kicker">02 · Read a declaration</p>
+          <h2>Anatomy of a method</h2>
+          <pre><code class="language-java">public int calculateSum(int a, int b) {
+    return a + b;
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 840 235" role="img" aria-labelledby="anatomy-svg-title">
+              <title id="anatomy-svg-title">Method declaration parts identify access, return type, name, parameters, body and return statement</title>
+              <rect x="22" y="24" width="796" height="70" rx="14" class="diagram-node diagram-node-accent"/>
+              <text x="44" y="65" class="diagram-code">public</text><text x="111" y="65" class="diagram-code">int</text><text x="155" y="65" class="diagram-code">calculateSum</text><text x="273" y="65" class="diagram-code">(int a, int b)</text><text x="423" y="65" class="diagram-code">{ return a + b; }</text>
+              <path d="M75 95v46M130 95v46M213 95v46M337 95v46M512 95v46" class="diagram-arrow"/>
+              <rect x="16" y="145" width="126" height="61" rx="11" class="diagram-node"/><text x="37" y="171" class="diagram-heading">Access</text><text x="38" y="191" class="diagram-copy">public</text>
+              <rect x="151" y="145" width="126" height="61" rx="11" class="diagram-node"/><text x="179" y="171" class="diagram-heading">Return type</text><text x="194" y="191" class="diagram-copy">int</text>
+              <rect x="286" y="145" width="126" height="61" rx="11" class="diagram-node"/><text x="312" y="171" class="diagram-heading">Name</text><text x="308" y="191" class="diagram-copy">calculateSum</text>
+              <rect x="421" y="145" width="142" height="61" rx="11" class="diagram-node"/><text x="450" y="171" class="diagram-heading">Parameters</text><text x="451" y="191" class="diagram-copy">int a, int b</text>
+              <rect x="572" y="145" width="246" height="61" rx="11" class="diagram-node"/><text x="601" y="171" class="diagram-heading">Body + return</text><text x="597" y="191" class="diagram-copy">compute, then return a value</text>
+            </svg>
+            <figcaption>The signature is the method name plus parameter types; access and return type are part of the declaration, but return type alone cannot overload a method.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table><caption>What each method component tells the caller</caption><thead><tr><th>Component</th><th>Example</th><th>Purpose</th></tr></thead><tbody>
+              <tr><td>Access modifier</td><td><code>public</code></td><td>Controls which code can call the method</td></tr>
+              <tr><td>Return type</td><td><code>int</code></td><td>Describes the result; use <code>void</code> if no value is returned</td></tr>
+              <tr><td>Method name</td><td><code>calculateSum</code></td><td>Names the operation</td></tr>
+              <tr><td>Parameters</td><td><code>int a, int b</code></td><td>Declare the input values and their types</td></tr>
+              <tr><td>Body</td><td><code>{ ... }</code></td><td>Contains statements that implement the behavior</td></tr>
+              <tr><td>Return statement</td><td><code>return a + b;</code></td><td>Ends execution and supplies a compatible value</td></tr>
+            </tbody></table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="declaration">
+          <p class="section-kicker">03 · Define it, then call it</p>
+          <h2>Method declaration and invocation</h2>
+          <p>A typical method declaration follows this shape:</p>
+          <pre><code class="language-java">accessModifier returnType methodName(parameters) {
+    // statements
+    return result; // omit for void methods
+}</code></pre>
+          <p>An instance method is usually called through an object reference, such as <code>account.deposit(500)</code>. A static method is called through its class, such as <code>Math.sqrt(81)</code>. A method in the same class may be called directly when the context permits it.</p>
+          <pre><code class="language-java">class Greeter {
+    void display() {
+        System.out.println("Hello");
+    }
+
+    static int twice(int value) {
+        return value * 2;
+    }
+
+    public static void main(String[] args) {
+        Greeter obj = new Greeter();
+        obj.display();                  // instance call
+        System.out.println(twice(4));   // same-class static call
+        System.out.println(Math.sqrt(81)); // class-qualified call
+    }
+}</code></pre>
+          <h3>Example 2 · Method with a parameter (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class ParameterMethodDemo {
+    static void greet(String name) {
+        System.out.println("Hello, " + name);
+    }
+
+    public static void main(String[] args) {
+        greet("Ari");
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="invoke-svg-title">
+              <title id="invoke-svg-title">A caller invokes a method with arguments, the JVM enters the selected method body, and a result returns to the caller</title>
+              <rect x="20" y="50" width="174" height="66" rx="13" class="diagram-node"/><text x="61" y="79" class="diagram-heading">Caller</text><text x="41" y="101" class="diagram-code">service.run(input)</text>
+              <path d="M195 83h69m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="272" y="50" width="200" height="66" rx="13" class="diagram-node diagram-node-accent"/><text x="322" y="79" class="diagram-heading">Method body</text><text x="307" y="101" class="diagram-copy">bind + execute logic</text>
+              <path d="M473 83h69m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="550" y="50" width="246" height="66" rx="13" class="diagram-node"/><text x="605" y="79" class="diagram-heading">Result / next action</text><text x="592" y="101" class="diagram-copy">return value or continue</text>
+              <path d="M667 117v37H107V117" class="diagram-arrow"/>
+              <text x="300" y="174" class="diagram-note">A return transfers control back to the invocation point.</text>
+            </svg>
+            <figcaption>Invocation transfers control into a method frame; returning completes that frame and resumes the caller.</figcaption>
+          </figure>
+          <h3>Method execution flow</h3>
+          <p>At a call, Java resolves the method using compile-time types and the overload rules. For an instance override, runtime dispatch selects the implementation for the actual object. Arguments are evaluated and passed by value, a stack frame is created, and execution begins in the method body.</p>
+        </section>
+
+        <section class="lesson-section" id="method-types">
+          <p class="section-kicker">04 · Match inputs and outputs</p>
+          <h2>Four common method shapes</h2>
+          <div class="table-wrap">
+            <table><caption>Classify a method by whether it accepts parameters and returns a value</caption><thead><tr><th>Parameters</th><th>Return value</th><th>Example</th><th>Use case</th></tr></thead><tbody>
+              <tr><td>None</td><td>None (<code>void</code>)</td><td><code>void greet()</code></td><td>Display or trigger a simple action</td></tr>
+              <tr><td>Yes</td><td>None (<code>void</code>)</td><td><code>void greet(String name)</code></td><td>Perform an action using input</td></tr>
+              <tr><td>None</td><td>Yes</td><td><code>int getAge()</code></td><td>Read or calculate a value</td></tr>
+              <tr><td>Yes</td><td>Yes</td><td><code>int add(int a, int b)</code></td><td>Transform input into a result</td></tr>
+            </tbody></table>
+          </div>
+          <div class="card-grid two">
+            <div class="info-card"><h3>No parameters, no return</h3><pre><code class="language-java">void greet() {
+    System.out.println("Hello");
+}</code></pre></div>
+            <div class="info-card"><h3>Parameters, no return</h3><pre><code class="language-java">void greet(String name) {
+    System.out.println("Hello " + name);
+}</code></pre></div>
+            <div class="info-card"><h3>No parameters, returns a value</h3><pre><code class="language-java">int getAge() {
+    return age;
+}</code></pre></div>
+            <div class="info-card"><h3>Parameters and return</h3><pre><code class="language-java">int add(int a, int b) {
+    return a + b;
+}</code></pre></div>
+          </div>
+          <h3>Example 3 · Calculator methods (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Calculator {
+    int add(int left, int right) { return left + right; }
+    int subtract(int left, int right) { return left - right; }
+    int multiply(int left, int right) { return left * right; }
+}
+
+class CalculatorDemo {
+    public static void main(String[] args) {
+        Calculator calculator = new Calculator();
+        System.out.println(calculator.add(8, 3));
+        System.out.println(calculator.subtract(8, 3));
+        System.out.println(calculator.multiply(8, 3));
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="parameters-returns">
+          <p class="section-kicker">05 · Move information through calls</p>
+          <h2>Parameters, arguments, and return values</h2>
+          <p><strong>Formal parameters</strong> are the variables in a method declaration; <strong>actual arguments</strong> are the expressions supplied at a call site. Java evaluates each argument and passes a copy of its value to the corresponding parameter.</p>
+          <pre><code class="language-java">static int add(int left, int right) { // formal parameters
+    return left + right;
+}
+int total = add(7, 5);                // actual arguments</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 195" role="img" aria-labelledby="params-svg-title">
+              <title id="params-svg-title">Call-site expressions are evaluated, copied into formal parameters, used by the method, and a result is returned</title>
+              <rect x="22" y="45" width="210" height="70" rx="13" class="diagram-node"/><text x="50" y="75" class="diagram-heading">Actual arguments</text><text x="63" y="98" class="diagram-code">add(7, 5)</text>
+              <path d="M233 80h64m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="304" y="45" width="210" height="70" rx="13" class="diagram-node diagram-node-accent"/><text x="342" y="75" class="diagram-heading">Formal parameters</text><text x="344" y="98" class="diagram-code">left = 7, right = 5</text>
+              <path d="M515 80h64m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="586" y="45" width="210" height="70" rx="13" class="diagram-node"/><text x="647" y="75" class="diagram-heading">Method result</text><text x="652" y="98" class="diagram-code">return 12</text>
+              <text x="240" y="153" class="diagram-note">Argument values are copied at the call boundary; return values flow back to the caller.</text>
+            </svg>
+            <figcaption>The parameter names are local to the method call. A return value is a separate flow from the method back to its caller.</figcaption>
+          </figure>
+          <h3>Return types</h3>
+          <ul>
+            <li><code>void</code> means the method does not return a value. A bare <code>return;</code> may exit early from a void method.</li>
+            <li>Primitive return types such as <code>int</code>, <code>boolean</code>, or <code>double</code> return a primitive value.</li>
+            <li>Object return types return an object reference; the referenced object may be <code>null</code> unless the contract prevents it.</li>
+            <li>Collection return types such as <code>List&lt;String&gt;</code> return a collection reference. Choose mutability and ownership deliberately.</li>
+          </ul>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 150" role="img" aria-labelledby="return-svg-title">
+              <title id="return-svg-title">A method computes a value and returns it to the caller, which can store or use the result</title>
+              <rect x="34" y="39" width="225" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="82" y="67" class="diagram-heading">Method</text><text x="69" y="89" class="diagram-code">return result</text>
+              <path d="M261 70h132m-9-8 9 8-9 8" class="diagram-arrow"/>
+              <rect x="400" y="39" width="365" height="62" rx="12" class="diagram-node"/><text x="452" y="67" class="diagram-heading">Caller receives the value</text><text x="454" y="89" class="diagram-copy">store it · pass it on · display it</text>
+            </svg>
+            <figcaption>A return statement ends the current method invocation and transfers the value to the call expression.</figcaption>
+          </figure>
+          <h3>Example 4 · Method returning a value (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class ReturnValueDemo {
+    static int square(int value) {
+        return value * value;
+    }
+
+    public static void main(String[] args) {
+        int result = square(7);
+        System.out.println(result);
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="static-instance">
+          <p class="section-kicker">06 · Choose class or object behavior</p>
+          <h2>Static methods and instance methods</h2>
+          <p>A <strong>static method</strong> belongs to the class-level API and is normally called with the class name, such as <code>Math.sqrt(81)</code>. An <strong>instance method</strong> is invoked on an object and can use that object's instance fields through <code>this</code>.</p>
+          <p>Methods are not copied into every object. The class's method code is shared; an instance call supplies a receiver object. Static fields belong to the class, while instance fields belong to each object. This distinction is more useful than thinking of methods as per-object memory.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 220" role="img" aria-labelledby="static-svg-title">
+              <title id="static-svg-title">One class-level static method serves multiple objects; each object stores its own fields and invokes shared instance method code with a receiver</title>
+              <rect x="286" y="15" width="248" height="64" rx="13" class="diagram-node diagram-node-accent"/><text x="353" y="43" class="diagram-heading">Employee class</text><text x="315" y="65" class="diagram-code">static headcount()</text>
+              <path d="M410 80v38M410 118H185v19M410 118h225v19" class="diagram-arrow"/>
+              <rect x="42" y="138" width="280" height="58" rx="12" class="diagram-node"/><text x="106" y="164" class="diagram-heading">employee A</text><text x="93" y="185" class="diagram-code">id = 10 · salary = 70k</text>
+              <rect x="498" y="138" width="280" height="58" rx="12" class="diagram-node"/><text x="562" y="164" class="diagram-heading">employee B</text><text x="550" y="185" class="diagram-code">id = 11 · salary = 80k</text>
+              <text x="273" y="217" class="diagram-note">Static behavior is class-qualified; instance behavior uses the selected receiver's state.</text>
+            </svg>
+            <figcaption>Instance methods can read or update the receiver object's state; static methods have no implicit <code>this</code>.</figcaption>
+          </figure>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="instance-flow-title">
+              <title id="instance-flow-title">An account.deposit call supplies the account as receiver, validates the amount, and updates that account's balance</title>
+              <rect x="18" y="58" width="176" height="72" rx="13" class="diagram-node diagram-node-accent"/><text x="58" y="87" class="diagram-heading">Caller</text><text x="41" y="111" class="diagram-code">account.deposit(500)</text>
+              <path d="M195 94h42m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="244" y="58" width="176" height="72" rx="13" class="diagram-node"/><text x="277" y="87" class="diagram-heading">Receiver object</text><text x="280" y="111" class="diagram-code">this = account</text>
+              <path d="M421 94h42m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="470" y="58" width="155" height="72" rx="13" class="diagram-node"/><text x="490" y="87" class="diagram-heading">deposit(500)</text><text x="489" y="111" class="diagram-copy">validate input</text>
+              <path d="M626 94h42m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="675" y="58" width="128" height="72" rx="13" class="diagram-node diagram-node-accent"/><text x="695" y="87" class="diagram-heading">Updated state</text><text x="694" y="111" class="diagram-code">balance += 500</text>
+              <text x="219" y="173" class="diagram-note">The method code is shared; the receiver determines which object's state it reads or changes.</text>
+            </svg>
+            <figcaption>An instance call passes the selected object as the implicit <code>this</code> receiver.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <div class="table-tools" role="group" aria-label="Emphasize a comparison column">
+              <span>Emphasize:</span>
+              <button type="button" class="table-focus" data-table="static-instance-table" data-column="1" aria-pressed="false">Static</button>
+              <button type="button" class="table-focus" data-table="static-instance-table" data-column="2" aria-pressed="false">Instance</button>
+            </div>
+            <table id="static-instance-table" class="interactive-table">
+              <caption>Choose static for class-level operations; choose instance for behavior tied to object state.</caption>
+              <thead><tr><th>Concern</th><th>Static method</th><th>Instance method</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Association</th><td>Class</td><td>Specific object (receiver)</td></tr>
+                <tr><th scope="row">Invocation</th><td><code>Math.sqrt(81)</code></td><td><code>account.deposit(500)</code></td></tr>
+                <tr><th scope="row">Direct access</th><td>Static members; no <code>this</code></td><td>Instance and static members</td></tr>
+                <tr><th scope="row">Memory</th><td>Method code is class-level/shared</td><td>Method code is shared; receiver carries instance state</td></tr>
+                <tr><th scope="row">Typical use</th><td>Pure helper, factory, entry point</td><td>Domain behavior and state changes</td></tr>
+                <tr><th scope="row">Polymorphism</th><td>Static methods are hidden, not overridden</td><td>Overridable instance methods use runtime dispatch</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre class="code-example" data-runnable><code class="language-java">class MathTool {
+    static double squareRoot(double value) {
+        return Math.sqrt(value);
+    }
+}
+
+class StaticMethodDemo {
+    public static void main(String[] args) {
+        System.out.println(MathTool.squareRoot(81));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class Product {
+    private final String name;
+    private int stock;
+
+    Product(String name, int stock) {
+        this.name = name;
+        this.stock = stock;
+    }
+
+    void sellOne() {
+        if (stock &lt;= 0) throw new IllegalStateException("Out of stock");
+        stock--;
+    }
+
+    String status() { return name + ": " + stock + " left"; }
+}
+
+class InstanceMethodDemo {
+    public static void main(String[] args) {
+        Product product = new Product("Keyboard", 3);
+        product.sellOne();
+        System.out.println(product.status());
+    }
+}</code></pre>
+          <p>Enterprise examples: use a static parser for stateless conversion; use an instance <code>Account.withdraw</code> method to enforce rules against that account's balance.</p>
+          <h3>Example 5 · Employee instance behavior (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Employee {
+    private final String name;
+    private final int annualSalary;
+
+    Employee(String name, int annualSalary) {
+        this.name = name;
+        this.annualSalary = annualSalary;
+    }
+
+    int monthlySalary() { return annualSalary / 12; }
+    String summary() { return name + " earns " + monthlySalary() + " per month"; }
+}
+
+class EmployeeMethodDemo {
+    public static void main(String[] args) {
+        Employee employee = new Employee("Mina", 72_000);
+        System.out.println(employee.summary());
+    }
+}</code></pre>
+          <h3>Example 6 · Student result methods (runnable)</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class Student {
+    private final String name;
+    private final int math;
+    private final int science;
+
+    Student(String name, int math, int science) {
+        this.name = name;
+        this.math = math;
+        this.science = science;
+    }
+
+    int total() { return math + science; }
+    double average() { return total() / 2.0; }
+    String report() { return name + ": " + average(); }
+}
+
+class StudentMethodDemo {
+    public static void main(String[] args) {
+        Student student = new Student("Asha", 92, 88);
+        System.out.println(student.report());
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="overloading">
+          <p class="section-kicker">07 · Same name, distinct inputs</p>
+          <h2>Method overloading</h2>
+          <p>Overloading declares multiple methods with the same name but different parameter lists. The compiler resolves a call at compile time using the argument count and types, then applies Java's overload-resolution rules. This is called compile-time polymorphism.</p>
+          <pre><code class="language-java">int add() { return 0; }
+int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 215" role="img" aria-labelledby="overload-svg-title">
+              <title id="overload-svg-title">The compiler matches a method call's argument count and types to the most specific applicable overload</title>
+              <rect x="20" y="70" width="190" height="68" rx="13" class="diagram-node diagram-node-accent"/><text x="62" y="99" class="diagram-heading">add(arguments)</text><text x="49" y="121" class="diagram-copy">call-site types</text>
+              <path d="M211 104h63m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="280" y="70" width="200" height="68" rx="13" class="diagram-node"/><text x="318" y="99" class="diagram-heading">Compile-time resolve</text><text x="315" y="121" class="diagram-copy">arity + conversions</text>
+              <path d="M481 104h54m0 0V39m0 65v65M536 39h49m-8-8 8 8-8 8M536 104h49m-8-8 8 8-8 8M536 169h49m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="590" y="15" width="210" height="48" rx="11" class="diagram-node"/><text x="625" y="45" class="diagram-code">add()</text>
+              <rect x="590" y="80" width="210" height="48" rx="11" class="diagram-node"/><text x="625" y="110" class="diagram-code">add(int, int)</text>
+              <rect x="590" y="145" width="210" height="48" rx="11" class="diagram-node"/><text x="625" y="175" class="diagram-code">add(double, double)</text>
+            </svg>
+            <figcaption>Overload selection happens at compile time. The runtime object type does not choose between overloads.</figcaption>
+          </figure>
+          <div class="card-grid two">
+            <div class="info-card"><h3>Valid overload differences</h3><ul><li>Different parameter count</li><li>Different parameter types</li><li>Different parameter order when types differ</li></ul></div>
+            <div class="info-card"><h3>Not enough to overload</h3><ul><li>Changing only the return type</li><li>Changing only parameter names</li><li>Changing only access modifier</li></ul></div>
+          </div>
+          <pre class="code-example" data-runnable><code class="language-java">class Calculator {
+    int add(int a, int b) { return a + b; }
+    double add(double a, double b) { return a + b; }
+    int add(int a, int b, int c) { return a + b + c; }
+}
+
+class OverloadingDemo {
+    public static void main(String[] args) {
+        Calculator calculator = new Calculator();
+        System.out.println(calculator.add(2, 3));
+        System.out.println(calculator.add(2.5, 3.5));
+        System.out.println(calculator.add(1, 2, 3));
+    }
+}</code></pre>
+          <h3>Overload ambiguity and invalid declaration</h3>
+          <pre><code class="language-java">// Invalid: return type alone does not distinguish signatures.
+// int parse(String value) { return 0; }
+// double parse(String value) { return 0.0; }
+
+// Can be ambiguous with a null argument:
+// void show(String value) {}
+// void show(Integer value) {}
+// show(null); // compiler cannot choose the more specific overload
+</code></pre>
+          <p>Prefer overload sets that are predictable at call sites. Primitive widening, boxing, varargs, generic inference, and <code>null</code> can make resolution less obvious; use explicit types or distinct names when intent is unclear.</p>
+        </section>
+
+        <section class="lesson-section" id="overriding">
+          <p class="section-kicker">08 · Specialize inherited behavior</p>
+          <h2>Method overriding and runtime dispatch</h2>
+          <p>Overriding provides a subclass-specific implementation of an inherited instance method with a compatible signature. Use <code>@Override</code> so the compiler verifies that the declaration really overrides a parent method.</p>
+          <ul>
+            <li>Overriding requires inheritance (or an interface implementation).</li>
+            <li>The overriding method cannot reduce visibility; its return type may be covariant.</li>
+            <li>Static methods are hidden, not overridden. Private and final methods cannot be overridden.</li>
+            <li>At runtime, an instance call dispatches to the implementation for the actual object's class.</li>
+          </ul>
+          <pre class="code-example" data-runnable><code class="language-java">class Animal {
+    String sound() { return "Some sound"; }
+}
+
+class Dog extends Animal {
+    @Override String sound() { return "Woof"; }
+}
+
+class Cat extends Animal {
+    @Override String sound() { return "Meow"; }
+}
+
+class OverridingDemo {
+    static void announce(Animal animal) {
+        System.out.println(animal.sound());
+    }
+    public static void main(String[] args) {
+        Animal first = new Dog();
+        Animal second = new Cat();
+        announce(first);
+        announce(second);
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="dispatch-svg-title">
+              <title id="dispatch-svg-title">A call compiled against Animal.sound is dynamically dispatched to Dog.sound or Cat.sound based on the actual object</title>
+              <rect x="24" y="64" width="190" height="68" rx="13" class="diagram-node diagram-node-accent"/><text x="65" y="93" class="diagram-heading">Animal ref</text><text x="56" y="115" class="diagram-code">animal.sound()</text>
+              <path d="M215 98h71m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="294" y="64" width="210" height="68" rx="13" class="diagram-node"/><text x="343" y="93" class="diagram-heading">Runtime object</text><text x="352" y="115" class="diagram-copy">inspect actual type</text>
+              <path d="M505 98h49m0 0V45m0 53v53M555 45h32m-8-8 8 8-8 8M555 151h32m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="592" y="22" width="190" height="48" rx="11" class="diagram-node"/><text x="649" y="52" class="diagram-code">Dog.sound()</text>
+              <rect x="592" y="127" width="190" height="48" rx="11" class="diagram-node"/><text x="649" y="157" class="diagram-code">Cat.sound()</text>
+            </svg>
+            <figcaption>The reference type controls which methods are visible to the compiler; the runtime class selects an overridden implementation.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <div class="table-tools" role="group" aria-label="Emphasize a comparison column">
+              <span>Emphasize:</span>
+              <button type="button" class="table-focus" data-table="overload-override-table" data-column="1" aria-pressed="false">Overloading</button>
+              <button type="button" class="table-focus" data-table="overload-override-table" data-column="2" aria-pressed="false">Overriding</button>
+            </div>
+            <table id="overload-override-table" class="interactive-table">
+              <caption>Two forms of polymorphism with different selection rules</caption>
+              <thead><tr><th>Concern</th><th>Overloading</th><th>Overriding</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Parameter signature</th><td>Must differ</td><td>Must be compatible with inherited method</td></tr>
+                <tr><th scope="row">Inheritance required?</th><td>No</td><td>Yes</td></tr>
+                <tr><th scope="row">Binding</th><td>Compile time</td><td>Runtime for instance calls</td></tr>
+                <tr><th scope="row">Polymorphism</th><td>Compile-time polymorphism</td><td>Runtime polymorphism</td></tr>
+                <tr><th scope="row">Performance</th><td>Resolved during compilation</td><td>Virtual dispatch; JVM may optimize hot calls</td></tr>
+                <tr><th scope="row">Example</th><td><code>add(int,int)</code>, <code>add(double,double)</code></td><td><code>Dog.sound()</code> overrides <code>Animal.sound()</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="varargs-recursion">
+          <p class="section-kicker">09 · Handle flexible input and self-similar work</p>
+          <h2>Varargs and recursive methods</h2>
+          <h3>Variable arguments</h3>
+          <p>A varargs parameter, written <code>Type... name</code>, accepts zero or more arguments and is treated as an array inside the method. It must be the final parameter, and a method can have only one varargs parameter.</p>
+          <pre class="code-example" data-runnable><code class="language-java">class VarargsDemo {
+    static int sum(int... numbers) {
+        int total = 0;
+        for (int number : numbers) total += number;
+        return total;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(sum());
+        System.out.println(sum(3, 4));
+        System.out.println(sum(1, 2, 3, 4));
+    }
+}</code></pre>
+          <p>Varargs are convenient for small, optional argument lists such as formatting helpers. For large or semantically rich inputs, use a collection or a named request object. Be mindful of overloads that combine varargs with <code>null</code>.</p>
+          <h3>Recursion: a method calls itself on a smaller problem</h3>
+          <p>Every recursive method needs a <strong>base case</strong> that returns without another recursive call and a <strong>progress step</strong> that moves toward it. Without those, recursion continues until a stack overflow.</p>
+          <pre><code class="language-java">static long factorial(int n) {
+    if (n &lt;= 1) return 1;      // base condition
+    return n * factorial(n - 1); // smaller subproblem
+}</code></pre>
+          <pre><code class="language-java">static long fibonacci(int n) {
+    if (n &lt;= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}</code></pre>
+          <p>The simple recursive Fibonacci definition is easy to understand but repeats work exponentially. Use iteration or memoization for larger inputs.</p>
+          <pre><code class="language-java">static int sumTo(int n) {
+    if (n &lt;= 0) return 0;
+    return n + sumTo(n - 1);
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class FactorialDemo {
+    static long factorial(int n) {
+        if (n &lt; 0) throw new IllegalArgumentException("n must be non-negative");
+        if (n &lt;= 1) return 1;
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(factorial(5));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class FibonacciDemo {
+    static long fibonacci(int n) {
+        if (n &lt; 0) throw new IllegalArgumentException("n must be non-negative");
+        if (n &lt;= 1) return n;
+        return fibonacci(n - 1) + fibonacci(n - 2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fibonacci(10));
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="recursion-svg-title">
+              <title id="recursion-svg-title">factorial of three calls factorial of two, then factorial of one; return values unwind back to the first call</title>
+              <rect x="289" y="18" width="240" height="48" rx="11" class="diagram-node diagram-node-accent"/><text x="355" y="48" class="diagram-code">factorial(3)</text>
+              <path d="M409 67v23m-8-8 8 8 8-8" class="diagram-arrow"/>
+              <rect x="289" y="94" width="240" height="48" rx="11" class="diagram-node"/><text x="355" y="124" class="diagram-code">factorial(2)</text>
+              <path d="M409 143v23m-8-8 8 8 8-8" class="diagram-arrow"/>
+              <rect x="289" y="170" width="240" height="42" rx="11" class="diagram-node"/><text x="355" y="197" class="diagram-code">factorial(1) = 1</text>
+              <path d="M540 190h152V116h-154m154 74v-75" class="diagram-arrow"/>
+              <text x="545" y="103" class="diagram-note">unwind: 1 → 2 → 6</text>
+            </svg>
+            <figcaption>Each call keeps its own parameter and pending multiplication until the base case returns.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="call-stack">
+          <p class="section-kicker">10 · See method frames in motion</p>
+          <h2>Method call stack</h2>
+          <p>Each active method invocation has a <strong>stack frame</strong> containing its parameters, local variables, and return location. Calls push frames; returns pop them. The thread's stack is limited, so deep or unbounded recursion can throw <code>StackOverflowError</code>.</p>
+          <div class="stack-lab" aria-labelledby="stack-title">
+            <div class="stack-lab-head">
+              <div><h3 id="stack-title">Call stack: factorial(3)</h3><p>Watch frames push on calls and pop as values return.</p></div>
+              <button type="button" id="stack-animation" class="stack-run">Animate stack</button>
+            </div>
+            <div class="stack-frames" id="stack-frames" aria-label="Method call stack frames">
+              <div class="stack-frame is-active" data-frame="main"><strong>main()</strong><span>calls factorial(3)</span></div>
+            </div>
+            <p class="stack-status" id="stack-status" role="status" aria-live="polite">The caller frame is waiting for the method result.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="pass-by-value">
+          <p class="section-kicker">11 · Understand what is copied</p>
+          <h2>Java is always pass-by-value</h2>
+          <p>For a primitive argument, Java copies the primitive value into the parameter. For an object argument, Java copies the <strong>reference value</strong> into the parameter. Both references initially point to the same object, so a method can mutate that object—but assigning a different object to the local parameter does not change the caller's variable.</p>
+          <div class="compare-grid">
+            <div class="compare-card"><div class="card-kicker">Primitive value</div><h3>Changing the copy</h3><pre><code class="language-java">static void changeValue(int n) {
+    n = 99;
+}
+int score = 10;
+changeValue(score);
+// score is still 10</code></pre></div>
+            <div class="compare-card"><div class="card-kicker accent">Reference value</div><h3>Mutate vs reassign</h3><pre><code class="language-java">static void rename(Employee e) {
+    e.setName("Updated"); // shared object changes
+    e = new Employee();  // only local copy changes
+}</code></pre></div>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 220" role="img" aria-labelledby="value-svg-title">
+              <title id="value-svg-title">The caller reference is copied into a parameter; both point to the same object until the local parameter is reassigned</title>
+              <rect x="18" y="27" width="182" height="62" rx="12" class="diagram-node"/><text x="59" y="54" class="diagram-heading">Caller variable</text><text x="77" y="76" class="diagram-code">employee</text>
+              <rect x="18" y="129" width="182" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="59" y="156" class="diagram-heading">Parameter copy</text><text x="80" y="178" class="diagram-code">e</text>
+              <rect x="450" y="70" width="300" height="78" rx="14" class="diagram-node"/><text x="554" y="101" class="diagram-heading">One shared object</text><text x="538" y="125" class="diagram-code">Employee{name = "Ava"}</text>
+              <path d="M201 58h112v50h129m-8-8 8 8-8 8M201 160h110v-52h130m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <text x="218" y="202" class="diagram-note">Mutate the object: visible to both. Reassign e: caller variable still points to its original object.</text>
+            </svg>
+            <figcaption>The reference itself is copied by value. Java does not pass objects by reference.</figcaption>
+          </figure>
+          <pre class="code-example" data-runnable><code class="language-java">class Employee {
+    private String name;
+    Employee(String name) { this.name = name; }
+    String name() { return name; }
+    void setName(String name) { this.name = name; }
+}
+
+class PassByValueDemo {
+    static void changeValue(int value) {
+        value = 99;
+    }
+
+    static void changeEmployee(Employee employee) {
+        employee.setName("Updated");
+        employee = new Employee("Local replacement");
+    }
+
+    public static void main(String[] args) {
+        int score = 10;
+        changeValue(score);
+        Employee employee = new Employee("Ava");
+        changeEmployee(employee);
+        System.out.println(score);
+        System.out.println(employee.name());
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="objects-accessors">
+          <p class="section-kicker">12 · Keep behavior next to the right state</p>
+          <h2>Methods, objects, getters, and setters</h2>
+          <p>Instance methods express object behavior and protect invariants. Encapsulation is not simply generating a getter and setter for every field: expose the smallest useful API, validate writes, and prefer domain operations such as <code>account.withdraw(amount)</code> over unrestricted balance mutation.</p>
+          <h3>Employee, account, and customer behavior</h3>
+          <pre><code class="language-java">class Account {
+    private long balanceCents;
+
+    long balanceCents() {
+        return balanceCents; // a read-only query
+    }
+
+    void deposit(long cents) {
+        if (cents &lt;= 0) throw new IllegalArgumentException("amount must be positive");
+        balanceCents += cents;
+    }
+}</code></pre>
+          <h3>Getter and setter guidelines</h3>
+          <ul>
+            <li>Use getters for meaningful read access; keep fields private.</li>
+            <li>Add setters only when mutation is part of the model's lifecycle.</li>
+            <li>Validate new values and keep invariants intact after every change.</li>
+            <li>Use immutable objects or command-style methods when arbitrary setters would allow inconsistent state.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="chaining">
+          <p class="section-kicker">13 · Compose readable calls</p>
+          <h2>Method chaining</h2>
+          <p>Method chaining works when an operation returns the receiver or another object that exposes the next operation. <code>StringBuilder</code> uses this style for incremental text creation. Builders often return <code>this</code> from configuration methods and a separate value from <code>build()</code>.</p>
+          <pre><code class="language-java">String message = new StringBuilder()
+        .append("Java")
+        .append(" methods")
+        .toString();</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 165" role="img" aria-labelledby="chain-svg-title">
+              <title id="chain-svg-title">Builder configuration methods return the same builder, then build creates the final Product</title>
+              <rect x="18" y="45" width="175" height="58" rx="12" class="diagram-node"/><text x="56" y="80" class="diagram-code">builder()</text>
+              <path d="M194 74h39m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="240" y="45" width="160" height="58" rx="12" class="diagram-node"/><text x="272" y="80" class="diagram-code">setName()</text>
+              <path d="M401 74h39m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="447" y="45" width="150" height="58" rx="12" class="diagram-node"/><text x="482" y="80" class="diagram-code">setAge()</text>
+              <path d="M598 74h39m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="644" y="45" width="158" height="58" rx="12" class="diagram-node diagram-node-accent"/><text x="687" y="80" class="diagram-code">build()</text>
+              <text x="247" y="139" class="diagram-note">configuration methods return the builder; build returns the completed value</text>
+            </svg>
+            <figcaption>Fluent APIs are readable when each step is clear. Avoid long chains that hide side effects or make intermediate errors hard to locate.</figcaption>
+          </figure>
+          <pre><code class="language-java">Product product = new Product.Builder()
+        .name("Keyboard")
+        .priceCents(7999)
+        .category("Accessories")
+        .build();</code></pre>
+        </section>
+
+        <section class="lesson-section" id="interfaces-functional">
+          <p class="section-kicker">14 · Use Java's method contracts</p>
+          <h2>Methods in interfaces, abstract classes, records, and functional Java</h2>
+          <div class="card-grid two">
+            <div class="info-card"><h3>Interface abstract method</h3><p>Declares a contract that an implementing class supplies.</p><pre><code class="language-java">interface Notifier {
+    void send(String message);
+}</code></pre></div>
+            <div class="info-card"><h3>Default method</h3><p>Provides inherited behavior that implementing types may override.</p><pre><code class="language-java">interface Auditable {
+    default String source() {
+        return "application";
+    }
+}</code></pre></div>
+            <div class="info-card"><h3>Static and private interface methods</h3><p>Static methods are called on the interface; private helpers (Java 9+) share implementation among interface methods.</p><pre><code class="language-java">interface TextRules {
+    static boolean blank(String s) {
+        return normalize(s).isEmpty();
+    }
+    private static String normalize(String s) {
+        return s == null ? "" : s.trim();
+    }
+}</code></pre></div>
+            <div class="info-card"><h3>Abstract class</h3><p>Can mix abstract operations with concrete shared behavior and instance state.</p><pre><code class="language-java">abstract class Report {
+    abstract String content();
+    String render() { return "[" + content() + "]"; }
+}</code></pre></div>
+          </div>
+          <h3>Example 14 · Interface default method (runnable)</h3>
+          <p>Default methods let an interface add reusable behavior while preserving a contract that implementations can override.</p>
+          <pre class="code-example" data-runnable><code class="language-java">interface Greeting {
+    default String greet(String name) {
+        return "Hello, " + name;
+    }
+}
+
+class FriendlyGreeting implements Greeting {
+}
+
+class InterfaceDefaultMethodDemo {
+    public static void main(String[] args) {
+        Greeting greeting = new FriendlyGreeting();
+        System.out.println(greeting.greet("Java"));
+    }
+}</code></pre>
+          <h3>Functional interfaces, lambdas, and method references</h3>
+          <p>A functional interface has one abstract method and can be implemented with a lambda. A method reference such as <code>String::toUpperCase</code> refers to a compatible existing method instead of writing a lambda body.</p>
+          <pre class="code-example" data-runnable><code class="language-java">import java.util.function.Function;
+
+class MethodReferenceDemo {
+    public static void main(String[] args) {
+        Function&lt;String, String&gt; upper = String::toUpperCase;
+        System.out.println(upper.apply("java methods"));
+    }
+}</code></pre>
+          <h3>Methods in records</h3>
+          <p>Records provide component accessor methods automatically. You may add custom query or business helper methods, while the record remains a value-oriented data carrier.</p>
+          <pre><code class="language-java">record Rectangle(double width, double height) {
+    double area() {
+        return width * height;
+    }
+    boolean isSquare() {
+        return width == height;
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">15 · Use methods at application boundaries</p>
+          <h2>Methods in Spring Boot and real-world systems</h2>
+          <p>Spring applications use methods to separate HTTP handling, business orchestration, and persistence. A controller method maps a request to an application service; a service method coordinates rules; repository methods read or write data. Keep each layer's contract focused.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="spring-svg-title">
+              <title id="spring-svg-title">An HTTP request invokes a controller method, which calls a service method, which calls a repository method and returns a response</title>
+              <rect x="16" y="48" width="165" height="66" rx="13" class="diagram-node"/><text x="47" y="77" class="diagram-heading">HTTP request</text><text x="55" y="99" class="diagram-copy">GET /employees</text>
+              <path d="M182 81h34m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="222" y="48" width="174" height="66" rx="13" class="diagram-node diagram-node-accent"/><text x="260" y="77" class="diagram-heading">Controller</text><text x="253" y="99" class="diagram-code">getEmployees()</text>
+              <path d="M397 81h34m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="437" y="48" width="174" height="66" rx="13" class="diagram-node"/><text x="479" y="77" class="diagram-heading">Service</text><text x="466" y="99" class="diagram-code">listEmployees()</text>
+              <path d="M612 81h34m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="652" y="48" width="158" height="66" rx="13" class="diagram-node"/><text x="689" y="77" class="diagram-heading">Repository</text><text x="678" y="99" class="diagram-code">findAll()</text>
+              <path d="M731 115v39H98V115" class="diagram-arrow"/>
+              <text x="317" y="177" class="diagram-note">data → domain result → HTTP response</text>
+            </svg>
+            <figcaption>Each method is a boundary: accept a clear input, delegate to the next layer, and return an intentional result.</figcaption>
+          </figure>
+          <h3>Supporting example · Plain-Java controller model (runnable)</h3>
+          <p>This dependency-free demo models an endpoint method and response so it can compile with the other Java 17 examples. The complete framework-backed example follows.</p>
+          <pre class="code-example" data-runnable><code class="language-java">import java.util.List;
+
+class Employee {
+    private final int id;
+    private final String name;
+    Employee(int id, String name) { this.id = id; this.name = name; }
+    int id() { return id; }
+    String name() { return name; }
+}
+
+class EmployeeService {
+    List&lt;Employee&gt; findAll() {
+        return List.of(new Employee(4, "Maya"), new Employee(9, "Omar"));
+    }
+}
+
+class EmployeeController {
+    private final EmployeeService service;
+    EmployeeController(EmployeeService service) { this.service = service; }
+    List&lt;Employee&gt; getEmployees() { return service.findAll(); }
+}
+
+class SpringControllerMethodDemo {
+    public static void main(String[] args) {
+        EmployeeController controller = new EmployeeController(new EmployeeService());
+        for (Employee employee : controller.getEmployees()) {
+            System.out.println(employee.id() + " " + employee.name());
+        }
+    }
+}</code></pre>
+      <h3>Example 15 · Spring Boot controller method (complete Web example)</h3>
+      <p>Use a Spring Boot project with the <code>spring-boot-starter-web</code> dependency. Put this source in <code>src/main/java/com/example/methods/MethodsApplication.java</code>; then run <code>./mvnw spring-boot:run</code> and request <code>GET /employees</code>.</p>
+      <pre><code class="language-xml">&lt;dependency&gt;
+&lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+&lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+      <pre><code class="language-java">package com.example.methods;
+
+import java.util.List;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@SpringBootApplication
+public class MethodsApplication {
+public static void main(String[] args) {
+    SpringApplication.run(MethodsApplication.class, args);
+}
+}
+
+record EmployeeResponse(long id, String name) {}
+
+@Service
+class EmployeeService {
+List&lt;EmployeeResponse&gt; findAll() {
+    return List.of(
+            new EmployeeResponse(4, "Maya"),
+            new EmployeeResponse(9, "Omar"));
+}
+}
+
+@RestController
+@RequestMapping("/employees")
+class EmployeeController {
+private final EmployeeService service;
+
+EmployeeController(EmployeeService service) {
+    this.service = service;
+}
+
+@GetMapping
+List&lt;EmployeeResponse&gt; getEmployees() {
+    return service.findAll();
+}
+}</code></pre>
+      <p>The service owns business coordination; avoid putting database policy or complex business rules in the controller method. In a persistence-backed application, the service can delegate to an injected repository method such as <code>findAll()</code>.</p>
+      <h3>Repository method contract (Spring Data JPA)</h3>
+      <pre><code class="language-java">@Repository
+interface EmployeeRepository extends JpaRepository&lt;EmployeeEntity, Long&gt; {
+List&lt;EmployeeEntity&gt; findAll();
+}</code></pre>
+      <p>Add <code>spring-boot-starter-data-jpa</code> and define the entity and database configuration before using this repository in a runnable application.</p>
+          <h3>Enterprise method examples</h3>
+          <div class="table-wrap">
+            <table><caption>Methods model focused operations across common business systems</caption><thead><tr><th>System</th><th>Example operation</th><th>Responsibility</th></tr></thead><tbody>
+              <tr><td>Employee management</td><td><code>updateEmployeeProfile(id, command)</code></td><td>Validate and apply a profile change</td></tr>
+              <tr><td>Student management</td><td><code>calculateGrade(scores)</code></td><td>Calculate a result from validated scores</td></tr>
+              <tr><td>Banking</td><td><code>transfer(from, to, amount)</code></td><td>Coordinate a transaction with explicit invariants</td></tr>
+              <tr><td>Shopping cart</td><td><code>addItem(productId, quantity)</code></td><td>Update cart state and enforce quantity rules</td></tr>
+              <tr><td>Order processing</td><td><code>placeOrder(command)</code></td><td>Orchestrate validation, inventory, and order creation</td></tr>
+              <tr><td>Library</td><td><code>checkout(bookId, memberId)</code></td><td>Check availability and record a loan</td></tr>
+              <tr><td>Hospital</td><td><code>scheduleAppointment(request)</code></td><td>Validate clinician, patient, and time-slot constraints</td></tr>
+            </tbody></table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="quest-challenges">
+          <p class="section-kicker">16 · Earn your badges</p>
+          <h2>Method Mastery checkpoints</h2>
+          <p>Clear each knowledge check to add 10 XP. Your progress is saved locally, and incorrect answers can be retried.</p>
+          <div class="challenge-grid">
+            <form class="challenge-card" data-challenge="method" data-answer="named-operation">
+              <fieldset><legend>Checkpoint 1 · Method contract <span>+10 XP</span></legend>
+                <p>What does a method declaration primarily define?</p>
+                <label><input type="radio" name="challenge-method" value="memory"> A separate object for every call</label>
+                <label><input type="radio" name="challenge-method" value="named-operation"> A named operation with inputs and optional output</label>
+                <label><input type="radio" name="challenge-method" value="package"> A package import</label>
+                <button type="submit" class="challenge-submit">Check answer</button><p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+            <form class="challenge-card" data-challenge="overload" data-answer="parameters">
+              <fieldset><legend>Checkpoint 2 · Overload resolution <span>+10 XP</span></legend>
+                <p>What must differ for two methods to be valid overloads?</p>
+                <label><input type="radio" name="challenge-overload" value="return"> Only the return type</label>
+                <label><input type="radio" name="challenge-overload" value="parameters"> Their parameter lists</label>
+                <label><input type="radio" name="challenge-overload" value="name"> Their method names</label>
+                <button type="submit" class="challenge-submit">Check answer</button><p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+            <form class="challenge-card" data-challenge="dispatch" data-answer="runtime-object">
+              <fieldset><legend>Checkpoint 3 · Runtime dispatch <span>+10 XP</span></legend>
+                <p>Which implementation is chosen for an overridden instance method?</p>
+                <label><input type="radio" name="challenge-dispatch" value="variable"> Always the reference variable's declared class</label>
+                <label><input type="radio" name="challenge-dispatch" value="runtime-object"> The actual object's runtime class</label>
+                <label><input type="radio" name="challenge-dispatch" value="alphabetic"> The alphabetically first method name</label>
+                <button type="submit" class="challenge-submit">Check answer</button><p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+            <form class="challenge-card" data-challenge="value" data-answer="copy-reference">
+              <fieldset><legend>Checkpoint 4 · Argument passing <span>+10 XP</span></legend>
+                <p>How does Java pass an object argument to a method?</p>
+                <label><input type="radio" name="challenge-value" value="reference"> By reference, so reassigning the parameter changes caller variable</label>
+                <label><input type="radio" name="challenge-value" value="copy-reference"> By value: a copy of the object reference is passed</label>
+                <label><input type="radio" name="challenge-value" value="object-copy"> By cloning the full object automatically</label>
+                <button type="submit" class="challenge-submit">Check answer</button><p class="challenge-feedback" role="status" aria-live="polite">Choose one answer to begin.</p>
+              </fieldset>
+            </form>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">17 · Avoid common pitfalls</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="mistake-grid">
+            <div><strong>Missing return value</strong><p>A non-void method must return a compatible value on every reachable path.</p></div>
+            <div><strong>Infinite recursion</strong><p>Provide a base case and ensure each recursive step makes progress toward it.</p></div>
+            <div><strong>Overload ambiguity</strong><p>Return type alone does not overload; confusing null, boxing, and varargs calls may be ambiguous.</p></div>
+            <div><strong>Incorrect overriding</strong><p>Use <code>@Override</code> to catch signature mistakes; static methods are hidden, not overridden.</p></div>
+            <div><strong>Static misuse</strong><p>Do not make a method static if it must operate on an object's instance state or participate in runtime dispatch.</p></div>
+            <div><strong>Too many responsibilities</strong><p>Split unrelated workflow, validation, mapping, and persistence responsibilities into focused methods/layers.</p></div>
+          </div>
+          <pre><code class="language-java">// Invalid: a non-void method has a path with no return.
+// int sign(int value) {
+//     if (value > 0) return 1;
+// }
+
+// Invalid: return type does not distinguish an overload.
+// String format(int value) { return ""; }
+// int format(int value) { return 0; }</code></pre>
+          <h3>Enterprise-ready method guidelines</h3>
+          <ul>
+            <li>Apply the Single Responsibility Principle: one method should have one coherent reason to change.</li>
+            <li>Choose meaningful verb phrases such as <code>calculateTotal</code>, <code>findById</code>, or <code>approvePayment</code>.</li>
+            <li>Keep methods small enough to understand, but do not split code into meaningless one-line helpers.</li>
+            <li>Prefer a request object over a long list of unrelated parameters; use early returns to reduce nested branches.</li>
+            <li>Reuse behavior when it represents one shared rule, not merely to avoid every repeated line.</li>
+            <li>Make side effects clear in names and contracts; keep queries free of surprising mutation.</li>
+            <li>Return immutable/read-only views when callers should not mutate internal state.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="performance-patterns">
+          <p class="section-kicker">18 · Design behavior with intent</p>
+          <h2>Performance considerations and design patterns</h2>
+          <div class="card-grid three">
+            <div class="info-card"><h3>Method calls</h3><p>Call overhead is typically small; optimize only after profiling a real hot path.</p></div>
+            <div class="info-card"><h3>Stack memory</h3><p>Active calls use frames on a thread stack. Deep recursion consumes stack space and may overflow.</p></div>
+            <div class="info-card"><h3>JVM inlining</h3><p>HotSpot may inline hot, eligible calls at runtime. It is an optimization, not a source-level guarantee.</p></div>
+          </div>
+          <h3>Methods are the core of common patterns</h3>
+          <div class="table-wrap">
+            <table><caption>Patterns organize how behavior is selected and composed</caption><thead><tr><th>Pattern</th><th>Method role</th><th>Example</th></tr></thead><tbody>
+              <tr><td>Factory</td><td>Named creation method selects or constructs an implementation</td><td><code>PaymentProcessorFactory.forType(type)</code></td></tr>
+              <tr><td>Builder</td><td>Fluent configuration methods return the builder; <code>build()</code> creates the value</td><td><code>request.timeout(2).build()</code></td></tr>
+              <tr><td>Template Method</td><td>Base class method defines an algorithm and calls overridable steps</td><td><code>report.generate()</code></td></tr>
+              <tr><td>Strategy</td><td>Interchangeable implementations share a method contract</td><td><code>pricingStrategy.price(cart)</code></td></tr>
+              <tr><td>Command</td><td>An object wraps a request as an executable method</td><td><code>command.execute()</code></td></tr>
+            </tbody></table>
+          </div>
+          <p>Use patterns to communicate a real design need, not as ceremony. A small method or a direct interface may be clearer than introducing a framework of factories and commands.</p>
+        </section>
+
+        <section class="lesson-section carousel-panel" id="slideshow">
+          <p class="section-kicker">Guided recap · 15 slides</p>
+          <h2>Mastering Java Methods Step-by-Step</h2>
+          <p>Each slide pairs a concept with code, a simple visual, a real-world use case, and one key takeaway.</p>
+          <div class="slide-frame" aria-live="polite">
+            <div class="slide active" data-slide="0"><span class="slide-number">01 / 15</span><h3>What is a Method?</h3><p>A named operation packages behavior so callers can reuse it without duplicating implementation.</p><pre><code class="language-java">void greet() { System.out.println("Hello"); }</code></pre><div class="slide-visual"><span>caller</span><b>→</b><span>named operation</span><b>→</b><span>result / action</span></div><p><strong>Real world:</strong> an ATM exposes a <code>withdraw</code> operation.</p><p class="learning-point"><strong>Takeaway:</strong> methods make behavior explicit and reusable.</p></div>
+            <div class="slide" data-slide="1"><span class="slide-number">02 / 15</span><h3>Method Anatomy</h3><p>A declaration describes visibility, return type, name, parameters, and body.</p><pre><code class="language-java">public int add(int a, int b) { return a + b; }</code></pre><div class="slide-visual"><span>access</span><b>·</b><span>type</span><b>·</b><span>name</span><b>·</b><span>inputs</span></div><p><strong>Real world:</strong> a public service API describes its supported operation.</p><p class="learning-point"><strong>Takeaway:</strong> return type alone is not part of an overload signature.</p></div>
+            <div class="slide" data-slide="2"><span class="slide-number">03 / 15</span><h3>Method Invocation</h3><p>A call transfers control into a method and later resumes at the call site.</p><pre><code class="language-java">int result = calculator.add(2, 3);</code></pre><div class="slide-visual"><span>evaluate args</span><b>→</b><span>call</span><b>→</b><span>return</span></div><p><strong>Real world:</strong> a controller calls an application service.</p><p class="learning-point"><strong>Takeaway:</strong> instance calls have a receiver; static calls are class-qualified.</p></div>
+            <div class="slide" data-slide="3"><span class="slide-number">04 / 15</span><h3>Parameter Passing</h3><p>Java copies each argument value into a formal parameter.</p><pre><code class="language-java">void update(Employee employee) { ... }</code></pre><div class="slide-visual"><span>actual argument</span><b>→ copy value →</b><span>formal parameter</span></div><p><strong>Real world:</strong> a service method accepts an order ID and request object.</p><p class="learning-point"><strong>Takeaway:</strong> object references are passed by value too.</p></div>
+            <div class="slide" data-slide="4"><span class="slide-number">05 / 15</span><h3>Return Values</h3><p>Return a result to the caller or use <code>void</code> when no value is produced.</p><pre><code class="language-java">return subtotal + tax;</code></pre><div class="slide-visual"><span>method computes</span><b>→</b><span>return value</span><b>→</b><span>caller uses result</span></div><p><strong>Real world:</strong> a repository method returns a collection of matches.</p><p class="learning-point"><strong>Takeaway:</strong> every reachable non-void path must return.</p></div>
+            <div class="slide" data-slide="5"><span class="slide-number">06 / 15</span><h3>Static Methods</h3><p>Static operations belong to the class API and have no implicit receiver.</p><pre><code class="language-java">Math.sqrt(81)</code></pre><div class="slide-visual"><span>ClassName</span><b>.</b><span>staticOperation()</span></div><p><strong>Real world:</strong> a pure conversion or validation helper.</p><p class="learning-point"><strong>Takeaway:</strong> use static when behavior does not depend on instance state.</p></div>
+            <div class="slide" data-slide="6"><span class="slide-number">07 / 15</span><h3>Instance Methods</h3><p>An instance method operates through a particular receiver object.</p><pre><code class="language-java">account.deposit(500);</code></pre><div class="slide-visual"><span>object state</span><b>→</b><span>instance method</span><b>→</b><span>new state</span></div><p><strong>Real world:</strong> an account applies a deposit invariant to its balance.</p><p class="learning-point"><strong>Takeaway:</strong> keep behavior close to the state it protects.</p></div>
+            <div class="slide" data-slide="7"><span class="slide-number">08 / 15</span><h3>Method Overloading</h3><p>Same name, different parameter list; the compiler selects an overload.</p><pre><code class="language-java">add(int, int)
+add(double, double)</code></pre><div class="slide-visual"><span>argument types</span><b>→</b><span>compile-time resolution</span></div><p><strong>Real world:</strong> a logger can accept a message or message plus cause.</p><p class="learning-point"><strong>Takeaway:</strong> return type alone cannot overload.</p></div>
+            <div class="slide" data-slide="8"><span class="slide-number">09 / 15</span><h3>Method Overriding</h3><p>A subclass supplies a specialized implementation of an inherited instance method.</p><pre><code class="language-java">@Override String sound() { return "Woof"; }</code></pre><div class="slide-visual"><span>base reference</span><b>→ runtime type →</b><span>override</span></div><p><strong>Real world:</strong> different payment processors implement a shared process contract.</p><p class="learning-point"><strong>Takeaway:</strong> use <code>@Override</code> and understand runtime dispatch.</p></div>
+            <div class="slide" data-slide="9"><span class="slide-number">10 / 15</span><h3>Varargs Methods</h3><p>A final varargs parameter accepts zero or more values as an array.</p><pre><code class="language-java">int sum(int... values)</code></pre><div class="slide-visual"><span>sum()</span><b>or</b><span>sum(1, 2, 3)</span></div><p><strong>Real world:</strong> a formatting helper can accept a flexible list of values.</p><p class="learning-point"><strong>Takeaway:</strong> use collections for large or meaningful input sets.</p></div>
+            <div class="slide" data-slide="10"><span class="slide-number">11 / 15</span><h3>Recursion</h3><p>A recursive method solves smaller instances and stops at a base case.</p><pre><code class="language-java">if (n &lt;= 1) return 1;
+return n * factorial(n - 1);</code></pre><div class="slide-visual"><span>problem</span><b>→</b><span>smaller call</span><b>→</b><span>base case</span></div><p><strong>Real world:</strong> tree traversal follows nested structures naturally.</p><p class="learning-point"><strong>Takeaway:</strong> guarantee progress and consider stack depth.</p></div>
+            <div class="slide" data-slide="11"><span class="slide-number">12 / 15</span><h3>Getter &amp; Setter Methods</h3><p>Expose controlled access to object state; validate mutation at the boundary.</p><pre><code class="language-java">account.deposit(amount);</code></pre><div class="slide-visual"><span>private state</span><b>→</b><span>validated method</span><b>→</b><span>invariant preserved</span></div><p><strong>Real world:</strong> account balance should not have an unrestricted setter.</p><p class="learning-point"><strong>Takeaway:</strong> encapsulation is about control, not boilerplate accessors.</p></div>
+            <div class="slide" data-slide="12"><span class="slide-number">13 / 15</span><h3>Method Chaining</h3><p>Fluent methods return a builder or receiver so operations can be composed.</p><pre><code class="language-java">builder.name("Ari").age(30).build()</code></pre><div class="slide-visual"><span>configure</span><b>→</b><span>configure</span><b>→</b><span>build value</span></div><p><strong>Real world:</strong> readable construction of an HTTP request.</p><p class="learning-point"><strong>Takeaway:</strong> keep each chained step clear and predictable.</p></div>
+            <div class="slide" data-slide="13"><span class="slide-number">14 / 15</span><h3>Methods in Spring Boot</h3><p>Controller, service, and repository methods divide HTTP, domain, and data responsibilities.</p><pre><code class="language-java">@GetMapping
+List&lt;Employee&gt; getEmployees()</code></pre><div class="slide-visual"><span>request</span><b>→</b><span>controller</span><b>→</b><span>service</span><b>→</b><span>repository</span></div><p><strong>Real world:</strong> retrieving an employee list through a REST API.</p><p class="learning-point"><strong>Takeaway:</strong> keep each layer focused on its contract.</p></div>
+            <div class="slide" data-slide="14"><span class="slide-number">15 / 15</span><h3>Best Practices &amp; Takeaways</h3><p>Write cohesive methods with explicit inputs, outputs, and side effects.</p><pre><code class="language-java">validate → perform one task → return</code></pre><div class="slide-visual"><span>meaningful name</span><b>+</b><span>small scope</span><b>+</b><span>clear contract</span></div><p><strong>Real world:</strong> independently testable service operations.</p><p class="learning-point"><strong>Takeaway:</strong> optimize after profiling; clarity is the default.</p></div>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" id="previous-slide" aria-label="Previous slide">← Previous</button>
+            <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+            <button type="button" id="next-slide" aria-label="Next slide">Next →</button>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">19 · Prepare to explain your reasoning</p>
+          <h2>Java methods interview questions and answers</h2>
+          <div class="qa-list">
+            <details><summary>Beginner · What is a method and why use one?</summary><p>A named operation declared on a type. Methods make behavior reusable, modular, testable, and easier to maintain than duplicated statements.</p></details>
+            <details><summary>Beginner · Static vs instance method?</summary><p>Static methods are class-level and have no implicit <code>this</code>; instance methods are called on a receiver and can use that object's state.</p></details>
+            <details><summary>Beginner · What is a return type?</summary><p>It declares the kind of value the method returns. Use <code>void</code> when it returns no value.</p></details>
+            <details><summary>Intermediate · Explain method overloading.</summary><p>Methods share a name but differ in parameter lists. The compiler resolves an applicable, most-specific overload from the compile-time argument types.</p></details>
+            <details><summary>Intermediate · Explain overriding.</summary><p>A subclass provides a compatible implementation of an inherited instance method. Runtime dispatch chooses the implementation based on the actual receiver object.</p></details>
+            <details><summary>Intermediate · Is Java pass-by-reference?</summary><p>No. Java is pass-by-value. For object parameters, the copied value is a reference; mutating the referenced object can be visible, but reassigning the local parameter does not reassign the caller's variable.</p></details>
+            <details><summary>Advanced · How are overloaded methods resolved?</summary><p>The compiler considers accessible candidates with matching name and arity, then applies applicability phases such as strict invocation, loose invocation (boxing/unboxing), and variable arity, selecting the most-specific method. Ambiguity is a compile-time error.</p></details>
+            <details><summary>Advanced · What is dynamic dispatch?</summary><p>For an overridable instance call, the runtime implementation is selected based on the object's actual class, even if the reference has a superclass or interface type.</p></details>
+            <details><summary>Advanced · What methods may an interface declare?</summary><p>Abstract instance methods, default methods, public static methods, and private instance/static helper methods (Java 9+). Static interface methods are called on the interface, not inherited by implementing classes.</p></details>
+            <details><summary>Advanced · How do varargs interact with overloads?</summary><p>A varargs parameter is treated as an array and is considered in variable-arity resolution after fixed-arity candidates. Ambiguous calls can arise, especially with <code>null</code> or overlapping reference types.</p></details>
+            <details><summary>Advanced · What is a method reference?</summary><p>A compact reference to an existing method or constructor that can be used where a compatible functional interface is expected, such as <code>String::toUpperCase</code>.</p></details>
+            <details><summary>Advanced · Does a record inherit its accessors as regular methods?</summary><p>Each record component gets a public accessor with the component's name, such as <code>name()</code>. Records can also declare custom instance and static methods.</p></details>
+            <details><summary>Advanced · When should a method be static?</summary><p>When behavior does not require an instance receiver or instance state, and class-level dispatch is intended—often for pure helpers, factories, or entry points.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section takeaways-section" id="revision">
+          <p class="section-kicker">20 · Quick revision sheet</p>
+          <h2>Methods: remember these rules</h2>
+          <div class="revision-grid">
+            <div><span>01</span><p><strong>Components:</strong> access, return type, name, parameters, body; a non-void path must return a value.</p></div>
+            <div><span>02</span><p><strong>Method types:</strong> void/value return crossed with no parameters/parameters.</p></div>
+            <div><span>03</span><p><strong>Overloading:</strong> same name, different parameter list; compile-time selection.</p></div>
+            <div><span>04</span><p><strong>Overriding:</strong> inherited instance method specialization; <code>@Override</code>; runtime dispatch.</p></div>
+            <div><span>05</span><p><strong>Static vs instance:</strong> class-level operation vs receiver-specific behavior.</p></div>
+            <div><span>06</span><p><strong>Best practice:</strong> focused names, clear effects, small responsibilities, tests, and profiling before optimization.</p></div>
+          </div>
+          <div class="callout"><strong>One-minute design check:</strong> Can a caller understand the method's purpose from its name, inputs, return type, and side effects? If not, clarify the contract before adding more code.</div>
+        </section>
+      </article>
+    </div>
+    <footer class="lesson-footer">
+      <a href="constructors.html">← Constructors</a>
+      <span>CS336B · Unit 1 · Java Methods</span>
+      <a href="access-specifiers.html">Access Specifiers →</a>
+    </footer>
+  </main>
+</body>
+</html>

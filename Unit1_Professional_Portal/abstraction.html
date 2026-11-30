@@ -1,1 +1,859 @@
-<!doctype html><html><head><title>Abstraction</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Abstraction</h1><a class="btn btn-secondary" href="final-members.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="inheritance.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="abstraction" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Abstraction.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Abstraction</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java abstraction with abstract classes, interfaces, custom diagrams, runnable examples, quizzes, design challenges, Spring Boot examples, and interview practice.">
+  <title>Abstraction in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/abstraction.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/abstraction.js" defer></script>
+</head>
+<body class="lesson-page abstraction-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="abstraction-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Abstraction in Java</h1>
+    <p class="lesson-subtitle">Expose the right contract and hide incidental complexity. Learn to model capabilities with abstract classes and interfaces, then apply those ideas to Spring services, enterprise architecture, and testable designs.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>20 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="final-members.html">← Previous: Final Members</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="inheritance.html">Next: Inheritance →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard abstraction-scoreboard" aria-labelledby="abstraction-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="abstraction-quest-title">Abstraction Design Studio</h2>
+          <p>Collect XP with checkpoints, compare interchangeable implementations, and practice choosing the right contract for a changing system.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="abstraction-quiz-score">0 / 20</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="abstraction-quiz-progress" max="20" value="0" aria-label="Abstraction quiz progress">0 of 20</progress>
+        <p id="abstraction-quiz-announcement" role="status" aria-live="polite">Start with the car dashboard. Correct answers are saved on this device.</p>
+      </div>
+      <div class="abstraction-xp-row"><span id="abstraction-xp">0 XP</span><span id="abstraction-decision-count">0 / 15 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Depend on what a thing does, not how it happens to do it</h2>
+        <p>Move from a familiar driving experience to Java contracts, implementation choices, polymorphism, and real application boundaries.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="abstraction" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Car dashboard problem</a>
+        <a href="#definition">What abstraction means</a>
+        <a href="#why">Why it matters</a>
+        <a href="#abstract-classes">Abstract classes</a>
+        <a href="#abstract-methods">Abstract methods</a>
+        <a href="#interfaces">Interfaces</a>
+        <a href="#compare">Abstract class vs interface</a>
+        <a href="#encapsulation">Abstraction vs encapsulation</a>
+        <a href="#inheritance">Abstraction vs inheritance</a>
+        <a href="#polymorphism">Polymorphism simulator</a>
+        <a href="#enterprise">Enterprise design</a>
+        <a href="#spring">Spring Boot</a>
+        <a href="#principles">Design principles</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#examples">20 runnable examples</a>
+        <a href="#scenarios">Scenario explorer</a>
+        <a href="#quizzes">20 checkpoint quizzes</a>
+        <a href="#predictions">Prediction games</a>
+        <a href="#decisions">Design challenges</a>
+        <a href="#debugging">Debug exercises</a>
+        <a href="#mini-project">Mini project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a familiar interface</p>
+          <h2>Driving a car without studying the engine</h2>
+          <p>Before driving, do you need to understand fuel injection, piston timing, transmission gears, or every circuit in the engine-control unit? Usually not. You learn a small set of controls that express the tasks you need to perform.</p>
+          <div class="controls-row" aria-label="Driver controls">
+            <span>Start</span><span>Accelerate</span><span>Brake</span><span>Stop</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 230" role="img" aria-labelledby="car-title car-desc">
+              <title id="car-title">A driver uses a small control interface while the car hides internal mechanical complexity</title>
+              <desc id="car-desc">Driver actions such as start, accelerate, brake, and stop reach a car interface, which coordinates engine, transmission, sensors, and control systems.</desc>
+              <rect x="22" y="61" width="165" height="100" rx="15" class="diagram-node diagram-node-accent"/><text x="72" y="94" class="diagram-heading">Driver</text><text x="49" y="125" class="diagram-copy">intent</text>
+              <path d="M189 111h58m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="255" y="42" width="250" height="139" rx="16" class="diagram-node"/><text x="331" y="73" class="diagram-heading">Controls</text><text x="288" y="107" class="diagram-code">start() · accelerate()</text><text x="317" y="137" class="diagram-code">brake() · stop()</text>
+              <path d="M507 111h60m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="575" y="30" width="220" height="44" rx="10" class="diagram-node diagram-node-muted"/><text x="619" y="58" class="diagram-copy">engine timing</text>
+              <rect x="575" y="87" width="220" height="44" rx="10" class="diagram-node diagram-node-muted"/><text x="629" y="115" class="diagram-copy">transmission</text>
+              <rect x="575" y="144" width="220" height="44" rx="10" class="diagram-node diagram-node-muted"/><text x="620" y="172" class="diagram-copy">sensors &amp; control</text>
+              <text x="153" y="215" class="diagram-note">Use a clear interface for intent; keep the machinery behind the contract.</text>
+            </svg>
+            <figcaption>The driver interface is the abstraction: it offers meaningful operations while collaborators handle the detailed mechanism.</figcaption>
+          </figure>
+          <div class="callout"><strong>Java translation:</strong> callers use a contract such as <code>Vehicle.start()</code>. A petrol car, electric car, or simulator can provide different implementations behind that same contract.</div>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Name the design idea</p>
+          <h2>What is abstraction?</h2>
+          <p><strong>Abstraction</strong> is the practice of modeling the essential behavior a caller needs while leaving implementation details behind a contract. It answers “what can this component do?” without requiring callers to know “how does it do that internally?”</p>
+          <div class="abstraction-flow" aria-label="Hide incidental complexity and expose essentials">
+            <span>Complex implementation</span><b aria-hidden="true">→</b><span>Useful contract</span><b aria-hidden="true">→</b><span>Interchangeable implementations</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="contract-title">
+              <title id="contract-title">A caller depends on a stable abstraction while implementations hide their details</title>
+              <rect x="24" y="64" width="164" height="84" rx="14" class="diagram-node"/><text x="72" y="98" class="diagram-heading">Caller</text><text x="55" y="125" class="diagram-copy">uses capability</text>
+              <path d="M190 105h55m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="253" y="46" width="250" height="120" rx="15" class="diagram-node diagram-node-accent"/><text x="330" y="78" class="diagram-heading">Contract</text><text x="287" y="111" class="diagram-code">PaymentProcessor</text><text x="301" y="140" class="diagram-copy">authorize · charge</text>
+              <path d="M505 106h59m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="572" y="25" width="220" height="52" rx="11" class="diagram-node diagram-node-muted"/><text x="611" y="58" class="diagram-copy">Card implementation</text>
+              <rect x="572" y="85" width="220" height="52" rx="11" class="diagram-node diagram-node-muted"/><text x="614" y="118" class="diagram-copy">Wallet implementation</text>
+              <rect x="572" y="145" width="220" height="52" rx="11" class="diagram-node diagram-node-muted"/><text x="628" y="178" class="diagram-copy">Bank transfer</text>
+              <text x="213" y="201" class="diagram-note">Abstraction makes the contract stable while implementations can evolve independently.</text>
+            </svg>
+            <figcaption>Abstraction is not simply “hide all code.” It is the deliberate design of a useful, stable boundary.</figcaption>
+          </figure>
+          <div class="callout callout-important"><strong>Keep the concepts distinct:</strong> abstraction focuses on the essential contract; encapsulation controls access to internal state and implementation.</div>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Connect design to outcomes</p>
+          <h2>Why abstraction matters in real software</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Reduce coupling</h3><p>Callers depend on meaningful behavior, not a particular vendor SDK or storage engine.</p></article>
+            <article class="info-card"><h3>Enable substitution</h3><p>Replace an implementation without changing every consumer of the contract.</p></article>
+            <article class="info-card"><h3>Improve testing</h3><p>Provide a fake or in-memory implementation for tests without starting external infrastructure.</p></article>
+            <article class="info-card"><h3>Clarify responsibility</h3><p>A good interface communicates the capability and outcomes clients may rely on.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="foundation" aria-label="Abstraction foundations quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="abstract-classes">
+          <p class="section-kicker">04 · Share a common base when it makes sense</p>
+          <h2>Abstract classes: partial implementation plus a common identity</h2>
+          <p>An abstract class is declared with <code>abstract</code> and cannot be instantiated directly. It may contain state, constructors, concrete methods, and abstract methods. A concrete subclass must implement inherited abstract methods unless it remains abstract itself.</p>
+          <pre><code class="language-java">abstract class Notification {
+    private final String recipient;
+
+    protected Notification(String recipient) {
+        this.recipient = recipient;
+    }
+
+    public String recipient() {
+        return recipient;
+    }
+
+    public abstract void send(String message);
+}</code></pre>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Read an abstract class declaration piece by piece</caption>
+              <thead><tr><th scope="col">Part</th><th scope="col">Meaning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>abstract class</code></th><td>Defines a base type that cannot be instantiated directly</td></tr>
+                <tr><th scope="row">Constructor + field</th><td>Shared state and initialization for concrete subclasses</td></tr>
+                <tr><th scope="row">Concrete method</th><td>Behavior every subclass inherits as-is or may override if permitted</td></tr>
+                <tr><th scope="row"><code>abstract void send(...)</code></th><td>A required operation with no implementation body</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="abstract-class-title">
+              <title id="abstract-class-title">An abstract notification base holds shared recipient data and requires concrete notification types to implement send</title>
+              <rect x="280" y="15" width="260" height="78" rx="14" class="diagram-node diagram-node-accent"/><text x="337" y="47" class="diagram-heading">abstract Notification</text><text x="317" y="75" class="diagram-code">recipient · send(...)</text>
+              <path d="M410 95v26m0 0H190v17m220-17h220v17" class="diagram-arrow"/>
+              <rect x="50" y="142" width="280" height="45" rx="11" class="diagram-node"/><text x="84" y="171" class="diagram-code">EmailNotification.send()</text>
+              <rect x="490" y="142" width="280" height="45" rx="11" class="diagram-node"/><text x="525" y="171" class="diagram-code">SmsNotification.send()</text>
+            </svg>
+            <figcaption>Use an abstract class when related types share meaningful state or implementation—not merely to name a capability.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="abstract-class" aria-label="Abstract class quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="abstract-methods">
+          <p class="section-kicker">05 · Require behavior from concrete subclasses</p>
+          <h2>Abstract methods define a required operation</h2>
+          <p>An abstract method has a declaration but no body. A concrete subclass provides the implementation. Abstract methods cannot be <code>private</code>, <code>static</code>, or <code>final</code>: they need to be inherited and implemented or overridden.</p>
+          <pre><code class="language-java">abstract class Shape {
+    abstract double area();
+}
+
+final class Circle extends Shape {
+    private final double radius;
+    Circle(double radius) { this.radius = radius; }
+    @Override double area() { return Math.PI * radius * radius; }
+}</code></pre>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Valid</h3><p>A concrete subclass overrides the inherited abstract method with a compatible signature and visibility.</p></article>
+            <article class="info-card"><h3>Also valid</h3><p>A subclass can remain abstract and defer the implementation to a later concrete subclass.</p></article>
+            <article class="info-card"><h3>Compile-time error</h3><p>A non-abstract subclass leaves an inherited abstract method unimplemented.</p></article>
+            <article class="info-card"><h3>Compile-time error</h3><p>Marking a method both <code>abstract</code> and <code>final</code> contradicts the requirement to override it.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="abstract-methods" aria-label="Abstract method quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="interfaces">
+          <p class="section-kicker">06 · Model a capability across unrelated types</p>
+          <h2>Interfaces: contracts that many types can implement</h2>
+          <p>An interface describes a contract that classes can implement. A class can implement multiple interfaces, which makes interfaces especially useful for capabilities that cross class hierarchies. Interfaces can also have default, static, and private methods; fields declared in an interface are implicitly <code>public static final</code>.</p>
+          <pre><code class="language-java">interface PaymentProcessor {
+    Receipt charge(Money amount);
+}
+
+final class CardProcessor implements PaymentProcessor {
+    @Override
+    public Receipt charge(Money amount) {
+        return new Receipt("card", amount);
+    }
+}</code></pre>
+          <div class="callout"><strong>Design note:</strong> keep interfaces cohesive and client-focused. An interface with many unrelated methods can force implementations to provide meaningless stubs.</div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="interface-title">
+              <title id="interface-title">An interface contract can be implemented by unrelated types in different parts of a class hierarchy</title>
+              <rect x="286" y="18" width="248" height="58" rx="13" class="diagram-node diagram-node-accent"/><text x="333" y="54" class="diagram-code">interface Payable</text>
+              <path d="M409 78v28M409 106H166v18m243-18h243v18" class="diagram-arrow"/>
+              <rect x="35" y="131" width="260" height="48" rx="11" class="diagram-node"/><text x="76" y="162" class="diagram-code">Invoice implements</text>
+              <rect x="524" y="131" width="260" height="48" rx="11" class="diagram-node"/><text x="566" y="162" class="diagram-code">Subscription implements</text>
+              <text x="229" y="197" class="diagram-note">A capability contract can be shared without forcing one concrete superclass.</text>
+            </svg>
+            <figcaption>Use an interface for a capability or client contract; use an abstract class for shared state and implementation among closely related types.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="interfaces" aria-label="Interface abstraction quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="compare">
+          <p class="section-kicker">07 · Choose the right abstraction form</p>
+          <h2>Abstract class vs interface</h2>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Choose based on shared state, relationships, and extension needs</caption>
+              <thead><tr><th scope="col">Concern</th><th scope="col">Abstract class</th><th scope="col">Interface</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Primary purpose</th><td>Shared base implementation and common state</td><td>Capability or contract for clients and implementers</td></tr>
+                <tr><th scope="row">Inheritance count</th><td>A class can extend one class</td><td>A class can implement multiple interfaces</td></tr>
+                <tr><th scope="row">Instance fields</th><td>Can own per-object state and constructors</td><td>No per-instance fields; fields are public static final constants</td></tr>
+                <tr><th scope="row">Method forms</th><td>Abstract and concrete instance methods</td><td>Abstract, default, static, and private methods (Java 9+)</td></tr>
+                <tr><th scope="row">Best fit</th><td>Closely related types sharing implementation/invariants</td><td>Independent types that promise the same capability</td></tr>
+                <tr><th scope="row">Evolution concern</th><td>Changes affect subclasses in one class hierarchy</td><td>New abstract methods can break implementers; defaults need careful semantics</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="decision-box"><strong>Quick decision:</strong> “is a related family with shared state?” suggests an abstract class. “can do this capability across different families?” suggests an interface.</div>
+        </section>
+
+        <section class="lesson-section" id="encapsulation">
+          <p class="section-kicker">08 · Separate two OOP principles</p>
+          <h2>Abstraction vs encapsulation</h2>
+          <p>Abstraction chooses and names the essential operations a client can rely on. Encapsulation protects an object's state and implementation by controlling how callers access it. They often work together, but they answer different questions.</p>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Abstraction and encapsulation solve complementary problems</caption>
+              <thead><tr><th scope="col">Principle</th><th scope="col">Question</th><th scope="col">Java example</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Abstraction</th><td>What useful behavior does this type promise?</td><td><code>PaymentProcessor.charge(...)</code></td></tr>
+                <tr><th scope="row">Encapsulation</th><td>How do I protect internal representation and valid state?</td><td><code>private balance</code> changed through validated operations</td></tr>
+                <tr><th scope="row">Together</th><td>How can clients use a stable behavior without mutating internals?</td><td>Service interface + private implementation state</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="abstract-encapsulate-title">
+              <title id="abstract-encapsulate-title">Abstraction defines the public contract and encapsulation protects the private implementation behind it</title>
+              <rect x="31" y="35" width="345" height="108" rx="15" class="diagram-node diagram-node-accent"/><text x="144" y="68" class="diagram-heading">Abstraction</text><text x="83" y="105" class="diagram-code">deposit(amount)</text><text x="90" y="128" class="diagram-copy">essential operation</text>
+              <rect x="445" y="35" width="345" height="108" rx="15" class="diagram-node"/><text x="553" y="68" class="diagram-heading">Encapsulation</text><text x="500" y="105" class="diagram-code">private balance</text><text x="497" y="128" class="diagram-copy">controlled representation</text>
+              <path d="M379 88h52m-9-9 9 9-9 9" class="diagram-arrow"/>
+            </svg>
+            <figcaption>Abstraction is about the contract; encapsulation is about the boundary around implementation and state.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="principles" aria-label="Abstraction and encapsulation quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="inheritance">
+          <p class="section-kicker">09 · Inheritance can support abstraction, but is not abstraction itself</p>
+          <h2>Abstraction vs inheritance</h2>
+          <p>Abstraction is a design goal: expose a useful contract while hiding details. Inheritance is a Java mechanism for deriving a subtype from a superclass. An abstract class uses inheritance, but a program can use abstraction through interfaces and composition without creating a deep class hierarchy.</p>
+          <div class="abstraction-flow"><span>Abstraction: choose a contract</span><b aria-hidden="true">≠</b><span>Inheritance: extend a class</span><b aria-hidden="true">→</b><span>Polymorphism: substitute implementations</span></div>
+          <div class="callout"><strong>Prefer composition when:</strong> the relationship is “uses” rather than “is a,” or when multiple independent capabilities need to vary. Inheritance should represent a sound substitutable subtype relationship.</div>
+        </section>
+
+        <section class="lesson-section" id="polymorphism">
+          <p class="section-kicker">10 · Watch the contract select behavior</p>
+          <h2>Abstraction + polymorphism: one call, several implementations</h2>
+          <p>Code can hold a reference to an interface and call its contract. At runtime, Java dispatches an overridden instance method to the concrete object's implementation. This lets a caller remain stable while implementations vary.</p>
+          <pre><code class="language-java">PaymentProcessor processor = new CardProcessor();
+Receipt receipt = processor.charge(amount);</code></pre>
+          <div class="simulator-panel">
+            <div class="simulator-controls">
+              <label for="processor-choice">Choose a concrete implementation</label>
+              <select id="processor-choice">
+                <option value="card">CardProcessor</option>
+                <option value="wallet">WalletProcessor</option>
+                <option value="bank">BankTransferProcessor</option>
+              </select>
+              <button type="button" id="run-dispatch">Run the same contract call</button>
+            </div>
+            <p id="dispatch-status" class="simulator-status" role="status" aria-live="polite">The client calls <code>charge(amount)</code>; select an implementation to see the runtime dispatch.</p>
+            <div class="dispatch-flow" aria-label="Client calls interface, which dispatches to selected implementation">
+              <span>CheckoutService</span><b aria-hidden="true">→</b><span>PaymentProcessor.charge()</span><b aria-hidden="true">→</b><span id="dispatch-target">CardProcessor</span>
+            </div>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="dispatch-title">
+              <title id="dispatch-title">A runtime call through an interface reaches the selected concrete implementation</title>
+              <rect x="24" y="59" width="187" height="75" rx="13" class="diagram-node"/><text x="66" y="91" class="diagram-heading">Client</text><text x="49" y="116" class="diagram-copy">CheckoutService</text>
+              <path d="M213 97h61m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="280" y="47" width="257" height="99" rx="14" class="diagram-node diagram-node-accent"/><text x="349" y="80" class="diagram-heading">Contract</text><text x="310" y="111" class="diagram-code">processor.charge()</text>
+              <path d="M539 96h57m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="602" y="31" width="190" height="45" rx="10" class="diagram-node"/><text x="642" y="60" class="diagram-copy">CardProcessor</text>
+              <rect x="602" y="87" width="190" height="45" rx="10" class="diagram-node"/><text x="634" y="116" class="diagram-copy">WalletProcessor</text>
+              <rect x="602" y="143" width="190" height="36" rx="10" class="diagram-node"/><text x="624" y="167" class="diagram-copy">BankTransfer</text>
+            </svg>
+            <figcaption>Changing the implementation object changes behavior without changing the contract call.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="polymorphism" aria-label="Polymorphism quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">11 · Apply abstraction to boundaries</p>
+          <h2>Enterprise use cases</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Payment processing</h3><p>Define a payment contract and keep provider APIs behind adapters. Make retries, idempotency, and failure outcomes explicit.</p></article>
+            <article class="info-card"><h3>Storage systems</h3><p>Use a repository or storage port so business logic is not coupled to SQL, a file system, or a remote vendor.</p></article>
+            <article class="info-card"><h3>Notifications</h3><p>Send through email, SMS, or push implementations behind a capability interface.</p></article>
+            <article class="info-card"><h3>Workflow engines</h3><p>Expose commands such as approve or cancel while hiding the state transition details behind a domain contract.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="enterprise" aria-label="Enterprise abstraction quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">12 · Keep application layers replaceable</p>
+          <h2>Abstraction in Spring Boot applications</h2>
+          <p>A controller can depend on an application service contract; the service can depend on a repository or external-system port. Spring wires concrete beans, while tests can supply a focused fake or mock.</p>
+          <pre><code class="language-java">public interface OrderService {
+    OrderView place(PlaceOrder command);
+}
+
+@RestController
+final class OrderController {
+    private final OrderService orders;
+
+    OrderController(OrderService orders) {
+        this.orders = orders;
+    }
+
+    @PostMapping("/orders")
+    OrderView place(@RequestBody PlaceOrder command) {
+        return orders.place(command);
+    }
+}</code></pre>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Controller</h3><p>Translate HTTP input/output and delegate use cases; avoid embedding persistence or vendor details.</p></article>
+            <article class="info-card"><h3>Service contract</h3><p>Model application behavior the controller requires; add an interface when it represents a meaningful boundary or variation point.</p></article>
+            <article class="info-card"><h3>Repository port</h3><p>Keep domain/application code independent of storage mechanics when that boundary pays for itself.</p></article>
+            <article class="info-card"><h3>Avoid interface inflation</h3><p>Spring does not require an interface for every class. Keep abstractions cohesive and useful to callers.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="spring-flow-title">
+              <title id="spring-flow-title">Spring request flows through controller and application service contracts to replaceable repository adapters</title>
+              <rect x="20" y="55" width="150" height="74" rx="12" class="diagram-node"/><text x="62" y="86" class="diagram-heading">HTTP</text><text x="44" y="111" class="diagram-copy">request</text>
+              <path d="M172 92h34m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="211" y="55" width="173" height="74" rx="12" class="diagram-node"/><text x="248" y="86" class="diagram-heading">Controller</text><text x="238" y="111" class="diagram-copy">web adapter</text>
+              <path d="M386 92h34m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="425" y="55" width="173" height="74" rx="12" class="diagram-node diagram-node-accent"/><text x="461" y="86" class="diagram-heading">Service port</text><text x="452" y="111" class="diagram-copy">use-case contract</text>
+              <path d="M600 92h34m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="639" y="28" width="166" height="48" rx="10" class="diagram-node"/><text x="670" y="58" class="diagram-copy">SQL adapter</text>
+              <rect x="639" y="90" width="166" height="48" rx="10" class="diagram-node"/><text x="664" y="120" class="diagram-copy">fake for tests</text>
+              <text x="202" y="171" class="diagram-note">Use an abstraction at a boundary where substitutability improves change or testing.</text>
+            </svg>
+            <figcaption>Spring's dependency injection assembles objects; it does not automatically make every interface a valuable abstraction.</figcaption>
+          </figure>
+          <div class="callout"><strong>Proxy note:</strong> Spring AOP can use interface-based or subclass-based proxies. Final classes/methods affect subclass proxying; choose the contract and proxy approach intentionally.</div>
+          <div class="quiz-slot" data-quiz-group="spring" aria-label="Spring Boot abstraction quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="principles">
+          <p class="section-kicker">13 · Connect abstraction to architecture</p>
+          <h2>Design principles enabled by abstraction</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Dependency Inversion</h3><p>High-level policy and low-level details communicate through stable abstractions instead of depending directly on each other.</p></article>
+            <article class="info-card"><h3>Open/Closed Principle</h3><p>New implementations can be introduced behind a stable contract without rewriting every caller.</p></article>
+            <article class="info-card"><h3>Substitutability</h3><p>Implementations must honor the contract's semantics, preconditions, and failure behavior—not just match its method signatures.</p></article>
+            <article class="info-card"><h3>Composition over inheritance</h3><p>Small capability contracts and composed collaborators often provide safer variation than deep base-class hierarchies.</p></article>
+          </div>
+          <div class="callout callout-important"><strong>Warning:</strong> an interface does not guarantee a good abstraction. A vague name, leaky vendor types, or inconsistent implementations can still tightly couple clients.</div>
+          <div class="quiz-slot" data-quiz-group="principles-extra" aria-label="Design principle quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">14 · Avoid abstractions without a purpose</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Abstraction anti-patterns and design corrections</caption>
+              <thead><tr><th scope="col">Anti-pattern</th><th scope="col">Problem</th><th scope="col">Better design</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Interface for every class by reflex</th><td>More indirection without a meaningful contract or variation</td><td>Add one when it clarifies a boundary, capability, or testing seam</td></tr>
+                <tr><th scope="row">Leaking implementation types</th><td>Clients still depend on vendor details through the abstraction</td><td>Translate to domain-level inputs and outcomes at the boundary</td></tr>
+                <tr><th scope="row">Huge “do everything” interface</th><td>Implementers are forced into unrelated operations</td><td>Split cohesive client-focused capabilities</td></tr>
+                <tr><th scope="row">Deep abstract inheritance tree</th><td>Changes ripple through tightly coupled subclasses</td><td>Prefer composition and small contracts where practical</td></tr>
+                <tr><th scope="row">Abstract class with no shared behavior</th><td>The class hierarchy may be an unnecessary restriction</td><td>Consider an interface if the type is only a capability</td></tr>
+                <tr><th scope="row">Contract says too little</th><td>Callers cannot reason about errors, idempotency, or lifecycle</td><td>Document semantics, outcomes, and invariants</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="check-list">
+            <li>Start from a client need or a real change boundary.</li>
+            <li>Name contracts in the language of the domain, not the current vendor.</li>
+            <li>Keep implementations substitutable in behavior, not only signature.</li>
+            <li>Use an abstract class for shared state/implementation; an interface for capabilities.</li>
+            <li>Use the simplest design that allows the expected change; avoid speculative abstraction.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">15 · Learn by compiling</p>
+          <h2>20 runnable Java 17 examples</h2>
+          <p>Each snippet is a standalone source file with a <code>main</code> method and uses only the JDK. The Spring example demonstrates the same contract-injection idea in plain Java so it can compile without Spring dependencies.</p>
+          <div class="example-toolbar"><span>Compile each independently with <code>javac --release 17</code>.</span><span class="example-count">20 demos</span></div>
+          <h3>Examples 1–5 · Abstract classes and methods</h3>
+          <pre class="code-example" data-runnable><code class="language-java">abstract class ShapeAbstractionDemo {
+    abstract double area();
+    public static void main(String[] args) {
+        ShapeAbstractionDemo shape = new CircleShape(2);
+        System.out.printf("%.2f%n", shape.area());
+    }
+}
+class CircleShape extends ShapeAbstractionDemo {
+    private final double radius;
+    CircleShape(double radius) { this.radius = radius; }
+    @Override double area() { return Math.PI * radius * radius; }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">abstract class ShapeAreaDemo {
+    abstract double area();
+}
+class RectangleArea extends ShapeAreaDemo {
+    private final double width, height;
+    RectangleArea(double width, double height) { this.width = width; this.height = height; }
+    @Override double area() { return width * height; }
+}
+class ShapeAreaRunner {
+    public static void main(String[] args) {
+        System.out.println(new RectangleArea(4, 3).area());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">abstract class EmployeeRole {
+    private final String name;
+    EmployeeRole(String name) { this.name = name; }
+    abstract double annualPay();
+    String summary() { return name + " earns " + annualPay(); }
+}
+class SalariedEmployee extends EmployeeRole {
+    private final double salary;
+    SalariedEmployee(String name, double salary) { super(name); this.salary = salary; }
+    @Override double annualPay() { return salary; }
+}
+class AbstractEmployeeDemo {
+    public static void main(String[] args) {
+        System.out.println(new SalariedEmployee("Asha", 72_000).summary());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface PaymentContract {
+    String pay(int cents);
+}
+class CardPayment implements PaymentContract {
+    public String pay(int cents) { return "card:" + cents; }
+}
+class InterfacePaymentDemo {
+    public static void main(String[] args) {
+        PaymentContract payment = new CardPayment();
+        System.out.println(payment.pay(1250));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface MessageChannel {
+    String deliver(String message);
+}
+class EmailChannel implements MessageChannel {
+    public String deliver(String message) { return "email:" + message; }
+}
+class SmsChannel implements MessageChannel {
+    public String deliver(String message) { return "sms:" + message; }
+}
+class MultipleImplementationsDemo {
+    public static void main(String[] args) {
+        MessageChannel channel = new SmsChannel();
+        System.out.println(channel.deliver("hello"));
+    }
+}</code></pre>
+          <h3>Examples 6–10 · Interface contracts and polymorphism</h3>
+          <pre class="code-example" data-runnable><code class="language-java">interface Printable {
+    String print();
+}
+interface Shareable {
+    String share();
+}
+class ReportDocument implements Printable, Shareable {
+    public String print() { return "printing report"; }
+    public String share() { return "sharing report"; }
+}
+class MultipleInterfacesDemo {
+    public static void main(String[] args) {
+        ReportDocument report = new ReportDocument();
+        System.out.println(report.print() + " and " + report.share());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface Describable {
+    String name();
+    default String description() { return "Item: " + name(); }
+}
+class ProductDescription implements Describable {
+    public String name() { return "Notebook"; }
+}
+class DefaultMethodDemo {
+    public static void main(String[] args) {
+        System.out.println(new ProductDescription().description());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">abstract class Appliance {
+    private final String model;
+    Appliance(String model) { this.model = model; }
+    String model() { return model; }
+    abstract void start();
+}
+class Washer extends Appliance {
+    Washer(String model) { super(model); }
+    void start() { System.out.println(model() + " started"); }
+}
+class AbstractConstructorDemo {
+    public static void main(String[] args) { new Washer("W-1").start(); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">abstract class DataImport {
+    final void run(String input) {
+        validate(input);
+        parse(input);
+        System.out.println("import complete");
+    }
+    private void validate(String input) {
+        if (input == null || input.isBlank()) throw new IllegalArgumentException("input required");
+    }
+    abstract void parse(String input);
+}
+class CsvImport extends DataImport {
+    void parse(String input) { System.out.println("parsing CSV: " + input); }
+}
+class TemplateMethodDemo {
+    public static void main(String[] args) { new CsvImport().run("id,name"); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface Storage {
+    String load(String key);
+}
+class MemoryStorage implements Storage {
+    public String load(String key) { return "value-for-" + key; }
+}
+class PolymorphicStorageDemo {
+    static String read(Storage storage) { return storage.load("config"); }
+    public static void main(String[] args) {
+        System.out.println(read(new MemoryStorage()));
+    }
+}</code></pre>
+          <h3>Examples 11–15 · Domain and architecture abstractions</h3>
+          <pre class="code-example" data-runnable><code class="language-java">interface OrderRepository {
+    String findStatus(long orderId);
+}
+class FakeOrderRepository implements OrderRepository {
+    public String findStatus(long orderId) { return "READY"; }
+}
+class RepositoryPortDemo {
+    static String status(OrderRepository repository, long id) {
+        return repository.findStatus(id);
+    }
+    public static void main(String[] args) {
+        System.out.println(status(new FakeOrderRepository(), 42));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface NotificationSender {
+    String send(String destination, String text);
+}
+class ConsoleNotification implements NotificationSender {
+    public String send(String destination, String text) {
+        return "sent to " + destination + ": " + text;
+    }
+}
+class NotificationServiceDemo {
+    public static void main(String[] args) {
+        NotificationSender sender = new ConsoleNotification();
+        System.out.println(sender.send("team", "build complete"));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface DiscountPolicy {
+    int discountCents(int subtotalCents);
+}
+class MemberDiscount implements DiscountPolicy {
+    public int discountCents(int subtotalCents) { return subtotalCents / 10; }
+}
+class StrategyPaymentDemo {
+    static int total(int subtotal, DiscountPolicy policy) {
+        return subtotal - policy.discountCents(subtotal);
+    }
+    public static void main(String[] args) {
+        System.out.println(total(5000, new MemberDiscount()));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface ClockPort {
+    int hour();
+}
+class FixedClock implements ClockPort {
+    public int hour() { return 9; }
+}
+class GreetingService {
+    private final ClockPort clock;
+    GreetingService(ClockPort clock) { this.clock = clock; }
+    String greeting() { return clock.hour() &lt; 12 ? "Good morning" : "Hello"; }
+}
+class DependencyInversionDemo {
+    public static void main(String[] args) {
+        System.out.println(new GreetingService(new FixedClock()).greeting());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface DocumentFactory {
+    String create(String title);
+}
+class PlainDocumentFactory implements DocumentFactory {
+    public String create(String title) { return "Document: " + title; }
+}
+class FactoryAbstractionDemo {
+    public static void main(String[] args) {
+        DocumentFactory factory = new PlainDocumentFactory();
+        System.out.println(factory.create("Design"));
+    }
+}</code></pre>
+          <h3>Examples 16–20 · Application-style contracts</h3>
+          <pre class="code-example" data-runnable><code class="language-java">abstract class Vehicle {
+    abstract int rangeKm();
+    String travelSummary() { return "range=" + rangeKm() + "km"; }
+}
+class ElectricVehicle extends Vehicle {
+    private final int range;
+    ElectricVehicle(int range) { this.range = range; }
+    int rangeKm() { return range; }
+}
+class VehicleAbstractionDemo {
+    public static void main(String[] args) {
+        Vehicle vehicle = new ElectricVehicle(420);
+        System.out.println(vehicle.travelSummary());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface EmployeeRepositoryPort {
+    String findById(int id);
+}
+class InMemoryEmployeeRepository implements EmployeeRepositoryPort {
+    public String findById(int id) { return "Employee-" + id; }
+}
+class EmployeeApplicationService {
+    private final EmployeeRepositoryPort repository;
+    EmployeeApplicationService(EmployeeRepositoryPort repository) { this.repository = repository; }
+    String employee(int id) { return repository.findById(id); }
+}
+class SpringStyleServiceDemo {
+    public static void main(String[] args) {
+        var service = new EmployeeApplicationService(new InMemoryEmployeeRepository());
+        System.out.println(service.employee(7));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface AuditSink {
+    void record(String event);
+}
+class ConsoleAuditSink implements AuditSink {
+    public void record(String event) { System.out.println("AUDIT " + event); }
+}
+class AuditAbstractionDemo {
+    static void approve(AuditSink audit) {
+        audit.record("order-approved");
+    }
+    public static void main(String[] args) { approve(new ConsoleAuditSink()); }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface HasCode {
+    String code();
+}
+record RegionCode(String code) implements HasCode { }
+class RecordInterfaceDemo {
+    static String display(HasCode value) { return "region=" + value.code(); }
+    public static void main(String[] args) {
+        System.out.println(display(new RegionCode("eu-west")));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">interface OrderStep {
+    String execute(String orderId);
+}
+class ValidateOrder implements OrderStep {
+    public String execute(String orderId) { return "validated:" + orderId; }
+}
+class OrderWorkflowDemo {
+    private final OrderStep validation;
+    OrderWorkflowDemo(OrderStep validation) { this.validation = validation; }
+    String place(String id) { return validation.execute(id) + ":placed"; }
+    public static void main(String[] args) {
+        System.out.println(new OrderWorkflowDemo(new ValidateOrder()).place("O-8"));
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">16 · Explore what should vary</p>
+          <h2>Real-life scenario explorer</h2>
+          <p>Open each scenario to reveal a useful abstraction boundary and a common over-design trap.</p>
+          <div class="scenario-grid" id="scenario-explorer"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">17 · Check your understanding</p>
+          <div class="section-title-row">
+            <div><h2>20 interactive checkpoint quizzes</h2><p>Earn 10 XP for each correct answer. Progress is saved in this browser.</p></div>
+            <button type="button" class="abstraction-reset-button" id="reset-quiz-progress">Reset quiz progress</button>
+          </div>
+          <div class="quiz-summary"><strong id="quiz-summary-score">0 / 20 correct</strong><span id="quiz-summary-xp">0 XP</span></div>
+          <div class="quiz-slot" data-quiz-group="foundation" aria-label="Foundation quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="abstract-class" aria-label="Abstract class quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="abstract-methods" aria-label="Abstract method quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="interfaces" aria-label="Interface quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="principles" aria-label="Principles quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="principles-extra" aria-label="Design principles quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="polymorphism" aria-label="Polymorphism quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="enterprise" aria-label="Enterprise quiz group"></div>
+          <div class="quiz-slot" data-quiz-group="spring" aria-label="Spring quiz group"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">18 · Predict before you compile</p>
+          <h2>15 code prediction games</h2>
+          <p>Choose whether each example compiles or what behavior it demonstrates, then check the explanation.</p>
+          <div class="interactive-card-grid" id="prediction-games"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">19 · Practice design judgment</p>
+          <h2>15 enterprise design challenges</h2>
+          <p>Choose whether the proposed abstraction is a good fit. The explanation focuses on the trade-off rather than a keyword rule.</p>
+          <p class="challenge-status" id="decision-feedback" role="status" aria-live="polite">Challenge completion is saved on this device.</p>
+          <div class="interactive-card-grid" id="design-challenges"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">20 · Diagnose the design or compile error</p>
+          <h2>15 debugging exercises</h2>
+          <p>Read the snippet, identify the abstraction problem, then reveal a diagnosis and a safer design.</p>
+          <div class="interactive-card-grid" id="debug-exercises"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">21 · Build a useful boundary</p>
+          <h2>Mini project: pluggable shipping rates</h2>
+          <div class="project-brief">
+            <h3>Challenge</h3>
+            <p>Create a shipping quote service that can support standard and express delivery without making the checkout flow depend on concrete calculator classes.</p>
+            <ul><li>Define a focused <code>ShippingRate</code> contract</li><li>Implement two strategies with clear input validation</li><li>Inject the contract into a checkout service</li><li>Return a domain result, not a vendor-specific SDK object</li><li>Explain how a test fake can verify the checkout behavior</li></ul>
+            <button type="button" class="reveal-button" data-reveal="shipping-reference" aria-expanded="false">Reveal reference implementation</button>
+            <div class="revealed-panel" id="shipping-reference" hidden>
+              <pre><code class="language-java">interface ShippingRate {
+    int quoteCents(int distanceKm);
+}
+
+final class StandardShipping implements ShippingRate {
+    public int quoteCents(int distanceKm) {
+        if (distanceKm &lt; 0) throw new IllegalArgumentException("negative distance");
+        return 499 + distanceKm * 2;
+    }
+}
+
+final class CheckoutService {
+    private final ShippingRate shippingRate;
+    CheckoutService(ShippingRate shippingRate) {
+        this.shippingRate = shippingRate;
+    }
+    int shippingFor(int distanceKm) {
+        return shippingRate.quoteCents(distanceKm);
+    }
+}</code></pre>
+              <p>Production code may load actual carrier prices through an adapter and return a richer quote with currency, expiry, and failure details.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">22 · Review the ideas visually</p>
+          <h2>Abstraction: Contracts to Architecture</h2>
+          <p>Each slide combines a concept, code, a visual model, a real-world application, and an interview tip.</p>
+          <div class="slideshow" aria-label="Abstraction learning slideshow">
+            <div class="slides" id="abstraction-slides" tabindex="0" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="slide-control" id="previous-slide" aria-label="Previous slide">← Previous</button>
+              <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+              <button type="button" class="slide-control" id="next-slide" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">23 · Prepare to explain design choices</p><h2>Interview mode</h2><p>Toggle Interview Mode to reveal model answers, follow-ups, and common interviewer traps.</p></div>
+            <button type="button" class="interview-toggle" id="interview-mode-toggle" aria-pressed="false">🎯 Interview Mode: Off</button>
+          </div>
+          <div class="faq-list">
+            <details><summary>What is abstraction in Java?</summary><div class="interview-extra"><p>It is the design of a contract that exposes essential behavior while hiding implementation details from callers. Java commonly expresses contracts with interfaces and abstract classes.</p><p><strong>Follow-up:</strong> How does encapsulation differ? <strong>Trap:</strong> Describing abstraction only as “using abstract classes.”</p></div></details>
+            <details><summary>Can an abstract class have constructors and concrete methods?</summary><div class="interview-extra"><p>Yes. Subclasses invoke its constructor, and they inherit its concrete behavior. The abstract class itself cannot be instantiated directly.</p><p><strong>Follow-up:</strong> Can an abstract class have no abstract methods? Yes. <strong>Trap:</strong> Assuming every method in it must be abstract.</p></div></details>
+            <details><summary>Can an interface have implemented methods?</summary><div class="interview-extra"><p>Yes. Java interfaces can declare default and static methods, and private helper methods since Java 9, in addition to abstract method declarations.</p><p><strong>Follow-up:</strong> How are conflicting defaults resolved? <strong>Trap:</strong> Claiming interfaces contain only abstract methods.</p></div></details>
+            <details><summary>When would you choose an abstract class over an interface?</summary><div class="interview-extra"><p>Choose an abstract class for a closely related family that shares instance state, constructor logic, or implementation. Choose an interface for a capability or client contract that unrelated classes may implement.</p><p><strong>Follow-up:</strong> What is Java's class inheritance limit? <strong>Trap:</strong> Choosing solely based on “code reuse.”</p></div></details>
+            <details><summary>How does abstraction support polymorphism?</summary><div class="interview-extra"><p>A caller holds a reference to the abstraction and invokes its contract. Dynamic dispatch selects the concrete implementation at runtime.</p><p><strong>Follow-up:</strong> What must each implementation preserve? <strong>Trap:</strong> Confusing compile-time overload resolution with runtime overriding.</p></div></details>
+            <details><summary>How does abstraction help Spring applications?</summary><div class="interview-extra"><p>Layer contracts and ports can separate application policy from web, persistence, or vendor details. Dependency injection supplies the chosen implementation, and tests can provide fakes.</p><p><strong>Follow-up:</strong> Should every Spring class have an interface? No. <strong>Trap:</strong> Adding interfaces without a client-facing purpose.</p></div></details>
+            <details><summary>Explain Dependency Inversion using an abstraction.</summary><div class="interview-extra"><p>High-level policy should not directly depend on low-level details; both should depend on a stable abstraction. The direction of source dependencies should support that boundary.</p><p><strong>Follow-up:</strong> Where does an adapter belong? <strong>Trap:</strong> Thinking dependency injection alone guarantees good boundaries.</p></div></details>
+            <details><summary>What makes a useful interface?</summary><div class="interview-extra"><p>A useful interface represents a cohesive capability or client contract, documents semantics and failure modes, and has implementations that are behaviorally substitutable.</p><p><strong>Follow-up:</strong> How can a leaky abstraction be recognized? <strong>Trap:</strong> Equating matching method signatures with substitutability.</p></div></details>
+            <details><summary>Is abstraction always good?</summary><div class="interview-extra"><p>No. Speculative or oversized abstractions add indirection and constrain change. Introduce the smallest boundary that addresses a real variation, testability, or architectural need.</p><p><strong>Follow-up:</strong> What would you measure before extracting a port? <strong>Trap:</strong> Treating the number of interfaces as a quality metric.</p></div></details>
+            <details><summary>How do abstraction and inheritance relate?</summary><div class="interview-extra"><p>Abstraction is a design principle. Inheritance is one mechanism that can share and specialize behavior. Interfaces and composition also support abstractions without a base-class hierarchy.</p><p><strong>Follow-up:</strong> When is composition preferable? <strong>Trap:</strong> Saying abstraction means inheritance.</p></div></details>
+          </div>
+        </section>
+
+        <section class="lesson-section final-takeaways" id="takeaways">
+          <p class="section-kicker">24 · Quick revision</p>
+          <h2>Key takeaways</h2>
+          <ul class="check-list">
+            <li>Abstraction exposes essential behavior through a contract and hides implementation detail from clients.</li>
+            <li>Use abstract classes for shared state/implementation in a related family; use interfaces for capabilities and client contracts.</li>
+            <li>Abstract methods require concrete subclasses to implement behavior.</li>
+            <li>Abstraction is distinct from encapsulation and inheritance, though they often work together.</li>
+            <li>Polymorphism lets callers use one abstraction with multiple implementations.</li>
+            <li>Use abstractions at meaningful boundaries; avoid interface-per-class and speculative design.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <nav class="nav lesson-footer-nav" aria-label="End of lesson navigation">
+      <a class="btn" href="final-members.html">← Previous: Final Members</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="inheritance.html">Next: Inheritance →</a>
+    </nav>
+  </main>
+</body>
+</html>

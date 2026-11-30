@@ -1,1 +1,890 @@
-<!doctype html><html><head><title>Final Members</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Final Members</h1><a class="btn btn-secondary" href="static-members.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="abstraction.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="final-members" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Final Members.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Final Members</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Master Java final variables, references, methods, classes, immutability, Spring constructor injection, concurrency, and interview questions through diagrams, quizzes, and runnable examples.">
+  <title>Final Members in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/final-members.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/final-members.js" defer></script>
+</head>
+<body class="lesson-page final-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="final-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Final Members in Java</h1>
+    <p class="lesson-subtitle">Make important values stable, extension points intentional, and dependencies explicit. Explore <code>final</code> through JVM-aware diagrams, design challenges, concurrency examples, and interview practice.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>20 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="static-members.html">← Previous: Static Members</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="abstraction.html">Next: Abstraction →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard final-scoreboard" aria-labelledby="final-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="final-quest-title">Final Members Design Lab</h2>
+          <p>Earn practice XP through checkpoint quizzes, explore the memory model, and make finality decisions in enterprise scenarios.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="final-quiz-score">0 / 20</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="final-quiz-progress" max="20" value="0" aria-label="Final members quiz progress">0 of 20</progress>
+        <p id="final-quiz-announcement" role="status" aria-live="polite">Start with the banking scenario. Correct answers are saved on this device.</p>
+      </div>
+      <div class="final-xp-row"><span id="final-xp">0 XP</span><span id="final-decision-count">0 / 15 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Choose what must not change—and what may still change</h2>
+        <p>Understand the boundaries of <code>final</code>, then apply them to object state, inheritance, constants, Spring dependencies, and concurrent programs.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="final-members" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Banking problem</a>
+        <a href="#definition">What final means</a>
+        <a href="#why-final">Why use final</a>
+        <a href="#variables">Final variables</a>
+        <a href="#references">Final references</a>
+        <a href="#blank-final">Blank final &amp; parameters</a>
+        <a href="#methods">Final methods</a>
+        <a href="#classes">Final classes</a>
+        <a href="#inheritance">Inheritance restrictions</a>
+        <a href="#immutability">Final vs immutable</a>
+        <a href="#constants">static final constants</a>
+        <a href="#spring">Spring Boot &amp; injection</a>
+        <a href="#concurrency">Final &amp; concurrency</a>
+        <a href="#enterprise">Enterprise scenarios</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#performance">Performance &amp; related terms</a>
+        <a href="#examples">20 runnable examples</a>
+        <a href="#scenarios">Scenario explorer</a>
+        <a href="#quizzes">20 checkpoint quizzes</a>
+        <a href="#predictions">Prediction games</a>
+        <a href="#decisions">Design decisions</a>
+        <a href="#debugging">Debug challenges</a>
+        <a href="#mini-project">Banking mini project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a business risk</p>
+          <h2>Could a developer accidentally change the RBI policy rate?</h2>
+          <p>A policy value used in a calculation is not just a number: it represents a business rule with ownership, effective dates, and compliance consequences. A plain variable can be reassigned without warning.</p>
+          <pre><code class="language-java">double rbiRate = 7.25;
+rbiRate = 15.00; // Compiles—even if this was accidental</code></pre>
+          <div class="final-risk-flow" aria-label="Critical business constant, accidental modification, production issues, need for final">
+            <span>Critical business value</span><b aria-hidden="true">→</b><span>Accidental reassignment</span><b aria-hidden="true">→</b><span>Incorrect production behavior</span><b aria-hidden="true">→</b><span>Intentional protection</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="risk-title risk-desc">
+              <title id="risk-title">Final prevents reassignment of values that should be fixed in a program</title>
+              <desc id="risk-desc">A mutable rate can be changed accidentally. A final constant makes reassignment a compiler error, while runtime policy changes should instead come from managed configuration.</desc>
+              <rect x="20" y="52" width="190" height="96" rx="14" class="diagram-node diagram-node-danger"/><text x="60" y="84" class="diagram-heading">Mutable rate</text><text x="46" y="116" class="diagram-code">rate = 15.00</text>
+              <path d="M212 100h54m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="274" y="52" width="190" height="96" rx="14" class="diagram-node"/><text x="303" y="84" class="diagram-heading">Policy violation</text><text x="304" y="116" class="diagram-copy">surprise calculation</text>
+              <path d="M466 100h54m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="528" y="29" width="274" height="61" rx="12" class="diagram-node diagram-node-accent"/><text x="582" y="67" class="diagram-code">static final int LIMIT</text>
+              <rect x="528" y="108" width="274" height="61" rx="12" class="diagram-node"/><text x="553" y="146" class="diagram-copy">runtime policy → injected config</text>
+              <text x="154" y="197" class="diagram-note">Use final for invariants that are fixed; use versioned configuration when policy legitimately changes.</text>
+            </svg>
+            <figcaption><code>final</code> prevents reassignment in source code. It does not decide who is authorized to change a policy or make external configuration immutable.</figcaption>
+          </figure>
+          <div class="callout"><strong>Important design choice:</strong> if a rate changes by date, product, or jurisdiction, do not hard-code it merely to make it final. Model the policy and its lifecycle explicitly.</div>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Learn the modifier</p>
+          <h2>What does <code>final</code> mean?</h2>
+          <p><code>final</code> restricts a declaration from being reassigned or extended in a particular way. The exact restriction depends on what it modifies:</p>
+          <div class="card-grid three final-kind-grid">
+            <article class="info-card"><span class="final-kind">final variable</span><h3>Assign once</h3><p>A local, field, or parameter may receive one value. A reference cannot point to a different object after assignment.</p></article>
+            <article class="info-card"><span class="final-kind">final method</span><h3>No overriding</h3><p>A subclass cannot override an inherited final instance method.</p></article>
+            <article class="info-card"><span class="final-kind">final class</span><h3>No subclassing</h3><p>No class can extend a final class.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="overview-title overview-desc">
+              <title id="overview-title">The final keyword has different effects on variables, methods, and classes</title>
+              <desc id="overview-desc">A final variable has one assignment, a final method cannot be overridden, and a final class cannot be extended.</desc>
+              <rect x="300" y="14" width="220" height="55" rx="13" class="diagram-node diagram-node-accent"/><text x="375" y="49" class="diagram-code">final</text>
+              <path d="M410 70v28M410 98H136v18m274-18v18m0-18h274v18" class="diagram-arrow"/>
+              <rect x="25" y="121" width="220" height="61" rx="12" class="diagram-node"/><text x="62" y="147" class="diagram-heading">Variable</text><text x="57" y="169" class="diagram-copy">assignment locked</text>
+              <rect x="300" y="121" width="220" height="61" rx="12" class="diagram-node"/><text x="342" y="147" class="diagram-heading">Method</text><text x="331" y="169" class="diagram-copy">override blocked</text>
+              <rect x="575" y="121" width="220" height="61" rx="12" class="diagram-node"/><text x="617" y="147" class="diagram-heading">Class</text><text x="610" y="169" class="diagram-copy">extension blocked</text>
+            </svg>
+            <figcaption>The modifier narrows one kind of change; it does not automatically make an object deeply immutable or thread-safe.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="why-final">
+          <p class="section-kicker">03 · Use a constraint with intent</p>
+          <h2>Why use <code>final</code> in application design?</h2>
+          <p>Finality can express a stable invariant, prevent a fragile extension point, or make object construction easier to reason about. It is not a security boundary against malicious code and should not replace configuration, validation, authorization, or versioning.</p>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Tax &amp; payroll rules</h3><p>Use final for truly fixed program constants. Rates or policies that change over time belong in managed, auditable configuration.</p></article>
+            <article class="info-card"><h3>Security utilities</h3><p>Final methods can preserve a validated template, but callers still need secure inputs, authorization, and safe cryptographic primitives.</p></article>
+            <article class="info-card"><h3>Immutable value objects</h3><p>Final fields prevent reassignment after construction; defensive copies and immutable members complete the design.</p></article>
+            <article class="info-card"><h3>Dependency injection</h3><p>Constructor-injected final fields make required collaborators explicit and prevent accidental replacement.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="variables">
+          <p class="section-kicker">04 · A final primitive stores one value</p>
+          <h2>Final variables and primitive values</h2>
+          <p>A final variable may be assigned once. A blank local final must be definitely assigned before use; a final field must be initialized where declared or on every constructor path. After assignment, reassignment is a compile-time error.</p>
+          <pre><code class="language-java">final int maxAttempts = 3;
+// maxAttempts = 4; // Compile-time error: already assigned</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 195" role="img" aria-labelledby="primitive-memory-title">
+              <title id="primitive-memory-title">A final primitive local stores a value that cannot be reassigned</title>
+              <rect x="55" y="35" width="275" height="112" rx="15" class="diagram-node diagram-node-accent"/><text x="126" y="68" class="diagram-heading">Local variable</text><text x="92" y="106" class="diagram-code">final int age</text><text x="108" y="129" class="diagram-copy">┌ value: 18 ┐</text>
+              <path d="M337 91h112m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="460" y="35" width="305" height="112" rx="15" class="diagram-node diagram-node-danger"/><text x="537" y="68" class="diagram-heading">Reassignment</text><text x="508" y="108" class="diagram-code">age = 25;</text><text x="522" y="132" class="diagram-copy">compiler rejects it</text>
+              <text x="224" y="176" class="diagram-note">final protects the variable binding/value, not every object reachable from it.</text>
+            </svg>
+            <figcaption>Use uppercase names for conventional constants, usually <code>static final</code>; local final variables normally keep ordinary local-variable naming.</figcaption>
+          </figure>
+          <h3>Compile-time constant or just final?</h3>
+          <p>A primitive or <code>String</code> initialized with a compile-time constant expression can be a constant variable. A <code>final</code> value initialized by a constructor, method call, or runtime configuration is still final but is not a compile-time constant.</p>
+        </section>
+
+        <section class="lesson-section" id="references">
+          <p class="section-kicker">05 · Lock the reference, not the object</p>
+          <h2>Final references: reassignment is blocked, mutation may remain possible</h2>
+          <p>For a reference variable, <code>final</code> means the variable cannot refer to a different object after it has been assigned. If the referenced object's API permits mutation, that object may still change.</p>
+          <pre><code class="language-java">final Employee employee = new Employee("Mina");
+employee.rename("Nia");                  // allowed if rename mutates the object
+// employee = new Employee("Omar");      // compile-time error</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="reference-memory-title">
+              <title id="reference-memory-title">A final stack reference continues to point to one heap object, whose mutable fields may change</title>
+              <desc id="reference-memory-desc">The employee variable is final and points to the same Employee object. The object's name field can change through its method.</desc>
+              <rect x="28" y="35" width="258" height="144" rx="15" class="diagram-node"/><text x="112" y="67" class="diagram-heading">Stack frame</text><rect x="57" y="88" width="200" height="63" rx="10" class="diagram-node diagram-node-accent"/><text x="75" y="115" class="diagram-code">final employee</text><text x="103" y="139" class="diagram-copy">ref → @A1</text>
+              <path d="M289 120h143m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="444" y="35" width="347" height="144" rx="15" class="diagram-node diagram-node-accent"/><text x="563" y="67" class="diagram-heading">Heap object @A1</text><text x="482" y="106" class="diagram-code">Employee.name</text><text x="482" y="137" class="diagram-copy">"Mina" → "Nia" allowed</text><text x="482" y="163" class="diagram-copy">reference reassignment ✕</text>
+              <text x="173" y="207" class="diagram-note">Final reference: same target. Object mutability is a separate property.</text>
+            </svg>
+            <figcaption>A final array can still have its elements changed, and a final collection reference can still add or remove elements.</figcaption>
+          </figure>
+          <div class="memory-controls">
+            <button type="button" class="slide-control" id="memory-run" aria-pressed="false">Animate reference and object state</button>
+            <p id="memory-status" role="status" aria-live="polite">The reference stays fixed; the mutable object's field can change.</p>
+          </div>
+          <div class="memory-stage" id="memory-stage" aria-label="Animated stack reference to heap object">
+            <div class="memory-lane stack-lane"><strong>Stack frame</strong><span class="memory-token">final employee</span><span class="memory-token">reference @A1</span></div>
+            <div class="memory-lane heap-lane"><strong>Heap object @A1</strong><span class="memory-token">name = Mina</span><span class="memory-token">name = Nia</span></div>
+          </div>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Final variable compared with final reference</caption>
+              <thead><tr><th scope="col">Declaration</th><th scope="col">What cannot change?</th><th scope="col">What may still change?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>final int n</code></th><td>The primitive value bound to <code>n</code></td><td>Nothing about that value; another variable may of course differ</td></tr>
+                <tr><th scope="row"><code>final Employee e</code></th><td>Which object <code>e</code> refers to</td><td>Mutable fields of that object through permitted methods</td></tr>
+                <tr><th scope="row"><code>final List&lt;String&gt; xs</code></th><td>The list reference</td><td>List contents, unless the list implementation/API prevents mutation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="blank-final">
+          <p class="section-kicker">06 · Assign exactly once on every valid path</p>
+          <h2>Blank final variables and final parameters</h2>
+          <p>A blank final field has no initializer at its declaration. An instance blank final is assigned in every constructor; a static blank final is assigned in a static initializer. The compiler checks that constructors assign it exactly once on all paths.</p>
+          <pre><code class="language-java">final class AccountId {
+    private final String value;
+
+    AccountId(String value) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException("id required");
+        }
+        this.value = value;
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="blank-final-title">
+              <title id="blank-final-title">A blank final field is assigned by each constructor on every successful path</title>
+              <rect x="26" y="46" width="176" height="80" rx="13" class="diagram-node"/><text x="66" y="78" class="diagram-heading">Declare</text><text x="45" y="105" class="diagram-code">final int id;</text>
+              <path d="M204 86h46m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="257" y="46" width="176" height="80" rx="13" class="diagram-node diagram-node-accent"/><text x="298" y="78" class="diagram-heading">Validate</text><text x="278" y="105" class="diagram-copy">constructor input</text>
+              <path d="M435 86h46m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="488" y="46" width="176" height="80" rx="13" class="diagram-node"/><text x="528" y="78" class="diagram-heading">Assign once</text><text x="519" y="105" class="diagram-code">this.id = id</text>
+              <path d="M666 86h46m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="718" y="46" width="84" height="80" rx="13" class="diagram-node diagram-node-accent"/><text x="736" y="93" class="diagram-heading">Ready</text>
+              <text x="196" y="159" class="diagram-note">A constructor that can return normally must leave every blank final field definitely assigned.</text>
+            </svg>
+            <figcaption>Final parameters cannot be reassigned inside the method; this can document intent and support captured local variables, but it does not freeze an object argument.</figcaption>
+          </figure>
+          <pre><code class="language-java">void apply(final Employee employee) {
+    employee.rename("Updated");      // legal if Employee is mutable
+    // employee = anotherEmployee;  // not legal
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="methods">
+          <p class="section-kicker">07 · Close a designed extension point</p>
+          <h2>Final methods cannot be overridden</h2>
+          <p>A subclass may inherit and call a final instance method, but cannot provide an overriding implementation. This can preserve an invariant in a base class. Make methods final selectively: unplanned restrictions can make framework proxying and legitimate extension harder.</p>
+          <pre><code class="language-java">class PaymentFlow {
+    public final Receipt process(Request request) {
+        validate(request);
+        return charge(request);
+    }
+
+    protected Receipt charge(Request request) {
+        throw new UnsupportedOperationException("implement payment strategy");
+    }
+
+    private void validate(Request request) { /* invariant checks */ }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="final-method-title">
+              <title id="final-method-title">A subclass may customize a protected hook but cannot override a final processing method</title>
+              <rect x="286" y="16" width="246" height="59" rx="13" class="diagram-node diagram-node-accent"/><text x="337" y="43" class="diagram-heading">PaymentFlow</text><text x="316" y="63" class="diagram-code">final process()</text>
+              <path d="M409 77v28m0 0H204v17m205-17h205v17" class="diagram-arrow"/>
+              <rect x="61" y="127" width="286" height="50" rx="11" class="diagram-node"/><text x="103" y="158" class="diagram-code">CardPayment · charge()</text>
+              <rect x="473" y="127" width="286" height="50" rx="11" class="diagram-node"/><text x="514" y="158" class="diagram-code">BankPayment · charge()</text>
+              <text x="373" y="122" class="diagram-note">shared invariant ✓ · deliberate hook ↔</text>
+            </svg>
+            <figcaption>Prefer a template method only when the invariant truly must not be bypassed; strategy or composition is often a more flexible design.</figcaption>
+          </figure>
+          <h3>Where can a final method protect a contract?</h3>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Banking workflow</h3><p>A base workflow may keep an invariant-preserving sequence final—validate request, authorize operation, then delegate the transaction step.</p></article>
+            <article class="info-card"><h3>Authentication</h3><p>A framework may use a final template operation to keep required checks in order while exposing carefully selected strategy hooks.</p></article>
+            <article class="info-card"><h3>Security validation</h3><p>Finality can prevent accidental overrides in trusted application code, but it does not replace authorization or security review.</p></article>
+            <article class="info-card"><h3>Encryption utilities</h3><p>Prefer vetted cryptographic APIs and composition. Never invent encryption or assume a final method makes an algorithm secure.</p></article>
+          </div>
+          <p><strong>Security note:</strong> <code>final</code> is not a defense against hostile code, reflection, instrumentation, or deployment tampering. It is a compile-time inheritance constraint.</p>
+        </section>
+
+        <section class="lesson-section" id="classes">
+          <p class="section-kicker">08 · Close the inheritance branch</p>
+          <h2>Final classes cannot be extended</h2>
+          <p>Declaring a class <code>final</code> prevents subclasses. This is useful when inheritance would violate the type's invariants or when the design deliberately provides composition rather than subclass customization.</p>
+          <pre><code class="language-java">public final class TokenCodec {
+    public String encode(String value) {
+        return value; // Illustrative only—not a real secure encoding algorithm
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 175" role="img" aria-labelledby="final-class-title">
+              <title id="final-class-title">A normal class can be extended, while a final class ends its inheritance branch</title>
+              <rect x="26" y="31" width="354" height="107" rx="15" class="diagram-node"/><text x="119" y="62" class="diagram-heading">Normal class</text><text x="75" y="93" class="diagram-code">Animal</text><path d="M212 99v17m0 0H125v10m87-10h87v10" class="diagram-arrow"/><text x="89" y="132" class="diagram-copy">Dog / Cat may extend</text>
+              <rect x="439" y="31" width="354" height="107" rx="15" class="diagram-node diagram-node-accent"/><text x="541" y="62" class="diagram-heading">Final class</text><text x="540" y="97" class="diagram-code">final class String</text><path d="M614 105v20" class="diagram-arrow"/><path d="m597 116 34 18m0-18-34 18" class="diagram-cross"/><text x="546" y="160" class="diagram-copy">no subclass allowed</text>
+            </svg>
+            <figcaption>Common JDK final classes include <code>String</code>, wrapper types such as <code>Integer</code>, <code>LocalDate</code>, and <code>Optional</code>. Their finality is one choice in a broader API and invariants design.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Final class versus final method</caption>
+              <thead><tr><th scope="col">Aspect</th><th scope="col">Final class</th><th scope="col">Final method</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Restriction</th><td>No subclass can extend the class</td><td>No subclass can override that instance method</td></tr>
+                <tr><th scope="row">Flexibility</th><td>Closes all class-based extension</td><td>Other methods may remain overridable</td></tr>
+                <tr><th scope="row">Use with care</th><td>Value types, stable utility types, invariant-heavy implementations</td><td>Invariant-preserving template operations or intentional framework APIs</td></tr>
+                <tr><th scope="row">Alternative</th><td>Expose interfaces and compose implementations</td><td>Prefer a strategy or collaborator where customization is needed</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="inheritance">
+          <p class="section-kicker">09 · Decide where extension stops</p>
+          <h2>Final and inheritance: a boundary, not a hierarchy plan</h2>
+          <p>With ordinary inheritance, any accessible non-final class can be extended unless other constraints apply. A final class closes that branch; a final method closes only one override point. Java's sealed classes provide a separate mechanism when a known set of subtypes is desired.</p>
+          <div class="final-risk-flow"><span>Animal</span><b aria-hidden="true">→</b><span>Dog / Cat / Bird</span><b aria-hidden="true">vs</b><span>final Mammal → no child type</span></div>
+          <div class="callout"><strong>Don't over-restrict:</strong> libraries and Spring applications may rely on subclass-based proxies or extension. Check the framework's proxy strategy and leave an explicit extension contract where required.</div>
+        </section>
+
+        <section class="lesson-section" id="immutability">
+          <p class="section-kicker">10 · Separate reference stability from object state</p>
+          <h2><code>final</code> does not mean immutable</h2>
+          <p>An immutable object cannot change its observable state after construction. A final reference only prevents that variable from referring to a different object. For an immutable type, use private final fields, controlled construction, no mutators, defensive copies for mutable inputs/outputs, and immutable field types where possible.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="immutable-title">
+              <title id="immutable-title">A final reference to a mutable object allows object state changes, while an immutable object keeps stable state</title>
+              <rect x="27" y="34" width="360" height="145" rx="15" class="diagram-node diagram-node-danger"/><text x="126" y="65" class="diagram-heading">Final reference</text><text x="62" y="99" class="diagram-code">final List&lt;String&gt; names</text><text x="66" y="130" class="diagram-copy">names.add("Ada") allowed</text><text x="65" y="156" class="diagram-copy">names = otherList ✕</text>
+              <rect x="432" y="34" width="360" height="145" rx="15" class="diagram-node diagram-node-accent"/><text x="536" y="65" class="diagram-heading">Immutable value</text><text x="470" y="99" class="diagram-code">final class Money</text><text x="470" y="130" class="diagram-copy">private final amount</text><text x="470" y="156" class="diagram-copy">no mutator · defensive copies</text>
+              <text x="202" y="207" class="diagram-note">Finality is a language restriction; immutability is a property of the entire object design.</text>
+            </svg>
+            <figcaption><code>final String</code> points to an immutable String object; <code>final Employee</code> does not make Employee immutable.</figcaption>
+          </figure>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Final and immutable are related but different concepts</caption>
+              <thead><tr><th scope="col">Property</th><th scope="col">Final reference</th><th scope="col">Immutable object</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Reference changes</th><td>Cannot be reassigned</td><td>Not the definition of object immutability</td></tr>
+                <tr><th scope="row">Object state</th><td>May mutate if the object API permits</td><td>Cannot change observably after construction</td></tr>
+                <tr><th scope="row">Typical techniques</th><td>Use <code>final</code> on the variable/field</td><td>Final class or controlled inheritance, private final fields, no mutators, defensive copies</td></tr>
+                <tr><th scope="row">Threading</th><td>Does not make mutable state safe</td><td>Helps share state safely when construction/publication rules are respected</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="constants">
+          <p class="section-kicker">11 · Share stable class-level values</p>
+          <h2><code>static final</code>: constants and ownership</h2>
+          <p><code>static</code> makes a field class-owned; <code>final</code> prevents reassignment after initialization. Together they are a common pattern for stable constants. The reference itself remains final if the field is an object—its contents may still mutate.</p>
+          <pre><code class="language-java">public final class Limits {
+    public static final int MAX_BATCH_SIZE = 500;
+    public static final int MAX_USERS = 10_000;
+    public static final long MIN_BALANCE_CENTS = 0;
+    public static final String API_VERSION = "v1";
+    private Limits() { }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="constant-life-title">
+              <title id="constant-life-title">A static final constant is initialized once for its class definition and then cannot be reassigned</title>
+              <rect x="24" y="42" width="180" height="81" rx="13" class="diagram-node"/><text x="70" y="74" class="diagram-heading">Class load</text><text x="53" y="101" class="diagram-copy">initialize type</text>
+              <path d="M206 82h54m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="268" y="42" width="205" height="81" rx="13" class="diagram-node diagram-node-accent"/><text x="316" y="74" class="diagram-heading">static final</text><text x="294" y="101" class="diagram-code">MAX_BATCH_SIZE</text>
+              <path d="M475 82h54m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="537" y="42" width="256" height="81" rx="13" class="diagram-node"/><text x="594" y="74" class="diagram-heading">Shared, fixed value</text><text x="582" y="101" class="diagram-copy">one per class definition</text>
+              <text x="151" y="164" class="diagram-note">A value that changes at runtime is configuration, not a compile-time constant.</text>
+            </svg>
+            <figcaption>Do not store secrets in public constants: compiled constants can be copied into dependent binaries, and source visibility is not secret management.</figcaption>
+          </figure>
+          <p>Use constants for stable values such as protocol identifiers or fixed algorithm limits. Tax rates, interest rates, feature flags, and tenant-specific settings are generally versioned or injected runtime configuration.</p>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">12 · Make application dependencies explicit</p>
+          <h2><code>final</code> in Spring Boot and constructor injection</h2>
+          <p>Required collaborators are commonly constructor-injected into final fields. The object cannot later swap its repository for an unrelated instance, and the dependency is visible at construction time.</p>
+          <pre><code class="language-java">@Service
+public class EmployeeService {
+    private final EmployeeRepository repository;
+
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+}</code></pre>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Configuration constants</h3><p>Keep genuinely fixed protocol defaults in a focused constants type; bind environment-specific settings to Spring configuration properties.</p></article>
+            <article class="info-card"><h3>Business rules</h3><p>Inject a policy/service collaborator instead of hiding a changing rule in static global state.</p></article>
+            <article class="info-card"><h3>Utility helpers</h3><p>Small stateless transformations can be static. Do not turn a utility class into a service locator.</p></article>
+            <article class="info-card"><h3>Security tokens</h3><p>Use final references for required token services and managed secret configuration; never embed live credentials in constants.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="spring-final-title">
+              <title id="spring-final-title">Spring constructs a service with its repository dependency, stored in a final field</title>
+              <rect x="24" y="50" width="205" height="86" rx="14" class="diagram-node"/><text x="79" y="82" class="diagram-heading">Spring container</text><text x="59" y="111" class="diagram-copy">resolves collaborator</text>
+              <path d="M231 93h74m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="313" y="50" width="224" height="86" rx="14" class="diagram-node diagram-node-accent"/><text x="362" y="82" class="diagram-heading">Constructor</text><text x="347" y="111" class="diagram-code">EmployeeService(repo)</text>
+              <path d="M539 93h74m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="621" y="50" width="174" height="86" rx="14" class="diagram-node"/><text x="658" y="82" class="diagram-heading">final field</text><text x="650" y="111" class="diagram-code">repository</text>
+              <text x="204" y="175" class="diagram-note">Constructor injection supports test substitution; final prevents post-construction reassignment.</text>
+            </svg>
+            <figcaption>Spring can inject through constructors without field injection. Proxy-based features may have constraints around final classes or methods, depending on proxy strategy.</figcaption>
+          </figure>
+          <div class="callout callout-important"><strong>Proxy caveat:</strong> subclass-based proxies cannot override final methods or extend final classes. Interface-based proxies and other Spring configuration choices have different constraints; verify the proxy type used by the feature.</div>
+        </section>
+
+        <section class="lesson-section" id="concurrency">
+          <p class="section-kicker">13 · Safely share well-constructed values</p>
+          <h2>Final fields and multithreading</h2>
+          <p>The Java Memory Model gives special initialization guarantees to final fields when an object is constructed correctly and <code>this</code> does not escape during construction. This supports safe sharing of immutable objects. It does <strong>not</strong> make a mutable object thread-safe, make a final reference volatile, or make compound operations atomic.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="thread-final-title">
+              <title id="thread-final-title">A safely constructed immutable object can be shared by threads; mutable shared state still needs synchronization</title>
+              <rect x="30" y="38" width="210" height="100" rx="14" class="diagram-node diagram-node-accent"/><text x="76" y="70" class="diagram-heading">Construct once</text><text x="61" y="101" class="diagram-code">final fields</text><text x="61" y="124" class="diagram-copy">no this escape</text>
+              <path d="M242 88h82m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="332" y="38" width="187" height="100" rx="14" class="diagram-node"/><text x="371" y="70" class="diagram-heading">Safe sharing</text><text x="369" y="101" class="diagram-copy">immutable value</text>
+              <path d="M521 88h63m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="592" y="18" width="195" height="50" rx="11" class="diagram-node"/><text x="645" y="49" class="diagram-code">Thread A · read</text>
+              <rect x="592" y="81" width="195" height="50" rx="11" class="diagram-node"/><text x="645" y="112" class="diagram-code">Thread B · read</text>
+              <rect x="592" y="144" width="195" height="45" rx="11" class="diagram-node-danger"/><text x="619" y="173" class="diagram-copy">mutable state → coordinate</text>
+              <text x="145" y="181" class="diagram-note">Final fields improve initialization safety; synchronization and immutability still matter for mutable state.</text>
+            </svg>
+            <figcaption>A final reference to <code>ArrayList</code> is not a thread-safe list. Use immutable values or the appropriate concurrent coordination.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">14 · Apply the rule to domain design</p>
+          <h2>Enterprise use cases: fix invariants, configure policies</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Banking</h3><p>Final account identifiers and immutable account-opening details; balances change through validated transactions. Interest rates are effective-dated policy data.</p></article>
+            <article class="info-card"><h3>E-commerce</h3><p>Use immutable order-line snapshots and stable protocol constants. Keep tax rules region- and time-aware rather than assuming one global constant.</p></article>
+            <article class="info-card"><h3>Payroll</h3><p>Represent a payroll run's parameters as an immutable snapshot. Company policies need versioning, audit, and explicit effective dates.</p></article>
+            <article class="info-card"><h3>Hospital &amp; authentication</h3><p>Keep identifiers immutable after creation. Use vetted security libraries and managed secrets; final alone does not secure credentials or encryption.</p></article>
+          </div>
+          <div class="callout"><strong>Rule of thumb:</strong> ask “must this value never change for this object's lifetime?” before using final. Ask “who owns and versions this policy?” before making a business rule a constant.</div>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">15 · Avoid overpromising</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Common final-related mistakes and stronger alternatives</caption>
+              <thead><tr><th scope="col">Mistake</th><th scope="col">Why it is wrong</th><th scope="col">Better approach</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Assuming final means immutable</th><td>It only locks the reference or assignment</td><td>Use immutable types, no mutators, and defensive copies</td></tr>
+                <tr><th scope="row">Making a mutable collection static final</th><td>Contents can still change and be shared globally</td><td>Use immutable collections or encapsulate mutation and lifecycle</td></tr>
+                <tr><th scope="row">Using constants for changing tax/rates</th><td>Policy varies with dates, regions, or product</td><td>Use effective-dated, injected configuration/domain policies</td></tr>
+                <tr><th scope="row">Finalizing every method or class</th><td>Blocks testing, extension, or subclass-based proxies unnecessarily</td><td>Close extension only when it protects a real invariant</td></tr>
+                <tr><th scope="row">Skipping blank-final assignment</th><td>Some constructor path leaves a field unassigned</td><td>Assign in declaration or every successful constructor path</td></tr>
+                <tr><th scope="row">Treating final as authorization</th><td>It is not a runtime access or security control</td><td>Enforce permissions, validate input, and protect secrets separately</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Best-practice checklist</h3>
+          <ul class="check-list">
+            <li>Use <code>static final</code> for stable class-level constants with a clear owner.</li>
+            <li>Use final fields for required constructor-injected collaborators and stable object identity.</li>
+            <li>Build immutable value objects with defensive copies for mutable inputs and outputs.</li>
+            <li>Do not use final to disguise mutable global state or environment-specific policy.</li>
+            <li>Make methods/classes final only when the restriction is part of the design contract.</li>
+            <li>Keep framework proxy behavior and testability in mind.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="performance">
+          <p class="section-kicker">16 · Understand the JVM without myths</p>
+          <h2>Performance considerations</h2>
+          <p>Final can help the compiler and JIT reason about some values and dispatch, but modern JVMs optimize aggressively using profiling and deoptimization. Adding <code>final</code> is not a reliable performance optimization by itself. Use it for semantics and clarity, then benchmark real workloads.</p>
+          <div class="card-grid three">
+            <article class="info-card"><h3>Optimization</h3><p>Final types/methods can make devirtualization simpler in some cases; the JIT also optimizes non-final calls when runtime evidence allows.</p></article>
+            <article class="info-card"><h3>Memory</h3><p>Final does not shrink an object or eliminate its reference. It changes assignment/inheritance rules, not a guaranteed layout.</p></article>
+            <article class="info-card"><h3>Maintainability</h3><p>The strongest everyday benefit is communicating stable state and reducing accidental reassignment—not a blanket speedup.</p></article>
+          </div>
+          <h2 class="subsection-title">Java <code>final</code> vs <code>finally</code> vs <code>finalize()</code></h2>
+          <div class="table-wrap">
+            <table class="interactive-table">
+              <caption>Three similar spellings with different roles</caption>
+              <thead><tr><th scope="col">Term</th><th scope="col">What it is</th><th scope="col">Purpose</th><th scope="col">Modern guidance</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><code>final</code></th><td>Keyword/modifier</td><td>Restricts variable reassignment, method overriding, or class extension</td><td>Use where it expresses a deliberate invariant or contract</td></tr>
+                <tr><th scope="row"><code>finally</code></th><td>Exception-handling block</td><td>Runs cleanup code after try/catch control flow (with known abrupt-termination caveats)</td><td>Prefer try-with-resources for AutoCloseable resources</td></tr>
+                <tr><th scope="row"><code>finalize()</code></th><td>Legacy Object method</td><td>Historically attempted cleanup before collection, nondeterministically</td><td>Deprecated for removal; do not rely on it. Use explicit close/try-with-resources</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre><code class="language-java">try (var input = Files.newInputStream(path)) {
+    return input.readAllBytes();
+} // deterministically closes the resource</code></pre>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">17 · Learn by compiling</p>
+          <h2>20 runnable Java 17 examples</h2>
+          <p>Each snippet is a standalone source file with one <code>main</code> method. The Spring dependency-injection example is plain Java to keep it runnable without Spring libraries; the preceding section shows the Spring annotation form.</p>
+          <div class="example-toolbar"><span>Each demo compiles independently with <code>javac --release 17</code>.</span><span class="example-count">20 demos</span></div>
+          <h3>Examples 1–5 · Values, references, and blank finals</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class FinalPrimitiveDemo {
+    public static void main(String[] args) {
+        final int maxAttempts = 3;
+        System.out.println("Attempts: " + maxAttempts);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class FinalReferenceDemo {
+    static class Employee {
+        String name;
+        Employee(String name) { this.name = name; }
+    }
+    public static void main(String[] args) {
+        final Employee employee = new Employee("Mina");
+        employee.name = "Nia";
+        System.out.println(employee.name);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+class MutableFinalReferenceDemo {
+    public static void main(String[] args) {
+        final List&lt;String&gt; names = new ArrayList&lt;&gt;();
+        names.add("Ada");
+        names.add("Grace");
+        System.out.println(names);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class BlankFinalDemo {
+    private final int id;
+    BlankFinalDemo(int id) { this.id = id; }
+    public static void main(String[] args) {
+        System.out.println(new BlankFinalDemo(101).id);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class ConstructorInitDemo {
+    static class Student {
+        private final String studentId;
+        Student(String studentId) {
+            if (studentId == null || studentId.isBlank()) {
+                throw new IllegalArgumentException("id required");
+            }
+            this.studentId = studentId;
+        }
+        String studentId() { return studentId; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Student("S-17").studentId());
+    }
+}</code></pre>
+          <h3>Examples 6–10 · Parameters, domain objects, and methods</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class FinalParameterDemo {
+    static int doubleValue(final int value) {
+        return value * 2;
+    }
+    public static void main(String[] args) {
+        System.out.println(doubleValue(21));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class EmployeeFinalDemo {
+    static final class Employee {
+        private final String name;
+        Employee(String name) { this.name = name; }
+        String name() { return name; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Employee("Lea").name());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class StudentFinalDemo {
+    static final class Student {
+        private final int id;
+        private final String name;
+        Student(int id, String name) { this.id = id; this.name = name; }
+        String summary() { return id + ": " + name; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Student(7, "Ira").summary());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class BankingFinalDemo {
+    static final class Account {
+        private final String accountId;
+        private long balanceCents;
+        Account(String accountId, long openingCents) {
+            this.accountId = accountId;
+            this.balanceCents = openingCents;
+        }
+        void deposit(long cents) {
+            if (cents &lt;= 0) throw new IllegalArgumentException("positive amount required");
+            balanceCents += cents;
+        }
+        String summary() { return accountId + " balance=" + balanceCents; }
+    }
+    public static void main(String[] args) {
+        Account account = new Account("A-42", 1_000);
+        account.deposit(250);
+        System.out.println(account.summary());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class FinalMethodDemo {
+    static class PaymentFlow {
+        final String process(String input) {
+            return "validated:" + charge(input);
+        }
+        String charge(String input) { return input.toUpperCase(); }
+    }
+    static class CardPayment extends PaymentFlow {
+        @Override String charge(String input) { return "card-" + input; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new CardPayment().process("order"));
+    }
+}</code></pre>
+          <h3>Examples 11–15 · Inheritance, JDK types, constants, and tax</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class OverridingRestrictionDemo {
+    static class Base {
+        final String identity() { return "base identity"; }
+    }
+    static class Child extends Base {
+        String description() { return identity() + " with child behavior"; }
+        // identity() cannot be overridden here.
+    }
+    public static void main(String[] args) {
+        System.out.println(new Child().description());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class FinalClassDemo {
+    static final class Identifier {
+        private final String value;
+        Identifier(String value) { this.value = value; }
+        String value() { return value; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Identifier("ID-8").value());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class StringFinalDemo {
+    public static void main(String[] args) {
+        final String language = "Java";
+        System.out.println(language.toUpperCase());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class StaticFinalConstantDemo {
+    static final double PI = 3.141592653589793;
+    public static void main(String[] args) {
+        System.out.println("PI=" + PI);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class TaxCalculatorDemo {
+    static final class TaxCalculator {
+        private final int basisPoints;
+        TaxCalculator(int basisPoints) {
+            if (basisPoints &lt; 0) throw new IllegalArgumentException("negative rate");
+            this.basisPoints = basisPoints;
+        }
+        long taxFor(long cents) { return cents * basisPoints / 10_000; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new TaxCalculator(825).taxFor(10_000));
+    }
+}</code></pre>
+          <h3>Examples 16–20 · Configuration, injection, security, concurrency, enterprise</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class ConfigurationConstantsDemo {
+    static final class ApiDefaults {
+        static final int PAGE_SIZE = 25;
+        static final String API_VERSION = "v1";
+        private ApiDefaults() { }
+    }
+    public static void main(String[] args) {
+        System.out.println(ApiDefaults.API_VERSION + " page size " + ApiDefaults.PAGE_SIZE);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class ConstructorInjectionDemo {
+    interface EmployeeRepository { String findName(int id); }
+    static final class InMemoryRepository implements EmployeeRepository {
+        public String findName(int id) { return "Employee-" + id; }
+    }
+    static final class EmployeeService {
+        private final EmployeeRepository repository;
+        EmployeeService(EmployeeRepository repository) { this.repository = repository; }
+        String display(int id) { return repository.findName(id); }
+    }
+    public static void main(String[] args) {
+        EmployeeService service = new EmployeeService(new InMemoryRepository());
+        System.out.println(service.display(12));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SecurityUtilityDemo {
+    static final class InputRules {
+        private InputRules() { }
+        static String requireAccountId(String value) {
+            if (value == null || !value.matches("[A-Z0-9-]{3,20}")) {
+                throw new IllegalArgumentException("invalid account id");
+            }
+            return value;
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(InputRules.requireAccountId("AC-42"));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+class MultithreadingDemo {
+    static final class Settings {
+        final String region;
+        Settings(String region) { this.region = region; }
+    }
+    public static void main(String[] args) throws InterruptedException {
+        final Settings settings = new Settings("eu-west");
+        final AtomicInteger reads = new AtomicInteger();
+        final CountDownLatch done = new CountDownLatch(2);
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        for (int i = 0; i &lt; 2; i++) {
+            pool.submit(() -&gt; {
+                if (settings.region.equals("eu-west")) reads.incrementAndGet();
+                done.countDown();
+            });
+        }
+        done.await();
+        pool.shutdown();
+        System.out.println("reads=" + reads.get());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class EnterpriseFinalDesignDemo {
+    static final class AccountTerms {
+        static final String CURRENCY = "USD";
+        private final String accountId;
+        private final long openingBalanceCents;
+        AccountTerms(String accountId, long openingBalanceCents) {
+            if (accountId == null || accountId.isBlank() || openingBalanceCents &lt; 0) {
+                throw new IllegalArgumentException("invalid account terms");
+            }
+            this.accountId = accountId;
+            this.openingBalanceCents = openingBalanceCents;
+        }
+        String summary() { return accountId + " " + CURRENCY + " " + openingBalanceCents; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new AccountTerms("AC-204", 25_000).summary());
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">18 · Explore a domain decision</p>
+          <h2>Real-life scenario explorer</h2>
+          <p>Open each scenario to see what belongs in a fixed constant, immutable object, mutable domain state, or managed configuration.</p>
+          <div class="scenario-grid" id="scenario-explorer"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">19 · Check understanding as you go</p>
+          <div class="section-title-row">
+            <div><h2>20 checkpoint quizzes</h2><p>Answer each question to earn 10 XP. Your progress is saved locally in this browser.</p></div>
+            <button type="button" class="final-reset-button" id="reset-quiz-progress">Reset quiz progress</button>
+          </div>
+          <div class="quiz-summary"><strong id="quiz-summary-score">0 / 20 correct</strong><span id="quiz-summary-xp">0 XP</span></div>
+          <div class="quiz-slot" data-quiz-group="variables" aria-label="Quiz group: variables"></div>
+          <div class="quiz-slot" data-quiz-group="references" aria-label="Quiz group: references"></div>
+          <div class="quiz-slot" data-quiz-group="blank" aria-label="Quiz group: blank final and parameters"></div>
+          <div class="quiz-slot" data-quiz-group="methods" aria-label="Quiz group: methods"></div>
+          <div class="quiz-slot" data-quiz-group="classes" aria-label="Quiz group: classes"></div>
+          <div class="quiz-slot" data-quiz-group="immutability" aria-label="Quiz group: immutability"></div>
+          <div class="quiz-slot" data-quiz-group="constants" aria-label="Quiz group: constants"></div>
+          <div class="quiz-slot" data-quiz-group="spring" aria-label="Quiz group: Spring"></div>
+          <div class="quiz-slot" data-quiz-group="concurrency" aria-label="Quiz group: concurrency"></div>
+          <div class="quiz-slot" data-quiz-group="enterprise" aria-label="Quiz group: enterprise"></div>
+          <div class="quiz-slot" data-quiz-group="foundation" aria-label="Quiz group: foundations"></div>
+          <div class="quiz-slot" data-quiz-group="performance" aria-label="Quiz group: performance"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">20 · Predict before you run</p>
+          <h2>15 code prediction games</h2>
+          <p>For each snippet, decide whether it compiles and what the key outcome is. Then reveal the explanation.</p>
+          <div class="interactive-card-grid" id="prediction-games"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">21 · Practice engineering judgment</p>
+          <h2>15 design decision challenges</h2>
+          <p>Should the selected declaration or state be final? Choose yes or no, then compare your reasoning with the design trade-off.</p>
+          <p class="challenge-status" id="decision-feedback" role="status" aria-live="polite">Challenge completion is saved on this device.</p>
+          <div class="interactive-card-grid" id="design-challenges"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">22 · Find the invariant violation</p>
+          <h2>15 bug-fixing challenges</h2>
+          <p>Inspect each snippet, identify the problem, and open the solution for a diagnosis and repair.</p>
+          <div class="interactive-card-grid" id="debug-exercises"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">23 · Put it together</p>
+          <h2>Mini project: immutable banking terms</h2>
+          <div class="project-brief">
+            <h3>Challenge</h3>
+            <p>Create an account-opening model that validates its identifier and opening balance, keeps the opening terms immutable, uses a class constant for a stable currency code, receives a validation collaborator through its constructor, and exposes a secure operation instead of public mutable fields.</p>
+            <ul><li>Private final account identifier and opening-balance fields</li><li>Static final currency constant</li><li>Constructor validation with explicit failures</li><li>Constructor-injected policy validator</li><li>No public mutable state; include a focused summary operation</li></ul>
+            <button type="button" class="reveal-button" data-reveal="banking-reference" aria-expanded="false">Reveal reference implementation</button>
+            <div class="revealed-panel" id="banking-reference" hidden>
+              <pre><code class="language-java">import java.util.Objects;
+
+final class AccountTerms {
+    static final String CURRENCY = "USD";
+    private final String accountId;
+    private final long openingBalanceCents;
+    private final AccountIdPolicy idPolicy;
+
+    AccountTerms(String accountId, long openingBalanceCents, AccountIdPolicy idPolicy) {
+        this.idPolicy = Objects.requireNonNull(idPolicy);
+        this.accountId = idPolicy.validate(accountId);
+        if (openingBalanceCents &lt; 0) throw new IllegalArgumentException("negative opening balance");
+        this.openingBalanceCents = openingBalanceCents;
+    }
+
+    String summary() {
+        return accountId + " " + CURRENCY + " " + openingBalanceCents;
+    }
+
+    interface AccountIdPolicy {
+        String validate(String candidate);
+    }
+}</code></pre>
+              <p>Keep policy changes outside this immutable value object. In a real application, inject an independently tested validator bean and represent changing rates as explicit, effective-dated data.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">24 · Review visually</p>
+          <h2>Mastering Final Members Step-by-Step</h2>
+          <p>Ten compact slides revisit the concepts, code, diagrams, enterprise applications, and interview language.</p>
+          <div class="slideshow" aria-label="Final members learning slideshow">
+            <div class="slides" id="final-slides" tabindex="0" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="slide-control" id="previous-slide" aria-label="Previous slide">← Previous</button>
+              <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+              <button type="button" class="slide-control" id="next-slide" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">25 · Prepare to explain, not just recite</p><h2>Common interview questions</h2><p>Toggle Interview Mode to reveal model answers, follow-ups, and common traps.</p></div>
+            <button type="button" class="interview-toggle" id="interview-mode-toggle" aria-pressed="false">🎯 Interview Mode: Off</button>
+          </div>
+          <div class="faq-list">
+            <details><summary>What does the final keyword do?</summary><div class="interview-extra"><p>For a variable, it prevents reassignment after definite assignment. For an instance method, it prevents overriding. For a class, it prevents extension.</p><p><strong>Follow-up:</strong> Is a final reference immutable? <strong>Trap:</strong> Saying final always means the object cannot change.</p></div></details>
+            <details><summary>Can you change an object referenced by a final variable?</summary><div class="interview-extra"><p>Potentially yes. The variable cannot refer to a different object, but the object may be mutable.</p><p><strong>Follow-up:</strong> How would you make a class immutable? <strong>Trap:</strong> Confusing object mutation with reference reassignment.</p></div></details>
+            <details><summary>What is a blank final variable?</summary><div class="interview-extra"><p>A final field declared without an initializer and assigned exactly once in its constructor or static initializer, as appropriate.</p><p><strong>Follow-up:</strong> What does the compiler check? <strong>Trap:</strong> Forgetting every successful constructor path must assign it.</p></div></details>
+            <details><summary>Can a final method be overloaded or hidden?</summary><div class="interview-extra"><p>A subclass cannot override an inherited final instance method. It can overload a method with a different signature. Static methods are hidden rather than overridden, and final static methods cannot be re-declared with an illegal conflicting signature in a subclass.</p><p><strong>Follow-up:</strong> How is overload resolution selected? <strong>Trap:</strong> Calling static method hiding runtime polymorphism.</p></div></details>
+            <details><summary>Why is String final?</summary><div class="interview-extra"><p>Its finality supports the integrity of its value semantics and APIs; immutability and finality together help safe sharing, caching, and security-sensitive use. Finality alone is not a full explanation of all design choices.</p><p><strong>Follow-up:</strong> What else is required for immutability? <strong>Trap:</strong> Claiming final is the only reason String is immutable.</p></div></details>
+            <details><summary>Why use final fields for Spring dependencies?</summary><div class="interview-extra"><p>Constructor injection makes required dependencies explicit, allows them to be supplied in tests, and final prevents accidental reassignment after construction.</p><p><strong>Follow-up:</strong> What proxy limitation can final introduce? <strong>Trap:</strong> Saying every Spring proxy requires a non-final class; it depends on proxy strategy.</p></div></details>
+            <details><summary>Does final make code faster or thread-safe?</summary><div class="interview-extra"><p>It can enable or simplify some optimizations, but no blanket speedup is guaranteed. Properly constructed final fields have special initialization guarantees; they do not make a mutable object or compound operations thread-safe.</p><p><strong>Follow-up:</strong> What does safe publication require? <strong>Trap:</strong> Equating final references with volatile or synchronization.</p></div></details>
+            <details><summary>Compare final, finally, and finalize().</summary><div class="interview-extra"><p><code>final</code> is a modifier, <code>finally</code> is an exception-handling cleanup block, and <code>finalize()</code> is a legacy nondeterministic cleanup hook deprecated for removal.</p><p><strong>Follow-up:</strong> How should resources be closed? <strong>Trap:</strong> Relying on finalization timing.</p></div></details>
+          </div>
+        </section>
+
+        <section class="lesson-section final-takeaways" id="takeaways">
+          <p class="section-kicker">26 · Quick revision</p>
+          <h2>Key takeaways</h2>
+          <ul class="check-list">
+            <li>Final variables are assigned once; final references can still point to mutable objects.</li>
+            <li>Final methods block overriding; final classes block subclassing.</li>
+            <li>Blank final fields are initialized exactly once on every successful constructor path.</li>
+            <li>Use <code>static final</code> for stable class-owned constants—not runtime policies or secrets.</li>
+            <li>Finality helps immutable design but does not create deep immutability by itself.</li>
+            <li>Final fields support safe initialization when construction is correct; mutable shared state still needs coordination.</li>
+            <li>Use final for design clarity first. Benchmark before making performance claims.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <nav class="nav lesson-footer-nav" aria-label="End of lesson navigation">
+      <a class="btn" href="static-members.html">← Previous: Static Members</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="abstraction.html">Next: Abstraction →</a>
+    </nav>
+  </main>
+</body>
+</html>

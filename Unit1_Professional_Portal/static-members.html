@@ -1,1 +1,895 @@
-<!doctype html><html><head><title>Static Members</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Static Members</h1><a class="btn btn-secondary" href="access-specifiers.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="final-members.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="static-members" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Static Members.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Static Members</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java static members through JVM memory visuals, interactive simulations, 20 runnable examples, quizzes, debugging challenges, and enterprise scenarios.">
+  <title>Static Members in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/static-members.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/static-members.js" defer></script>
+</head>
+<body class="lesson-page static-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="static-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Static Members in Java</h1>
+    <p class="lesson-subtitle">Understand class-owned state and behavior through JVM memory visuals, runnable demos, interactive labs, enterprise decisions, and interview practice.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>20 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="access-specifiers.html">← Previous: Access Specifiers</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="final-members.html">Next: Final Members →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard static-scoreboard" aria-labelledby="static-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="static-quest-title">Static Members Field Guide</h2>
+          <p>Correct checkpoint answers earn XP. Explore the shared-memory lab and design challenges to make class-level state click.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="static-quiz-score">0 / 20</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="static-quiz-progress" max="20" value="0" aria-label="Static members quiz progress">0 of 20</progress>
+        <p id="static-quiz-announcement" role="status" aria-live="polite">Start with the employee-company scenario. Correct answers are saved on this device.</p>
+      </div>
+      <div class="static-xp-row"><span id="static-xp">0 XP</span><span id="static-decision-count">0 / 15 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">One class-level copy, many object-level instances</h2>
+        <p>Discover what the <code>static</code> modifier means, where it fits, how Java initializes it, and when shared state becomes a design liability.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="static-members" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#problem">Employee company scenario</a>
+        <a href="#definition">What static means</a>
+        <a href="#jvm-memory">JVM memory</a>
+        <a href="#variables">Static variables</a>
+        <a href="#methods">Static methods</a>
+        <a href="#method-rules">Static method rules</a>
+        <a href="#static-instance">Static vs instance</a>
+        <a href="#initialization">Static initialization</a>
+        <a href="#nested-classes">Static nested classes</a>
+        <a href="#imports-constants">Imports &amp; constants</a>
+        <a href="#counters">Counters &amp; utilities</a>
+        <a href="#singleton">Singleton</a>
+        <a href="#spring">Spring Boot</a>
+        <a href="#oop">OOP &amp; enterprise</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#performance">Performance &amp; lifecycle</a>
+        <a href="#examples">20 runnable examples</a>
+        <a href="#quiz-center">Checkpoint quizzes</a>
+        <a href="#predictions">Prediction games</a>
+        <a href="#design-challenges">Design challenges</a>
+        <a href="#debugging">Debug exercises</a>
+        <a href="#mini-project">Mini project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="problem">
+          <p class="section-kicker">01 · Start with a real design question</p>
+          <h2>One company name, one thousand employees</h2>
+          <p>Suppose an employee management system creates a thousand <code>Employee</code> objects. If the company's legal name is identical for every employee, should each object store its own copy?</p>
+          <pre><code class="language-java">Employee e1 = new Employee();
+Employee e2 = new Employee();
+Employee e1000 = new Employee();</code></pre>
+          <div class="copy-flow" aria-label="Without static, every employee stores a duplicate; with static, one class-owned value is shared">
+            <div class="flow-choice"><strong>Without static</strong><span>1000 objects → 1000 duplicate company names</span></div>
+            <b aria-hidden="true">or</b>
+            <div class="flow-choice accent"><strong>With static</strong><span>Employee class → one shared company name</span></div>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="company-problem-title">
+              <title id="company-problem-title">A thousand employee objects share one static company name owned by the Employee class</title>
+              <rect x="22" y="34" width="248" height="151" rx="15" class="diagram-node diagram-node-danger"/><text x="78" y="66" class="diagram-heading">Instance field</text><text x="62" y="94" class="diagram-code">companyName</text>
+              <rect x="42" y="111" width="52" height="48" rx="8" class="diagram-node"/><text x="53" y="140" class="diagram-copy">e1</text>
+              <rect x="104" y="111" width="52" height="48" rx="8" class="diagram-node"/><text x="113" y="140" class="diagram-copy">e2</text>
+              <text x="162" y="140" class="diagram-heading">… e1000</text>
+              <path d="M274 109h77m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="361" y="34" width="434" height="151" rx="15" class="diagram-node diagram-node-accent"/><text x="499" y="67" class="diagram-heading">Employee.class</text>
+              <rect x="399" y="98" width="356" height="58" rx="11" class="diagram-node"/><text x="449" y="134" class="diagram-code">static companyName = "Northstar"</text>
+              <path d="M422 174v18m0 0H330m92 0h95m0 0h96" class="diagram-arrow"/>
+              <text x="216" y="218" class="diagram-note">Static describes class ownership; it does not mean each object gets a faster or special field.</text>
+            </svg>
+            <figcaption>One class-owned field is shared by all instances of that loaded class. Each employee still has its own instance fields.</figcaption>
+          </figure>
+          <div class="callout"><strong>Discovery:</strong> use <code>static</code> when data or behavior belongs to the type as a whole—not to one particular object.</div>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Learn the class-level vocabulary</p>
+          <h2>What are static members?</h2>
+          <p>A member marked <code>static</code> belongs to the class rather than to an instance. A class has one static field per loaded class definition; instance fields belong to each created object. Static members are commonly accessed using the class name.</p>
+          <div class="card-grid three static-kind-grid">
+            <article class="info-card"><span class="static-kind">static variable</span><h3>Shared class state</h3><p>One field value for the class, such as a constant or carefully managed counter.</p></article>
+            <article class="info-card"><span class="static-kind">static method</span><h3>Class-level operation</h3><p>Callable without an instance; it has no implicit <code>this</code> receiver.</p></article>
+            <article class="info-card"><span class="static-kind">static block</span><h3>Class initialization</h3><p>Runs when the class is initialized, in source order with static field initializers.</p></article>
+            <article class="info-card"><span class="static-kind">static nested class</span><h3>Nested type without outer instance</h3><p>Can be instantiated without a specific instance of the enclosing class.</p></article>
+            <article class="info-card"><span class="static-kind">static import</span><h3>Import a static name</h3><p>Allows a static member to be referenced without qualifying it by its type.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="static-overview-title">
+              <title id="static-overview-title">Static variables, methods, blocks, nested classes, and imports are associated with a class</title>
+              <rect x="294" y="15" width="232" height="55" rx="13" class="diagram-node diagram-node-accent"/><text x="364" y="49" class="diagram-heading">Class type</text>
+              <path d="M410 72v24M410 96H91v18m319-18v18m0-18h319v18M410 96H250v18m160-18h160v18" class="diagram-arrow"/>
+              <rect x="15" y="120" width="155" height="48" rx="10" class="diagram-node"/><text x="48" y="150" class="diagram-code">static field</text>
+              <rect x="178" y="120" width="155" height="48" rx="10" class="diagram-node"/><text x="209" y="150" class="diagram-code">static method</text>
+              <rect x="341" y="120" width="155" height="48" rx="10" class="diagram-node"/><text x="374" y="150" class="diagram-code">static block</text>
+              <rect x="504" y="120" width="155" height="48" rx="10" class="diagram-node"/><text x="527" y="150" class="diagram-code">nested type</text>
+              <rect x="667" y="120" width="138" height="48" rx="10" class="diagram-node"/><text x="691" y="150" class="diagram-code">static import</text>
+            </svg>
+            <figcaption>Static is a modifier with different valid targets; a static nested class and a static member have related ownership but different roles.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="jvm-memory">
+          <p class="section-kicker">03 · Picture the runtime model</p>
+          <h2>JVM memory: class data and object state</h2>
+          <p>When a class is loaded and initialized, its static fields are associated with that class definition. When objects are created, their instance fields live with each object. The Java specification describes a logical method area; exact physical placement is JVM-implementation-specific. For example, modern HotSpot keeps class metadata in native Metaspace while static field storage is associated with the class mirror.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 265" role="img" aria-labelledby="jvm-memory-title">
+              <title id="jvm-memory-title">Logical method area class metadata and class-owned static values are separate from heap Employee objects with instance data</title>
+              <rect x="20" y="23" width="355" height="207" rx="16" class="diagram-node diagram-node-accent"/><text x="130" y="53" class="diagram-heading">Class data / class state</text>
+              <rect x="48" y="72" width="300" height="132" rx="12" class="diagram-node"/><text x="135" y="101" class="diagram-code">Employee.class</text>
+              <text x="72" y="132" class="diagram-copy">static companyName</text><text x="72" y="160" class="diagram-copy">static employeeCount</text><text x="72" y="188" class="diagram-copy">method metadata / code</text>
+              <rect x="442" y="23" width="358" height="207" rx="16" class="diagram-node"/><text x="583" y="53" class="diagram-heading">Heap · instances</text>
+              <rect x="470" y="72" width="92" height="132" rx="12" class="diagram-node"/><text x="499" y="101" class="diagram-code">emp1</text><text x="482" y="135" class="diagram-copy">id = 10</text><text x="482" y="165" class="diagram-copy">name = "A"</text>
+              <rect x="574" y="72" width="92" height="132" rx="12" class="diagram-node"/><text x="603" y="101" class="diagram-code">emp2</text><text x="586" y="135" class="diagram-copy">id = 11</text><text x="586" y="165" class="diagram-copy">name = "B"</text>
+              <rect x="678" y="72" width="92" height="132" rx="12" class="diagram-node"/><text x="706" y="101" class="diagram-code">emp3</text><text x="690" y="135" class="diagram-copy">id = 12</text><text x="690" y="165" class="diagram-copy">name = "C"</text>
+              <path d="M376 115h59m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <text x="98" y="252" class="diagram-note">Logical JVM model; exact static-field storage is implementation-dependent.</text>
+            </svg>
+            <figcaption>Do not picture a copy of the static field inside every employee object. Class identity includes the defining class loader.</figcaption>
+          </figure>
+          <div class="memory-controls">
+            <button type="button" id="memory-run" class="btn" aria-pressed="false">Animate class load and object creation</button>
+            <p id="memory-status" role="status" aria-live="polite">The class-level state is shared; each object keeps its own instance data.</p>
+          </div>
+          <div class="memory-stage" id="memory-stage" aria-label="Animation of class loading, static initialization, and instance creation">
+            <div class="memory-lane class-lane"><strong>Class state</strong><span class="memory-token">Employee.class</span><span class="memory-token">companyName</span></div>
+            <div class="memory-lane heap-lane"><strong>Heap</strong><span class="memory-token">emp1</span><span class="memory-token">emp2</span><span class="memory-token">emp3</span></div>
+          </div>
+          <div class="callout callout-important"><strong>Specification vs implementation:</strong> “method area” is a JVM runtime data area in the abstract model. Do not promise that every JVM stores static values in one specific physical region.</div>
+          <div class="quiz-slot" data-quiz-group="memory" aria-label="JVM memory checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="variables">
+          <p class="section-kicker">04 · Share state intentionally</p>
+          <h2>Static variables and shared fields</h2>
+          <p>A static field is one per loaded class, shared by every instance of that class. Updating it using <code>Employee.companyName</code> makes the new value visible through the class and all objects. Prefer class qualification to make shared ownership obvious.</p>
+          <pre><code class="language-java">class Employee {
+    static String companyName = "Northstar";
+}
+
+Employee.companyName = "Northstar Labs";</code></pre>
+          <p>Static mutable state is globally reachable within the application, so it can introduce races, hidden dependencies, and test order problems. Shared does not automatically mean safe or appropriate.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="sharing-title">
+              <title id="sharing-title">Three employee objects point conceptually to one Employee class-owned companyName field</title>
+              <rect x="20" y="24" width="780" height="66" rx="14" class="diagram-node diagram-node-accent"/><text x="264" y="53" class="diagram-heading">Employee.class · static companyName = "Northstar"</text><text x="337" y="76" class="diagram-copy">one shared value</text>
+              <path d="M185 92v28m225-28v28m225-28v28" class="diagram-arrow"/>
+              <rect x="85" y="128" width="200" height="55" rx="12" class="diagram-node"/><text x="155" y="162" class="diagram-code">emp1</text>
+              <rect x="310" y="128" width="200" height="55" rx="12" class="diagram-node"/><text x="380" y="162" class="diagram-code">emp2</text>
+              <rect x="535" y="128" width="200" height="55" rx="12" class="diagram-node"/><text x="605" y="162" class="diagram-code">emp3</text>
+              <text x="224" y="205" class="diagram-note">Objects do not own separate copies of the class's static companyName field.</text>
+            </svg>
+            <figcaption>Use <code>Employee.companyName</code> rather than assigning shared data through an instance variable.</figcaption>
+          </figure>
+          <button type="button" id="share-update" class="btn">Change shared company name</button>
+          <p class="simulator-result" id="share-result" role="status" aria-live="polite">Company: Northstar · emp1, emp2, and emp3 see the same class value.</p>
+          <div class="quiz-slot" data-quiz-group="variables" aria-label="Static variable checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="methods">
+          <p class="section-kicker">05 · Use class-level behavior</p>
+          <h2>Static methods</h2>
+          <p>A static method is invoked on a class and does not receive an implicit object reference. Use it for behavior independent of per-object state, such as a pure conversion or a factory that returns an object.</p>
+          <pre><code class="language-java">public static double circleArea(double radius) {
+    return Math.PI * radius * radius;
+}
+
+double area = Geometry.circleArea(2.5);</code></pre>
+          <div class="card-grid three">
+            <article class="info-card"><h3>Math</h3><p><code>Math.sqrt(81)</code> computes from the argument, not from a <code>Math</code> object.</p></article>
+            <article class="info-card"><h3>Parsing</h3><p><code>Integer.parseInt("42")</code> converts text without instance state.</p></article>
+            <article class="info-card"><h3>Collections</h3><p><code>Collections.sort(list)</code> is a class-level helper over the supplied list.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="static-call-title">
+              <title id="static-call-title">A caller invokes a static method through its class name and supplies explicit arguments</title>
+              <rect x="22" y="50" width="190" height="70" rx="13" class="diagram-node"/><text x="82" y="80" class="diagram-heading">Caller</text><text x="61" y="104" class="diagram-code">Geometry</text>
+              <path d="M214 85h60m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="282" y="50" width="245" height="70" rx="13" class="diagram-node diagram-node-accent"/><text x="327" y="80" class="diagram-heading">Static operation</text><text x="318" y="104" class="diagram-code">circleArea(radius)</text>
+              <path d="M529 85h60m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="597" y="50" width="200" height="70" rx="13" class="diagram-node"/><text x="657" y="80" class="diagram-heading">Return value</text><text x="665" y="104" class="diagram-copy">double area</text>
+              <text x="220" y="158" class="diagram-note">There is no implicit this; every input must arrive through arguments or class-level state.</text>
+            </svg>
+            <figcaption>Static method selection is not runtime overriding. A subclass may hide a static method, but instance-method polymorphism does not apply.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="methods" aria-label="Static method checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="method-rules">
+          <p class="section-kicker">06 · Know the compiler boundaries</p>
+          <h2>Static method rules and common compile errors</h2>
+          <ul>
+            <li>A static method can directly access static members of its class.</li>
+            <li>It cannot directly access an instance field or instance method; it needs an object reference.</li>
+            <li>It has no <code>this</code> or <code>super</code> reference.</li>
+            <li>Static methods may be overloaded. A subclass can hide a static method, but cannot override it polymorphically.</li>
+          </ul>
+          <pre><code class="language-java">class Employee {
+    private String name;
+
+    static void printName() {
+        // System.out.println(name); // compile error: non-static field
+        // System.out.println(this.name); // compile error: no this in static context
+    }
+
+    static void printName(Employee employee) {
+        System.out.println(employee.name); // valid object reference
+    }
+}</code></pre>
+          <div class="callout"><strong>Rule of thumb:</strong> a static method can use a static member directly; for an instance member, first obtain and use a particular object.</div>
+          <div class="quiz-slot" data-quiz-group="rules" aria-label="Static method rules checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="static-instance">
+          <p class="section-kicker">07 · Choose the right ownership</p>
+          <h2>Static vs instance methods and variables</h2>
+          <p>Static belongs to the class; instance members belong to one object. Both can be useful in the same design—for example, a static employee count and per-employee name.</p>
+          <div class="table-wrap">
+            <div class="table-tools" role="group" aria-label="Highlight a comparison dimension">
+              <button type="button" class="static-filter" data-column="2" aria-pressed="false">Ownership &amp; memory</button>
+              <button type="button" class="static-filter" data-column="3" aria-pressed="false">Lifecycle &amp; access</button>
+              <button type="button" class="static-filter" data-column="4" aria-pressed="false">Use case</button>
+            </div>
+            <table id="static-instance-table" class="interactive-table">
+              <caption>Class-level and per-object members solve different problems</caption>
+              <thead><tr><th>Concern</th><th>Static</th><th>Instance</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Ownership</th><td>Associated with class</td><td>Associated with each object</td><td><code>Employee.count</code> vs <code>employee.name</code></td></tr>
+                <tr><th scope="row">Memory model</th><td>One field per loaded class</td><td>One field per object</td><td>Shared company name vs employee ID</td></tr>
+                <tr><th scope="row">Invocation</th><td><code>Type.operation()</code></td><td><code>object.operation()</code></td><td><code>Math.sqrt(x)</code> vs <code>account.withdraw(x)</code></td></tr>
+                <tr><th scope="row">Initialization</th><td>Class initialization</td><td>Object construction / instance initializers</td><td>Static config vs customer state</td></tr>
+                <tr><th scope="row">Polymorphism</th><td>Static methods are hidden, not overridden</td><td>Overridden instance methods use runtime dispatch</td><td>Factory helper vs payment strategy</td></tr>
+                <tr><th scope="row">Typical use</th><td>Constants, stateless utilities, shared metadata</td><td>Per-user, per-request, and domain state</td><td>Tax rate constant vs shopping cart items</td></tr>
+                <tr><th scope="row">Thread safety</th><td>Mutable shared state needs coordination</td><td>Depends on object sharing and thread access</td><td>Atomic counter vs request-local value</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="static-table-status" class="table-status" role="status" aria-live="polite">Use a filter to emphasize a comparison column.</p>
+        </section>
+
+        <section class="lesson-section" id="initialization">
+          <p class="section-kicker">08 · Follow class initialization order</p>
+          <h2>Static blocks and initialization flow</h2>
+          <p>A class is initialized before certain active uses, such as creating an instance, invoking a declared static method, or accessing a non-constant static field. Its superclass is initialized first. Within a class, static field initializers and static blocks execute once in textual order.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="class-init-title">
+              <title id="class-init-title">Class initialization runs static field initializers and blocks in textual order before active use completes</title>
+              <rect x="10" y="53" width="157" height="68" rx="12" class="diagram-node"/><text x="44" y="82" class="diagram-heading">Class load</text><text x="35" y="105" class="diagram-copy">prepare metadata</text>
+              <path d="M169 87h30m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="205" y="53" width="184" height="68" rx="12" class="diagram-node diagram-node-accent"/><text x="232" y="82" class="diagram-heading">Class initialize</text><text x="225" y="105" class="diagram-copy">static fields / blocks</text>
+              <path d="M391 87h30m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="427" y="53" width="160" height="68" rx="12" class="diagram-node"/><text x="469" y="82" class="diagram-heading">Active use</text><text x="455" y="105" class="diagram-copy">method / new / field</text>
+              <path d="M589 87h30m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="625" y="53" width="185" height="68" rx="12" class="diagram-node"/><text x="664" y="82" class="diagram-heading">Object ready</text><text x="647" y="105" class="diagram-copy">instance init / ctor</text>
+              <text x="191" y="162" class="diagram-note">Superclass initialization precedes subclass initialization; each class initializes once per defining loader.</text>
+            </svg>
+            <figcaption>Class loading, linking, and initialization are distinct JVM phases. The simplified timeline shows initialization ordering, not every VM step.</figcaption>
+          </figure>
+          <pre><code class="language-java">class AppConfig {
+    static String mode = loadMode();
+
+    static {
+        System.out.println("mode = " + mode);
+    }
+
+    private static String loadMode() {
+        return "production";
+    }
+}</code></pre>
+          <h3>Static blocks execute in source order</h3>
+          <p>When several static field initializers and blocks appear, Java executes them in textual order. A block can initialize complex static state, but constructors or dependency injection are usually better for environment-dependent configuration.</p>
+          <div class="timeline" aria-label="Static initializers run in source order, then the class is used">
+            <span>static field A</span><b>→</b><span>static block 1</span><b>→</b><span>static field B</span><b>→</b><span>static block 2</span><b>→</b><span>active use</span>
+          </div>
+          <div class="quiz-slot" data-quiz-group="initialization" aria-label="Static initialization checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="nested-classes">
+          <p class="section-kicker">09 · Nest types without capturing an outer object</p>
+          <h2>Static nested classes</h2>
+          <p>A static nested class is a member type declared with <code>static</code>. Unlike a non-static inner class, it does not carry an implicit reference to a particular enclosing object, so it can be created as <code>Employee.Address</code> without creating an <code>Employee</code> first.</p>
+          <pre><code class="language-java">class Employee {
+    static class Address {
+        String city;
+        Address(String city) { this.city = city; }
+    }
+}
+
+Employee.Address address = new Employee.Address("Seattle");</code></pre>
+          <p>A static nested class can access private static members of the enclosing class directly; to access an enclosing instance field, it needs an explicit outer object reference.</p>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Employee.Address</h3><p>Useful when a helper type belongs conceptually to Employee but needs no employee instance.</p></article>
+            <article class="info-card"><h3>Student.Address</h3><p>Likewise, keeps a related type namespaced while avoiding an implicit outer-object link.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="nested" aria-label="Static nested class checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="imports-constants">
+          <p class="section-kicker">10 · Make shared names readable</p>
+          <h2>Static imports and constants</h2>
+          <h3>Static imports</h3>
+          <p>A static import lets code refer to an accessible static member without its class qualifier. Prefer explicit imports for a small, clear set; wildcard static imports can make names and their origin harder to follow.</p>
+          <pre><code class="language-java">import static java.lang.Math.PI;
+import static java.lang.Math.sqrt;
+
+double circumference = 2 * PI * sqrt(4);</code></pre>
+          <h3><code>public static final</code> constants</h3>
+          <p>A constant shared across callers is often <code>public static final</code>, usually named in uppercase with underscores. A <code>final</code> reference cannot be reassigned, but the object it points to may still be mutable. Primitive and String constant variables initialized with constant expressions have special compile-time behavior.</p>
+          <pre><code class="language-java">public static final int MAX_RETRIES = 4;
+public static final String DEFAULT_CURRENCY = "USD";</code></pre>
+          <p>Use constants for stable values. Environment-specific settings, secrets, and dynamically refreshed configuration generally belong in an injected configuration object rather than global static state.</p>
+          <div class="quiz-slot" data-quiz-group="imports" aria-label="Static imports and constants checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="counters">
+          <p class="section-kicker">11 · Track shared metadata carefully</p>
+          <h2>Static counters and utility classes</h2>
+          <p>A static counter can track a class-wide fact such as the number of instances created in a single-threaded demo. In concurrent production code, use an atomic or synchronized strategy—and ensure the count's semantics are meaningful.</p>
+          <div class="counter-demo">
+            <div><strong id="counter-value">0</strong><span>instances created in this demo</span></div>
+            <button type="button" id="counter-add" class="btn">Create Employee</button>
+            <button type="button" id="counter-reset" class="reveal-button">Reset demo</button>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 175" role="img" aria-labelledby="counter-title">
+              <title id="counter-title">Each Employee constructor increments one shared static count field</title>
+              <rect x="35" y="43" width="208" height="83" rx="13" class="diagram-node"/><text x="90" y="76" class="diagram-heading">new Employee()</text><text x="72" y="103" class="diagram-copy">constructor runs</text>
+              <path d="M245 84h110m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="361" y="43" width="205" height="83" rx="13" class="diagram-node diagram-node-accent"/><text x="422" y="76" class="diagram-heading">Employee.count</text><text x="416" y="103" class="diagram-copy">shared increment</text>
+              <path d="M568 84h75m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="649" y="43" width="138" height="83" rx="13" class="diagram-node"/><text x="678" y="76" class="diagram-heading">count + 1</text><text x="670" y="103" class="diagram-copy">per class</text>
+              <text x="236" y="158" class="diagram-note">A plain static int increment is not atomic; concurrent increments can be lost.</text>
+            </svg>
+            <figcaption>Use counters for suitable metadata, not as an unexamined global business database.</figcaption>
+          </figure>
+          <h3>Utility classes</h3>
+          <p>A utility class often has stateless static methods and a private constructor to prevent instantiation. Keep the methods cohesive; avoid turning a utility class into a home for unrelated dependencies or mutable global state.</p>
+          <div class="card-grid four">
+            <article class="info-card"><h3>MathUtils</h3><p>Pure numeric helpers.</p></article>
+            <article class="info-card"><h3>StringUtils</h3><p>Stateless string transformations.</p></article>
+            <article class="info-card"><h3>DateUtils</h3><p>Prefer immutable Java Time APIs.</p></article>
+            <article class="info-card"><h3>ValidationUtils</h3><p>Small reusable predicates.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="utility" aria-label="Counters and utilities checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="singleton">
+          <p class="section-kicker">12 · Understand a classic static pattern</p>
+          <h2>Singleton and static state</h2>
+          <p>A singleton restricts a type to one instance within its intended scope and offers a shared access point. Static fields often implement this pattern, but global access can make dependencies hidden and tests harder. In Spring applications, a container-managed singleton-scoped bean is often a clearer default.</p>
+          <pre><code class="language-java">final class Settings {
+    private static final Settings INSTANCE = new Settings();
+    private Settings() { }
+    static Settings instance() { return INSTANCE; }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="singleton-title">
+              <title id="singleton-title">A static final singleton instance is initialized once and returned to callers through an accessor</title>
+              <rect x="20" y="51" width="180" height="70" rx="13" class="diagram-node"/><text x="73" y="80" class="diagram-heading">Caller</text><text x="54" y="104" class="diagram-code">Settings.instance()</text>
+              <path d="M202 86h55m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="265" y="51" width="225" height="70" rx="13" class="diagram-node diagram-node-accent"/><text x="326" y="80" class="diagram-heading">Static holder</text><text x="315" y="104" class="diagram-code">INSTANCE</text>
+              <path d="M492 86h55m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="555" y="51" width="245" height="70" rx="13" class="diagram-node"/><text x="625" y="80" class="diagram-heading">One Settings</text><text x="604" y="104" class="diagram-copy">per class loader scope</text>
+              <text x="230" y="155" class="diagram-note">Lazy holder idiom and enum singleton are other safe options; choose only when one instance is a real requirement.</text>
+            </svg>
+            <figcaption>“One” is scoped by class loading and process boundaries—not automatically one per cluster or deployment.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="singleton" aria-label="Singleton checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">13 · Fit static into dependency-injected applications</p>
+          <h2>Static members in Spring Boot</h2>
+          <p>Static is useful for stable constants and pure, stateless helpers. Prefer dependency injection for services, repositories, clients, environment configuration, and user-specific behavior. A static method cannot receive an injected instance dependency through a constructor.</p>
+          <div class="table-wrap">
+            <table><caption>Reasonable static use by Spring layer</caption><thead><tr><th>Area</th><th>Often suitable for static</th><th>Usually prefer injected instance</th></tr></thead><tbody>
+              <tr><td>Controllers</td><td>Stable constants used by the class</td><td>Request handling and collaborators</td></tr>
+              <tr><td>Services</td><td>Pure transformation helpers with no dependencies</td><td>Business use cases and transaction boundaries</td></tr>
+              <tr><td>Configuration</td><td>Immutable compile-time constants</td><td>Environment properties and reloadable settings</td></tr>
+              <tr><td>Repositories</td><td>Rarely; static is not a substitute for a repository bean</td><td>Persistence access and transactions</td></tr>
+              <tr><td>Utilities</td><td>Small, pure operations</td><td>Utilities that need a clock, client, or other service</td></tr>
+            </tbody></table>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="spring-static-title">
+              <title id="spring-static-title">Spring request passes through injected controller and service beans; immutable constants and pure utilities may be static</title>
+              <rect x="15" y="49" width="145" height="70" rx="12" class="diagram-node"/><text x="52" y="78" class="diagram-heading">Request</text><text x="41" y="101" class="diagram-copy">HTTP</text>
+              <path d="M162 84h27m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="194" y="49" width="155" height="70" rx="12" class="diagram-node diagram-node-accent"/><text x="237" y="78" class="diagram-heading">Controller</text><text x="228" y="101" class="diagram-copy">injected bean</text>
+              <path d="M351 84h27m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="383" y="49" width="155" height="70" rx="12" class="diagram-node"/><text x="433" y="78" class="diagram-heading">Service</text><text x="415" y="101" class="diagram-copy">DI / lifecycle</text>
+              <path d="M540 84h27m-8-8 8 8-8 8" class="diagram-arrow"/>
+              <rect x="572" y="49" width="145" height="70" rx="12" class="diagram-node"/><text x="608" y="78" class="diagram-heading">Repository</text><text x="606" y="101" class="diagram-copy">data access</text>
+              <rect x="630" y="137" width="175" height="37" rx="9" class="diagram-node diagram-node-accent"/><text x="646" y="162" class="diagram-code">static constant / pure helper</text>
+              <text x="164" y="181" class="diagram-note">Inject dependencies; reserve static for class-level behavior with no object lifecycle needs.</text>
+            </svg>
+            <figcaption>Static does not participate in Spring bean injection or instance proxy behavior.</figcaption>
+          </figure>
+          <h3>Spring-managed configuration</h3>
+          <p>The standalone constants and utility examples appear in the runnable code lab below. For environment-dependent configuration, let Spring construct and inject a managed instance:</p>
+          <pre><code class="language-java">@Configuration
+class AppConfiguration {
+    @Bean
+    Clock applicationClock() {
+        return Clock.systemUTC();
+    }
+}</code></pre>
+          <p>Here <code>applicationClock()</code> is an instance bean method managed by Spring, not a static method. Injecting a <code>Clock</code> makes time-dependent behavior easier to test than calling global system time everywhere.</p>
+          <div class="quiz-slot" data-quiz-group="spring" aria-label="Spring Boot checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="oop">
+          <p class="section-kicker">14 · Weigh the object-oriented trade-offs</p>
+          <h2>Static members, OOP, and enterprise use cases</h2>
+          <div class="card-grid four">
+            <article class="info-card"><h3>Encapsulation</h3><p>Static fields can still be private; shared does not mean public.</p></article>
+            <article class="info-card"><h3>Inheritance</h3><p>Static methods are hidden rather than overridden; qualify calls by the declaring type.</p></article>
+            <article class="info-card"><h3>Polymorphism</h3><p>Static calls do not dispatch on an object's runtime class.</p></article>
+            <article class="info-card"><h3>Testability</h3><p>Hidden global state and static dependencies can make isolated tests harder.</p></article>
+          </div>
+          <h3>Enterprise examples: appropriate shared data vs injected behavior</h3>
+          <div id="scenario-explorer" class="scenario-grid"></div>
+          <ul>
+            <li><strong>Banking:</strong> a stable bank name or rate code may be a constant; changing account balances are instance state.</li>
+            <li><strong>E-commerce:</strong> a tax policy identifier may be constant; region-specific tax configuration should be managed and injected.</li>
+            <li><strong>Hospital:</strong> immutable facility identifiers may be constants; patient and encounter data are not global static state.</li>
+            <li><strong>Payroll:</strong> legal company constants can be shared; employee salary and deductions are per-employee/domain data.</li>
+            <li><strong>Logging:</strong> a logger reference is commonly static final; logger configuration and request context are not per-class mutable data.</li>
+          </ul>
+          <div class="quiz-slot" data-quiz-group="oop" aria-label="OOP and enterprise checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">15 · Avoid hidden global behavior</p>
+          <h2>Common mistakes and anti-patterns</h2>
+          <div class="mistake-grid">
+            <div><strong>Excessive static</strong><p>Static methods can bypass object contracts and make dependencies invisible.</p></div>
+            <div><strong>Global mutable state</strong><p>Callers can affect one another, and concurrent updates may race.</p></div>
+            <div><strong>Static as a database</strong><p>State disappears on restart and does not coordinate across processes.</p></div>
+            <div><strong>Thread-safety assumptions</strong><p>A static field is shared; a plain increment is not atomic.</p></div>
+            <div><strong>Static dependency storage</strong><p>Manual service locators and static bean references undermine testability and lifecycle management.</p></div>
+            <div><strong>Class-loader retention</strong><p>Long-lived static references can retain application objects and complicate redeployment.</p></div>
+          </div>
+          <pre><code class="language-java">class SessionState {
+    // Anti-pattern: one user's mutable state becomes process-wide.
+    static String currentUser;
+}</code></pre>
+          <p>A servlet server processes many users concurrently. Keep user/session/request state in the proper scoped object; a static variable is shared by requests using the same class definition.</p>
+        </section>
+
+        <section class="lesson-section" id="best-practices">
+          <p class="section-kicker">16 · Apply simple design rules</p>
+          <h2>Best practices</h2>
+          <ul class="practice-list">
+            <li>Use <code>static final</code> for stable constants with an appropriate visibility.</li>
+            <li>Use static methods for cohesive operations that do not depend on object state or injected services.</li>
+            <li>Use static counters only when their semantics and concurrency behavior are defined.</li>
+            <li>Keep mutable shared fields private and coordinate concurrent updates explicitly.</li>
+            <li>Do not store business state, credentials, per-user data, or injected dependencies in static fields.</li>
+            <li>Prefer dependency injection for services and runtime configuration in Spring Boot.</li>
+            <li>Use static nested types when they are conceptually owned by an outer type and need no outer instance.</li>
+            <li>Keep static imports selective; retain qualifiers when they clarify origin.</li>
+          </ul>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="static-best-title">
+              <title id="static-best-title">Static best-practice checklist: constants, pure helpers, deliberate counters, no business state or injected dependencies</title>
+              <rect x="35" y="23" width="750" height="150" rx="16" class="diagram-node diagram-node-accent"/>
+              <text x="82" y="63" class="diagram-code">✓ stable static final constants</text><text x="445" y="63" class="diagram-code">✓ pure utility methods</text>
+              <text x="82" y="103" class="diagram-code">✓ deliberate synchronized/atomic state</text><text x="445" y="103" class="diagram-code">✓ injected application services</text>
+              <text x="82" y="143" class="diagram-code">✕ per-user mutable data</text><text x="445" y="143" class="diagram-code">✕ static service dependencies</text>
+              <text x="203" y="193" class="diagram-note">Use static to express class ownership, not to avoid designing dependencies.</text>
+            </svg>
+            <figcaption>Static is most maintainable when ownership is genuinely class-wide and the shared value has a clear lifecycle.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="practice" aria-label="Best-practices checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="performance">
+          <p class="section-kicker">17 · Measure behavior without myths</p>
+          <h2>Performance, lifecycle, and thread safety</h2>
+          <div class="card-grid three">
+            <article class="info-card"><h3>Memory</h3><p>One static field can avoid per-object duplicates, but the data remains reachable for the class's lifetime.</p></article>
+            <article class="info-card"><h3>Class initialization</h3><p>Initialization has a cost and runs on first active use. Keep static initializers bounded and deterministic.</p></article>
+            <article class="info-card"><h3>Access speed</h3><p>Do not choose static based on assumed speed. Profile; JIT optimizations and call costs depend on context.</p></article>
+            <article class="info-card"><h3>Garbage collection</h3><p>Objects reachable from static fields may stay live as long as the defining class loader remains reachable.</p></article>
+            <article class="info-card"><h3>Concurrency</h3><p>Safe publication of class initialization does not make later mutations to static fields thread-safe.</p></article>
+            <article class="info-card"><h3>Class loaders</h3><p>Each defining class loader can load its own class and its own static state.</p></article>
+          </div>
+          <div class="callout"><strong>Thread-safety distinction:</strong> class initialization is synchronized by the JVM, but operations after initialization need their own synchronization or immutable design.</div>
+          <div class="quiz-slot" data-quiz-group="performance" aria-label="Performance checkpoint quiz"></div>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">18 · Compile and run the patterns</p>
+          <h2>20 runnable Java 17 examples</h2>
+          <p>Each block below is a standalone source file with its own <code>main</code> method. The Spring configuration annotation snippet above is a framework example; these twenty core demos run with the JDK alone.</p>
+          <h3>Examples 1–6 · Variables, employees, and counters</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class StaticVariableDemo {
+    static String mode = "demo";
+    public static void main(String[] args) {
+        System.out.println(StaticVariableDemo.mode);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SharedStaticFieldDemo {
+    static class Employee { static String companyName = "Northstar"; }
+    public static void main(String[] args) {
+        Employee first = new Employee();
+        Employee second = new Employee();
+        Employee.companyName = "Northstar Labs";
+        System.out.println(Employee.companyName);
+        System.out.println(first.companyName.equals(second.companyName));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class EmployeeStaticDemo {
+    static class Employee {
+        static final String COMPANY = "Northstar";
+        private final String name;
+        Employee(String name) { this.name = name; }
+        String profile() { return name + " @ " + COMPANY; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Employee("Mina").profile());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class StudentStaticDemo {
+    static class Student {
+        static String college = "West College";
+        private final String name;
+        Student(String name) { this.name = name; }
+        String profile() { return name + " studies at " + college; }
+    }
+    public static void main(String[] args) {
+        Student.college = "Central College";
+        System.out.println(new Student("Ari").profile());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class StaticCounterDemo {
+    static class Employee {
+        private static int count;
+        Employee() { count++; }
+        static int count() { return count; }
+    }
+    public static void main(String[] args) {
+        new Employee();
+        new Employee();
+        System.out.println(Employee.count());
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class CompanyInfoDemo {
+    static class Company {
+        static final String NAME = "Northstar";
+        static final int FOUNDED = 1998;
+        private Company() {}
+    }
+    public static void main(String[] args) {
+        System.out.println(Company.NAME + " · " + Company.FOUNDED);
+    }
+}</code></pre>
+          <h3>Examples 7–10 · Methods and utility classes</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class StaticMethodDemo {
+    static int add(int left, int right) { return left + right; }
+    public static void main(String[] args) {
+        System.out.println(StaticMethodDemo.add(7, 5));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class UtilityClassDemo {
+    static final class TextUtils {
+        private TextUtils() {}
+        static boolean hasText(String value) {
+            return value != null && !value.isBlank();
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(TextUtils.hasText("Java"));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class MathUtilityDemo {
+    static final class MathUtils {
+        private MathUtils() {}
+        static long square(long value) { return value * value; }
+    }
+    public static void main(String[] args) {
+        System.out.println(MathUtils.square(12));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class ValidationUtilityDemo {
+    static final class ValidationUtils {
+        private ValidationUtils() {}
+        static boolean validAge(int age) { return age >= 0 && age <= 130; }
+    }
+    public static void main(String[] args) {
+        System.out.println(ValidationUtils.validAge(31));
+    }
+}</code></pre>
+          <h3>Examples 11–13 · Static initialization</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class StaticBlockDemo {
+    static String status;
+    static {
+        status = "READY";
+        System.out.println("class initialized");
+    }
+    public static void main(String[] args) {
+        System.out.println(status);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class MultipleStaticBlocksDemo {
+    static { System.out.println("first block"); }
+    static { System.out.println("second block"); }
+    static { System.out.println("third block"); }
+    public static void main(String[] args) {
+        System.out.println("main");
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class InitializationFlowDemo {
+    static int value = mark("static field");
+    static { System.out.println("static block"); }
+    int instanceValue = mark("instance field");
+    InitializationFlowDemo() { System.out.println("constructor"); }
+    static int mark(String step) {
+        System.out.println(step);
+        return 1;
+    }
+    public static void main(String[] args) {
+        System.out.println("main begins");
+        new InitializationFlowDemo();
+    }
+}</code></pre>
+          <h3>Examples 14–16 · Nested types, imports, and singleton</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class StaticNestedClassDemo {
+    static class Employee {
+        static class Address {
+            final String city;
+            Address(String city) { this.city = city; }
+        }
+    }
+    public static void main(String[] args) {
+        Employee.Address address = new Employee.Address("Oslo");
+        System.out.println(address.city);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">import static java.lang.Math.PI;
+import static java.lang.Math.sqrt;
+
+class StaticImportDemo {
+    public static void main(String[] args) {
+        System.out.println(PI * sqrt(4));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SingletonDemo {
+    static final class AppSettings {
+        private static final AppSettings INSTANCE = new AppSettings();
+        private AppSettings() {}
+        static AppSettings instance() { return INSTANCE; }
+        String mode() { return "safe"; }
+    }
+    public static void main(String[] args) {
+        System.out.println(AppSettings.instance() == AppSettings.instance());
+    }
+}</code></pre>
+          <h3>Examples 17–20 · Spring-oriented and enterprise patterns</h3>
+          <pre class="code-example" data-runnable><code class="language-java">class SpringBootConstantsDemo {
+    static final class WebDefaults {
+        static final String API_PREFIX = "/api";
+        static final int PAGE_SIZE = 25;
+        private WebDefaults() {}
+    }
+    public static void main(String[] args) {
+        System.out.println(WebDefaults.API_PREFIX + " page size " + WebDefaults.PAGE_SIZE);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class SpringUtilityClassDemo {
+    static final class RequestIds {
+        private RequestIds() {}
+        static String normalize(String id) {
+            if (id == null || id.isBlank()) throw new IllegalArgumentException("id required");
+            return id.trim().toLowerCase();
+        }
+    }
+    public static void main(String[] args) {
+        System.out.println(RequestIds.normalize("  ABC-9 "));
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class EnterpriseConfigurationDemo {
+    static final class Limits {
+        static final int MAX_BATCH_SIZE = 200;
+        static final String DEFAULT_REGION = "west";
+        private Limits() {}
+    }
+    public static void main(String[] args) {
+        System.out.println(Limits.DEFAULT_REGION + ": " + Limits.MAX_BATCH_SIZE);
+    }
+}</code></pre>
+          <pre class="code-example" data-runnable><code class="language-java">class CompleteEnterpriseDemo {
+    static final class Employee {
+        static final String COMPANY = "Northstar";
+        private static int created;
+        private final long id;
+        private final String name;
+        Employee(long id, String name) {
+            this.id = id;
+            this.name = name;
+            created++;
+        }
+        String report() { return id + " " + name + " @ " + COMPANY; }
+        static int createdCount() { return created; }
+    }
+    static final class Reports {
+        private Reports() {}
+        static String title(String value) { return value.toUpperCase(); }
+    }
+    public static void main(String[] args) {
+        Employee employee = new Employee(5, "Luca");
+        System.out.println(Reports.title(employee.report()));
+        System.out.println("created=" + Employee.createdCount());
+    }
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="quiz-center">
+          <p class="section-kicker">19 · Check your understanding</p>
+          <h2>20 checkpoint quizzes</h2>
+          <p>Short quizzes appear alongside the related topics. Correct answers count once and persist locally; revisit the relevant section to retry a missed question.</p>
+          <div class="quiz-summary" aria-live="polite"><strong id="quiz-summary-score">0 / 20 correct</strong><span>·</span><span id="quiz-summary-xp">0 XP</span></div>
+          <button type="button" id="reset-quiz-progress" class="reveal-button">Reset quiz progress</button>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">20 · Predict Java's behavior</p>
+          <h2>15 code-prediction games</h2>
+          <p>Choose the likely output or compiler result before revealing the explanation. Some snippets ask about exact Java initialization or access rules.</p>
+          <div id="prediction-games" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="design-challenges">
+          <p class="section-kicker">21 · Make an ownership decision</p>
+          <h2>15 design decision challenges</h2>
+          <p>Choose the best ownership model for each scenario. Sometimes the answer is deliberately not static: runtime configuration and user-specific behavior often belong in an injected or per-instance object.</p>
+          <div class="challenge-toolbar"><span id="design-count">0 / 15 completed</span><span id="design-feedback" role="status" aria-live="polite">Choose a design, then check it.</span></div>
+          <div id="design-challenge-cards" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">22 · Identify static misuse</p>
+          <h2>15 bug-fixing challenges</h2>
+          <p>Inspect each snippet and diagnose the compiler error, race, lifecycle problem, or design smell before opening the fix.</p>
+          <div id="debug-exercises" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">23 · Combine the ideas</p>
+          <h2>Mini project: Employee Management System</h2>
+          <div class="project-brief">
+            <h3>Challenge requirements</h3>
+            <ol>
+              <li>Share one company name across employee records.</li>
+              <li>Track the number of employees created; document whether construction and concurrency semantics matter.</li>
+              <li>Provide cohesive utility methods for report formatting without adding injected dependencies to a static utility.</li>
+              <li>Define stable configuration constants separately from environment-specific configuration.</li>
+              <li>Create a reporting utility that operates on explicit inputs and can be tested independently.</li>
+            </ol>
+          </div>
+          <button type="button" class="reveal-button" data-reveal="project-solution" aria-expanded="false">Reveal a reference solution</button>
+          <div class="revealed-panel" id="project-solution" hidden>
+            <pre><code class="language-java">final class Employee {
+    public static final String COMPANY_NAME = "Northstar";
+    private static int createdCount;
+    private final long id;
+    private final String name;
+
+    Employee(long id, String name) {
+        this.id = id;
+        this.name = name;
+        createdCount++;
+    }
+
+    long id() { return id; }
+    String name() { return name; }
+    static int createdCount() { return createdCount; }
+}
+
+final class EmployeeReports {
+    private EmployeeReports() { }
+    static String format(Employee employee) {
+        return employee.id() + " " + employee.name() + " @ " + Employee.COMPANY_NAME;
+    }
+}</code></pre>
+            <p>This sketch uses a simple counter for a single-threaded learning exercise. Use <code>AtomicInteger</code> or another explicit concurrency policy if increments may happen concurrently. Use injected configuration for deployment-specific values.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section carousel-panel" id="slideshow">
+          <p class="section-kicker">Guided recap · 10 slides</p>
+          <h2>Mastering Static Members Step-by-Step</h2>
+          <p>Each slide includes an explanation, a code cue, a visual memory model, a real-world example, and an interview tip.</p>
+          <div id="static-slides" class="slide-frame" aria-live="polite"></div>
+          <div class="carousel-controls">
+            <button type="button" id="previous-slide" aria-label="Previous slide">← Previous</button>
+            <div class="slide-dots" role="group" aria-label="Choose a slide"></div>
+            <button type="button" id="next-slide" aria-label="Next slide">Next →</button>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">24 · Explain the trade-offs clearly</p>
+          <div class="interview-heading">
+            <div><h2>Static members interview preparation</h2><p>Interview Mode opens expected answers, follow-ups, and common traps.</p></div>
+            <button type="button" id="interview-mode-toggle" class="btn" aria-pressed="false">🎯 Interview Mode: Off</button>
+          </div>
+          <div class="qa-list">
+            <details><summary>Beginner · What does static mean in Java?</summary><div class="interview-extra"><p>A static member belongs to the class rather than to an individual object. There is one static field per loaded class definition; instance fields belong to each object.</p><p><strong>Follow-up:</strong> How do you normally access it? Qualify it with the class name.</p><p><strong>Trap:</strong> Saying static fields are shared across every class loader or every JVM process.</p></div></details>
+            <details><summary>Beginner · Why are static members shared?</summary><div class="interview-extra"><p>They represent class-level state or behavior. All instances use the same class-owned field rather than carrying per-instance copies.</p><p><strong>Follow-up:</strong> Is a mutable static field automatically thread-safe? No.</p><p><strong>Trap:</strong> Claiming static should be used whenever memory savings are possible.</p></div></details>
+            <details><summary>Intermediate · Can static methods be overridden?</summary><div class="interview-extra"><p>No. Static methods are hidden when a subclass declares a matching static method. Selection is based on the compile-time type used for qualification, not runtime instance dispatch.</p><p><strong>Follow-up:</strong> Can static methods be overloaded? Yes.</p><p><strong>Trap:</strong> Treating static hiding as polymorphic overriding.</p></div></details>
+            <details><summary>Intermediate · Why can't a static method directly access an instance field?</summary><div class="interview-extra"><p>A static method has no implicit receiver, so Java cannot know which object's instance field to use. Pass or create an object reference explicitly.</p><p><strong>Follow-up:</strong> Can it access an instance field through a parameter? Yes, if access control allows it.</p><p><strong>Trap:</strong> Saying static methods can never access instance members at all.</p></div></details>
+            <details><summary>Intermediate · What is a static initialization block?</summary><div class="interview-extra"><p>A class-level block that runs during class initialization, once per class definition in its defining class loader, in textual order with static field initializers.</p><p><strong>Follow-up:</strong> What runs first, a superclass or subclass initializer? The superclass.</p><p><strong>Trap:</strong> Confusing class initialization with object construction.</p></div></details>
+            <details><summary>Advanced · Describe class loading and initialization briefly.</summary><div class="interview-extra"><p>Loading creates the class representation; linking includes verification, preparation, and resolution; initialization executes static field initializers and static blocks when required by active use. Exact implementation details vary.</p><p><strong>Follow-up:</strong> How often does initialization happen? Once per class definition per defining class loader.</p><p><strong>Trap:</strong> Treating the Method Area as a particular physical memory implementation.</p></div></details>
+            <details><summary>Advanced · What is static initialization order?</summary><div class="interview-extra"><p>Superclasses initialize before subclasses. Within each class, static field initializers and static blocks run in source order during initialization.</p><p><strong>Follow-up:</strong> What value does an uninitialized static int have? Its default value is zero before explicit initialization.</p><p><strong>Trap:</strong> Assuming all static fields initialize before all static blocks, regardless of textual order.</p></div></details>
+            <details><summary>Advanced · Are static variables thread-safe?</summary><div class="interview-extra"><p>Class initialization is safely synchronized by the JVM, but subsequent reads/writes to mutable static state need an explicit concurrency policy. Use immutability, synchronization, atomics, or confinement as appropriate.</p><p><strong>Follow-up:</strong> Is <code>count++</code> atomic? No.</p><p><strong>Trap:</strong> Confusing one shared copy with thread safety.</p></div></details>
+            <details><summary>Advanced · Static members vs dependency injection?</summary><div class="interview-extra"><p>Static is suited to constants and pure stateless operations. Dependency injection supports lifecycle, configuration, substitution, and test seams for services and collaborators.</p><p><strong>Follow-up:</strong> Why inject a Clock? Tests can provide a deterministic clock.</p><p><strong>Trap:</strong> Using static service locators to bypass a container.</p></div></details>
+          </div>
+        </section>
+
+        <section class="lesson-section takeaways-section" id="revision">
+          <p class="section-kicker">25 · Keep the model simple</p>
+          <h2>Quick revision</h2>
+          <ul>
+            <li><code>static</code> means class-level, not per-object.</li>
+            <li>Static fields are shared per loaded class definition and class loader.</li>
+            <li>Static methods have no implicit <code>this</code> or <code>super</code>; instance access requires an object.</li>
+            <li>Static field initializers and blocks run in textual order during class initialization.</li>
+            <li>Static methods are hidden, not overridden polymorphically.</li>
+            <li>Use static for stable constants and cohesive stateless helpers; prefer DI for services and runtime config.</li>
+            <li>Shared mutable state requires a thread-safety and lifecycle policy.</li>
+          </ul>
+          <div class="callout"><strong>Decision rule:</strong> If a value varies per customer, request, transaction, deployment, or object, it probably should not be a mutable static field.</div>
+        </section>
+      </article>
+    </div>
+
+    <footer class="lesson-footer">
+      <a href="access-specifiers.html">← Previous: Access Specifiers</a>
+      <a href="index.html">Unit 1 Home</a>
+      <a href="final-members.html">Next: Final Members →</a>
+    </footer>
+  </main>
+</body>
+</html>
