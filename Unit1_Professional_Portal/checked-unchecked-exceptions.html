@@ -1,1 +1,477 @@
-<!doctype html><html><head><title>Checked and Unchecked Exceptions</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Checked and Unchecked Exceptions</h1><a class="btn btn-secondary" href="user-defined-exceptions.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="thread.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="checked-unchecked-exceptions" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Checked and Unchecked Exceptions.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Checked and Unchecked Exceptions</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn checked and unchecked exceptions in Java: the Throwable hierarchy, compiler rules, practical examples, exception handling, best practices, interview questions, and a self-check quiz.">
+  <title>Checked and Unchecked Exceptions in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/checked-unchecked-exceptions.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page checked-unchecked-page">
+  <header>
+    <div class="cu-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Exception contracts</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Checked and Unchecked Exceptions in Java</h1>
+    <p class="lesson-subtitle">Understand the compiler contract behind Java exceptions, decide when callers should handle failures, and design resilient code without swallowing important errors.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Detailed concept notes</span><span>Interview preparation</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="user-defined-exceptions.html">← Previous: User-Defined Exceptions</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="thread.html">Next: Threads →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Know the failure. Know the contract.</h2>
+        <p>By the end, you can classify an exception from its type, explain Java's catch-or-declare rule, choose a sensible handling boundary, and distinguish recoverable failures from programming defects and JVM errors.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="checked-unchecked-exceptions" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#scenario">Start with a scenario</a>
+        <a href="#definition">What the terms mean</a>
+        <a href="#hierarchy">Throwable hierarchy</a>
+        <a href="#checked">Checked exceptions</a>
+        <a href="#unchecked">Unchecked exceptions</a>
+        <a href="#errors">Errors are different</a>
+        <a href="#comparison">Side-by-side comparison</a>
+        <a href="#handling">Handle, propagate, translate</a>
+        <a href="#resources">Resource cleanup</a>
+        <a href="#custom">Custom exception example</a>
+        <a href="#enterprise">Enterprise and Spring</a>
+        <a href="#mistakes">Mistakes and best practices</a>
+        <a href="#demo">Runnable Java example</a>
+        <a href="#interview">Interview questions</a>
+        <a href="#quiz">10-question self-check</a>
+        <a href="#takeaways">Key takeaways</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="scenario">
+          <p class="section-kicker">01 · Start with a real decision</p>
+          <h2>What should happen when a settings file is missing?</h2>
+          <p>A service reads a configuration file during startup. The file may be missing, unreadable, or present but malformed. Java's file API reports an <code>IOException</code>, a checked exception. The compiler asks the application to make a deliberate choice: handle that condition here, or declare that the caller must handle it.</p>
+          <pre><code class="language-java">String settings = Files.readString(Path.of("service.properties"));</code></pre>
+          <div class="cu-flow" aria-label="An operation can fail, the API reports a type, and Java requires an explicit policy for checked exceptions">
+            <span>Operation can fail</span><b aria-hidden="true">→</b>
+            <span>Exception type describes it</span><b aria-hidden="true">→</b>
+            <span>Choose a handling boundary</span><b aria-hidden="true">→</b>
+            <strong>Recover, report, or propagate</strong>
+          </div>
+          <p>By contrast, parsing <code>"abc"</code> as an integer can raise <code>NumberFormatException</code>. It is unchecked: Java permits it to propagate without a <code>catch</code> or <code>throws</code> declaration. That does not make it harmless or guarantee that it should be ignored.</p>
+          <div class="callout"><strong>Core idea:</strong> “Checked” and “unchecked” describe a compile-time handling obligation. They do not measure severity, importance, or whether the exception can ever be caught.</div>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · The two contracts</p>
+          <h2>What do checked and unchecked mean?</h2>
+          <div class="cu-definition-grid">
+            <article>
+              <span class="cu-label cu-label-checked">Checked</span>
+              <h3>Compiler-enforced acknowledgement</h3>
+              <p>A checked exception must be caught by the method or declared in its <code>throws</code> clause. The compiler checks this at each call path where the exception may escape.</p>
+              <p class="cu-example-list">Common examples: <code>IOException</code>, <code>SQLException</code>, <code>InterruptedException</code>, <code>ClassNotFoundException</code>.</p>
+            </article>
+            <article>
+              <span class="cu-label cu-label-unchecked">Unchecked</span>
+              <h3>No catch-or-declare requirement</h3>
+              <p>A <code>RuntimeException</code>, its subclasses, and any <code>Error</code> may propagate without appearing in a method's <code>throws</code> clause. Callers may still catch them when a useful recovery policy exists.</p>
+              <p class="cu-example-list">Common examples: <code>NullPointerException</code>, <code>IllegalArgumentException</code>, <code>NumberFormatException</code>.</p>
+            </article>
+          </div>
+          <figure class="infographic cu-diagram">
+            <svg viewBox="0 0 820 320" role="img" aria-labelledby="cu-tree-title cu-tree-desc">
+              <title id="cu-tree-title">Java checked and unchecked exception hierarchy</title>
+              <desc id="cu-tree-desc">Throwable branches to Error and Exception. Error is unchecked. Exception branches to RuntimeException, which is unchecked, and other exception types, which are checked.</desc>
+              <defs><marker id="cu-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs>
+              <path d="M410 56v24M410 122l-180 40m180-40 180 40M230 206v22m360-22v22m-360 40v18m360-18v18" class="cu-arrow"/>
+              <rect x="334" y="16" width="152" height="42" rx="10" class="cu-node cu-node-blue"/>
+              <text x="410" y="43" text-anchor="middle" class="cu-heading">Throwable</text>
+              <rect x="152" y="80" width="156" height="42" rx="10" class="cu-node cu-node-amber"/>
+              <text x="230" y="107" text-anchor="middle" class="cu-heading">Error · unchecked</text>
+              <rect x="512" y="80" width="156" height="42" rx="10" class="cu-node"/>
+              <text x="590" y="107" text-anchor="middle" class="cu-heading">Exception</text>
+              <rect x="122" y="162" width="216" height="44" rx="10" class="cu-node cu-node-amber"/>
+              <text x="230" y="190" text-anchor="middle" class="cu-copy">OutOfMemoryError, AssertionError</text>
+              <rect x="482" y="162" width="216" height="44" rx="10" class="cu-node cu-node-blue"/>
+              <text x="590" y="190" text-anchor="middle" class="cu-heading">RuntimeException</text>
+              <rect x="482" y="228" width="216" height="44" rx="10" class="cu-node cu-node-amber"/>
+              <text x="590" y="256" text-anchor="middle" class="cu-copy">Unchecked branch</text>
+              <rect x="122" y="228" width="216" height="44" rx="10" class="cu-node cu-node-green"/>
+              <text x="230" y="256" text-anchor="middle" class="cu-copy">Other Exception subtypes · checked</text>
+              <text x="410" y="305" text-anchor="middle" class="cu-copy">Rule: RuntimeException branch and Error branch are unchecked</text>
+            </svg>
+            <figcaption>Classification follows inheritance. A class name or package does not determine whether an exception is checked.</figcaption>
+          </figure>
+          <div class="callout"><strong>Precise rule:</strong> a checked exception is a throwable type that is not a subclass of <code>RuntimeException</code> and not a subclass of <code>Error</code>. The <code>Throwable</code> hierarchy is the source of the rule.</div>
+        </section>
+
+        <section class="lesson-section" id="hierarchy">
+          <p class="section-kicker">03 · Read the type tree</p>
+          <h2>The hierarchy determines the compiler rule</h2>
+          <p>Java's relevant inheritance tree can be reduced to the following:</p>
+          <pre><code class="language-text">Throwable
+├── Error                         unchecked
+└── Exception
+    ├── RuntimeException          unchecked
+    │   ├── NullPointerException
+    │   ├── IllegalArgumentException
+    │   └── NumberFormatException
+    ├── IOException               checked
+    ├── SQLException              checked
+    └── InterruptedException      checked</code></pre>
+          <ul class="outcome-list">
+            <li><code>Error</code> represents serious conditions generally outside ordinary application recovery, such as resource exhaustion.</li>
+            <li><code>RuntimeException</code> is the base of unchecked exceptions commonly used for invalid arguments, invalid state, and programming defects.</li>
+            <li>Other subclasses of <code>Exception</code> are checked unless they inherit from <code>RuntimeException</code>.</li>
+            <li>A custom exception's parent determines its classification: extend <code>Exception</code> for checked, or <code>RuntimeException</code> for unchecked.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="checked">
+          <p class="section-kicker">04 · Checked exceptions</p>
+          <h2>Checked exceptions: handle here or declare onward</h2>
+          <p>A checked exception represents a condition the API designer wants callers to acknowledge. At every boundary, choose one of two legal options:</p>
+          <ol>
+            <li><strong>Catch it</strong> when this method has enough information to recover, retry safely, provide a fallback, or report a useful result.</li>
+            <li><strong>Declare it</strong> with <code>throws</code> when a higher layer should make the decision.</li>
+          </ol>
+          <h3>Option A: catch and handle</h3>
+          <pre><code class="language-java">try {
+    String config = Files.readString(Path.of("service.properties"));
+    startService(config);
+} catch (IOException e) {
+    showConfigurationError(e);
+}</code></pre>
+          <h3>Option B: declare and propagate</h3>
+          <pre><code class="language-java">static String loadConfig(Path path) throws IOException {
+    return Files.readString(path);
+}</code></pre>
+          <p>The method signature now communicates a checked failure to its caller. The caller must handle <code>IOException</code> or declare it too. This propagation can continue until a layer has a real policy.</p>
+          <div class="callout"><strong>Do not catch just to satisfy the compiler.</strong> An empty catch block hides the failure. If the current layer cannot decide what to do, propagate it or translate it while preserving its cause.</div>
+          <h3>Multiple checked exception types</h3>
+          <p>A method can declare more than one type. Callers can catch them separately when their policies differ, or use multi-catch when the response is identical.</p>
+          <pre><code class="language-java">static Properties load(Path path)
+                  throws IOException {
+    // Read and parse the configuration.
+    return new Properties();
+}
+
+try {
+    load(configPath);
+} catch (IOException | SecurityException e) {
+    reportConfigurationFailure(e);
+}</code></pre>
+          <p>In real code, avoid listing a subclass beside its superclass in a multi-catch: the alternatives must not be related by inheritance.</p>
+        </section>
+
+        <section class="lesson-section" id="unchecked">
+          <p class="section-kicker">05 · Unchecked exceptions</p>
+          <h2>Unchecked exceptions: no mandatory declaration</h2>
+          <p>Unchecked exceptions are not required in a method's <code>throws</code> clause. This keeps method signatures compact when failures are widespread or when a local caller usually cannot make a useful recovery decision.</p>
+          <pre><code class="language-java">static int parsePort(String text) {
+    int port = Integer.parseInt(text); // may throw NumberFormatException
+    if (port &lt; 1 || port &gt; 65_535) {
+        throw new IllegalArgumentException("port must be between 1 and 65535");
+    }
+    return port;
+}</code></pre>
+          <p><code>NumberFormatException</code> and <code>IllegalArgumentException</code> are unchecked because they extend <code>RuntimeException</code>. A caller is not forced to catch them, but may validate input before calling or catch them at a boundary that can return a helpful user-facing error.</p>
+          <h3>Unchecked does not mean “let it crash”</h3>
+          <ul>
+            <li>Validate untrusted input at the boundary and return actionable feedback.</li>
+            <li>Catch an unchecked exception only when the handler can take a correct, bounded action.</li>
+            <li>Do not use a broad catch as a substitute for understanding program state.</li>
+            <li>For custom unchecked exceptions, extend <code>RuntimeException</code> and provide a meaningful message and cause constructor when appropriate.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="errors">
+          <p class="section-kicker">06 · A third category</p>
+          <h2>Errors are unchecked—but not ordinary exceptions</h2>
+          <p><code>Error</code> is a sibling of <code>Exception</code> beneath <code>Throwable</code>. It represents serious runtime or JVM conditions such as <code>OutOfMemoryError</code> and <code>StackOverflowError</code>. Errors are unchecked, so the compiler does not require catch-or-declare.</p>
+          <div class="callout cu-warning"><strong>Do not treat every Throwable as recoverable.</strong> Most application code should not catch <code>Error</code> or <code>Throwable</code>. Continuing after a JVM-level failure may be unsafe; let the process or framework's top-level policy handle it.</div>
+          <p>Catch <code>Exception</code> only when a broad policy is intentional and the boundary can handle the entire set of possible exceptions. Prefer specific types when recovery differs.</p>
+        </section>
+
+        <section class="lesson-section" id="comparison">
+          <p class="section-kicker">07 · At a glance</p>
+          <h2>Checked vs unchecked vs Error</h2>
+          <div class="table-wrap" role="region" aria-label="Scrollable comparison of checked exceptions, unchecked exceptions, and errors" tabindex="0">
+            <table class="cu-table">
+              <thead><tr><th scope="col">Dimension</th><th scope="col">Checked exception</th><th scope="col">Unchecked exception</th><th scope="col">Error</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Typical parent</th><td><code>Exception</code>, excluding RuntimeException branch</td><td><code>RuntimeException</code></td><td><code>Error</code></td></tr>
+                <tr><th scope="row">Compiler rule</th><td>Must catch or declare</td><td>No catch-or-declare requirement</td><td>No catch-or-declare requirement</td></tr>
+                <tr><th scope="row">Typical meaning</th><td>External or operational condition callers may handle</td><td>Invalid argument/state, or application/domain failure by design</td><td>Serious runtime or JVM condition</td></tr>
+                <tr><th scope="row">Examples</th><td><code>IOException</code>, <code>SQLException</code></td><td><code>IllegalStateException</code>, <code>NumberFormatException</code></td><td><code>OutOfMemoryError</code>, <code>StackOverflowError</code></td></tr>
+                <tr><th scope="row">Can code catch it?</th><td>Yes</td><td>Yes</td><td>Technically yes; generally do not recover in ordinary application code</td></tr>
+                <tr><th scope="row">Custom type</th><td>Extend <code>Exception</code></td><td>Extend <code>RuntimeException</code></td><td>Do not extend Error for application failures</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Remember:</strong> checked/unchecked is a compiler distinction, not a severity scale. An unchecked business exception may be important, while an <code>Error</code> may be catastrophic.</p>
+        </section>
+
+        <section class="lesson-section" id="handling">
+          <p class="section-kicker">08 · Choose the right boundary</p>
+          <h2>Handle, propagate, or translate</h2>
+          <div class="cu-decision-grid">
+            <article><h3>Handle</h3><p>Choose this when the current layer can actually recover or produce a useful alternative. For example, a user-input layer can ask for a valid number again.</p></article>
+            <article><h3>Propagate</h3><p>Choose this when a caller has more context. Declare checked exceptions; unchecked exceptions can naturally travel up the stack.</p></article>
+            <article><h3>Translate</h3><p>Choose this at an abstraction boundary when a lower-level type should not leak upward. Add domain meaning and preserve the original cause.</p></article>
+          </div>
+          <h3>Translate without losing the root cause</h3>
+          <pre><code class="language-java">try {
+    repository.save(order);
+} catch (SQLException e) {
+    throw new OrderStoreException("Could not save order " + order.id(), e);
+}</code></pre>
+          <p>The second constructor argument chains the cause. Operators can inspect the database failure, while higher layers depend on an application-level type rather than JDBC.</p>
+          <h3>Catch from most specific to most general</h3>
+          <pre><code class="language-java">try {
+    processPayment();
+} catch (PaymentDeclinedException e) {
+    showDeclineMessage(e);
+} catch (IOException e) {
+    reportTemporaryServiceIssue(e);
+}</code></pre>
+          <p>A superclass catch must come after its subclasses; otherwise the later catch is unreachable and the code will not compile.</p>
+        </section>
+
+        <section class="lesson-section" id="resources">
+          <p class="section-kicker">09 · Cleanup reliably</p>
+          <h2>Checked exceptions and try-with-resources</h2>
+          <p>Resource APIs such as streams and readers often use checked <code>IOException</code>. Try-with-resources closes any resource that implements <code>AutoCloseable</code>, whether the body succeeds or throws.</p>
+          <pre><code class="language-java">try (BufferedReader reader = Files.newBufferedReader(path)) {
+    return reader.readLine();
+} catch (IOException e) {
+    throw new ConfigReadException("Could not read " + path, e);
+}</code></pre>
+          <p>This construct is safer than manually closing in a <code>finally</code> block. If both the body and close operation fail, Java retains the primary failure and records close failures as suppressed exceptions.</p>
+          <div class="callout"><strong>Interruption special case:</strong> when catching <code>InterruptedException</code> and you cannot propagate it, restore the interrupt signal with <code>Thread.currentThread().interrupt()</code> before returning or translating the failure.</div>
+          <pre><code class="language-java">try {
+    Thread.sleep(1_000);
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt(); // preserve cancellation signal
+    return;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="custom">
+          <p class="section-kicker">10 · Define the contract intentionally</p>
+          <h2>Custom checked and unchecked exceptions</h2>
+          <p>Use a custom type when it gives callers meaningful domain information or a distinct handling policy. Keep the class focused and preserve causes when wrapping failures.</p>
+          <div class="cu-definition-grid">
+            <article>
+              <h3>Checked domain exception</h3>
+              <pre><code class="language-java">public class ReservationException extends Exception {
+    public ReservationException(String message) {
+        super(message);
+    }
+
+    public ReservationException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}</code></pre>
+              <p>Callers must catch or declare <code>ReservationException</code>.</p>
+            </article>
+            <article>
+              <h3>Unchecked domain exception</h3>
+              <pre><code class="language-java">public class InsufficientFundsException
+        extends RuntimeException {
+    public InsufficientFundsException(String message) {
+        super(message);
+    }
+}</code></pre>
+              <p>Callers are not forced to declare it; a service or web boundary may handle it centrally.</p>
+            </article>
+          </div>
+          <p>Neither option is universally best. Ask whether callers can make a meaningful recovery decision and whether compiler enforcement improves the API. Avoid creating a checked type solely because a condition sounds important.</p>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">11 · Application architecture</p>
+          <h2>Checked and unchecked exceptions in enterprise Java</h2>
+          <p>Modern Java and Spring applications commonly use unchecked domain/application exceptions and handle them at a web boundary. Checked exceptions remain appropriate when a library's caller genuinely has a recovery obligation, such as selecting a different file or reporting an unavailable resource.</p>
+          <div class="cu-layer-flow" aria-label="Exceptions can propagate from a repository through a service to a web boundary">
+            <span>Repository / adapter</span><b aria-hidden="true">→</b>
+            <span>Service / domain</span><b aria-hidden="true">→</b>
+            <span>Controller advice</span><b aria-hidden="true">→</b>
+            <strong>Safe HTTP response</strong>
+          </div>
+          <ul>
+            <li>Translate infrastructure exceptions at a boundary when callers should depend on application meaning rather than JDBC or filesystem types.</li>
+            <li>Preserve the original cause for logs and diagnostics; do not expose stack traces, SQL, tokens, or internal paths to API clients.</li>
+            <li>Map known business outcomes to stable response codes and suitable HTTP statuses in a web adapter such as Spring's <code>@ControllerAdvice</code>.</li>
+            <li>Avoid logging at every layer. Log once where useful context and an operational decision exist.</li>
+            <li>Do not convert every failure to a success-shaped response or silently return null; make failure visible to the owning policy.</li>
+          </ul>
+          <pre><code class="language-java">@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(InsufficientFundsException.class)
+    ResponseEntity&lt;ApiError&gt; handleInsufficientFunds(
+            InsufficientFundsException exception) {
+        ApiError body = new ApiError("BANK_101", "Withdrawal declined");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+}</code></pre>
+          <p>This example maps an unchecked domain exception at the HTTP boundary. The domain exception itself does not need to know about <code>ResponseEntity</code> or HTTP status codes.</p>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">12 · Make the contract useful</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="cu-practice-grid">
+            <article><h3>Empty catch</h3><p><code>catch (IOException ignored) { }</code> loses the failure. Recover, add context and propagate, or report it at the correct boundary.</p></article>
+            <article><h3>Catch-and-rethrow unchanged</h3><p>If a catch block adds no handling, context, or translation, remove it and let the exception propagate.</p></article>
+            <article><h3>Catch everything</h3><p><code>catch (Exception e)</code> may hide programming errors. Use a broad catch only at deliberate boundaries with a well-defined fallback policy.</p></article>
+            <article><h3>Discard the cause</h3><p>When wrapping, pass the caught exception to the cause constructor so debugging retains the original stack trace.</p></article>
+          </div>
+          <ul class="outcome-list">
+            <li>Choose exception types based on caller responsibility and recovery—not on habit.</li>
+            <li>Catch only where the code can take a meaningful action.</li>
+            <li>Keep exception messages actionable, accurate, and free of sensitive data.</li>
+            <li>Prefer specific exception types; preserve causes when translating abstractions.</li>
+            <li>Restore a thread's interrupt status when consuming <code>InterruptedException</code>.</li>
+            <li>Do not use exceptions for ordinary, expected control flow when a result type or <code>Optional</code> is clearer.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="demo">
+          <p class="section-kicker">13 · Put the rules together</p>
+          <h2>Complete Java 17 example</h2>
+          <p>Save as <code>Main.java</code>, compile with <code>javac Main.java</code>, and run with <code>java Main</code>. It demonstrates a checked I/O failure handled at the application boundary and an unchecked input failure caught where a friendly response can be given.</p>
+          <pre><code class="language-java">import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class Main {
+    static String readSettings(Path path) throws IOException {
+        return Files.readString(path);
+    }
+
+    static int parsePort(String value) {
+        int port = Integer.parseInt(value);
+        if (port &lt; 1 || port &gt; 65_535) {
+            throw new IllegalArgumentException("port is out of range");
+        }
+        return port;
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(readSettings(Path.of("settings.txt")));
+        } catch (IOException e) {
+            System.out.println("Settings could not be loaded: " + e.getMessage());
+        }
+
+        try {
+            System.out.println("Port: " + parsePort("not-a-number"));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Enter a valid port number.");
+        }
+    }
+}</code></pre>
+          <p>The catch handles both <code>NumberFormatException</code> and the range-validation <code>IllegalArgumentException</code>. Because <code>NumberFormatException</code> is a subclass of <code>IllegalArgumentException</code>, catching the parent is sufficient. Multi-catch alternatives must be unrelated types.</p>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">14 · Interview preparation</p>
+          <h2>Common questions and concise answers</h2>
+          <details class="cu-question">
+            <summary>1. What is a checked exception?</summary>
+            <p>A throwable type that is neither a <code>RuntimeException</code> subtype nor an <code>Error</code> subtype. Java requires the method to catch it or declare it with <code>throws</code>.</p>
+          </details>
+          <details class="cu-question">
+            <summary>2. What is an unchecked exception?</summary>
+            <p>A <code>RuntimeException</code> or one of its subclasses. It can propagate without a catch-or-declare declaration, though callers may still catch it.</p>
+          </details>
+          <details class="cu-question">
+            <summary>3. Is every subclass of Exception checked?</summary>
+            <p>No. Subclasses of <code>RuntimeException</code> are also subclasses of <code>Exception</code>, but are unchecked. The exact type hierarchy decides.</p>
+          </details>
+          <details class="cu-question">
+            <summary>4. Are Errors checked or unchecked?</summary>
+            <p>Unchecked. <code>Error</code> is not a subclass of <code>Exception</code>; it is a sibling branch under <code>Throwable</code>. Ordinary application code generally should not try to recover from it.</p>
+          </details>
+          <details class="cu-question">
+            <summary>5. Does unchecked mean the exception cannot be caught?</summary>
+            <p>No. “Unchecked” only means the compiler does not require catch-or-declare. A <code>try/catch</code> can handle unchecked exceptions.</p>
+          </details>
+          <details class="cu-question">
+            <summary>6. How do you make a custom exception checked or unchecked?</summary>
+            <p>Extend <code>Exception</code> for a checked exception, or <code>RuntimeException</code> for an unchecked exception. A custom type inherits its category from its parent.</p>
+          </details>
+          <details class="cu-question">
+            <summary>7. When should you choose a checked exception?</summary>
+            <p>When callers can reasonably recover and compiler-enforced acknowledgement improves the API contract. Do not select checked merely because a failure is important.</p>
+          </details>
+          <details class="cu-question">
+            <summary>8. Why can a multi-catch not list a parent and its child?</summary>
+            <p>The alternatives must not be related by subtyping. If one alternative catches every instance of another, the narrower type is redundant and Java rejects the multi-catch.</p>
+          </details>
+          <details class="cu-question">
+            <summary>9. What should happen to the cause when translating an exception?</summary>
+            <p>Pass it to the new exception's cause constructor, such as <code>super(message, cause)</code>. This preserves diagnostic details while adding abstraction-level meaning.</p>
+          </details>
+          <details class="cu-question">
+            <summary>10. What is a common checked-exception pitfall in Spring applications?</summary>
+            <p>Declaring checked exceptions through many layers when no layer can meaningfully recover. Choose a useful boundary, translate while preserving the cause if needed, and keep HTTP mapping in the web layer.</p>
+          </details>
+        </section>
+
+        <section class="lesson-section" id="quiz">
+          <p class="section-kicker">15 · Check your understanding</p>
+          <h2>10-question self-check</h2>
+          <p>Choose your answer mentally, then expand the explanation to check your reasoning.</p>
+          <ol class="cu-quiz">
+            <li><strong>Which declaration makes a custom exception checked?</strong><details><summary>Reveal answer</summary><p>Extending <code>Exception</code> without extending <code>RuntimeException</code>.</p></details></li>
+            <li><strong>Does Java require an unchecked exception to appear in a method's <code>throws</code> clause?</strong><details><summary>Reveal answer</summary><p>No. A method may document it, but the compiler does not require it.</p></details></li>
+            <li><strong>Is <code>IOException</code> checked?</strong><details><summary>Reveal answer</summary><p>Yes. It is an <code>Exception</code> subtype outside the <code>RuntimeException</code> branch.</p></details></li>
+            <li><strong>Is <code>NumberFormatException</code> checked?</strong><details><summary>Reveal answer</summary><p>No. It extends <code>IllegalArgumentException</code>, which extends <code>RuntimeException</code>.</p></details></li>
+            <li><strong>Can a caller catch an unchecked exception?</strong><details><summary>Reveal answer</summary><p>Yes. The distinction is compiler enforcement, not catchability.</p></details></li>
+            <li><strong>Which is better for an expected “not found” search result: an exception or an optional result?</strong><details><summary>Reveal answer</summary><p>Often an <code>Optional</code> or result type, if absence is an ordinary outcome rather than an exceptional failure.</p></details></li>
+            <li><strong>Can <code>IOException | FileNotFoundException</code> be used in a multi-catch?</strong><details><summary>Reveal answer</summary><p>No. <code>FileNotFoundException</code> is a subclass of <code>IOException</code>; the alternatives must be unrelated.</p></details></li>
+            <li><strong>When wrapping a <code>SQLException</code>, what should the new exception preserve?</strong><details><summary>Reveal answer</summary><p>The original exception as its cause, so diagnostics retain the root failure.</p></details></li>
+            <li><strong>Should ordinary application code catch <code>OutOfMemoryError</code> and continue?</strong><details><summary>Reveal answer</summary><p>Generally no. An <code>Error</code> can leave the process in an unsafe state and is not an ordinary recoverable application condition.</p></details></li>
+            <li><strong>After catching <code>InterruptedException</code> without propagating it, what should a method usually do?</strong><details><summary>Reveal answer</summary><p>Restore the interrupt status with <code>Thread.currentThread().interrupt()</code>, so higher-level code can observe cancellation.</p></details></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="takeaways">
+          <p class="section-kicker">16 · Revision card</p>
+          <h2>Key takeaways</h2>
+          <ul class="outcome-list">
+            <li><strong>Checked:</strong> must be caught or declared; commonly models conditions callers may be expected to address.</li>
+            <li><strong>Unchecked:</strong> <code>RuntimeException</code> branch; no compiler-enforced handling, but may be caught at a meaningful boundary.</li>
+            <li><strong>Error:</strong> separate unchecked branch for serious JVM/runtime conditions; usually not an application recovery mechanism.</li>
+            <li><strong>Classification follows inheritance:</strong> inspect the parent type, not the exception's name or package.</li>
+            <li><strong>Choose a boundary:</strong> handle where recovery is possible; otherwise propagate or translate with the cause intact.</li>
+            <li><strong>Do not swallow failures:</strong> empty catches, broad catches, and fake success values conceal defects.</li>
+          </ul>
+          <div class="callout"><strong>Decision shortcut:</strong> “Can a caller take a useful recovery action, and should the compiler force that caller to acknowledge it?” If yes, a checked contract may fit. Otherwise, an unchecked exception or an explicit result type may communicate intent better.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,1 +1,712 @@
-<!doctype html><html><head><title>Built-in Exceptions</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Built-in Exceptions</h1><a class="btn btn-secondary" href="throw-throws.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="user-defined-exceptions.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="builtin-exceptions" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Built-in Exceptions.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Built-in Exceptions</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Master Java built-in exceptions with an interactive hierarchy, debugging walkthroughs, enterprise scenarios, quizzes, and 40 runnable Java 17 examples.">
+  <title>Built-in Exceptions in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/builtin-exceptions.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/builtin-exceptions.js" defer></script>
+</head>
+<body class="lesson-page builtin-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <svg class="builtin-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="builtin-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="builtin-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Exception field guide</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Built-in Exceptions in Java</h1>
+    <p class="lesson-subtitle">Recognize Java's standard failure types, find root causes in stack traces, and prevent common runtime bugs—from invalid input to enterprise integration failures.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive debugging lab</span><span>40 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="throw-throws.html">← Previous: throw and throws</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="user-defined-exceptions.html">Next: User-Defined Exceptions →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard builtin-scoreboard" aria-labelledby="builtin-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="builtin-quest-title">Java Exception Detective Studio</h2>
+          <p>Identify the exception, trace the cause, and choose a prevention or recovery strategy that keeps application state safe.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="builtin-quiz-score">0 / 30</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="builtin-quiz-progress" max="30" value="0" aria-label="Built-in exceptions quiz progress">0 of 30</progress>
+        <p id="builtin-quiz-status" role="status" aria-live="polite">Start with the input: "abc123" is text, not an integer. Find the failure type and prevent it at the boundary.</p>
+      </div>
+      <div class="builtin-xp-row"><span id="builtin-xp">0 XP</span><span id="builtin-challenge-count">0 / 25 design decisions</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Recognize failures. Diagnose their causes.</h2>
+        <p>Learn Java's built-in exception families, prevent common defects, read stack traces, and connect exception types to application behavior.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="builtin-exceptions" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Bank input problem</a><a href="#definition">Built-in exceptions</a><a href="#why">Why Java provides them</a>
+        <a href="#hierarchy">Exception hierarchy</a><a href="#classification">Classification</a><a href="#checked">Checked exceptions</a>
+        <a href="#unchecked">Unchecked exceptions</a><a href="#arithmetic">ArithmeticException</a><a href="#null">NullPointerException</a>
+        <a href="#arrays">Array bounds</a><a href="#numbers">Number parsing</a><a href="#casting">Class casting</a>
+        <a href="#arguments">Illegal arguments &amp; state</a><a href="#unsupported">Unsupported operations</a>
+        <a href="#io">IOException &amp; missing files</a><a href="#database">SQLException</a>
+        <a href="#threads">InterruptedException</a><a href="#reflection">ClassNotFoundException</a>
+        <a href="#root-cause">Root cause analysis</a><a href="#stacktrace">Read a stack trace</a>
+        <a href="#enterprise">Enterprise scenarios</a><a href="#spring">Spring Boot</a><a href="#modern">Modern Java prevention</a>
+        <a href="#prevention">Prevention checklist</a><a href="#mistakes">Mistakes &amp; best practices</a><a href="#jvm">JVM perspective</a>
+        <a href="#examples">40 runnable examples</a><a href="#quizzes">30 quizzes</a><a href="#predictions">25 predictions</a>
+        <a href="#detective">20 detective challenges</a><a href="#decisions">25 design decisions</a><a href="#debugging">25 bug fixes</a>
+        <a href="#project">Banking mini-project</a><a href="#slideshow">10-slide recap</a><a href="#interview">Interview mode &amp; FAQs</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a real failure</p>
+          <h2>A banking user enters <code>abc123</code> instead of <code>123</code></h2>
+          <p>The program tries to convert user text to an integer. Java raises <code>NumberFormatException</code> because the input does not match the requested number format. The type points toward a root cause; validation can prevent the crash and provide a helpful correction.</p>
+          <pre><code class="language-java">String accountNumber = "abc123";
+int accountId = Integer.parseInt(accountNumber);</code></pre>
+          <div class="builtin-risk-flow" aria-label="Invalid input becomes a built-in exception, then investigation and prevention">
+            <span>Bad input</span><b aria-hidden="true">→</b><span>Runtime failure</span><b aria-hidden="true">→</b><span>Built-in exception</span><b aria-hidden="true">→</b><strong>Find root cause</strong>
+          </div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="bank-title bank-desc">
+              <title id="bank-title">How a banking input causes a built-in exception</title><desc id="bank-desc">Invalid input reaches a parser, a NumberFormatException identifies the failure, a developer investigates the stack trace, and validation prevents recurrence.</desc>
+              <rect x="20" y="52" width="148" height="70" rx="12" class="diagram-node diagram-node-warn"/><text x="94" y="82" text-anchor="middle" class="diagram-heading">abc123</text><text x="94" y="104" text-anchor="middle" class="diagram-copy">user input</text>
+              <path d="M170 87h42" class="diagram-arrow"/><rect x="214" y="52" width="158" height="70" rx="12" class="diagram-node"/><text x="293" y="82" text-anchor="middle" class="diagram-heading">parseInt</text><text x="293" y="104" text-anchor="middle" class="diagram-copy">expects digits</text>
+              <path d="M374 87h42" class="diagram-arrow"/><rect x="418" y="52" width="176" height="70" rx="12" class="diagram-node diagram-node-warn"/><text x="506" y="82" text-anchor="middle" class="diagram-heading">NumberFormat</text><text x="506" y="104" text-anchor="middle" class="diagram-copy">exception identifies it</text>
+              <path d="M596 87h42" class="diagram-arrow"/><rect x="640" y="52" width="158" height="70" rx="12" class="diagram-node diagram-node-good"/><text x="719" y="82" text-anchor="middle" class="diagram-heading">Validate input</text><text x="719" y="104" text-anchor="middle" class="diagram-copy">safe correction</text>
+              <text x="410" y="164" text-anchor="middle" class="diagram-copy">Exception type → stack trace → root cause → prevention</text>
+            </svg>
+            <figcaption>Use the exception as a clue. Find the input or state that made the operation invalid.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Standard failure vocabulary</p>
+          <h2>What are built-in exceptions?</h2>
+          <p>Built-in exceptions are predefined throwable classes supplied by Java's standard library. Each names a common failure condition, so developers and frameworks can communicate consistently without inventing a new type for every bug.</p>
+          <div class="builtin-token-row"><code>ArithmeticException</code><code>NullPointerException</code><code>IOException</code><code>SQLException</code><code>ClassCastException</code></div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 155" role="img" aria-labelledby="builtin-types-title">
+              <title id="builtin-types-title">Built-in exceptions provide standard names for common failures</title>
+              <rect x="34" y="43" width="182" height="68" rx="12" class="diagram-node diagram-node-accent"/><text x="125" y="72" text-anchor="middle" class="diagram-heading">Java libraries</text><text x="125" y="95" text-anchor="middle" class="diagram-copy">standard types</text>
+              <path d="M218 77h57" class="diagram-arrow"/>
+              <rect x="279" y="43" width="236" height="68" rx="12" class="diagram-node"/><text x="397" y="72" text-anchor="middle" class="diagram-heading">Clear failure vocabulary</text><text x="397" y="95" text-anchor="middle" class="diagram-copy">type · message · cause</text>
+              <path d="M517 77h57" class="diagram-arrow"/>
+              <rect x="578" y="43" width="206" height="68" rx="12" class="diagram-node diagram-node-good"/><text x="681" y="72" text-anchor="middle" class="diagram-heading">Consistent response</text><text x="681" y="95" text-anchor="middle" class="diagram-copy">debug · recover · report</text>
+            </svg>
+            <figcaption>Start with a standard Java exception when its meaning matches the failure.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Common language across Java</p>
+          <h2>Why Java provides built-in exceptions</h2>
+          <div class="before-after-grid">
+            <article><span class="state-label state-bad">Without standard types</span><h3>Every library invents its own signal</h3><p>Callers must learn inconsistent failure names, making debugging, framework integration, and recovery logic harder.</p><div class="mini-flow"><span>Different error names</span><b>→</b><span>Unclear caller response</span></div></article>
+            <article><span class="state-label state-good">With built-in types</span><h3>Shared contract and tooling</h3><p>Standard names, causes, and stack traces work across JDK APIs, application code, test tools, and frameworks.</p><div class="mini-flow"><span>Standard type</span><b>→</b><span>Consistent diagnosis</span></div></article>
+          </div>
+          <ul class="outcome-list"><li>Make common failure causes recognizable from the exception type.</li><li>Enable frameworks to handle standard conditions consistently.</li><li>Help tests assert meaningful outcomes and guide remediation.</li><li>Keep custom exceptions for distinct application or domain meaning.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="hierarchy">
+          <p class="section-kicker">04 · Find the family first</p>
+          <h2>Interactive built-in exception hierarchy</h2>
+          <p>Click a family to highlight its branch. The compiler's checked/unchecked rule follows the type's position: <code>RuntimeException</code> and <code>Error</code> are unchecked; other <code>Exception</code> subtypes are checked.</p>
+          <div class="hierarchy-controls" role="group" aria-label="Highlight exception hierarchy family">
+            <button type="button" class="hierarchy-filter" data-hierarchy="all" aria-pressed="true">Show hierarchy</button>
+            <button type="button" class="hierarchy-filter" data-hierarchy="checked" aria-pressed="false">Checked exceptions</button>
+            <button type="button" class="hierarchy-filter" data-hierarchy="runtime" aria-pressed="false">Runtime exceptions</button>
+            <button type="button" class="hierarchy-filter" data-hierarchy="error" aria-pressed="false">Errors</button>
+          </div>
+          <figure class="infographic builtin-svg hierarchy-figure">
+            <svg id="exception-tree" viewBox="0 0 820 355" role="img" aria-labelledby="tree-title tree-desc">
+              <title id="tree-title">Built-in Java throwable hierarchy</title><desc id="tree-desc">Object extends to Throwable, which branches to Error and Exception. Exception branches to RuntimeException and checked exceptions. Common built-in types appear under their family.</desc>
+              <path d="M410 50v24m0 43v18m-1 0-195 34m196-34 195 34" class="diagram-arrow tree-link" data-branch="all"/>
+              <path d="M213 171v23m0 42v17m-3 0-85 28m88-28 85 28m229-109v23m0 42v17m-4 0-89 28m94-28 92 28" class="diagram-arrow tree-link" data-branch="error checked runtime"/>
+              <path d="M317 280v18m0 24v14m284-56v18m0 24v14m-195-84v18m195-18v18" class="diagram-arrow tree-link" data-branch="checked runtime"/>
+              <rect x="344" y="12" width="132" height="40" rx="10" class="diagram-node"/><text x="410" y="37" text-anchor="middle" class="diagram-heading">Object</text>
+              <rect x="344" y="75" width="132" height="42" rx="10" class="diagram-node diagram-node-accent"/><text x="410" y="101" text-anchor="middle" class="diagram-heading">Throwable</text>
+              <rect x="130" y="150" width="166" height="44" rx="10" class="diagram-node diagram-node-warn" data-family="error"/><text x="213" y="177" text-anchor="middle" class="diagram-heading">Error · unchecked</text>
+              <rect x="524" y="150" width="166" height="44" rx="10" class="diagram-node diagram-node-good" data-family="checked runtime"/><text x="607" y="177" text-anchor="middle" class="diagram-heading">Exception</text>
+              <rect x="234" y="235" width="166" height="44" rx="10" class="diagram-node" data-family="error"/><text x="317" y="262" text-anchor="middle" class="diagram-heading">VirtualMachineError</text>
+              <rect x="521" y="235" width="166" height="44" rx="10" class="diagram-node diagram-node-accent" data-family="runtime"/><text x="604" y="262" text-anchor="middle" class="diagram-heading">RuntimeException</text>
+              <rect x="20" y="320" width="190" height="32" rx="9" class="diagram-node diagram-node-warn" data-family="error"/><text x="115" y="341" text-anchor="middle" class="diagram-copy">OutOfMemoryError</text>
+              <rect x="220" y="320" width="194" height="32" rx="9" class="diagram-node" data-family="runtime"/><text x="317" y="341" text-anchor="middle" class="diagram-copy">NullPointerException</text>
+              <rect x="420" y="320" width="194" height="32" rx="9" class="diagram-node" data-family="runtime"/><text x="517" y="341" text-anchor="middle" class="diagram-copy">NumberFormatException</text>
+              <rect x="620" y="320" width="190" height="32" rx="9" class="diagram-node diagram-node-good" data-family="checked"/><text x="715" y="341" text-anchor="middle" class="diagram-copy">IOException</text>
+              <text x="213" y="218" text-anchor="middle" class="diagram-copy">serious runtime condition</text><text x="607" y="218" text-anchor="middle" class="diagram-copy">application conditions</text>
+            </svg>
+            <figcaption>Built-in types inherit these rules from the Java class hierarchy.</figcaption>
+          </figure>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 145" role="img" aria-labelledby="throwable-tree-title">
+              <title id="throwable-tree-title">Throwable branches into Error and Exception</title>
+              <rect x="337" y="12" width="146" height="42" rx="10" class="diagram-node diagram-node-accent"/><text x="410" y="39" text-anchor="middle" class="diagram-heading">Throwable</text>
+              <path d="M373 55l-147 39m221-39 147 39" class="diagram-arrow"/>
+              <rect x="132" y="96" width="190" height="42" rx="10" class="diagram-node diagram-node-warn"/><text x="227" y="123" text-anchor="middle" class="diagram-heading">Error · unchecked</text>
+              <rect x="498" y="96" width="190" height="42" rx="10" class="diagram-node diagram-node-good"/><text x="593" y="123" text-anchor="middle" class="diagram-heading">Exception</text>
+            </svg>
+            <figcaption>Error and Exception are siblings; RuntimeException is one branch beneath Exception.</figcaption>
+          </figure>
+          <p id="hierarchy-result" class="simulator-result" role="status" aria-live="polite">Select a family to trace its hierarchy.</p>
+        </section>
+
+        <section class="lesson-section" id="classification">
+          <p class="section-kicker">05 · Compiler contract</p>
+          <h2>Checked exceptions, unchecked exceptions, and errors</h2>
+          <div class="classification-tabs" role="group" aria-label="Explore throwable classifications">
+            <button type="button" class="classification-tab" data-classification="checked" aria-pressed="false">Checked exceptions</button>
+            <button type="button" class="classification-tab" data-classification="runtime" aria-pressed="false">Unchecked runtime exceptions</button>
+            <button type="button" class="classification-tab" data-classification="error" aria-pressed="false">Errors</button>
+          </div>
+          <div id="classification-result" class="classification-panel" role="status" aria-live="polite">Choose a category for its compiler rule, examples, and response guidance.</div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 165" role="img" aria-labelledby="checked-flow-title">
+              <title id="checked-flow-title">Checked and unchecked exceptions have different compiler contracts</title>
+              <rect x="22" y="45" width="172" height="70" rx="12" class="diagram-node diagram-node-accent"/><text x="108" y="74" text-anchor="middle" class="diagram-heading">Exception</text><text x="108" y="96" text-anchor="middle" class="diagram-copy">base class</text>
+              <path d="M196 80h42m0 0v-31h30m-30 31v31h30" class="diagram-arrow"/>
+              <rect x="300" y="18" width="218" height="57" rx="12" class="diagram-node diagram-node-good"/><text x="409" y="43" text-anchor="middle" class="diagram-heading">Checked branch</text><text x="409" y="63" text-anchor="middle" class="diagram-copy">catch or declare</text>
+              <rect x="300" y="86" width="218" height="57" rx="12" class="diagram-node diagram-node-warn"/><text x="409" y="111" text-anchor="middle" class="diagram-heading">RuntimeException branch</text><text x="409" y="131" text-anchor="middle" class="diagram-copy">unchecked</text>
+              <path d="M520 46h50m0 0v-7h29m-29 7v46h29" class="diagram-arrow"/>
+              <rect x="602" y="17" width="195" height="44" rx="10" class="diagram-node"/><text x="699" y="44" text-anchor="middle" class="diagram-copy">IOException · SQLException</text>
+              <rect x="602" y="72" width="195" height="44" rx="10" class="diagram-node"/><text x="699" y="99" text-anchor="middle" class="diagram-copy">NullPointer · NumberFormat</text>
+            </svg>
+            <figcaption>The branch determines compiler obligations; it does not rank the failure's severity.</figcaption>
+          </figure>
+          <div class="callout"><strong>Important:</strong> “checked” is a compile-time rule, not a severity rating. Do not catch <code>Error</code> broadly as an ordinary recovery strategy.</div>
+        </section>
+
+        <section class="lesson-section" id="checked">
+          <p class="section-kicker">06 · Environment and integration failures</p>
+          <h2>Common checked exceptions</h2>
+          <p>Checked failures often describe an external operation that may be retried, corrected, or handled by a caller. The method contract requires code to catch or declare these types.</p>
+          <div class="exception-detail-grid">
+            <article><h3>IOException</h3><p><strong>Meaning:</strong> An input/output operation failed.</p><p><strong>Cause:</strong> Disk, stream, network, or permissions issue.</p><p><strong>Example:</strong> <code>Files.readString(path)</code>.</p><p><strong>Enterprise:</strong> File imports, uploads, remote streams.</p><p><strong>Prevent / respond:</strong> Validate paths, use try-with-resources, handle expected I/O and preserve the cause.</p></article>
+            <article><h3>FileNotFoundException</h3><p><strong>Meaning:</strong> A requested file cannot be opened.</p><p><strong>Cause:</strong> Missing path, wrong working directory, or access denial.</p><p><strong>Example:</strong> <code>new FileInputStream(configPath)</code>.</p><p><strong>Enterprise:</strong> Missing configuration or import file.</p><p><strong>Prevent / respond:</strong> Verify deployment paths and permissions; do not assume the current directory.</p></article>
+            <article><h3>SQLException</h3><p><strong>Meaning:</strong> A database access error.</p><p><strong>Cause:</strong> Connectivity, SQL, driver, or constraint failure.</p><p><strong>Example:</strong> <code>statement.executeQuery(sql)</code>.</p><p><strong>Enterprise:</strong> Repositories, transactions, migrations.</p><p><strong>Prevent / respond:</strong> Parameterize statements, use transactions, and translate at a persistence boundary without losing the cause.</p></article>
+            <article><h3>InterruptedException</h3><p><strong>Meaning:</strong> A blocking operation was interrupted.</p><p><strong>Cause:</strong> Cancellation or shutdown requested by another thread.</p><p><strong>Example:</strong> <code>Thread.sleep(delay)</code>.</p><p><strong>Enterprise:</strong> Executor tasks, waits, scheduled services.</p><p><strong>Prevent / respond:</strong> Propagate it or restore the flag with <code>Thread.currentThread().interrupt()</code> if you must catch it.</p></article>
+            <article><h3>ClassNotFoundException</h3><p><strong>Meaning:</strong> Dynamic class lookup could not find a named class.</p><p><strong>Cause:</strong> Wrong name, missing dependency, or class-loader mismatch.</p><p><strong>Example:</strong> <code>Class.forName(configuredName)</code>.</p><p><strong>Enterprise:</strong> Reflection, plugin systems, JDBC driver loading.</p><p><strong>Prevent / respond:</strong> Check runtime dependencies, configuration, and class-loader visibility.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="unchecked">
+          <p class="section-kicker">07 · Common runtime failures</p>
+          <h2>Unchecked exception reference</h2>
+          <p>Unchecked exceptions do not require catch-or-declare syntax. Prevent them by validating external input, maintaining object invariants, and making states explicit.</p>
+          <div class="table-wrap" role="region" aria-label="Scrollable unchecked exception reference" tabindex="0">
+            <table class="comparison-table">
+              <thead><tr><th>Exception</th><th>Cause / example</th><th>Enterprise use</th><th>Prevention</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ArithmeticException</th><td>Integer division by zero</td><td>Financial calculations, counters</td><td>Validate divisor or use a defined zero case</td></tr>
+                <tr><th scope="row">NullPointerException</th><td>Dereference a null reference</td><td>Service results, optional relationships</td><td>Validate boundaries, establish invariants, use Optional for absence</td></tr>
+                <tr><th scope="row">ArrayIndexOutOfBoundsException</th><td>Index outside array range</td><td>Batch imports, buffers, low-level data processing</td><td>Use correct bounds and iterate over elements</td></tr>
+                <tr><th scope="row">NumberFormatException</th><td>Text cannot be parsed as a number</td><td>Forms, CSVs, external request conversion</td><td>Validate user input before parsing</td></tr>
+                <tr><th scope="row">ClassCastException</th><td>Runtime object is not compatible with cast</td><td>Legacy plugin or heterogeneous data integration</td><td>Use polymorphism, pattern matching, or validate type</td></tr>
+                <tr><th scope="row">IllegalArgumentException</th><td>Method receives an invalid argument</td><td>Domain/API validation and constructors</td><td>Validate preconditions and expose constraints</td></tr>
+                <tr><th scope="row">IllegalStateException</th><td>Operation is invalid in current object state</td><td>Workflow transitions, resource lifecycle</td><td>Use an explicit state model and enforce transitions</td></tr>
+                <tr><th scope="row">UnsupportedOperationException</th><td>Operation is intentionally not supported</td><td>Read-only collections and immutable API views</td><td>Check capabilities and document read-only contracts</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="arithmetic">
+          <p class="section-kicker">08 · Numeric operation</p>
+          <h2>ArithmeticException</h2>
+          <p>Integer division or remainder by zero throws <code>ArithmeticException</code>. Floating-point division by zero follows IEEE 754 and produces infinity or NaN instead, so the two cases behave differently.</p>
+          <div class="mini-flow"><span>10 / 0</span><b>→</b><span>zero divisor</span><b>→</b><strong>ArithmeticException</strong></div>
+          <pre><code class="language-java">int divisor = 0;
+int quotient = 10 / divisor; // ArithmeticException</code></pre>
+          <p><strong>Debugging walkthrough:</strong> read the first application frame in the stack trace, identify the divisor's source, then decide whether zero is invalid input or a valid case needing a separate branch.</p>
+        </section>
+
+        <section class="lesson-section" id="null">
+          <p class="section-kicker">09 · References and object access</p>
+          <h2>NullPointerException</h2>
+          <pre><code class="language-java">String name = null;
+System.out.println(name.length());</code></pre>
+          <p>A reference with value <code>null</code> points to no object. Calling an instance method, reading a field, or otherwise dereferencing it fails. NPE is common when a value was optional, uninitialized, or unexpectedly absent.</p>
+          <div class="memory-panel">
+            <div class="memory-stack"><strong>Reference</strong><span>name → null</span></div><b aria-hidden="true">attempts to access</b><div class="memory-heap"><strong>Heap object</strong><span>no String object exists</span></div>
+          </div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 145" role="img" aria-labelledby="npe-flow-title">
+              <title id="npe-flow-title">A null reference cannot reach an object and dereference causes NullPointerException</title>
+              <rect x="24" y="38" width="170" height="64" rx="12" class="diagram-node diagram-node-warn"/><text x="109" y="65" text-anchor="middle" class="diagram-heading">Reference = null</text><text x="109" y="87" text-anchor="middle" class="diagram-copy">no target object</text>
+              <path d="M196 70h56" class="diagram-arrow"/>
+              <rect x="256" y="38" width="196" height="64" rx="12" class="diagram-node"/><text x="354" y="65" text-anchor="middle" class="diagram-heading">instance access</text><text x="354" y="87" text-anchor="middle" class="diagram-copy">name.length()</text>
+              <path d="M454 70h56" class="diagram-arrow"/>
+              <rect x="514" y="38" width="270" height="64" rx="12" class="diagram-node diagram-node-warn"/><text x="649" y="65" text-anchor="middle" class="diagram-heading">NullPointerException</text><text x="649" y="87" text-anchor="middle" class="diagram-copy">validate or model absence</text>
+            </svg>
+            <figcaption>Prevent null dereferences by making required references non-null and optional results explicit.</figcaption>
+          </figure>
+          <div class="prevention-grid">
+            <article><h3>Boundary validation</h3><pre><code class="language-java">Objects.requireNonNull(name, "name");</code></pre><p>Fail early with a clear contract when null is forbidden.</p></article>
+            <article><h3>Optional for absence</h3><pre><code class="language-java">Optional&lt;String&gt; name = findName(id);</code></pre><p>Use Optional primarily as a return value to model a missing result.</p></article>
+            <article><h3>Invariant-driven design</h3><p>Validate constructor inputs and avoid leaving required fields null.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="arrays">
+          <p class="section-kicker">10 · Bounds checking</p>
+          <h2>ArrayIndexOutOfBoundsException</h2>
+          <p>For an array of length five, valid indexes are <code>0</code> through <code>4</code>. Accessing <code>arr[10]</code> fails at runtime because no element exists at that position.</p>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 175" role="img" aria-labelledby="array-title">
+              <title id="array-title">Array indexes range from zero through length minus one</title>
+              <text x="96" y="35" text-anchor="middle" class="diagram-heading">Valid indexes</text>
+              <rect x="20" y="48" width="130" height="62" rx="8" class="diagram-node diagram-node-good"/><rect x="154" y="48" width="130" height="62" rx="8" class="diagram-node diagram-node-good"/><rect x="288" y="48" width="130" height="62" rx="8" class="diagram-node diagram-node-good"/><rect x="422" y="48" width="130" height="62" rx="8" class="diagram-node diagram-node-good"/><rect x="556" y="48" width="130" height="62" rx="8" class="diagram-node diagram-node-good"/>
+              <text x="85" y="85" text-anchor="middle" class="diagram-heading">0</text><text x="219" y="85" text-anchor="middle" class="diagram-heading">1</text><text x="353" y="85" text-anchor="middle" class="diagram-heading">2</text><text x="487" y="85" text-anchor="middle" class="diagram-heading">3</text><text x="621" y="85" text-anchor="middle" class="diagram-heading">4</text>
+              <path d="M758 48v62" class="diagram-arrow"/><text x="746" y="35" text-anchor="middle" class="diagram-copy">arr[10] invalid</text>
+              <text x="353" y="147" text-anchor="middle" class="diagram-copy">length = 5 · valid: 0 ≤ index &lt; length</text>
+            </svg>
+            <figcaption>Use <code>index &lt; array.length</code>, or enhanced for-loops when you do not need an index.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="numbers">
+          <p class="section-kicker">11 · Parsing external text</p>
+          <h2>NumberFormatException</h2>
+          <p><code>Integer.parseInt("ABC")</code> cannot convert alphabetic input to an integer. Validate user input at the boundary, show a specific correction, and avoid using exceptions as routine parsing control flow for untrusted bulk data.</p>
+          <div class="number-flow"><span>"123"</span><b>→</b><span>parseInt</span><b>→</b><span>123</span><i>vs</i><span>"ABC"</span><b>→</b><strong>NumberFormatException</strong></div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 145" role="img" aria-labelledby="parse-flow-title">
+              <title id="parse-flow-title">Validate numeric text before parsing it</title>
+              <rect x="24" y="40" width="174" height="63" rx="12" class="diagram-node"/><text x="111" y="67" text-anchor="middle" class="diagram-heading">User text</text><text x="111" y="89" text-anchor="middle" class="diagram-copy">"123" or "ABC"</text>
+              <path d="M200 71h52" class="diagram-arrow"/>
+              <rect x="256" y="40" width="182" height="63" rx="12" class="diagram-node diagram-node-accent"/><text x="347" y="67" text-anchor="middle" class="diagram-heading">Validate format</text><text x="347" y="89" text-anchor="middle" class="diagram-copy">boundary checks</text>
+              <path d="M440 71h52" class="diagram-arrow"/>
+              <rect x="496" y="40" width="132" height="63" rx="12" class="diagram-node diagram-node-good"/><text x="562" y="67" text-anchor="middle" class="diagram-heading">Parse</text><text x="562" y="89" text-anchor="middle" class="diagram-copy">valid number</text>
+              <path d="M440 75h26v48h26" class="diagram-arrow"/>
+              <rect x="496" y="110" width="274" height="28" rx="9" class="diagram-node diagram-node-warn"/><text x="633" y="129" text-anchor="middle" class="diagram-copy">invalid text → useful correction</text>
+            </svg>
+          </figure>
+          <pre><code class="language-java">try {
+    int amount = Integer.parseInt(input);
+} catch (NumberFormatException invalid) {
+    showMessage("Enter digits only.");
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="casting">
+          <p class="section-kicker">12 · Runtime type compatibility</p>
+          <h2>ClassCastException</h2>
+          <p>A cast does not change an object's runtime class. If the object is not an instance of the target type, a checked-at-runtime cast throws <code>ClassCastException</code>.</p>
+          <pre><code class="language-java">Object value = "text";
+Integer count = (Integer) value; // ClassCastException</code></pre>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="cast-title">
+              <title id="cast-title">A cast succeeds only when the runtime object is compatible with the target type</title>
+              <rect x="40" y="48" width="200" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="140" y="75" text-anchor="middle" class="diagram-heading">Object reference</text><text x="140" y="97" text-anchor="middle" class="diagram-copy">runtime object is String</text>
+              <path d="M242 79h85" class="diagram-arrow"/><rect x="331" y="48" width="190" height="62" rx="12" class="diagram-node"/><text x="426" y="75" text-anchor="middle" class="diagram-heading">Cast to Integer</text><text x="426" y="97" text-anchor="middle" class="diagram-copy">runtime check</text>
+              <path d="M523 79h80" class="diagram-arrow"/><rect x="607" y="48" width="174" height="62" rx="12" class="diagram-node diagram-node-warn"/><text x="694" y="75" text-anchor="middle" class="diagram-heading">Incompatible</text><text x="694" y="97" text-anchor="middle" class="diagram-copy">ClassCastException</text>
+              <text x="410" y="151" text-anchor="middle" class="diagram-copy">Prefer polymorphism or Java 17 instanceof pattern matching over blind casts.</text>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="arguments">
+          <p class="section-kicker">13 · Arguments, state, and rules</p>
+          <h2>IllegalArgumentException vs IllegalStateException</h2>
+          <div class="before-after-grid">
+            <article><span class="state-label state-bad">Invalid argument</span><h3>IllegalArgumentException</h3><p>The caller supplied a value outside the method's accepted contract.</p><pre><code class="language-java">if (price &lt; 0) throw new IllegalArgumentException("price");</code></pre><p>Examples: negative age, invalid price, non-positive quantity.</p></article>
+            <article><span class="state-label state-good">Invalid state</span><h3>IllegalStateException</h3><p>The argument may be valid, but the object or resource is currently in a state that cannot perform the operation.</p><pre><code class="language-java">if (closed) throw new IllegalStateException("closed");</code></pre><p>Examples: reading a closed stream or committing an already completed workflow.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="unsupported">
+          <p class="section-kicker">14 · Capability and mutability</p>
+          <h2>UnsupportedOperationException</h2>
+          <p>This exception communicates that an operation is not supported by the current implementation or view. Some collections are immutable or fixed-size: being a <code>List</code> does not promise every mutation is supported.</p>
+          <pre><code class="language-java">var names = List.of("Ada", "Grace");
+names.add("Linus"); // UnsupportedOperationException</code></pre>
+          <p>Expose capability and mutability in your API contract; use immutable values intentionally and avoid assuming any interface supports all optional operations.</p>
+        </section>
+
+        <section class="lesson-section" id="io">
+          <p class="section-kicker">15–16 · External resources</p>
+          <h2>IOException and FileNotFoundException</h2>
+          <p><code>IOException</code> describes a failed read/write operation. <code>FileNotFoundException</code> is a specific I/O failure when a named file cannot be opened. Common causes include a missing deployment file, incorrect relative path, permissions, storage failures, and interrupted network streams.</p>
+          <div class="io-workflow"><span>Resolve path</span><b>→</b><span>Open resource</span><b>→</b><span>Read / write</span><b>→</b><strong>Close safely</strong></div>
+          <pre><code class="language-java">try (var reader = Files.newBufferedReader(path)) {
+    return reader.readLine();
+} catch (FileNotFoundException missing) {
+    reportMissingConfiguration();
+} catch (IOException failure) {
+    reportReadFailure(failure);
+}</code></pre>
+          <p>Use try-with-resources, validate deployment configuration, and never rely on a process working directory that can change between local and production environments.</p>
+        </section>
+
+        <section class="lesson-section" id="database">
+          <p class="section-kicker">17 · Persistence boundary</p>
+          <h2>SQLException</h2>
+          <p><code>SQLException</code> can signal an unavailable database, invalid SQL, a constraint violation, or driver failure. Inspect SQLState and vendor details in protected diagnostics; do not expose credentials or raw SQL to clients.</p>
+          <div class="cause-grid"><article><h3>Connectivity</h3><p>Connection refused, timeout, or credentials configuration.</p></article><article><h3>Query</h3><p>Syntax error or a schema/query mismatch.</p></article><article><h3>Constraint</h3><p>Unique, foreign-key, or integrity rule violation.</p></article><article><h3>Recovery</h3><p>Use transactions, parameterized statements, and safe retry policy for idempotent work.</p></article></div>
+        </section>
+
+        <section class="lesson-section" id="threads">
+          <p class="section-kicker">18 · Cancellation is a signal</p>
+          <h2>InterruptedException</h2>
+          <p>Blocking methods such as <code>sleep</code>, <code>wait</code>, and some queue operations may throw <code>InterruptedException</code> when another thread requests cancellation. Do not silently swallow it.</p>
+          <pre><code class="language-java">try {
+    queue.take();
+} catch (InterruptedException interrupted) {
+    Thread.currentThread().interrupt();
+    return; // respect cancellation
+}</code></pre>
+          <p>If your method can propagate the signal, declare it. If you must catch it, restore the interrupt flag or translate it while preserving cancellation semantics.</p>
+        </section>
+
+        <section class="lesson-section" id="reflection">
+          <p class="section-kicker">19 · Dynamic lookup</p>
+          <h2>ClassNotFoundException</h2>
+          <p><code>Class.forName("...")</code> can throw this checked exception when a class name is absent from the runtime class path or not visible to the active class loader. Common contexts include plugin loading, reflection, JDBC drivers, and application-server configuration.</p>
+          <pre><code class="language-java">try {
+    Class.forName(configuredDriver);
+} catch (ClassNotFoundException missing) {
+    throw new IllegalStateException("Configured driver is unavailable", missing);
+}</code></pre>
+          <p>Check spelling, packaged dependencies, deployment scopes, and class-loader boundaries; preserve the cause when translating configuration failures.</p>
+        </section>
+
+        <section class="lesson-section" id="root-cause">
+          <p class="section-kicker">20 · Investigate, do not guess</p>
+          <h2>Root cause analysis workflow</h2>
+          <div class="root-cause-steps">
+            <article><span>1</span><h3>Type</h3><p>What condition does the exception class identify?</p></article>
+            <article><span>2</span><h3>Message / cause</h3><p>What value, resource, or lower-level failure is reported?</p></article>
+            <article><span>3</span><h3>Application frame</h3><p>Which first relevant project file and line initiated the failure?</p></article>
+            <article><span>4</span><h3>Fix the source</h3><p>Validate the boundary, restore the invariant, or handle the environmental failure.</p></article>
+          </div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 150" role="img" aria-labelledby="debug-title">
+              <title id="debug-title">Root cause analysis proceeds from exception type to evidence to prevention</title>
+              <rect x="24" y="42" width="164" height="64" rx="12" class="diagram-node diagram-node-warn"/><text x="106" y="69" text-anchor="middle" class="diagram-heading">Exception type</text><text x="106" y="91" text-anchor="middle" class="diagram-copy">what failed?</text>
+              <path d="M190 74h42" class="diagram-arrow"/><rect x="234" y="42" width="164" height="64" rx="12" class="diagram-node"/><text x="316" y="69" text-anchor="middle" class="diagram-heading">Evidence</text><text x="316" y="91" text-anchor="middle" class="diagram-copy">message · cause</text>
+              <path d="M400 74h42" class="diagram-arrow"/><rect x="444" y="42" width="164" height="64" rx="12" class="diagram-node diagram-node-accent"/><text x="526" y="69" text-anchor="middle" class="diagram-heading">Source line</text><text x="526" y="91" text-anchor="middle" class="diagram-copy">application frame</text>
+              <path d="M610 74h42" class="diagram-arrow"/><rect x="654" y="42" width="150" height="64" rx="12" class="diagram-node diagram-node-good"/><text x="729" y="69" text-anchor="middle" class="diagram-heading">Prevention</text><text x="729" y="91" text-anchor="middle" class="diagram-copy">fix boundary</text>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="stacktrace">
+          <p class="section-kicker">21 · Read from the failure outward</p>
+          <h2>Reading a Java stack trace</h2>
+          <pre><code class="language-text">Exception in thread "main" java.lang.NumberFormatException: For input string: "ABC"
+    at java.base/java.lang.Integer.parseInt(Integer.java:...)
+    at java.base/java.lang.Integer.parseInt(Integer.java:...)
+    at com.example.AccountInput.readAccount(AccountInput.java:18)
+    at com.example.Application.main(Application.java:7)</code></pre>
+          <div class="stack-anatomy">
+            <div><strong>Exception type</strong><span>NumberFormatException names the failure category.</span></div>
+            <div><strong>Message</strong><span>The input value "ABC" could not be parsed.</span></div>
+            <div><strong>Frames</strong><span>Class.method identifies the call path.</span></div>
+            <div><strong>Source location</strong><span>AccountInput.java:18 points to an application line to inspect.</span></div>
+          </div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 150" role="img" aria-labelledby="trace-flow-title">
+              <title id="trace-flow-title">A stack trace contains the exception, message, frames, and source location</title>
+              <rect x="22" y="40" width="180" height="62" rx="12" class="diagram-node diagram-node-warn"/><text x="112" y="66" text-anchor="middle" class="diagram-heading">Exception type</text><text x="112" y="87" text-anchor="middle" class="diagram-copy">failure category</text>
+              <path d="M204 71h38" class="diagram-arrow"/>
+              <rect x="246" y="40" width="168" height="62" rx="12" class="diagram-node"/><text x="330" y="66" text-anchor="middle" class="diagram-heading">Message</text><text x="330" y="87" text-anchor="middle" class="diagram-copy">specific evidence</text>
+              <path d="M416 71h38" class="diagram-arrow"/>
+              <rect x="458" y="40" width="158" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="537" y="66" text-anchor="middle" class="diagram-heading">Call frames</text><text x="537" y="87" text-anchor="middle" class="diagram-copy">class.method</text>
+              <path d="M618 71h38" class="diagram-arrow"/>
+              <rect x="660" y="40" width="140" height="62" rx="12" class="diagram-node diagram-node-good"/><text x="730" y="66" text-anchor="middle" class="diagram-heading">File:line</text><text x="730" y="87" text-anchor="middle" class="diagram-copy">source location</text>
+            </svg>
+          </figure>
+          <p>Start at the top for the exception and message. Scan to the first relevant application frame, then follow callers below it to understand how the value reached that operation. A <code>Caused by</code> section may reveal the lower-level root cause.</p>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">22 · Match failures to software domains</p>
+          <h2>Enterprise exception scenarios</h2>
+          <div class="enterprise-grid">
+            <article><h3>Banking</h3><p>Bad numeric account input: <code>NumberFormatException</code>. Database outage: <code>SQLException</code> or persistence-layer translation.</p></article>
+            <article><h3>E-commerce</h3><p>Invalid quantity: <code>IllegalArgumentException</code>. Missing import: <code>FileNotFoundException</code>.</p></article>
+            <article><h3>Hospital systems</h3><p>Absent optional lookup is often a normal result; failed record read may surface <code>SQLException</code> or <code>IOException</code>.</p></article>
+            <article><h3>Airline reservation</h3><p>Invalid booking state: <code>IllegalStateException</code>. Cancellation of a worker may surface <code>InterruptedException</code>.</p></article>
+            <article><h3>Payroll</h3><p>Invalid salary/period arguments: <code>IllegalArgumentException</code>. Failed report export: <code>IOException</code>.</p></article>
+          </div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 145" role="img" aria-labelledby="enterprise-pipeline-title">
+              <title id="enterprise-pipeline-title">An enterprise exception pipeline protects state and separates diagnostics from user responses</title>
+              <rect x="22" y="40" width="164" height="62" rx="12" class="diagram-node diagram-node-warn"/><text x="104" y="66" text-anchor="middle" class="diagram-heading">JDK failure</text><text x="104" y="87" text-anchor="middle" class="diagram-copy">I/O · SQL · runtime</text>
+              <path d="M188 71h40" class="diagram-arrow"/>
+              <rect x="230" y="40" width="164" height="62" rx="12" class="diagram-node"/><text x="312" y="66" text-anchor="middle" class="diagram-heading">Service boundary</text><text x="312" y="87" text-anchor="middle" class="diagram-copy">preserve cause</text>
+              <path d="M396 71h40" class="diagram-arrow"/>
+              <rect x="438" y="40" width="164" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="520" y="66" text-anchor="middle" class="diagram-heading">Transaction</text><text x="520" y="87" text-anchor="middle" class="diagram-copy">rollback / invariant</text>
+              <path d="M604 71h40" class="diagram-arrow"/>
+              <rect x="646" y="40" width="160" height="62" rx="12" class="diagram-node diagram-node-good"/><text x="726" y="66" text-anchor="middle" class="diagram-heading">Safe response</text><text x="726" y="87" text-anchor="middle" class="diagram-copy">correlation ID</text>
+            </svg>
+            <figcaption>Handle domain impact, preserve internal diagnostics, and return a safe external outcome.</figcaption>
+          </figure>
+          <p>Use built-in types for their standard meaning. Create domain exceptions when callers need a stable business distinction that the standard type cannot express.</p>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">23 · Explore failure patterns</p>
+          <h2>Real-life exception scenario explorer</h2>
+          <p>Reveal likely built-in exceptions and the clue that helps distinguish a user mistake from a system failure.</p>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">24 · Framework boundaries</p>
+          <h2>Built-in exceptions in Spring Boot</h2>
+          <div class="spring-grid">
+            <article><h3>Request conversion</h3><p>Malformed values can produce <code>MethodArgumentTypeMismatchException</code> or message conversion errors. Validate at the HTTP boundary and return a safe client response.</p></article>
+            <article><h3>Bean validation</h3><p>Invalid request objects can produce <code>MethodArgumentNotValidException</code> or <code>ConstraintViolationException</code>. Return field-level safe messages.</p></article>
+            <article><h3>Persistence</h3><p>Spring's data access layer may translate JDBC failures into <code>DataAccessException</code> types. Inspect the cause and transaction context.</p></article>
+            <article><h3>Repository lookup</h3><p>Optional empty results are often ordinary absence; do not turn every empty lookup into a null dereference.</p></article>
+          </div>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 170" role="img" aria-labelledby="spring-title">
+              <title id="spring-title">Spring Boot request and repository exceptions are mapped at the application boundary</title>
+              <rect x="22" y="46" width="150" height="65" rx="12" class="diagram-node"/><text x="97" y="73" text-anchor="middle" class="diagram-heading">HTTP request</text><text x="97" y="95" text-anchor="middle" class="diagram-copy">validate / convert</text>
+              <path d="M174 78h38" class="diagram-arrow"/><rect x="214" y="46" width="150" height="65" rx="12" class="diagram-node diagram-node-accent"/><text x="289" y="73" text-anchor="middle" class="diagram-heading">Controller</text><text x="289" y="95" text-anchor="middle" class="diagram-copy">boundary checks</text>
+              <path d="M366 78h38" class="diagram-arrow"/><rect x="406" y="46" width="150" height="65" rx="12" class="diagram-node"/><text x="481" y="73" text-anchor="middle" class="diagram-heading">Service / repo</text><text x="481" y="95" text-anchor="middle" class="diagram-copy">domain + data errors</text>
+              <path d="M558 78h38" class="diagram-arrow"/><rect x="598" y="46" width="207" height="65" rx="12" class="diagram-node diagram-node-good"/><text x="701" y="73" text-anchor="middle" class="diagram-heading">Advice / response</text><text x="701" y="95" text-anchor="middle" class="diagram-copy">safe status + details</text>
+              <text x="410" y="145" text-anchor="middle" class="diagram-copy">Map known types once; log protected diagnostics with correlation context.</text>
+            </svg>
+            <figcaption>Keep HTTP response mapping at a web boundary; do not expose raw stack traces to clients.</figcaption>
+          </figure>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 145" role="img" aria-labelledby="api-flow-title">
+              <title id="api-flow-title">API exceptions are mapped to safe status and response details</title>
+              <rect x="24" y="40" width="170" height="62" rx="12" class="diagram-node diagram-node-warn"/><text x="109" y="66" text-anchor="middle" class="diagram-heading">Exception</text><text x="109" y="87" text-anchor="middle" class="diagram-copy">application cause</text>
+              <path d="M196 71h52" class="diagram-arrow"/>
+              <rect x="252" y="40" width="188" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="346" y="66" text-anchor="middle" class="diagram-heading">Exception advice</text><text x="346" y="87" text-anchor="middle" class="diagram-copy">type → status</text>
+              <path d="M442 71h52" class="diagram-arrow"/>
+              <rect x="498" y="40" width="150" height="62" rx="12" class="diagram-node diagram-node-good"/><text x="573" y="66" text-anchor="middle" class="diagram-heading">API response</text><text x="573" y="87" text-anchor="middle" class="diagram-copy">safe message</text>
+              <path d="M650 71h42" class="diagram-arrow"/>
+              <rect x="696" y="40" width="110" height="62" rx="12" class="diagram-node"/><text x="751" y="66" text-anchor="middle" class="diagram-heading">Logs</text><text x="751" y="87" text-anchor="middle" class="diagram-copy">cause + ID</text>
+            </svg>
+            <figcaption>Separate safe client details from protected operator diagnostics.</figcaption>
+          </figure>
+          <p>Spring-specific names vary by framework version and request path. The examples below use JDK-only analogues and are explicitly marked where Spring itself is not imported.</p>
+        </section>
+
+        <section class="lesson-section" id="modern">
+          <p class="section-kicker">25 · Prevent predictable failures</p>
+          <h2>Modern Java prevention tools</h2>
+          <div class="prevention-grid">
+            <article><h3>Optional</h3><p>Represent a possibly absent return value without encoding ordinary absence as a null reference.</p><pre><code class="language-java">findCustomer(id).ifPresent(this::notifyCustomer);</code></pre></article>
+            <article><h3>Records</h3><p>Use concise data carriers with constructor validation for valid immutable values.</p><pre><code class="language-java">record Quantity(int value) { ... }</code></pre></article>
+            <article><h3>Pattern matching</h3><p>Check runtime type and bind a typed value before using it instead of blindly casting.</p><pre><code class="language-java">if (value instanceof String text) { ... }</code></pre></article>
+            <article><h3>RequireNonNull</h3><p>Make required references fail at the API boundary with a direct message.</p><pre><code class="language-java">Objects.requireNonNull(id, "id");</code></pre></article>
+          </div>
+          <p>Streams do not eliminate runtime exceptions: parsing, mapping functions, and downstream operations can still fail. Keep validation visible and handle expected input errors at the appropriate boundary.</p>
+        </section>
+
+        <section class="lesson-section" id="prevention">
+          <p class="section-kicker">26 · Before production</p>
+          <h2>Exception prevention checklist</h2>
+          <ul class="best-practice-list"><li>Validate and normalize untrusted input at system boundaries.</li><li>Make required values non-null and model optional results explicitly.</li><li>Check array/index and numeric bounds before access or arithmetic.</li><li>Prefer polymorphism and pattern matching to unchecked casts.</li><li>Use try-with-resources and restore interrupt semantics.</li><li>Test boundary values, missing resources, timeouts, and malformed payloads.</li><li>Use transactions, idempotency, and bounded retries for enterprise operations.</li><li>Log a meaningful cause once at a boundary; keep secrets out of messages.</li></ul>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 160" role="img" aria-labelledby="check-title">
+              <title id="check-title">Prevention checks form a sequence from boundary input through safe response</title>
+              <rect x="20" y="43" width="150" height="66" rx="12" class="diagram-node diagram-node-accent"/><text x="95" y="71" text-anchor="middle" class="diagram-heading">Validate input</text><text x="95" y="93" text-anchor="middle" class="diagram-copy">boundary</text>
+              <path d="M172 76h34" class="diagram-arrow"/><rect x="208" y="43" width="150" height="66" rx="12" class="diagram-node"/><text x="283" y="71" text-anchor="middle" class="diagram-heading">Check state</text><text x="283" y="93" text-anchor="middle" class="diagram-copy">invariants</text>
+              <path d="M360 76h34" class="diagram-arrow"/><rect x="396" y="43" width="150" height="66" rx="12" class="diagram-node"/><text x="471" y="71" text-anchor="middle" class="diagram-heading">Protect resource</text><text x="471" y="93" text-anchor="middle" class="diagram-copy">lifecycle</text>
+              <path d="M548 76h34" class="diagram-arrow"/><rect x="584" y="43" width="210" height="66" rx="12" class="diagram-node diagram-node-good"/><text x="689" y="71" text-anchor="middle" class="diagram-heading">Respond &amp; observe</text><text x="689" y="93" text-anchor="middle" class="diagram-copy">safe outcome + telemetry</text>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">27–28 · Use exceptions responsibly</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="mistake-grid">
+            <article><h3>Ignore the exception</h3><pre><code class="language-java">catch (Exception ignored) { }</code></pre><p>Failure disappears; callers may see false success.</p></article>
+            <article><h3>Blind cast</h3><pre><code class="language-java">Dog dog = (Dog) animal;</code></pre><p>Check runtime type or use polymorphism first.</p></article>
+            <article><h3>No input validation</h3><pre><code class="language-java">Integer.parseInt(userText);</code></pre><p>Validate or handle malformed input at the boundary.</p></article>
+            <article><h3>Catch everything</h3><pre><code class="language-java">catch (Throwable failure) { ... }</code></pre><p>Avoid catching Errors as ordinary application conditions.</p></article>
+            <article><h3>Assume index validity</h3><pre><code class="language-java">return values[index];</code></pre><p>Check bounds or use iteration to express intent.</p></article>
+            <article><h3>Hide diagnostic details</h3><pre><code class="language-java">throw new RuntimeException(e.getMessage());</code></pre><p>Preserve the cause when translating an exception.</p></article>
+          </div>
+          <ul class="best-practice-list"><li>Validate user input and object preconditions.</li><li>Use Optional where absence is an expected result.</li><li>Use Objects.requireNonNull for required reference contracts.</li><li>Catch specific exceptions and recover only when possible.</li><li>Log meaningful context once; avoid secrets and duplicate stack traces.</li><li>Inspect the first relevant application stack frame and follow the cause chain.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">29 · Runtime mechanics</p>
+          <h2>JVM perspective: exception objects and stack unwinding</h2>
+          <p>When an exception is thrown, the runtime searches for a compatible handler in the current method. If none matches, the method exits exceptionally and its caller frame is searched. This continues until a handler is found or the uncaught-exception boundary is reached.</p>
+          <figure class="infographic builtin-svg">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="jvm-title">
+              <title id="jvm-title">Exception object triggers a handler search and stack unwinding</title>
+              <rect x="28" y="22" width="210" height="46" rx="11" class="diagram-node diagram-node-good"/><text x="133" y="51" text-anchor="middle" class="diagram-heading">A · matching handler</text>
+              <rect x="28" y="82" width="210" height="46" rx="11" class="diagram-node"/><text x="133" y="111" text-anchor="middle" class="diagram-heading">B · calls C</text>
+              <rect x="28" y="142" width="210" height="46" rx="11" class="diagram-node diagram-node-warn"/><text x="133" y="171" text-anchor="middle" class="diagram-heading">C · throws object</text>
+              <path d="M256 166h115v-62h-114" class="diagram-arrow"/>
+              <rect x="393" y="66" width="183" height="82" rx="13" class="diagram-node diagram-node-accent"/><text x="484" y="97" text-anchor="middle" class="diagram-heading">Search handlers</text><text x="484" y="120" text-anchor="middle" class="diagram-copy">type-compatible catch</text>
+              <path d="M578 107h45" class="diagram-arrow"/><rect x="626" y="66" width="164" height="82" rx="13" class="diagram-node"/><text x="708" y="97" text-anchor="middle" class="diagram-heading">Unwind frames</text><text x="708" y="120" text-anchor="middle" class="diagram-copy">until found / uncaught</text>
+            </svg>
+            <figcaption>Exception construction and stack-trace capture have a cost; use exceptions for exceptional conditions, not routine loop control.</figcaption>
+          </figure>
+          <p>The Java language specifies observable exception behavior; VM internals and optimizations vary. Diagnose with evidence and measure performance before optimizing.</p>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">30 · Learn by running</p>
+          <h2>40 runnable Java 17 examples</h2>
+          <p>Each snippet is a self-contained Java class using only the JDK. Copy it into a file named after its public class, then compile with <code>javac --release 17 ExampleName.java</code>. Framework examples are labeled standalone analogues.</p>
+          <div id="example-list" class="builtin-example-list"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">31 · Check your understanding</p>
+          <h2>30 interactive quizzes</h2>
+          <div id="quiz-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">32 · Predict before you run</p>
+          <h2>25 code prediction games</h2>
+          <p>Choose the result: output, compile error, or a specific runtime exception.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="detective">
+          <p class="section-kicker">33 · Identify type, cause, and prevention</p>
+          <h2>20 Exception Detective challenges</h2>
+          <p>Read the snippet and make your diagnosis before revealing the analysis.</p>
+          <div id="detective-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">34 · Apply engineering judgment</p>
+          <h2>25 design decision challenges</h2>
+          <p>Identify the most likely built-in exception, then compare your reasoning with the explanation.</p>
+          <div id="decision-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">35 · Repair the cause, not the symptom</p>
+          <h2>25 bug-fixing challenges</h2>
+          <div id="debugging-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="project">
+          <p class="section-kicker">36 · Put the pieces together</p>
+          <h2>Mini-project: Online Banking Simulator</h2>
+          <p>Build a small simulator that validates account numbers, balances, customer lookups, and user input. Represent database failures distinctly and do not mutate balances until validation succeeds.</p>
+          <div class="project-requirements">
+            <article><strong>Account numbers</strong><span>Reject malformed text with a clear validation response.</span></article>
+            <article><strong>Balances</strong><span>Reject negative amounts and preserve sufficient-funds invariants.</span></article>
+            <article><strong>Customer records</strong><span>Model missing results explicitly; distinguish absence from an outage.</span></article>
+            <article><strong>Database failures</strong><span>Preserve the cause and map to a safe response at the boundary.</span></article>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">import java.util.Map;
+import java.util.Optional;
+
+public class OnlineBankingSimulator {
+    static final class Account {
+        private int balance;
+        Account(int balance) {
+            if (balance &lt; 0) throw new IllegalArgumentException("balance cannot be negative");
+            this.balance = balance;
+        }
+        int withdraw(int amount) {
+            if (amount &lt;= 0) throw new IllegalArgumentException("amount must be positive");
+            if (amount &gt; balance) throw new IllegalStateException("insufficient funds");
+            balance -= amount;
+            return balance;
+        }
+    }
+
+    static int parseAccountNumber(String input) {
+        try {
+            int accountNumber = Integer.parseInt(input);
+            if (accountNumber &lt;= 0) throw new IllegalArgumentException("account number must be positive");
+            return accountNumber;
+        } catch (NumberFormatException invalid) {
+            throw new IllegalArgumentException("account number must contain digits only", invalid);
+        }
+    }
+
+    static Optional&lt;Account&gt; findCustomer(Map&lt;Integer, Account&gt; accounts, int id) {
+        return Optional.ofNullable(accounts.get(id));
+    }
+
+    public static void main(String[] args) {
+        var accounts = Map.of(123, new Account(5_000));
+        try {
+            int id = parseAccountNumber("123");
+            Account account = findCustomer(accounts, id)
+                .orElseThrow(() -&gt; new IllegalArgumentException("customer not found"));
+            System.out.println("Remaining: " + account.withdraw(750));
+        } catch (IllegalArgumentException | IllegalStateException failure) {
+            System.out.println("Transaction declined: " + failure.getMessage());
+        }
+    }
+}</code></pre>
+            <p>A real service would distinguish a missing customer from a database outage and map each at the API boundary without exposing internal causes.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">37 · Review in ten steps</p>
+          <h2>Mastering Built-in Exceptions Step-by-Step</h2>
+          <div class="slideshow builtin-slideshow" aria-roledescription="carousel">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">38 · Explain your reasoning</p><h2>Interview mode</h2><p>Enable follow-ups and common interviewer traps alongside the model answers.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+          <h3>Quick reference FAQs</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Are all built-in exceptions checked?</summary><p>No. RuntimeException subtypes are unchecked; checked exception types are Exception subtypes that are not RuntimeException.</p></details>
+            <details class="faq-item"><summary>Is NullPointerException checked?</summary><p>No. NullPointerException extends RuntimeException.</p></details>
+            <details class="faq-item"><summary>What is the difference between IllegalArgumentException and IllegalStateException?</summary><p>The former indicates an unacceptable argument; the latter indicates the object is in a state that cannot perform the operation.</p></details>
+            <details class="faq-item"><summary>Does a stack trace identify the root cause automatically?</summary><p>It provides evidence. Inspect the exception type, message, cause chain, and first relevant application frame to find the root cause.</p></details>
+            <details class="faq-item"><summary>Should every missing lookup throw an exception?</summary><p>No. If absence is expected, Optional or a domain result may express it more clearly than an exception.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section builtin-takeaways">
+          <p class="section-kicker">The short version</p><h2>Key takeaways</h2>
+          <ul><li>Built-in exception types are Java's standard vocabulary for common failures.</li><li>Exception hierarchy determines the checked/unchecked compiler contract.</li><li>Read the type, message, cause chain, and first relevant application frame.</li><li>Prevent predictable defects at input, state, resource, and type boundaries.</li><li>Catch specific failures only where you can recover, translate, or report accurately.</li><li>Keep API responses safe while preserving useful diagnostic causes.</li></ul>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,160 @@
+.thread-life-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.thread-life-page pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.thread-life-state-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.thread-life-state-grid > article,
+.thread-life-compare > article {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(148, 163, 184, .28);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.thread-life-state-grid h3,
+.thread-life-compare h3 {
+  margin: 8px 0;
+}
+
+.thread-life-state-grid article > :last-child,
+.thread-life-compare article > :last-child {
+  margin-bottom: 0;
+}
+
+.thread-life-compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.tl-state-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #cbd9eb;
+  border-radius: 999px;
+  color: #334155;
+  background: #f1f5f9;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.tl-state-blue {
+  border-color: #9dc3f4;
+  color: #174b8d;
+  background: #edf5ff;
+}
+
+.tl-state-amber {
+  border-color: #efc0ba;
+  color: #843a32;
+  background: #fff5f4;
+}
+
+.tl-state-purple {
+  border-color: #c4b5fd;
+  color: #5b3e92;
+  background: #f5f3ff;
+}
+
+.tl-state-green {
+  border-color: #9dc8b0;
+  color: #15583b;
+  background: #f0fbf4;
+}
+
+.tl-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+}
+
+.tl-table th,
+.tl-table td {
+  padding: 11px 13px;
+  border: 1px solid rgba(148, 163, 184, .3);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tl-table th {
+  color: #10254b;
+  background: #edf5ff;
+  font-weight: 800;
+}
+
+.thread-life-page.dark .thread-life-state-grid > article,
+.thread-life-page.dark .thread-life-compare > article {
+  border-color: rgba(148, 163, 184, .25);
+  background: rgba(15, 23, 42, .55);
+}
+
+.thread-life-page.dark .tl-state-tag {
+  border-color: rgba(148, 163, 184, .35);
+  color: #cbd5e1;
+  background: #26364f;
+}
+
+.thread-life-page.dark .tl-state-blue {
+  border-color: rgba(96, 165, 250, .4);
+  color: #bfdbfe;
+  background: #1e3a5f;
+}
+
+.thread-life-page.dark .tl-state-amber {
+  border-color: rgba(248, 113, 113, .4);
+  color: #fecaca;
+  background: #3a2024;
+}
+
+.thread-life-page.dark .tl-state-purple {
+  border-color: rgba(196, 181, 253, .4);
+  color: #ddd6fe;
+  background: #30264a;
+}
+
+.thread-life-page.dark .tl-state-green {
+  border-color: rgba(74, 222, 128, .4);
+  color: #bbf7d0;
+  background: #17342d;
+}
+
+.thread-life-page.dark .tl-table th {
+  color: #e2e8f0;
+  background: #26364f;
+}
+
+.thread-life-page.dark .tl-table td,
+.thread-life-page.dark .tl-table th {
+  border-color: rgba(148, 163, 184, .25);
+}
+
+@media (max-width: 760px) {
+  .thread-life-state-grid,
+  .thread-life-compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .thread-life-page .thread-life-state-grid > article,
+  .thread-life-page .thread-life-compare > article {
+    break-inside: avoid;
+  }
+}

@@ -1,1 +1,568 @@
-<!doctype html><html><head><title>Throw and Throws</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Throw and Throws</h1><a class="btn btn-secondary" href="try-catch-finally.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="builtin-exceptions.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="throw-throws" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Throw and Throws.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Throw and Throws</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Master Java throw and throws with custom exceptions, checked exception propagation, enterprise examples, interactive challenges, and 35 runnable Java 17 demos.">
+  <title>throw and throws in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/throw-throws.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/throw-throws.js" defer></script>
+</head>
+<body class="lesson-page throwthrows-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <svg class="throwthrows-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="throwthrows-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="throwthrows-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Exception contracts</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>throw and throws in Java</h1>
+    <p class="lesson-subtitle">Throw a meaningful failure at the source. Declare checked exceptions when responsibility belongs to the caller. Learn custom exception design, propagation, enterprise boundaries, and Spring Boot patterns.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>35 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="try-catch-finally.html">← Previous: Try, Catch, Finally</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="builtin-exceptions.html">Next: Built-in Exceptions →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard throwthrows-scoreboard" aria-labelledby="throwthrows-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="throwthrows-quest-title">Exception Contract Studio</h2>
+          <p>Practice where a failure is raised, who handles it, and how the method contract communicates responsibility.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="throwthrows-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="throwthrows-quiz-progress" max="25" value="0" aria-label="throw and throws quiz progress">0 of 25</progress>
+        <p id="throwthrows-quiz-announcement" role="status" aria-live="polite">Start with the bank: reject a withdrawal that violates the balance rule instead of silently continuing.</p>
+      </div>
+      <div class="throwthrows-xp-row"><span id="throwthrows-xp">0 XP</span><span id="throwthrows-challenge-count">0 / 20 design decisions</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2>Make failure and responsibility explicit</h2>
+        <p>Learn the difference between raising a Throwable and declaring that a method may propagate one—from a validation rule to an enterprise API boundary.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="throw-throws" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Banking problem</a><a href="#intro">throw and throws</a><a href="#why-throw">Why throw</a>
+        <a href="#why-throws">Why throws</a><a href="#throw-syntax">throw syntax</a><a href="#runtime-throw">Runtime exceptions</a>
+        <a href="#validation">Business validation</a><a href="#throws-syntax">throws syntax</a><a href="#checked-propagation">Checked propagation</a>
+        <a href="#deep-propagation">Propagation deep dive</a><a href="#custom">Custom exceptions</a><a href="#multiple">Multiple declarations</a>
+        <a href="#comparison">throw vs throws</a><a href="#combined">Combining both</a><a href="#scenarios">Scenario explorer</a><a href="#enterprise">Enterprise design</a>
+        <a href="#messages">User-friendly errors</a><a href="#spring">Spring Boot</a><a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#jvm">JVM perspective</a><a href="#examples">35 runnable examples</a><a href="#quizzes">25 quizzes</a>
+        <a href="#predictions">20 predictions</a><a href="#decisions">20 design decisions</a><a href="#debugging">20 debugging challenges</a>
+        <a href="#project">ATM mini-project</a><a href="#slideshow">10-slide recap</a><a href="#interview">Interview mode &amp; FAQs</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a business rule</p>
+          <h2>A customer requests 50,000 with only 1,000 available</h2>
+          <p>Should a withdrawal method silently continue and let the balance become invalid? A clear domain failure tells the caller the requested operation cannot be completed, while preserving the account invariant.</p>
+          <pre><code class="language-java">withdraw(50_000); // available balance: 1_000</code></pre>
+          <div class="throwthrows-risk-flow" aria-label="Invalid request violates a business rule and motivates a meaningful exception">
+            <span>Invalid request</span><b aria-hidden="true">→</b><span>Business rule violated</span><b aria-hidden="true">→</b><span>Do not continue</span><b aria-hidden="true">→</b><strong>throw a meaningful exception</strong>
+          </div>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="bank-title bank-desc">
+              <title id="bank-title">Bank withdrawal validation using throw</title><desc id="bank-desc">A withdrawal request is checked against the current balance. If it violates the rule, an exception is thrown; otherwise the balance is updated.</desc>
+              <rect x="22" y="52" width="160" height="66" rx="12" class="diagram-node"/><text x="102" y="80" text-anchor="middle" class="diagram-heading">withdraw(50000)</text><text x="102" y="101" text-anchor="middle" class="diagram-copy">request</text>
+              <path d="M184 85h48" class="diagram-arrow"/><rect x="234" y="52" width="170" height="66" rx="12" class="diagram-node diagram-node-accent"/><text x="319" y="80" text-anchor="middle" class="diagram-heading">Check balance</text><text x="319" y="101" text-anchor="middle" class="diagram-copy">1000 available</text>
+              <path d="M407 76h55" class="diagram-arrow"/><rect x="464" y="26" width="160" height="54" rx="12" class="diagram-node diagram-node-warn"/><text x="544" y="59" text-anchor="middle" class="diagram-heading">throw failure</text>
+              <path d="M407 91h55v53" class="diagram-arrow"/><rect x="464" y="116" width="160" height="54" rx="12" class="diagram-node diagram-node-good"/><text x="544" y="149" text-anchor="middle" class="diagram-heading">Update balance</text>
+              <path d="M626 53h48" class="diagram-arrow"/><rect x="676" y="26" width="126" height="54" rx="12" class="diagram-node"/><text x="739" y="59" text-anchor="middle" class="diagram-copy">caller handles</text>
+            </svg>
+            <figcaption>Use throw at the point where a precondition or domain rule makes the requested operation invalid.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">01 · Explore real-world decisions</p>
+          <h2>Real-life exception scenario explorer</h2>
+          <p>Open each scenario to see how to communicate the failure without confusing a business outcome with an infrastructure problem.</p>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="intro">
+          <p class="section-kicker">02 · Two different jobs</p>
+          <h2>What are throw and throws?</h2>
+          <div class="throwthrows-definition-grid">
+            <article><span class="keyword-pill keyword-throw">throw</span><h3>Raise one exception now</h3><p>A statement that throws a particular Throwable object. It transfers control away from the current statement sequence.</p><pre><code class="language-java">throw new IllegalArgumentException("age");</code></pre></article>
+            <article><span class="keyword-pill keyword-throws">throws</span><h3>Declare possible propagation</h3><p>A method or constructor declaration that lists checked exception types a caller must handle or declare onward.</p><pre><code class="language-java">String read() throws IOException</code></pre></article>
+          </div>
+          <div class="callout"><strong>Memory aid:</strong> <code>throw</code> is an action in a method body; <code>throws</code> is part of a method signature.</div>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="overview-title">
+              <title id="overview-title">throw raises an exception; throws declares possible propagation</title>
+              <rect x="35" y="49" width="195" height="74" rx="14" class="diagram-node diagram-node-warn"/><text x="132" y="79" text-anchor="middle" class="diagram-heading">throw</text><text x="132" y="102" text-anchor="middle" class="diagram-copy">method body · raises object</text>
+              <path d="M232 86h90" class="diagram-arrow"/><rect x="325" y="49" width="160" height="74" rx="14" class="diagram-node diagram-node-accent"/><text x="405" y="79" text-anchor="middle" class="diagram-heading">Exception</text><text x="405" y="102" text-anchor="middle" class="diagram-copy">control transfers</text>
+              <path d="M488 86h86" class="diagram-arrow"/><rect x="578" y="49" width="207" height="74" rx="14" class="diagram-node diagram-node-good"/><text x="681" y="79" text-anchor="middle" class="diagram-heading">throws</text><text x="681" y="102" text-anchor="middle" class="diagram-copy">signature · documents contract</text>
+            </svg>
+            <figcaption>They often work together: a method throws an exception and declares a checked exception with throws.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="why-throw">
+          <p class="section-kicker">03 · Enforce a rule</p>
+          <h2>Why Java needs throw</h2>
+          <p>Throw an exception when the current operation cannot produce a valid result under its contract. It stops the invalid path immediately and lets a caller decide how to respond.</p>
+          <div class="validation-grid">
+            <article><h3>Invalid age</h3><code>age &lt; 0</code><p>Reject data outside a valid range.</p></article>
+            <article><h3>Insufficient balance</h3><code>amount &gt; balance</code><p>Preserve financial invariants.</p></article>
+            <article><h3>Invalid order amount</h3><code>amount &lt;= 0</code><p>Reject a request that cannot be fulfilled.</p></article>
+            <article><h3>Unauthorized access</h3><code>missing permission</code><p>Stop before protected behavior runs.</p></article>
+            <article><h3>Incorrect account number</h3><code>account not found</code><p>Return a meaningful domain outcome.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="why-throws">
+          <p class="section-kicker">04 · Pass responsibility to a caller</p>
+          <h2>Why Java needs throws</h2>
+          <p>A method that cannot recover locally can declare a checked exception and let a layer with more context make the decision. File I/O, JDBC, reflection, and networking APIs frequently expose checked exceptions this way.</p>
+          <div class="throws-flow"><span>File / DB / network call</span><b>→</b><span>method declares throws</span><b>→</b><span>caller handles or declares onward</span></div>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 172" role="img" aria-labelledby="throws-overview-title">
+              <title id="throws-overview-title">throws declaration passes checked exception responsibility up to caller</title>
+              <rect x="20" y="48" width="170" height="66" rx="12" class="diagram-node"/><text x="105" y="76" text-anchor="middle" class="diagram-heading">readFile()</text><text x="105" y="97" text-anchor="middle" class="diagram-copy">cannot recover here</text>
+              <path d="M192 81h50" class="diagram-arrow"/><rect x="244" y="48" width="174" height="66" rx="12" class="diagram-node diagram-node-accent"/><text x="331" y="76" text-anchor="middle" class="diagram-heading">throws IOException</text><text x="331" y="97" text-anchor="middle" class="diagram-copy">declares checked failure</text>
+              <path d="M420 81h50" class="diagram-arrow"/><rect x="472" y="48" width="160" height="66" rx="12" class="diagram-node"/><text x="552" y="76" text-anchor="middle" class="diagram-heading">caller</text><text x="552" y="97" text-anchor="middle" class="diagram-copy">has context</text>
+              <path d="M634 81h40" class="diagram-arrow"/><rect x="676" y="48" width="132" height="66" rx="12" class="diagram-node diagram-node-good"/><text x="742" y="76" text-anchor="middle" class="diagram-copy">catch or</text><text x="742" y="97" text-anchor="middle" class="diagram-copy">throws onward</text>
+            </svg>
+            <figcaption>Declaring throws satisfies the compiler contract for checked exceptions; it does not handle the exception at runtime.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="throw-syntax">
+          <p class="section-kicker">05 · Create and raise an object</p>
+          <h2>Understanding the throw keyword</h2>
+          <pre><code class="language-java">throw new Exception("Something went wrong");</code></pre>
+          <ol class="line-walkthrough"><li><code>new Exception(...)</code> creates an exception object with a message.</li><li><code>throw</code> raises that object at this point in execution.</li><li>Statements after the throw on this path are not executed.</li><li>The runtime searches for a compatible catch; otherwise the exception propagates.</li></ol>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 155" role="img" aria-labelledby="throw-flow-title">
+              <title id="throw-flow-title">throw creates or selects a Throwable and transfers control away from the current flow</title>
+              <rect x="24" y="45" width="188" height="65" rx="12" class="diagram-node"/><text x="118" y="73" text-anchor="middle" class="diagram-heading">Validation fails</text><text x="118" y="94" text-anchor="middle" class="diagram-copy">if condition is true</text>
+              <path d="M214 78h58" class="diagram-arrow"/><rect x="274" y="45" width="174" height="65" rx="12" class="diagram-node diagram-node-warn"/><text x="361" y="73" text-anchor="middle" class="diagram-heading">throw object</text><text x="361" y="94" text-anchor="middle" class="diagram-copy">control transfer</text>
+              <path d="M450 78h58" class="diagram-arrow"/><rect x="510" y="45" width="128" height="65" rx="12" class="diagram-node diagram-node-accent"/><text x="574" y="83" text-anchor="middle" class="diagram-heading">handler?</text>
+              <path d="M640 78h48" class="diagram-arrow"/><rect x="690" y="45" width="112" height="65" rx="12" class="diagram-node diagram-node-good"/><text x="746" y="83" text-anchor="middle" class="diagram-copy">catch / caller</text>
+            </svg>
+            <figcaption>Use a subtype of Throwable; the usual choices are specific Exception types, not a raw Throwable.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="runtime-throw">
+          <p class="section-kicker">06 · Runtime exception examples</p>
+          <h2>Throwing unchecked exceptions</h2>
+          <div class="syntax-grid">
+            <article><h3>IllegalArgumentException</h3><pre><code class="language-java">if (age &lt; 0) {
+    throw new IllegalArgumentException("age cannot be negative");
+}</code></pre><p>Use for invalid arguments that violate a method precondition.</p></article>
+            <article><h3>IllegalStateException</h3><pre><code class="language-java">if (!account.isOpen()) {
+    throw new IllegalStateException("account is closed");
+}</code></pre><p>Use when an operation is not valid in the object's current state.</p></article>
+            <article><h3>UnsupportedOperationException</h3><pre><code class="language-java">throw new UnsupportedOperationException("read-only view");</code></pre><p>Use only when the operation is intentionally unsupported by that implementation.</p></article>
+          </div>
+          <p>Do not deliberately throw <code>NullPointerException</code> or <code>ArithmeticException</code> to signal business rules. Prefer an intentional argument/state exception or a named domain exception.</p>
+        </section>
+
+        <section class="lesson-section" id="validation">
+          <p class="section-kicker">07 · Domain rules in practice</p>
+          <h2>Business validation using throw</h2>
+          <div class="validation-grid">
+            <article><h3>Banking</h3><p>Reject a withdrawal that exceeds available funds with a domain-specific insufficient-balance outcome.</p></article>
+            <article><h3>ATM</h3><p>Reject non-positive amounts and invalid account identifiers before updating balances.</p></article>
+            <article><h3>Student enrollment</h3><p>Reject age or prerequisite violations before creating enrollment records.</p></article>
+            <article><h3>Ticket booking</h3><p>Reject a seat selection that is already reserved.</p></article>
+            <article><h3>E-commerce checkout</h3><p>Reject unavailable inventory or an invalid order total.</p></article>
+          </div>
+          <div class="callout">Not every rejected business request must be an exception. If a decline is an ordinary branch in the product flow, a result type can be clearer; use exceptions when they fit the method contract.</div>
+        </section>
+
+        <section class="lesson-section" id="throws-syntax">
+          <p class="section-kicker">08 · Declare the contract</p>
+          <h2>Understanding the throws keyword</h2>
+          <pre><code class="language-java">public String readData(Path path) throws IOException {
+    return Files.readString(path);
+}</code></pre>
+          <ul class="line-walkthrough"><li><code>throws IOException</code> appears in the method declaration, after the parameter list.</li><li>It tells callers that this operation may complete exceptionally with a checked IOException.</li><li>Callers must catch the checked type or declare it onward.</li><li>The declaration does not construct an exception and does not guarantee that an exception will occur.</li></ul>
+          <div class="callout"><strong>Compiler behavior:</strong> omitting a required checked catch/declaration is a compile-time error. Unchecked exceptions may also be listed, but the compiler does not require it.</div>
+        </section>
+
+        <section class="lesson-section" id="checked-propagation">
+          <p class="section-kicker">09 · Checked exception propagation</p>
+          <h2>Method A → Method B → Method C</h2>
+          <p>If method C can throw a checked IOException and cannot handle it, C declares it. B may declare the same type and pass responsibility onward. A finally catches it or declares it. Each signature makes the propagation path visible to callers.</p>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 235" role="img" aria-labelledby="propagation-title">
+              <title id="propagation-title">Checked exception propagates from method C through B to A</title>
+              <rect x="284" y="12" width="252" height="50" rx="12" class="diagram-node diagram-node-good"/><text x="410" y="43" text-anchor="middle" class="diagram-heading">Method A · handles / declares</text>
+              <path d="M410 64v28" class="diagram-arrow"/><rect x="284" y="95" width="252" height="50" rx="12" class="diagram-node"/><text x="410" y="126" text-anchor="middle" class="diagram-heading">Method B · throws IOException</text>
+              <path d="M410 147v28" class="diagram-arrow"/><rect x="284" y="178" width="252" height="50" rx="12" class="diagram-node diagram-node-warn"/><text x="410" y="209" text-anchor="middle" class="diagram-heading">Method C · throw IOException</text>
+              <path d="M551 202h110v-80h-110m-14 0h-4" class="diagram-arrow"/><text x="706" y="166" text-anchor="middle" class="diagram-copy">unwinds to caller</text>
+            </svg>
+            <figcaption>Declaration travels outward through method signatures; the thrown object travels upward at runtime.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="deep-propagation">
+          <p class="section-kicker">10 · Declaration time vs runtime</p>
+          <h2>Exception propagation deep dive</h2>
+          <div class="flow-two-lanes">
+            <article><span class="lane-label">Compile-time contract</span><p><code>throws IOException</code> tells the compiler and callers what checked failure may escape.</p><div class="tiny-flow"><span>C declares</span><b>→</b><span>B declares</span><b>→</b><span>A handles</span></div></article>
+            <article><span class="lane-label">Runtime control flow</span><p><code>throw exception</code> transfers control from the originating statement to the first matching handler.</p><div class="tiny-flow"><span>C throws</span><b>→</b><span>B unwinds</span><b>→</b><span>A catches</span></div></article>
+          </div>
+          <button type="button" class="btn" id="propagation-run">Animate call-stack propagation</button>
+          <div id="propagation-stack" class="propagation-stack" aria-label="Call stack animation">
+            <div class="stack-frame"><strong>A</strong><span>top-level boundary</span></div><div class="stack-frame"><strong>B</strong><span>service layer</span></div><div class="stack-frame stack-origin"><strong>C</strong><span>throws IOException here</span></div>
+          </div>
+          <p id="propagation-result" class="simulator-result" role="status" aria-live="polite">Run the animation to see frames unwind toward A.</p>
+        </section>
+
+        <section class="lesson-section" id="custom">
+          <p class="section-kicker">11 · Name domain failures</p>
+          <h2>Creating custom exceptions</h2>
+          <p>Use an application-owned type when a failure has stable domain meaning that callers should distinguish. A checked custom exception extends <code>Exception</code>; an unchecked custom exception extends <code>RuntimeException</code>.</p>
+          <pre><code class="language-java">class InvalidAgeException extends Exception {
+    InvalidAgeException(String message) {
+        super(message);
+    }
+}</code></pre>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="custom-title">
+              <title id="custom-title">Custom exception types extend a checked or unchecked parent</title>
+              <rect x="333" y="16" width="154" height="46" rx="11" class="diagram-node diagram-node-accent"/><text x="410" y="45" text-anchor="middle" class="diagram-heading">Throwable</text>
+              <path d="M369 64l-145 39m217-39 145 39" class="diagram-arrow"/>
+              <rect x="121" y="106" width="210" height="52" rx="12" class="diagram-node"/><text x="226" y="137" text-anchor="middle" class="diagram-heading">Exception · checked</text>
+              <rect x="489" y="106" width="210" height="52" rx="12" class="diagram-node"/><text x="594" y="137" text-anchor="middle" class="diagram-heading">RuntimeException · unchecked</text>
+            </svg>
+            <figcaption>Choose the parent according to caller responsibility—not just because a class needs a custom name.</figcaption>
+          </figure>
+          <div class="custom-types">
+            <article><h3>InvalidAgeException</h3><p>Enrollment or account policy failure.</p></article>
+            <article><h3>InsufficientBalanceException</h3><p>Banking operation cannot be completed.</p></article>
+            <article><h3>OrderNotFoundException</h3><p>Requested order resource is absent.</p></article>
+            <article><h3>InventoryUnavailableException</h3><p>Requested quantity cannot be reserved.</p></article>
+            <article><h3>SeatUnavailableException</h3><p>Reservation conflicts with current state.</p></article>
+            <article><h3>PatientNotFoundException</h3><p>Patient lookup has no matching resource.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="multiple">
+          <p class="section-kicker">12 · More than one possible checked type</p>
+          <h2>Declaring multiple exceptions with throws</h2>
+          <pre><code class="language-java">public void importData(Path path)
+        throws IOException, SQLException {
+    // read file, then persist records
+}</code></pre>
+          <p>Separate declared checked types with commas. A caller can use ordered catch clauses, a legal multi-catch for unrelated types, or declare the types onward. Prefer narrow declarations that describe the method's real contract.</p>
+          <div class="throws-flow"><span>importData()</span><b>→</b><span>throws IOException, SQLException</span><b>→</b><span>caller handles each outcome</span></div>
+        </section>
+
+        <section class="lesson-section" id="comparison">
+          <p class="section-kicker">13 · The interview favorite</p>
+          <h2>throw vs throws</h2>
+          <div class="comparison-toolbar" role="group" aria-label="Highlight throw or throws">
+            <button type="button" class="compare-filter" data-compare-filter="all" aria-pressed="true">Show all</button>
+            <button type="button" class="compare-filter" data-compare-filter="throw" aria-pressed="false">throw</button>
+            <button type="button" class="compare-filter" data-compare-filter="throws" aria-pressed="false">throws</button>
+          </div>
+          <div class="table-wrap" role="region" aria-label="Scrollable throw versus throws table" tabindex="0">
+            <table class="comparison-table" id="throw-comparison">
+              <thead><tr><th>Dimension</th><th data-kind="throw">throw</th><th data-kind="throws">throws</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Purpose</th><td data-kind="throw">Explicitly raises one Throwable object</td><td data-kind="throws">Declares exception types that may propagate</td></tr>
+                <tr><th scope="row">Where used</th><td data-kind="throw">Statement inside a method or block</td><td data-kind="throws">Method/constructor signature</td></tr>
+                <tr><th scope="row">Value</th><td data-kind="throw">One object: <code>throw new IOException()</code></td><td data-kind="throws">One or more types, comma-separated</td></tr>
+                <tr><th scope="row">Control flow</th><td data-kind="throw">Transfers control immediately</td><td data-kind="throws">Does not throw or handle at runtime</td></tr>
+                <tr><th scope="row">Compiler role</th><td data-kind="throw">Checked throw must be caught or declared</td><td data-kind="throws">Declares checked exceptions for callers</td></tr>
+                <tr><th scope="row">Example</th><td data-kind="throw"><code>throw new InvalidAgeException()</code></td><td data-kind="throws"><code>void read() throws IOException</code></td></tr>
+                <tr><th scope="row">Memory aid</th><td data-kind="throw">Do it now</td><td data-kind="throws">May pass it outward</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="comparison-result" class="simulator-result" role="status" aria-live="polite">throw is an action; throws is a declaration.</p>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 160" role="img" aria-labelledby="compare-title">
+              <title id="compare-title">throw raises an object inside a method while throws declares types in its signature</title>
+              <rect x="20" y="48" width="200" height="66" rx="12" class="diagram-node diagram-node-warn"/><text x="120" y="76" text-anchor="middle" class="diagram-heading">throw object</text><text x="120" y="98" text-anchor="middle" class="diagram-copy">inside method body</text>
+              <path d="M222 81h58" class="diagram-arrow"/><rect x="282" y="48" width="245" height="66" rx="12" class="diagram-node"/><text x="404" y="76" text-anchor="middle" class="diagram-heading">exception propagation</text><text x="404" y="98" text-anchor="middle" class="diagram-copy">runtime behavior</text>
+              <path d="M529 81h58" class="diagram-arrow"/><rect x="589" y="48" width="208" height="66" rx="12" class="diagram-node diagram-node-accent"/><text x="693" y="76" text-anchor="middle" class="diagram-heading">throws types</text><text x="693" y="98" text-anchor="middle" class="diagram-copy">signature contract</text>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="combined">
+          <p class="section-kicker">14 · Work together</p>
+          <h2>Combining throw and throws</h2>
+          <pre><code class="language-java">static void validateAge(int age) throws InvalidAgeException {
+    if (age &lt; 18) {
+        throw new InvalidAgeException("must be at least 18");
+    }
+}</code></pre>
+          <p>The body creates and throws a particular exception; the signature declares that the checked exception can escape. A caller must catch it or declare it onward.</p>
+          <div class="throws-flow"><span>condition fails</span><b>→</b><span>throw InvalidAgeException</span><b>→</b><span>throws clause informs caller</span><b>→</b><span>caller handles / propagates</span></div>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">15 · Domain-specific contracts</p>
+          <h2>Exception design in enterprise applications</h2>
+          <div class="enterprise-grid">
+            <article><h3>Banking</h3><p><code>InsufficientBalanceException</code> identifies a withdrawal rule failure.</p></article>
+            <article><h3>Hospital</h3><p><code>PatientNotFoundException</code> names a lookup outcome without leaking record data.</p></article>
+            <article><h3>E-commerce</h3><p><code>InventoryUnavailableException</code> distinguishes stock failure from gateway outage.</p></article>
+            <article><h3>Airline</h3><p><code>SeatUnavailableException</code> represents a current-state reservation conflict.</p></article>
+          </div>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 165" role="img" aria-labelledby="layers-title">
+              <title id="layers-title">Enterprise exception layers separate domain meaning from infrastructure causes</title>
+              <rect x="24" y="45" width="166" height="66" rx="12" class="diagram-node diagram-node-warn"/><text x="107" y="74" text-anchor="middle" class="diagram-heading">Infrastructure</text><text x="107" y="96" text-anchor="middle" class="diagram-copy">SQL / I/O cause</text>
+              <path d="M192 78h48" class="diagram-arrow"/><rect x="242" y="45" width="174" height="66" rx="12" class="diagram-node diagram-node-accent"/><text x="329" y="74" text-anchor="middle" class="diagram-heading">Adapter</text><text x="329" y="96" text-anchor="middle" class="diagram-copy">translate, preserve cause</text>
+              <path d="M418 78h48" class="diagram-arrow"/><rect x="468" y="45" width="160" height="66" rx="12" class="diagram-node"/><text x="548" y="74" text-anchor="middle" class="diagram-heading">Domain</text><text x="548" y="96" text-anchor="middle" class="diagram-copy">business exception</text>
+              <path d="M630 78h48" class="diagram-arrow"/><rect x="680" y="45" width="124" height="66" rx="12" class="diagram-node diagram-node-good"/><text x="742" y="74" text-anchor="middle" class="diagram-heading">Boundary</text><text x="742" y="96" text-anchor="middle" class="diagram-copy">safe response</text>
+            </svg>
+            <figcaption>Translate only at a boundary where it adds domain meaning; retain the lower-level cause for diagnosis.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="messages">
+          <p class="section-kicker">16 · Useful to people and systems</p>
+          <h2>Creating user-friendly exceptions</h2>
+          <div class="message-grid">
+            <article><h3>Clear message</h3><p>“Withdrawal exceeds available balance” is more useful than “operation failed.”</p></article>
+            <article><h3>Stable error code</h3><p>Expose a safe identifier such as <code>INSUFFICIENT_FUNDS</code> to clients.</p></article>
+            <article><h3>Business context</h3><p>Add the operation context without exposing card numbers, credentials, or personal data.</p></article>
+            <article><h3>Diagnostic cause</h3><p>Preserve the cause and correlation ID for operators; keep stack traces out of public responses.</p></article>
+          </div>
+          <pre><code class="language-java">throw new InsufficientBalanceException(
+    "INSUFFICIENT_FUNDS",
+    "Withdrawal exceeds available balance",
+    cause
+);</code></pre>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">17 · Spring Boot boundaries</p>
+          <h2>throw and throws in Spring Boot</h2>
+          <p>Service methods can throw meaningful domain exceptions when validation or business rules fail. The web boundary can map them once with <code>@RestControllerAdvice</code>. Checked infrastructure exceptions can be caught and translated where the application boundary adds meaning.</p>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="spring-title">
+              <title id="spring-title">Spring request flows through controller, service, repository, and exception advice</title>
+              <rect x="22" y="46" width="150" height="62" rx="12" class="diagram-node"/><text x="97" y="73" text-anchor="middle" class="diagram-heading">Controller</text><text x="97" y="94" text-anchor="middle" class="diagram-copy">request boundary</text>
+              <path d="M174 77h38" class="diagram-arrow"/><rect x="214" y="46" width="150" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="289" y="73" text-anchor="middle" class="diagram-heading">Service</text><text x="289" y="94" text-anchor="middle" class="diagram-copy">throw domain failure</text>
+              <path d="M366 77h38" class="diagram-arrow"/><rect x="406" y="46" width="150" height="62" rx="12" class="diagram-node"/><text x="481" y="73" text-anchor="middle" class="diagram-heading">Repository</text><text x="481" y="94" text-anchor="middle" class="diagram-copy">I/O cause</text>
+              <path d="M558 77h38" class="diagram-arrow"/><rect x="598" y="46" width="207" height="62" rx="12" class="diagram-node diagram-node-good"/><text x="701" y="73" text-anchor="middle" class="diagram-heading">ControllerAdvice</text><text x="701" y="94" text-anchor="middle" class="diagram-copy">safe HTTP response</text>
+              <path d="M701 110v42h-268" class="diagram-arrow"/><text x="561" y="173" text-anchor="middle" class="diagram-copy">one boundary maps outcome and logs sanitized context</text>
+            </svg>
+            <figcaption>Let the service express domain meaning; let the HTTP layer decide status codes and response shape.</figcaption>
+          </figure>
+          <pre><code class="language-java">@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    ResponseEntity&lt;ProblemDetail&gt; notFound(ResourceNotFoundException error) {
+        var body = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+        body.setDetail("The requested resource was not found.");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+}</code></pre>
+          <p>This Spring snippet illustrates the framework pattern and is not one of the dependency-free Java demos below.</p>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="api-flow-title">
+              <title id="api-flow-title">An API maps an application exception to a safe response while preserving diagnostic details internally</title>
+              <rect x="22" y="52" width="160" height="66" rx="12" class="diagram-node diagram-node-warn"/><text x="102" y="80" text-anchor="middle" class="diagram-heading">Service failure</text><text x="102" y="101" text-anchor="middle" class="diagram-copy">domain exception</text>
+              <path d="M184 85h48" class="diagram-arrow"/><rect x="234" y="52" width="170" height="66" rx="12" class="diagram-node diagram-node-accent"/><text x="319" y="80" text-anchor="middle" class="diagram-heading">Exception advice</text><text x="319" y="101" text-anchor="middle" class="diagram-copy">maps type to status</text>
+              <path d="M406 85h48" class="diagram-arrow"/><rect x="456" y="52" width="160" height="66" rx="12" class="diagram-node diagram-node-good"/><text x="536" y="80" text-anchor="middle" class="diagram-heading">Safe response</text><text x="536" y="101" text-anchor="middle" class="diagram-copy">code + user message</text>
+              <path d="M319 120v35h175" class="diagram-arrow"/><rect x="498" y="132" width="294" height="42" rx="10" class="diagram-node"/><text x="645" y="158" text-anchor="middle" class="diagram-copy">Internal logs retain cause and correlation ID</text>
+            </svg>
+            <figcaption>Expose a stable, safe API response; keep diagnostic causes and stack traces in appropriately protected telemetry.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="spring-custom">
+          <p class="section-kicker">18 · Business exceptions in Spring</p>
+          <h2>Custom business exceptions and global handling</h2>
+          <div class="spring-exception-examples">
+            <article><code>ResourceNotFoundException</code><span>Map to a safe 404 response.</span></article>
+            <article><code>UserAlreadyExistsException</code><span>Map to a conflict response.</span></article>
+            <article><code>InvalidPaymentException</code><span>Return a payment-specific failure code.</span></article>
+          </div>
+          <p>Keep exceptions small and stable, use a clear status/error code mapping, and avoid returning raw exception messages from infrastructure. Do not turn every validation failure into an unexpected server error.</p>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">19 · Design intentionally</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="mistake-grid">
+            <article><h3>Throw generic Exception</h3><pre><code class="language-java">throw new Exception("bad");</code></pre><p>Callers cannot identify the domain failure precisely.</p></article>
+            <article><h3>Throw and discard context</h3><pre><code class="language-java">throw new RuntimeException("failed");</code></pre><p>Keep the original cause when translating a lower-level failure.</p></article>
+            <article><h3>Declare everything checked</h3><pre><code class="language-java">throws Exception</code></pre><p>Broad declarations burden callers and hide the method's actual contract.</p></article>
+            <article><h3>Swallow the failure</h3><pre><code class="language-java">catch (Exception ignored) { }</code></pre><p>Never disguise a failure as success.</p></article>
+          </div>
+          <ul class="best-practice-list"><li>Throw meaningful, specific exception types.</li><li>Use custom exceptions when domain meaning is stable and useful to callers.</li><li>Include actionable messages, stable codes, and safe context.</li><li>Catch only where recovery, translation, or reporting is possible.</li><li>Use RuntimeException wisely for invalid preconditions and invariants.</li><li>Keep exception hierarchies small; preserve causes across abstraction boundaries.</li></ul>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 175" role="img" aria-labelledby="best-practice-title">
+              <title id="best-practice-title">Exception design asks whether the failure is a caller-recoverable contract</title>
+              <rect x="285" y="12" width="250" height="50" rx="12" class="diagram-node diagram-node-accent"/><text x="410" y="43" text-anchor="middle" class="diagram-heading">Can the caller recover meaningfully?</text>
+              <path d="M334 64l-155 38m306-38 155 38" class="diagram-arrow"/>
+              <rect x="42" y="106" width="275" height="54" rx="12" class="diagram-node diagram-node-good"/><text x="179" y="138" text-anchor="middle" class="diagram-heading">Yes → clear checked/result contract</text>
+              <rect x="503" y="106" width="275" height="54" rx="12" class="diagram-node diagram-node-warn"/><text x="640" y="138" text-anchor="middle" class="diagram-heading">No → unchecked at meaningful boundary</text>
+            </svg>
+            <figcaption>Business outcomes may be modeled as result types instead of exceptions when they are routine alternatives.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">20 · JVM perspective</p>
+          <h2>Exception object creation and stack unwinding</h2>
+          <p><code>throw</code> evaluates a Throwable reference, then transfers control. For a newly constructed exception, creating a stack trace records diagnostic frames. The runtime searches handler tables in the current method; if no matching handler exists, frames unwind and callers are searched.</p>
+          <figure class="infographic throwthrows-svg">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="jvm-title">
+              <title id="jvm-title">Throwing an exception unwinds method frames until a handler is found</title>
+              <rect x="48" y="20" width="220" height="48" rx="11" class="diagram-node diagram-node-good"/><text x="158" y="50" text-anchor="middle" class="diagram-heading">A · handler matches</text>
+              <rect x="48" y="78" width="220" height="48" rx="11" class="diagram-node"/><text x="158" y="108" text-anchor="middle" class="diagram-heading">B · call C</text>
+              <rect x="48" y="136" width="220" height="48" rx="11" class="diagram-node diagram-node-warn"/><text x="158" y="166" text-anchor="middle" class="diagram-heading">C · throw object</text>
+              <path d="M286 160h120v-58h-120m0 0h-18" class="diagram-arrow"/>
+              <rect x="449" y="68" width="321" height="72" rx="13" class="diagram-node diagram-node-accent"/><text x="609" y="98" text-anchor="middle" class="diagram-heading">Stack unwinding</text><text x="609" y="120" text-anchor="middle" class="diagram-copy">exit C → exit B → match A handler</text>
+            </svg>
+            <figcaption>Java specifies observable exception behavior; JVM implementation details can vary.</figcaption>
+          </figure>
+          <div class="callout"><strong>Performance:</strong> constructing exceptions and capturing stack traces can be costly compared with ordinary branching. Use exceptions for exceptional conditions, not routine loop control; measure before optimizing.</div>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">21 · Learn by running</p>
+          <h2>35 runnable Java 17 examples</h2>
+          <p>All demos are self-contained classes and use only the JDK. Copy each snippet into a matching <code>.java</code> file, compile with Java 17, and run it. Framework-specific demos are standalone analogues clearly labeled as such.</p>
+          <div id="example-list" class="throwthrows-example-list"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">22 · Check your understanding</p>
+          <h2>25 interactive quizzes</h2>
+          <div id="quiz-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">23 · Predict before you run</p>
+          <h2>20 code prediction games</h2>
+          <p>Decide whether each snippet prints output, fails to compile, or throws at runtime.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">24 · Choose the right contract</p>
+          <h2>20 enterprise exception design decisions</h2>
+          <p>Choose among throwing a generic Exception, throwing an unchecked exception, declaring a checked exception, or creating a custom exception. The recommended answer depends on the caller's recovery contract.</p>
+          <div id="decision-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">25 · Find and fix the bug</p>
+          <h2>20 exception debugging challenges</h2>
+          <div id="debug-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="project">
+          <p class="section-kicker">26 · Put the pieces together</p>
+          <h2>Mini-project: ATM banking system</h2>
+          <p>Implement account lookup, withdrawal validation, custom exceptions, and exception propagation. Preserve the balance when an operation fails, translate infrastructure errors at a boundary, and return a user-friendly message without exposing sensitive data.</p>
+          <div class="project-requirements">
+            <article><strong>Business validation</strong><span>Reject non-positive amount and insufficient funds.</span></article>
+            <article><strong>Account validation</strong><span>Throw a named not-found failure for unknown identifiers.</span></article>
+            <article><strong>Propagation</strong><span>Let the service boundary decide how to map a failure.</span></article>
+            <article><strong>Safe response</strong><span>Show a clear message; retain technical cause for diagnostics.</span></article>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">public class AtmBankingProject {
+    static final class InsufficientBalanceException extends RuntimeException {
+        InsufficientBalanceException() { super("withdrawal exceeds available balance"); }
+    }
+    static final class AccountNotFoundException extends RuntimeException {
+        AccountNotFoundException(String id) { super("account not found: " + id); }
+    }
+    static final class Account {
+        private int balance;
+        Account(int balance) { this.balance = balance; }
+        int withdraw(int amount) {
+            if (amount &lt;= 0) throw new IllegalArgumentException("amount must be positive");
+            if (amount &gt; balance) throw new InsufficientBalanceException();
+            balance -= amount;
+            return balance;
+        }
+    }
+    static Account lookup(String id) {
+        if (!"A-17".equals(id)) throw new AccountNotFoundException(id);
+        return new Account(8_000);
+    }
+    public static void main(String[] args) {
+        try {
+            System.out.println("Remaining: " + lookup("A-17").withdraw(2_000));
+        } catch (IllegalArgumentException | InsufficientBalanceException | AccountNotFoundException error) {
+            System.out.println("Withdrawal declined: " + error.getMessage());
+        }
+    }
+}</code></pre>
+            <p>In a Spring application, map these application exceptions once at a web boundary such as <code>@RestControllerAdvice</code>.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">27 · Review in ten steps</p>
+          <h2>Mastering throw and throws Step-by-Step</h2>
+          <div class="slideshow throwthrows-slideshow" aria-roledescription="carousel">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">28 · Explain your reasoning</p><h2>Interview mode</h2><p>Turn on follow-up questions and interviewer traps while reviewing model answers.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+          <h3>Quick reference FAQs</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Can I throw a checked exception?</summary><p>Yes. The method must catch it or declare it with throws so responsibility is accounted for.</p></details>
+            <details class="faq-item"><summary>Can throws list multiple exceptions?</summary><p>Yes. List checked types separated by commas in the method signature.</p></details>
+            <details class="faq-item"><summary>Can throws declare RuntimeException?</summary><p>Yes, but it is optional for compiler checking because RuntimeException is unchecked.</p></details>
+            <details class="faq-item"><summary>Can I throw null?</summary><p>The syntax compiles, but throwing a null reference causes NullPointerException. Do not do it intentionally.</p></details>
+            <details class="faq-item"><summary>When should I create a custom exception?</summary><p>When a stable domain-specific failure gives callers a useful distinction; avoid creating types that add no behavior or meaning.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section throwthrows-takeaways">
+          <p class="section-kicker">The short version</p><h2>Key takeaways</h2>
+          <ul><li><code>throw</code> raises one Throwable object from a statement.</li><li><code>throws</code> declares possible checked exception types in a method signature.</li><li>Checked exceptions must be caught or declared; unchecked exceptions do not require it.</li><li>Use custom types for meaningful domain failures and preserve causes when translating.</li><li>Propagate responsibility to the layer that can make a real decision.</li><li>Do not swallow exceptions or expose implementation details in user-facing messages.</li></ul>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

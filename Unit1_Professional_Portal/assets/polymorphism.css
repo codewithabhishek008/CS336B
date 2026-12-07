@@ -1,0 +1,988 @@
+.polymorphism-page .polymorphism-header-tools {
+  display: flex;
+  width: min(100%, 1120px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto 1.2rem;
+}
+
+.polymorphism-page .polymorphism-header-tools .eyebrow {
+  margin: 0;
+  text-align: left;
+}
+
+.polymorphism-page .lesson-aside {
+  min-width: 0;
+}
+
+.polymorphism-page .header-theme-toggle {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: .55rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.polymorphism-page .header-theme-toggle:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, .22);
+}
+
+.polymorphism-page button:focus-visible,
+.polymorphism-page select:focus-visible,
+.polymorphism-page input:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+}
+
+.polymorphism-xp-row,
+.simulator-controls,
+.slide-controls,
+.example-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.polymorphism-xp-row {
+  margin-top: 12px;
+  color: #52647e;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.polymorphism-xp-row span:first-child {
+  color: #1769e0;
+}
+
+.polymorphism-risk-flow,
+.polymorphism-equation,
+.dispatch-flow,
+.architecture-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid rgba(23, 105, 224, .18);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f8fbff, #edf5ff);
+}
+
+.polymorphism-risk-flow span,
+.polymorphism-equation span,
+.polymorphism-equation strong,
+.dispatch-flow span,
+.architecture-flow span {
+  padding: 9px 12px;
+  border: 1px solid #cbd9eb;
+  border-radius: 10px;
+  color: #17345e;
+  background: #fff;
+  font-weight: 750;
+  text-align: center;
+}
+
+.polymorphism-risk-flow span:first-child {
+  border-color: #efb4ad;
+  color: #8e2d27;
+  background: #fff5f4;
+}
+
+.polymorphism-risk-flow span:last-child,
+.polymorphism-equation strong {
+  border-color: #9dc8b0;
+  color: #15583b;
+  background: #f0fbf4;
+}
+
+.polymorphism-risk-flow b,
+.polymorphism-equation b,
+.dispatch-flow b,
+.architecture-flow b {
+  color: #1769e0;
+}
+
+.type-comparison,
+.cast-grid,
+.pattern-grid,
+.mistake-grid,
+.scenario-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.type-comparison article,
+.cast-grid article,
+.pattern-grid article,
+.mistake-grid article,
+.scenario-summary-grid article,
+.invalid-example,
+.overload-lab,
+.cast-simulator,
+.collection-switcher,
+.dispatch-simulator {
+  padding: 16px;
+  border: 1px solid rgba(23, 105, 224, .17);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.type-comparison h3,
+.cast-grid h3,
+.pattern-grid h3,
+.mistake-grid h3,
+.scenario-summary-grid h3,
+.invalid-example h3,
+.overload-lab h3,
+.cast-simulator h3,
+.collection-switcher h3,
+.dispatch-simulator h3 {
+  margin: 0 0 8px;
+  color: #10254b;
+}
+
+.type-comparison p,
+.cast-grid p,
+.pattern-grid p,
+.mistake-grid p,
+.scenario-summary-grid p,
+.invalid-example p {
+  color: #52647e;
+}
+
+.type-tag {
+  display: inline-block;
+  margin-bottom: 7px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #14533a;
+  background: #e8f7ef;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+.type-tag-runtime {
+  color: #184d90;
+  background: #eaf3ff;
+}
+
+.invalid-example {
+  border-color: #e6b9b2;
+  background: #fff8f6;
+}
+
+.invalid-example h3 {
+  color: #872e28;
+}
+
+.overload-lab,
+.cast-simulator,
+.collection-switcher,
+.dispatch-simulator {
+  margin: 18px 0;
+  background: linear-gradient(135deg, #fff, #f2f7ff);
+}
+
+.simulator-controls {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.simulator-controls label {
+  font-weight: 750;
+}
+
+.simulator-controls select {
+  min-height: 40px;
+  padding: .45rem .7rem;
+  border: 1px solid #b7c8dd;
+  border-radius: 9px;
+  color: #17345e;
+  background: #fff;
+  font: inherit;
+}
+
+.polymorphism-page .simulator-controls .btn {
+  min-height: 40px;
+}
+
+.simulator-result {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: #17345e;
+  background: #eff6ff;
+}
+
+.dispatch-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 14px;
+  border: 1px solid rgba(23, 105, 224, .18);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8fbff, #edf5ff);
+}
+
+.dispatch-track span,
+.dispatch-track strong {
+  padding: 9px 12px;
+  border: 1px solid #cbd9eb;
+  border-radius: 10px;
+  color: #17345e;
+  background: #fff;
+  font-weight: 750;
+  text-align: center;
+}
+
+.dispatch-track strong {
+  border-color: #9dc8b0;
+  color: #15583b;
+  background: #f0fbf4;
+  transition: transform .3s ease;
+}
+
+.dispatch-track strong.is-arriving {
+  animation: polymorphism-dispatch-in .35s ease both;
+}
+
+.scenario-grid,
+.quiz-list,
+.interactive-card-grid,
+.example-list,
+.interview-list {
+  display: grid;
+  gap: 13px;
+}
+
+.example-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.example-card {
+  min-width: 0;
+}
+
+.scenario-grid,
+.interactive-card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scenario-card,
+.quiz-question,
+.interactive-card,
+.example-card,
+.interview-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(23, 105, 224, .17);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(25, 45, 80, .04);
+}
+
+.scenario-card h3,
+.quiz-question h3,
+.interactive-card h3,
+.example-card h3,
+.interview-card h3 {
+  margin: 0 0 8px;
+  color: #10254b;
+}
+
+.scenario-card p,
+.quiz-question p,
+.interactive-card p,
+.example-card p,
+.interview-card p {
+  color: #52647e;
+}
+
+.scenario-details {
+  margin-top: 12px;
+  padding: 12px;
+  border-left: 3px solid #39bfa7;
+  border-radius: 8px;
+  background: #f0fbf5;
+}
+
+.scenario-details[hidden],
+.revealed-panel[hidden],
+.interview-extra[hidden] {
+  display: none;
+}
+
+.scenario-details p:last-child {
+  margin-bottom: 0;
+}
+
+.choice-row,
+.prediction-options,
+.decision-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.choice-button,
+.prediction-options button,
+.decision-options button,
+.reveal-button,
+.copy-code {
+  min-height: 38px;
+  padding: .45rem .75rem;
+  border: 1px solid #b7c8dd;
+  border-radius: 9px;
+  color: #17345e;
+  background: #f8fbff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice-button:hover,
+.prediction-options button:hover,
+.decision-options button:hover,
+.reveal-button:hover,
+.copy-code:hover {
+  border-color: #1769e0;
+  background: #edf5ff;
+}
+
+.choice-button:disabled,
+.prediction-options button:disabled,
+.decision-options button:disabled {
+  cursor: default;
+  opacity: .7;
+}
+
+.interactive-feedback {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-weight: 650;
+}
+
+.interactive-feedback.is-correct,
+.quiz-question.is-correct {
+  color: #15583b;
+}
+
+.interactive-feedback.is-incorrect,
+.quiz-question.is-incorrect {
+  color: #872e28;
+}
+
+.quiz-question fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz-question legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.example-card pre {
+  max-width: 100%;
+  min-width: 0;
+  max-height: 390px;
+  margin: 10px 0;
+  overflow: auto;
+  border-radius: 10px;
+}
+
+.interactive-card pre {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.example-toolbar {
+  align-items: baseline;
+}
+
+.example-label {
+  color: #52647e;
+  font-size: .84rem;
+  font-weight: 750;
+}
+
+.copy-code.is-copied {
+  border-color: #9dc8b0;
+  color: #15583b;
+  background: #f0fbf4;
+}
+
+.comparison-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #d5dfeb;
+  border-radius: 13px;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e3eaf3;
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparison-table thead th {
+  color: #10254b;
+  background: #edf5ff;
+}
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-lab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid rgba(23, 105, 224, .18);
+  border-radius: 13px;
+  background: #f7fbff;
+}
+
+.compare-lab p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.compare-choice[aria-pressed="true"] {
+  border-color: #1769e0;
+  color: #fff;
+  background: #1769e0;
+}
+
+.project-brief {
+  margin-bottom: 14px;
+  padding: 16px;
+  border: 1px solid rgba(23, 105, 224, .2);
+  border-radius: 14px;
+  background: #f7fbff;
+}
+
+.project-brief h3 {
+  margin-top: 0;
+}
+
+.revealed-panel {
+  margin-top: 14px;
+  padding: 15px;
+  border: 1px solid #9dc8b0;
+  border-radius: 13px;
+  background: #f4fbf6;
+}
+
+.revealed-panel pre {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.slideshow {
+  margin-top: 14px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid rgba(23, 105, 224, .18);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #f2f7ff);
+  box-shadow: 0 8px 22px rgba(25, 45, 80, .05);
+}
+
+.slide {
+  display: none;
+  min-height: 255px;
+}
+
+.slide.active {
+  display: block;
+  animation: polymorphism-slide-in .28s ease both;
+}
+
+.slide-number {
+  color: #1769e0;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.slide h3 {
+  margin: 8px 0;
+  color: #10254b;
+}
+
+.slide-code {
+  padding: 12px;
+  border-radius: 10px;
+  color: #e6edf7;
+  background: #17243a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+}
+
+.slide-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 16px;
+  padding: 13px;
+  border: 1px solid #cbd9eb;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f8fbff, #edf5ff);
+}
+
+.slide-diagram-node {
+  padding: 7px 10px;
+  border: 1px solid #b7c8dd;
+  border-radius: 9px;
+  color: #17345e;
+  background: #fff;
+  font-size: .88rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+.slide-diagram-arrow {
+  color: #1769e0;
+  font-weight: 850;
+}
+
+.slide-interview {
+  padding: 10px 12px;
+  border-left: 3px solid #e2b83f;
+  border-radius: 8px;
+  color: #5b4712;
+  background: #fff9e8;
+}
+
+.slide-controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.slide-counter {
+  color: #52647e;
+  font-weight: 750;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.slide-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid #8da3c0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.slide-dots button[aria-current="true"] {
+  border-color: #1769e0;
+  background: #1769e0;
+}
+
+.interview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.interview-heading h2 {
+  margin-bottom: 6px;
+}
+
+.interview-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #b7c8dd;
+  border-radius: 999px;
+  background: #f8fbff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.interview-extra {
+  padding: 11px 12px;
+  border-left: 3px solid #e2b83f;
+  border-radius: 8px;
+  background: #fff9e8;
+}
+
+.interview-extra[hidden] {
+  display: none;
+}
+
+.interview-extra p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-heading {
+  margin: 24px 0 10px;
+  color: #10254b;
+}
+
+.faq-list {
+  display: grid;
+  gap: 9px;
+}
+
+.faq-item {
+  padding: 12px 14px;
+  border: 1px solid #d5dfeb;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.faq-item summary {
+  color: #17345e;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  color: #52647e;
+}
+
+.quiz-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-topic-links a {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid #cbd9eb;
+  border-radius: 999px;
+  color: #1769e0;
+  background: #f7fbff;
+  font-size: .86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.quiz-topic-links a:hover {
+  border-color: #1769e0;
+  background: #edf5ff;
+}
+
+.check-list {
+  padding-left: 1.3rem;
+}
+
+.check-list li {
+  margin: .55rem 0;
+}
+
+.revision-section {
+  border-top: 3px solid #39bfa7;
+}
+
+@keyframes polymorphism-slide-in {
+  from { opacity: .4; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes polymorphism-dispatch-in {
+  from { opacity: .45; transform: translateY(5px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 760px) {
+  .polymorphism-risk-flow b,
+  .polymorphism-equation b,
+  .dispatch-flow b,
+  .architecture-flow b {
+    display: none;
+  }
+
+  .quest-heading,
+  .interview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .quest-progress-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .type-comparison,
+  .cast-grid,
+  .pattern-grid,
+  .mistake-grid,
+  .scenario-summary-grid,
+  .scenario-grid,
+  .interactive-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .polymorphism-page .polymorphism-header-tools {
+    align-items: flex-start;
+  }
+
+  .polymorphism-page .header-theme-toggle {
+    min-height: 38px;
+    padding: .45rem .7rem;
+    font-size: .86rem;
+  }
+
+  .polymorphism-xp-row,
+  .example-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .slide-controls {
+    flex-wrap: wrap;
+  }
+
+  .slide-dots {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.polymorphism-page.dark .quest-dashboard,
+.polymorphism-page.dark .type-comparison article,
+.polymorphism-page.dark .cast-grid article,
+.polymorphism-page.dark .pattern-grid article,
+.polymorphism-page.dark .mistake-grid article,
+.polymorphism-page.dark .scenario-summary-grid article,
+.polymorphism-page.dark .scenario-card,
+.polymorphism-page.dark .quiz-question,
+.polymorphism-page.dark .interactive-card,
+.polymorphism-page.dark .example-card,
+.polymorphism-page.dark .interview-card,
+.polymorphism-page.dark .faq-item,
+.polymorphism-page.dark .invalid-example,
+.polymorphism-page.dark .overload-lab,
+.polymorphism-page.dark .cast-simulator,
+.polymorphism-page.dark .collection-switcher,
+.polymorphism-page.dark .dispatch-simulator,
+.polymorphism-page.dark .slideshow,
+.polymorphism-page.dark .project-brief {
+  border-color: #354a68;
+  color: #d1dbea;
+  background: linear-gradient(145deg, #17243a, #1d2c44);
+}
+
+.polymorphism-page.dark .quest-heading h2,
+.polymorphism-page.dark .type-comparison h3,
+.polymorphism-page.dark .cast-grid h3,
+.polymorphism-page.dark .pattern-grid h3,
+.polymorphism-page.dark .mistake-grid h3,
+.polymorphism-page.dark .scenario-summary-grid h3,
+.polymorphism-page.dark .invalid-example h3,
+.polymorphism-page.dark .overload-lab h3,
+.polymorphism-page.dark .cast-simulator h3,
+.polymorphism-page.dark .collection-switcher h3,
+.polymorphism-page.dark .dispatch-simulator h3,
+.polymorphism-page.dark .scenario-card h3,
+.polymorphism-page.dark .quiz-question h3,
+.polymorphism-page.dark .interactive-card h3,
+.polymorphism-page.dark .example-card h3,
+.polymorphism-page.dark .interview-card h3,
+.polymorphism-page.dark .faq-item summary,
+.polymorphism-page.dark .slide h3,
+.polymorphism-page.dark .project-brief h3 {
+  color: #e5eefb;
+}
+
+.polymorphism-page.dark .quest-heading p:last-child,
+.polymorphism-page.dark .type-comparison p,
+.polymorphism-page.dark .cast-grid p,
+.polymorphism-page.dark .pattern-grid p,
+.polymorphism-page.dark .mistake-grid p,
+.polymorphism-page.dark .scenario-summary-grid p,
+.polymorphism-page.dark .scenario-card p,
+.polymorphism-page.dark .quiz-question p,
+.polymorphism-page.dark .interactive-card p,
+.polymorphism-page.dark .example-card p,
+.polymorphism-page.dark .interview-card p,
+.polymorphism-page.dark .faq-item p,
+.polymorphism-page.dark .polymorphism-xp-row,
+.polymorphism-page.dark .example-label {
+  color: #aebdd2;
+}
+
+.polymorphism-page.dark .polymorphism-risk-flow,
+.polymorphism-page.dark .polymorphism-equation,
+.polymorphism-page.dark .dispatch-flow,
+.polymorphism-page.dark .architecture-flow,
+.polymorphism-page.dark .dispatch-track,
+.polymorphism-page.dark .compare-lab,
+.polymorphism-page.dark .slide-diagram {
+  border-color: #405472;
+  background: linear-gradient(135deg, #17243a, #223550);
+}
+
+.polymorphism-page.dark .polymorphism-risk-flow span,
+.polymorphism-page.dark .polymorphism-equation span,
+.polymorphism-page.dark .polymorphism-equation strong,
+.polymorphism-page.dark .dispatch-flow span,
+.polymorphism-page.dark .architecture-flow span,
+.polymorphism-page.dark .dispatch-track span,
+.polymorphism-page.dark .dispatch-track strong,
+.polymorphism-page.dark .slide-diagram-node,
+.polymorphism-page.dark .comparison-table {
+  border-color: #405472;
+  color: #d1dbea;
+  background: #17243a;
+}
+
+.polymorphism-page.dark .polymorphism-risk-flow span:first-child {
+  border-color: #774743;
+  color: #ffb6ac;
+  background: #382624;
+}
+
+.polymorphism-page.dark .polymorphism-risk-flow span:last-child,
+.polymorphism-page.dark .polymorphism-equation strong,
+.polymorphism-page.dark .dispatch-track strong {
+  border-color: #3c7054;
+  color: #a8e2bf;
+  background: #1d382b;
+}
+
+.polymorphism-page.dark .comparison-table th,
+.polymorphism-page.dark .comparison-table td,
+.polymorphism-page.dark .table-wrap {
+  border-color: #354a68;
+  color: #d1dbea;
+}
+
+.polymorphism-page.dark .comparison-table thead th {
+  color: #e5eefb;
+  background: #223550;
+}
+
+.polymorphism-page.dark .scenario-details,
+.polymorphism-page.dark .simulator-result,
+.polymorphism-page.dark .interview-extra,
+.polymorphism-page.dark .slide-interview,
+.polymorphism-page.dark .revealed-panel {
+  border-color: #405472;
+  color: #d1dbea;
+  background: #223550;
+}
+
+.polymorphism-page.dark .choice-button,
+.polymorphism-page.dark .prediction-options button,
+.polymorphism-page.dark .decision-options button,
+.polymorphism-page.dark .reveal-button,
+.polymorphism-page.dark .copy-code,
+.polymorphism-page.dark .interview-toggle,
+.polymorphism-page.dark .simulator-controls select {
+  border-color: #405472;
+  color: #d1dbea;
+  background: #223550;
+}
+
+.polymorphism-page.dark .quiz-topic-links a {
+  border-color: #405472;
+  color: #a9cbff;
+  background: #223550;
+}
+
+.polymorphism-page.dark .compare-choice[aria-pressed="true"] {
+  border-color: #5d96e8;
+  color: #fff;
+  background: #1769e0;
+}
+
+.polymorphism-page.dark .quest-score {
+  border-color: #405472;
+  color: #e5eefb;
+  background: #17243a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polymorphism-page *,
+  .polymorphism-page *::before,
+  .polymorphism-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  .polymorphism-page .reading-track,
+  .polymorphism-page .lesson-aside,
+  .polymorphism-page .nav,
+  .polymorphism-page .header-theme-toggle,
+  .polymorphism-page .copy-code,
+  .polymorphism-page .slide-controls,
+  .polymorphism-page .interview-toggle,
+  .polymorphism-page .prediction-options,
+  .polymorphism-page .decision-options {
+    display: none !important;
+  }
+
+  .polymorphism-page .lesson-layout {
+    display: block;
+  }
+
+  .polymorphism-page .slide {
+    display: block !important;
+  }
+}

@@ -1,1 +1,764 @@
-<!doctype html><html><head><title>Polymorphism</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Polymorphism</h1><a class="btn btn-secondary" href="encapsulation.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="interface.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="polymorphism" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Polymorphism.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Polymorphism</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Master Java polymorphism with overloading, overriding, dynamic dispatch, safe casting, JVM diagrams, 30 runnable examples, quizzes, enterprise scenarios, and interview practice.">
+  <title>Polymorphism in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/polymorphism.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/polymorphism.js" defer></script>
+</head>
+<body class="lesson-page polymorphism-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="polymorphism-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Polymorphism in Java</h1>
+    <p class="lesson-subtitle">Write clients against stable behavior while multiple implementations do the work. Explore overloading, overriding, dynamic dispatch, safe casting, Spring dependency injection, design patterns, and the JVM.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>30 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="encapsulation.html">← Previous: Encapsulation</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="interface.html">Next: Interfaces →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard polymorphism-scoreboard" aria-labelledby="polymorphism-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="polymorphism-quest-title">Polymorphism Dispatch Lab</h2>
+          <p>Predict method selection, explore interchangeable strategies, and earn XP by designing clients that do not depend on one concrete class.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="polymorphism-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="polymorphism-quiz-progress" max="25" value="0" aria-label="Polymorphism quiz progress">0 of 25</progress>
+        <p id="polymorphism-quiz-announcement" role="status" aria-live="polite">Start with the payment system: how can one checkout work with several providers?</p>
+      </div>
+      <div class="polymorphism-xp-row"><span id="polymorphism-xp">0 XP</span><span id="polymorphism-decision-count">0 / 20 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">One contract, multiple valid implementations</h2>
+        <p>Learn how Java selects overloaded methods at compile time and overridden instance methods at runtime, then apply those rules to interfaces, collections, Spring, and enterprise systems.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="polymorphism" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Payment-system problem</a>
+        <a href="#definition">What polymorphism means</a>
+        <a href="#why">Why it matters</a>
+        <a href="#types">Two forms of polymorphism</a>
+        <a href="#overloading">Overloading &amp; resolution</a>
+        <a href="#overriding">Overriding &amp; runtime dispatch</a>
+        <a href="#inheritance">Inheritance relationship</a>
+        <a href="#casting">Upcasting &amp; downcasting</a>
+        <a href="#interfaces">Interfaces &amp; abstract classes</a>
+        <a href="#collections">Collections</a>
+        <a href="#dependency-injection">Dependency injection</a>
+        <a href="#spring">Spring Boot</a>
+        <a href="#patterns">Strategy &amp; factory patterns</a>
+        <a href="#modern-java">Modern Java</a>
+        <a href="#enterprise">Enterprise scenarios</a>
+        <a href="#comparisons">Compare the concepts</a>
+        <a href="#jvm">JVM &amp; performance</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#examples">30 runnable examples</a>
+        <a href="#quizzes">25 checkpoint quizzes</a>
+        <a href="#predictions">20 prediction games</a>
+        <a href="#decisions">20 design challenges</a>
+        <a href="#debugging">20 debug exercises</a>
+        <a href="#mini-project">Payment project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a scaling problem</p>
+          <h2>Five payment methods. How many checkout branches?</h2>
+          <p>A checkout flow may accept UPI, credit card, debit card, PayPal, and a wallet. A growing chain of provider-specific conditions spreads payment knowledge through the application.</p>
+          <pre><code class="language-java">if (type.equals("UPI")) processUPI();
+else if (type.equals("CARD")) processCard();
+else if (type.equals("WALLET")) processWallet();
+else if (type.equals("PAYPAL")) processPayPal();</code></pre>
+          <div class="polymorphism-risk-flow" aria-label="More concrete implementations create conditional complexity and motivate a common contract">
+            <span>More providers</span><b aria-hidden="true">→</b><span>More conditions</span><b aria-hidden="true">→</b><span>Fragile clients</span><b aria-hidden="true">→</b><span>Common behavior</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="payment-problem-title payment-problem-desc">
+              <title id="payment-problem-title">A checkout client delegates payment to one of several interchangeable implementations</title>
+              <desc id="payment-problem-desc">The checkout depends on a Payment interface. UPI, card, wallet, and PayPal providers implement the shared charge behavior.</desc>
+              <rect x="22" y="71" width="157" height="82" rx="13" class="diagram-node"/><text x="54" y="103" class="diagram-heading">Checkout</text><text x="44" y="132" class="diagram-code">pay(order)</text>
+              <path d="M182 112h59m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="247" y="55" width="210" height="112" rx="14" class="diagram-node diagram-node-accent"/><text x="306" y="87" class="diagram-heading">Payment</text><text x="283" y="119" class="diagram-code">charge(amount)</text><text x="296" y="146" class="diagram-copy">stable contract</text>
+              <path d="M459 110h51m0-60v116m0-116h33m-9-9 9 9-9 9m-33 49h33m-9-9 9 9-9 9m-33 48h33m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="548" y="27" width="230" height="39" rx="9" class="diagram-node diagram-node-muted"/><text x="632" y="52" class="diagram-copy">UPI</text>
+              <rect x="548" y="78" width="230" height="39" rx="9" class="diagram-node diagram-node-muted"/><text x="631" y="103" class="diagram-copy">Card</text>
+              <rect x="548" y="129" width="230" height="39" rx="9" class="diagram-node diagram-node-muted"/><text x="625" y="154" class="diagram-copy">Wallet</text>
+              <rect x="548" y="180" width="230" height="39" rx="9" class="diagram-node diagram-node-good"/><text x="626" y="205" class="diagram-copy">PayPal</text>
+            </svg>
+            <figcaption>Polymorphism lets checkout call one contract while the selected implementation handles provider-specific behavior.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Name the idea</p>
+          <h2>One interface, many forms</h2>
+          <p><strong>Polymorphism</strong> means “many forms.” A client can use a common operation while the behavior varies according to the overload selected by the compiler or the runtime object's implementation.</p>
+          <div class="polymorphism-equation" aria-label="One contract can have many implementations"><span>One contract</span><b aria-hidden="true">→</b><strong>Many implementations</strong></div>
+          <div class="card-grid two">
+            <article class="info-card"><h3>TV remote</h3><p>The same volume control sends an intent; the device handles it with its own internals.</p></article>
+            <article class="info-card"><h3>Universal charger</h3><p>A common charging contract serves devices with different compatible implementations.</p></article>
+            <article class="info-card"><h3>Steering wheel</h3><p>Drivers use the same controls while different vehicles translate them into motion.</p></article>
+            <article class="info-card"><h3>Notification system</h3><p>A client requests <code>send</code>; email, SMS, and push channels deliver it differently.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 200" role="img" aria-labelledby="one-many-title">
+              <title id="one-many-title">One shared payment operation is implemented by multiple providers</title>
+              <rect x="36" y="63" width="207" height="83" rx="13" class="diagram-node diagram-node-accent"/><text x="88" y="96" class="diagram-heading">charge(amount)</text><text x="83" y="125" class="diagram-copy">one operation</text>
+              <path d="M246 105h72m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="324" y="25" width="203" height="46" rx="10" class="diagram-node"/><text x="383" y="54" class="diagram-copy">UPI provider</text>
+              <rect x="324" y="82" width="203" height="46" rx="10" class="diagram-node"/><text x="381" y="111" class="diagram-copy">Card provider</text>
+              <rect x="324" y="139" width="203" height="46" rx="10" class="diagram-node"/><text x="374" y="168" class="diagram-copy">Wallet provider</text>
+              <path d="M528 48h60v114h-60m60-57h44m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="637" y="76" width="158" height="59" rx="11" class="diagram-node diagram-node-good"/><text x="666" y="111" class="diagram-copy">provider details</text>
+            </svg>
+            <figcaption>The consumer's call stays stable; runtime dispatch selects the concrete implementation for overridden instance methods.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Connect type design to outcomes</p>
+          <h2>Why Java developers use polymorphism</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Extensibility</h3><p>Add a new implementation behind an existing contract without rewriting every client.</p></article>
+            <article class="info-card"><h3>Loose coupling</h3><p>Clients depend on meaningful capabilities instead of vendor-specific classes.</p></article>
+            <article class="info-card"><h3>Reusable workflows</h3><p>Process a collection of different objects through one shared operation.</p></article>
+            <article class="info-card"><h3>Testability</h3><p>Supply a fake implementation for a boundary and verify client behavior in isolation.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="foundation" aria-label="Polymorphism foundations quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="types">
+          <p class="section-kicker">04 · Separate compile time from runtime</p>
+          <h2>Two forms commonly taught in Java</h2>
+          <div class="type-comparison">
+            <article><span class="type-tag">Compile time</span><h3>Overloading</h3><p>Same method name, distinct parameter lists. The compiler selects the applicable overload using declared argument types and overload-resolution rules.</p><code>format(int) · format(String)</code></article>
+            <article><span class="type-tag type-tag-runtime">Runtime</span><h3>Overriding</h3><p>A subtype provides a compatible implementation of an inherited instance method. Dynamic dispatch selects the implementation for the runtime object.</p><code>Animal a = new Dog(); a.sound();</code></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 220" role="img" aria-labelledby="types-title">
+              <title id="types-title">Overloading is resolved at compile time and overriding is dispatched at runtime</title>
+              <rect x="25" y="37" width="350" height="148" rx="15" class="diagram-node diagram-node-accent"/><text x="117" y="72" class="diagram-heading">Compile time</text><text x="66" y="110" class="diagram-code">overload: arguments → signature</text><text x="76" y="146" class="diagram-copy">compiler chooses method declaration</text>
+              <rect x="445" y="37" width="350" height="148" rx="15" class="diagram-node diagram-node-good"/><text x="555" y="72" class="diagram-heading">Runtime</text><text x="485" y="110" class="diagram-code">override: object → implementation</text><text x="501" y="146" class="diagram-copy">JVM dispatches instance call</text>
+              <text x="308" y="212" class="diagram-note">Overloading and overriding are different mechanisms.</text>
+            </svg>
+            <figcaption>Overloading resolves a declaration; overriding provides a runtime-specific implementation.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="types" aria-label="Polymorphism types quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="overloading">
+          <p class="section-kicker">05 · Resolve calls with the compiler</p>
+          <h2>Compile-time polymorphism: method overloading</h2>
+          <p>Overloaded methods share a name but differ in their parameter list: arity, parameter types, or parameter order. A return-type change alone is not enough because it does not distinguish an invocation.</p>
+          <pre><code class="language-java">int add(int a, int b) { return a + b; }
+double add(double a, double b) { return a + b; }
+int add(int a, int b, int c) { return a + b + c; }</code></pre>
+          <div class="dispatch-flow" aria-label="Overload resolution steps">
+            <span>Call arguments</span><b aria-hidden="true">→</b><span>Applicable overloads</span><b aria-hidden="true">→</b><span>Most specific match</span><b aria-hidden="true">→</b><span>Chosen declaration</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="overload-diagram-title overload-diagram-desc">
+              <title id="overload-diagram-title">Compiler resolves an overloaded call using argument count and compile-time types</title>
+              <desc id="overload-diagram-desc">The compiler checks the call format with two integer arguments, filters candidates by arity and applicability, then selects format(int, int).</desc>
+              <rect x="22" y="58" width="196" height="76" rx="12" class="diagram-node"/><text x="55" y="89" class="diagram-heading">format(12, 4)</text><text x="59" y="116" class="diagram-copy">two int arguments</text>
+              <path d="M220 96h57m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="285" y="37" width="220" height="118" rx="13" class="diagram-node diagram-node-accent"/><text x="354" y="69" class="diagram-heading">Compiler</text><text x="316" y="101" class="diagram-copy">arity + type checks</text><text x="316" y="128" class="diagram-copy">most specific match</text>
+              <path d="M507 96h59m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="574" y="58" width="218" height="76" rx="12" class="diagram-node diagram-node-good"/><text x="612" y="89" class="diagram-heading">format(int, int)</text><text x="636" y="116" class="diagram-copy">selected overload</text>
+              <text x="258" y="180" class="diagram-note">The runtime class does not choose between overload declarations.</text>
+            </svg>
+            <figcaption>Overload resolution happens at compile time using applicable signatures and Java's method-invocation rules.</figcaption>
+          </figure>
+          <div class="invalid-example">
+            <h3>Invalid: return type alone cannot overload</h3>
+            <pre><code class="language-java">int value() { return 1; }
+double value() { return 1.0; } // compile-time error</code></pre>
+            <p>The caller's argument list is the basis for resolving the overload; the return type cannot choose between these declarations.</p>
+          </div>
+          <div class="overload-lab">
+            <h3>Overload resolver simulator</h3>
+            <div class="simulator-controls">
+              <label for="overload-call">Choose a call</label>
+              <select id="overload-call">
+                <option value="ints">format(12)</option>
+                <option value="text">format("hello")</option>
+                <option value="count">format(12, 4)</option>
+              </select>
+              <button type="button" class="btn" id="overload-run">Resolve overload</button>
+            </div>
+            <p id="overload-result" class="simulator-result" role="status" aria-live="polite">The compiler selects a method using argument count and compile-time argument types.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="overloading" aria-label="Overloading quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="overriding">
+          <p class="section-kicker">06 · Specialize inherited behavior</p>
+          <h2>Runtime polymorphism: overriding</h2>
+          <p>An overriding instance method has a compatible signature and return type (including valid covariant returns) while preserving the parent's contract. Use <code>@Override</code> so the compiler verifies that you are actually overriding an inherited method.</p>
+          <pre><code class="language-java">class Animal {
+    void sound() { System.out.println("animal sound"); }
+}
+class Dog extends Animal {
+    @Override
+    void sound() { System.out.println("woof"); }
+}
+Animal animal = new Dog();
+animal.sound(); // woof</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 215" role="img" aria-labelledby="override-title override-desc">
+              <title id="override-title">An Animal reference points to a Dog object, whose overridden sound method executes</title>
+              <desc id="override-desc">The declared reference type provides compile-time member access; the runtime Dog object supplies the overridden sound method body.</desc>
+              <rect x="26" y="64" width="208" height="84" rx="13" class="diagram-node"/><text x="69" y="96" class="diagram-copy">Animal reference</text><text x="67" y="125" class="diagram-code">sound()</text>
+              <path d="M236 105h73m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="315" y="43" width="235" height="127" rx="15" class="diagram-node diagram-node-accent"/><text x="389" y="75" class="diagram-heading">Dog object</text><text x="350" y="109" class="diagram-code">overrides sound()</text><text x="382" y="142" class="diagram-copy">prints woof</text>
+              <path d="M553 105h58m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="617" y="65" width="180" height="81" rx="13" class="diagram-node diagram-node-good"/><text x="654" y="99" class="diagram-heading">Dog.sound()</text><text x="660" y="126" class="diagram-copy">is dispatched</text>
+              <text x="242" y="204" class="diagram-note">The reference type checks the call; runtime object type selects the override.</text>
+            </svg>
+            <figcaption>Fields and static methods do not use this dynamic method dispatch rule; fields are hidden and static methods are hidden.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="overriding" aria-label="Overriding quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="inheritance">
+          <p class="section-kicker">07 · Connect reuse to substitution</p>
+          <h2>Inheritance enables polymorphism—but is not the goal by itself</h2>
+          <div class="type-comparison">
+            <article><h3>Inheritance</h3><p>Defines a subtype relationship and can reuse or specialize behavior.</p><code>Dog extends Animal</code></article>
+            <article><h3>Polymorphism</h3><p>Lets client code operate through a shared type while implementations vary.</p><code>Animal a = new Dog()</code></article>
+          </div>
+          <p>Use inheritance when the subtype truly satisfies the parent's contract. For capabilities that vary independently or unrelated types, prefer focused interfaces and composition.</p>
+        </section>
+
+        <section class="lesson-section" id="casting">
+          <p class="section-kicker">08 · Reason about reference types safely</p>
+          <h2>Upcasting and downcasting</h2>
+          <div class="cast-grid">
+            <article><h3>Upcasting · usually implicit</h3><pre><code class="language-java">Animal animal = new Dog();</code></pre><p>A Dog is an Animal, so it can be used through the parent contract. The object remains a Dog; only the view/reference type is wider.</p></article>
+            <article><h3>Downcasting · checked, not guaranteed</h3><pre><code class="language-java">if (animal instanceof Dog dog) {
+    dog.fetch();
+}</code></pre><p>A cast cannot turn an unrelated object into a Dog. Without a compatible runtime object it throws <code>ClassCastException</code>.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 235" role="img" aria-labelledby="casting-title casting-desc">
+              <title id="casting-title">Upcasting widens a Dog reference to Animal; pattern matching safely narrows it after a runtime check</title>
+              <desc id="casting-desc">The object is a Dog on the heap. It may be assigned to an Animal reference. To use Dog-only behavior, check instanceof and bind a Dog variable.</desc>
+              <rect x="39" y="71" width="198" height="82" rx="13" class="diagram-node diagram-node-good"/><text x="87" y="104" class="diagram-heading">Dog object</text><text x="75" y="132" class="diagram-copy">runtime type stays Dog</text>
+              <path d="M238 112h104m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="349" y="43" width="206" height="64" rx="12" class="diagram-node"/><text x="410" y="82" class="diagram-code">Animal a</text>
+              <path d="M450 111v44m0 0v5" class="diagram-arrow"/>
+              <rect x="349" y="160" width="206" height="54" rx="11" class="diagram-node diagram-node-accent"/><text x="381" y="194" class="diagram-code">instanceof Dog d</text>
+              <path d="M557 187h76m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="639" y="160" width="155" height="54" rx="11" class="diagram-node diagram-node-good"/><text x="669" y="194" class="diagram-code">d.fetch()</text>
+              <text x="274" y="31" class="diagram-note">upcast: safe widening</text><text x="567" y="140" class="diagram-note">checked narrowing</text>
+            </svg>
+            <figcaption>Java pattern matching for <code>instanceof</code> (standard since Java 16) combines a runtime type test with a scoped variable.</figcaption>
+          </figure>
+          <div class="cast-visuals">
+            <figure class="infographic">
+              <svg viewBox="0 0 820 155" role="img" aria-labelledby="upcast-title">
+                <title id="upcast-title">Upcasting widens a Dog reference to its Animal supertype</title>
+                <rect x="40" y="43" width="190" height="70" rx="12" class="diagram-node diagram-node-good"/><text x="105" y="72" class="diagram-heading">Dog object</text><text x="75" y="98" class="diagram-copy">runtime type: Dog</text>
+                <path d="M232 78h142m-9-9 9 9-9 9" class="diagram-arrow"/>
+                <rect x="383" y="43" width="190" height="70" rx="12" class="diagram-node diagram-node-accent"/><text x="435" y="72" class="diagram-heading">Animal ref</text><text x="420" y="98" class="diagram-copy">declared view widened</text>
+                <text x="599" y="85" class="diagram-note">implicit + safe</text>
+              </svg>
+              <figcaption>Upcasting preserves the runtime Dog object while exposing the Animal contract.</figcaption>
+            </figure>
+            <figure class="infographic">
+              <svg viewBox="0 0 820 155" role="img" aria-labelledby="downcast-title">
+                <title id="downcast-title">Downcasting checks the runtime type before exposing Dog-specific behavior</title>
+                <rect x="28" y="43" width="175" height="70" rx="12" class="diagram-node"/><text x="77" y="72" class="diagram-heading">Animal ref</text><text x="68" y="98" class="diagram-copy">object unknown</text>
+                <path d="M205 78h93m-9-9 9 9-9 9" class="diagram-arrow"/>
+                <path d="M346 36l42 42-42 42-42-42z" class="diagram-node diagram-node-accent"/><text x="317" y="82" class="diagram-copy">instanceof?</text>
+                <path d="M390 78h93m-9-9 9 9-9 9" class="diagram-arrow"/>
+                <rect x="490" y="43" width="190" height="70" rx="12" class="diagram-node diagram-node-good"/><text x="540" y="72" class="diagram-heading">Dog d</text><text x="520" y="98" class="diagram-copy">safe narrowed view</text>
+                <text x="695" y="84" class="diagram-note">else: don't cast</text>
+              </svg>
+              <figcaption>Only narrow when the runtime test succeeds; a blind cast can throw ClassCastException.</figcaption>
+            </figure>
+          </div>
+          <div class="cast-simulator">
+            <h3>Safe-cast simulator</h3>
+            <div class="simulator-controls">
+              <label for="runtime-animal">Runtime object</label>
+              <select id="runtime-animal"><option>Dog</option><option>Cat</option><option>Animal</option></select>
+              <button type="button" class="btn" id="cast-run">Try cast to Dog</button>
+            </div>
+            <p id="cast-result" class="simulator-result" role="status" aria-live="polite">Choose a runtime object and check before narrowing.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="casting" aria-label="Casting quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="interfaces">
+          <p class="section-kicker">09 · Share capability contracts</p>
+          <h2>Polymorphism with interfaces and abstract classes</h2>
+          <p>Interfaces are useful when unrelated classes share a capability. Abstract classes can combine a common type, state, constructors, and shared implementation. A client can call through either contract while concrete implementations vary.</p>
+          <pre><code class="language-java">interface Payment {
+    Receipt charge(long cents);
+}
+final class UpiPayment implements Payment { /* provider details */ }
+final class CardPayment implements Payment { /* provider details */ }
+
+Payment payment = new UpiPayment();
+Receipt receipt = payment.charge(2500);</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 215" role="img" aria-labelledby="interface-title">
+              <title id="interface-title">Checkout uses a payment interface implemented by several provider classes</title>
+              <rect x="32" y="65" width="180" height="82" rx="13" class="diagram-node"/><text x="75" y="99" class="diagram-heading">Checkout</text><text x="56" y="126" class="diagram-copy">depends on Payment</text>
+              <path d="M214 106h75m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="294" y="53" width="220" height="107" rx="14" class="diagram-node diagram-node-accent"/><text x="358" y="88" class="diagram-heading">Payment</text><text x="327" y="119" class="diagram-code">charge(cents)</text><text x="356" y="144" class="diagram-copy">interface</text>
+              <path d="M516 107h52m0-55v111m0-111h43m-9-9 9 9-9 9m-43 55h43m-9-9 9 9-9 9m-43 55h43m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="614" y="32" width="172" height="43" rx="10" class="diagram-node"/><text x="662" y="60" class="diagram-copy">UPI</text>
+              <rect x="614" y="86" width="172" height="43" rx="10" class="diagram-node"/><text x="654" y="114" class="diagram-copy">Card</text>
+              <rect x="614" y="140" width="172" height="43" rx="10" class="diagram-node diagram-node-good"/><text x="661" y="168" class="diagram-copy">Wallet</text>
+            </svg>
+            <figcaption>Keep the interface cohesive and domain-owned. Do not create one automatically for every class without a boundary or client need.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="interfaces" aria-label="Interface polymorphism quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="collections">
+          <p class="section-kicker">10 · Program to collection interfaces</p>
+          <h2>Polymorphism in collections</h2>
+          <pre><code class="language-java">List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("Ada");</code></pre>
+          <p><code>List</code> is the declared abstraction; <code>ArrayList</code> is the runtime implementation. Another implementation may be substituted when its behavior matches the contract and the use case.</p>
+          <div class="collection-switcher">
+            <div class="simulator-controls">
+              <label for="list-implementation">Implementation</label>
+              <select id="list-implementation"><option value="ArrayList">ArrayList</option><option value="LinkedList">LinkedList</option><option value="Vector">Vector</option></select>
+              <button type="button" class="btn" id="list-run">Run same List operation</button>
+            </div>
+            <p id="list-result" class="simulator-result" role="status" aria-live="polite">Declared contract: List&lt;String&gt; · selected implementation: ArrayList</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="dependency-injection">
+          <p class="section-kicker">11 · Supply an implementation at the boundary</p>
+          <h2>Polymorphism and dependency injection</h2>
+          <p>A service can depend on a payment contract and receive a configured implementation from its composition root or dependency-injection container. The service should not construct a provider-specific SDK object inside every operation.</p>
+          <pre><code class="language-java">final class CheckoutService {
+    private final Payment payment;
+    CheckoutService(Payment payment) {
+        this.payment = payment;
+    }
+    Receipt checkout(long cents) {
+        return payment.charge(cents);
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="di-title di-desc">
+              <title id="di-title">A composition root injects a payment implementation into a service</title>
+              <desc id="di-desc">Configuration chooses a UPI, card, or wallet provider. The chosen provider is injected into CheckoutService, which depends only on the Payment interface.</desc>
+              <rect x="27" y="71" width="184" height="82" rx="13" class="diagram-node diagram-node-muted"/><text x="58" y="104" class="diagram-heading">Composition root</text><text x="49" y="132" class="diagram-copy">chooses provider</text>
+              <path d="M213 111h72m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="290" y="51" width="227" height="122" rx="14" class="diagram-node diagram-node-accent"/><text x="336" y="86" class="diagram-heading">CheckoutService</text><text x="318" y="119" class="diagram-code">private Payment</text><text x="340" y="148" class="diagram-copy">calls charge()</text>
+              <path d="M520 112h64m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="590" y="29" width="194" height="49" rx="10" class="diagram-node"/><text x="657" y="60" class="diagram-copy">UPI provider</text>
+              <rect x="590" y="90" width="194" height="49" rx="10" class="diagram-node"/><text x="650" y="121" class="diagram-copy">Card provider</text>
+              <rect x="590" y="151" width="194" height="49" rx="10" class="diagram-node diagram-node-good"/><text x="640" y="182" class="diagram-copy">Wallet provider</text>
+              <text x="215" y="213" class="diagram-note">Constructor injection makes the dependency explicit and test substitution straightforward.</text>
+            </svg>
+            <figcaption>Dependency injection chooses and supplies an object; polymorphism lets the service call it through a shared contract.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="design" aria-label="Dependency-injection design quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">12 · Apply the pattern in Spring Boot</p>
+          <h2>Polymorphism in Spring services, repositories, and providers</h2>
+          <div class="architecture-flow" aria-label="Spring dependency injection selects a strategy behind a stable interface">
+            <span>Controller</span><b aria-hidden="true">→</b><span>Application service</span><b aria-hidden="true">→</b><span>Port / interface</span><b aria-hidden="true">←</b><span>Adapter bean</span>
+          </div>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Services</h3><p>Inject a focused collaborator when substitution, testing, or ownership boundaries justify it.</p></article>
+            <article class="info-card"><h3>Repositories</h3><p>Use repository abstractions to separate application behavior from persistence where it provides architectural value.</p></article>
+            <article class="info-card"><h3>Strategies</h3><p>Wire multiple payment, discount, tax, notification, or authentication strategies and select according to a validated domain key.</p></article>
+            <article class="info-card"><h3>Security providers</h3><p>Model provider-specific behavior behind stable contracts while retaining explicit authorization and trust boundaries.</p></article>
+          </div>
+          <div class="callout"><strong>Spring note:</strong> dependency injection is an object-assembly mechanism. It does not automatically make a design polymorphic or mean every implementation needs its own interface.</div>
+        </section>
+
+        <section class="lesson-section" id="patterns">
+          <p class="section-kicker">13 · Recognize polymorphism in patterns</p>
+          <h2>Strategy and factory patterns</h2>
+          <div class="pattern-grid">
+            <article><h3>Strategy</h3><p>Encapsulate interchangeable algorithms behind a common contract.</p><pre><code class="language-java">interface Discount {
+    long apply(long cents);
+}</code></pre><p>Examples: payment, discount, tax calculation, notification delivery.</p></article>
+            <article><h3>Factory</h3><p>Centralize creation and return a shared contract so the caller need not name the concrete implementation.</p><pre><code class="language-java">Payment create(Method method) {
+    return providers.get(method);
+}</code></pre><p>Keep creation decisions at a composition boundary; avoid oversized factories that become conditional hubs.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 215" role="img" aria-labelledby="strategy-title">
+              <title id="strategy-title">A checkout context delegates to one selected strategy</title>
+              <rect x="28" y="69" width="187" height="81" rx="13" class="diagram-node"/><text x="72" y="103" class="diagram-heading">Checkout</text><text x="57" y="130" class="diagram-copy">delegates</text>
+              <path d="M217 109h76m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="298" y="52" width="221" height="115" rx="14" class="diagram-node diagram-node-accent"/><text x="360" y="86" class="diagram-heading">Strategy</text><text x="331" y="117" class="diagram-code">calculate / charge</text><text x="348" y="145" class="diagram-copy">shared contract</text>
+              <path d="M521 109h56m0-58v116m0-116h44m-9-9 9 9-9 9m-35 49h44m-9-9 9 9-9 9m-44 49h44m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="624" y="30" width="166" height="42" rx="10" class="diagram-node"/><text x="661" y="57" class="diagram-copy">UPI strategy</text>
+              <rect x="624" y="88" width="166" height="42" rx="10" class="diagram-node"/><text x="654" y="115" class="diagram-copy">Card strategy</text>
+              <rect x="624" y="146" width="166" height="42" rx="10" class="diagram-node diagram-node-good"/><text x="650" y="173" class="diagram-copy">Wallet strategy</text>
+            </svg>
+            <figcaption>The context relies on one interface; construction/configuration supplies an appropriate strategy.</figcaption>
+          </figure>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="factory-title">
+              <title id="factory-title">A factory chooses a concrete provider and returns the shared Payment contract</title>
+              <rect x="27" y="58" width="190" height="74" rx="12" class="diagram-node"/><text x="63" y="89" class="diagram-heading">Selection key</text><text x="62" y="115" class="diagram-copy">provider = card</text>
+              <path d="M219 95h61m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="288" y="39" width="220" height="112" rx="14" class="diagram-node diagram-node-accent"/><text x="358" y="74" class="diagram-heading">Factory</text><text x="321" y="106" class="diagram-code">create(key)</text><text x="330" y="132" class="diagram-copy">returns Payment</text>
+              <path d="M510 95h61m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="579" y="58" width="210" height="74" rx="12" class="diagram-node diagram-node-good"/><text x="621" y="89" class="diagram-heading">CardPayment</text><text x="617" y="115" class="diagram-copy">used as Payment</text>
+              <text x="267" y="177" class="diagram-note">Keep provider creation at a boundary; client code uses the contract.</text>
+            </svg>
+            <figcaption>A factory hides construction choices while preserving a polymorphic return type.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="patterns" aria-label="Design-pattern quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="modern-java">
+          <p class="section-kicker">14 · Use modern Java deliberately</p>
+          <h2>Polymorphism with records, sealed types, and pattern matching</h2>
+          <p>Records can implement interfaces and participate as immutable data-oriented variants. Sealed classes and interfaces (Java 17) restrict which types may extend or implement a hierarchy. Pattern matching and switch expressions can make handling a closed set of variants more explicit.</p>
+          <pre><code class="language-java">sealed interface Result permits Success, Failure {}
+record Success(String value) implements Result {}
+record Failure(String reason) implements Result {}
+
+static String describe(Result result) {
+    return switch (result) {
+        case Success s -&gt; "ok: " + s.value();
+        case Failure f -&gt; "failed: " + f.reason();
+    };
+}</code></pre>
+          <p>This type-pattern switch is a preview feature in Java 17 and requires preview flags; it became permanent in a later Java release. For Java 17 code without preview features, use <code>instanceof</code> pattern matching where supported or a conventional switch over an enum.</p>
+          <div class="callout"><strong>Compatibility:</strong> the 30 examples below target standard Java 17 without preview flags unless explicitly labeled. A sealed hierarchy supports exhaustiveness only when the compiler can determine the complete permitted set.</div>
+          <div class="quiz-slot" data-quiz-group="modern" aria-label="Modern Java polymorphism quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">15 · Explore extensible domains</p>
+          <h2>Enterprise polymorphism scenarios</h2>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="enterprise-poly-title">
+              <title id="enterprise-poly-title">One enterprise workflow delegates through a stable contract to multiple provider adapters</title>
+              <rect x="24" y="61" width="182" height="83" rx="13" class="diagram-node"/><text x="64" y="95" class="diagram-heading">Use case</text><text x="51" y="123" class="diagram-copy">business intent</text>
+              <path d="M208 102h65m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="279" y="44" width="226" height="116" rx="14" class="diagram-node diagram-node-accent"/><text x="342" y="78" class="diagram-heading">Domain port</text><text x="319" y="110" class="diagram-code">quote / charge / send</text><text x="337" y="138" class="diagram-copy">stable semantics</text>
+              <path d="M507 102h49m0-52v105m0-105h39m-9-9 9 9-9 9m-30 47h39m-9-9 9 9-9 9m-39 47h39m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="597" y="26" width="192" height="42" rx="10" class="diagram-node"/><text x="634" y="53" class="diagram-copy">Provider adapter A</text>
+              <rect x="597" y="82" width="192" height="42" rx="10" class="diagram-node"/><text x="634" y="109" class="diagram-copy">Provider adapter B</text>
+              <rect x="597" y="138" width="192" height="42" rx="10" class="diagram-node diagram-node-good"/><text x="634" y="165" class="diagram-copy">Test adapter</text>
+            </svg>
+            <figcaption>Adapters keep vendor protocols at the edge; the use case depends on the application's own contract.</figcaption>
+          </figure>
+          <div class="scenario-grid" id="scenario-grid"></div>
+          <div class="scenario-summary-grid">
+            <article><h3>Payment gateways</h3><p>UPI, card, PayPal, and wallet providers implement a shared payment capability.</p></article>
+            <article><h3>Notifications</h3><p>SMS, email, push, and WhatsApp channels deliver through distinct adapters.</p></article>
+            <article><h3>Authentication providers</h3><p>Google, Microsoft, GitHub, and LDAP integrations can sit behind provider contracts.</p></article>
+            <article><h3>Shipping</h3><p>FedEx, DHL, UPS, or BlueDart adapters implement quote and dispatch operations.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="comparisons">
+          <p class="section-kicker">16 · Clarify related terms</p>
+          <h2>Polymorphism vs overloading, inheritance, and abstraction</h2>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead><tr><th>Concept</th><th>Primary idea</th><th>Selection / role</th><th>Example</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Overloading</th><td>Same name, different parameter lists</td><td>Compile-time overload resolution</td><td><code>print(int)</code>, <code>print(String)</code></td></tr>
+                <tr><th scope="row">Overriding</th><td>Subtype supplies compatible instance-method behavior</td><td>Runtime dispatch based on object class</td><td><code>Dog.sound()</code></td></tr>
+                <tr><th scope="row">Inheritance</th><td>Subtype relationship and implementation reuse</td><td>Language mechanism; one class superclass</td><td><code>Dog extends Animal</code></td></tr>
+                <tr><th scope="row">Abstraction</th><td>Expose essential behavior behind a contract</td><td>Design goal often expressed with interfaces/classes</td><td><code>Payment.charge()</code></td></tr>
+                <tr><th scope="row">Polymorphism</th><td>One client-facing type, varying behavior/forms</td><td>Overloads at compile time; overrides at runtime</td><td><code>Payment p = new Upi();</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="compare-lab">
+            <button type="button" class="btn compare-choice" data-compare="overload" aria-pressed="true">Overloading</button>
+            <button type="button" class="btn compare-choice" data-compare="override" aria-pressed="false">Overriding</button>
+            <p id="comparison-result" role="status" aria-live="polite">The compiler selects between overloaded declarations using compile-time argument types.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="comparison" aria-label="Concept comparison quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">17 · Understand method lookup</p>
+          <h2>JVM perspective: symbolic references, resolution, and virtual calls</h2>
+          <p>At compile time, Java checks that a method is available through the declared reference type and identifies a method signature. At runtime, an overriding instance-method invocation dispatches to the implementation for the actual object. A vtable is a common implementation model, not a required JVM data structure or Java object-layout guarantee.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 242" role="img" aria-labelledby="jvm-title jvm-desc">
+              <title id="jvm-title">The declared type checks a call and runtime dispatch selects the overriding method</title>
+              <desc id="jvm-desc">The Animal reference type permits sound. Its reference points to a Dog instance. Runtime virtual method dispatch selects Dog.sound. The implementation strategy is JVM dependent.</desc>
+              <rect x="28" y="78" width="190" height="78" rx="13" class="diagram-node"/><text x="68" y="109" class="diagram-heading">Animal a</text><text x="69" y="137" class="diagram-code">a.sound()</text>
+              <path d="M220 118h69m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="294" y="53" width="215" height="130" rx="14" class="diagram-node diagram-node-accent"/><text x="359" y="85" class="diagram-heading">Heap: Dog</text><text x="326" y="119" class="diagram-code">runtime class</text><text x="326" y="150" class="diagram-copy">overrides sound()</text>
+              <path d="M511 117h58m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="574" y="62" width="217" height="111" rx="14" class="diagram-node diagram-node-good"/><text x="622" y="96" class="diagram-heading">Dog.sound()</text><text x="608" y="128" class="diagram-copy">selected behavior</text><text x="599" y="153" class="diagram-copy">implementation-specific lookup</text>
+              <text x="239" y="215" class="diagram-note">Declared type: compile-time member check · Runtime class: overridden body</text>
+            </svg>
+            <figcaption>Do not confuse dynamic dispatch with overload resolution, field access, or static method hiding.</figcaption>
+          </figure>
+          <div class="dispatch-simulator">
+            <h3>Dynamic dispatch simulator</h3>
+            <div class="simulator-controls">
+              <label for="dispatch-object">Runtime object</label>
+              <select id="dispatch-object"><option>Dog</option><option>Cat</option><option>Cow</option></select>
+              <button type="button" class="btn" id="dispatch-run">Call Animal.sound()</button>
+            </div>
+            <div class="dispatch-track" aria-label="Call goes from the Animal reference through runtime lookup to the selected override"><span>Animal reference</span><b aria-hidden="true">→</b><span>runtime object</span><b aria-hidden="true">→</b><strong id="dispatch-target">Dog.sound()</strong></div>
+            <p id="dispatch-result" role="status" aria-live="polite">The runtime object determines the overriding instance-method implementation.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="jvm" aria-label="JVM dispatch quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="performance">
+          <p class="section-kicker">18 · Evaluate performance without myths</p>
+          <h2>Virtual calls, JIT compilation, and performance</h2>
+          <ul class="check-list">
+            <li>Virtual dispatch has semantics; its cost depends on runtime and call-site characteristics.</li>
+            <li>JIT compilers can inline or devirtualize calls when profiling and type information make it safe.</li>
+            <li>Do not replace clear interfaces with casts or conditionals based on assumed micro-costs.</li>
+            <li>Measure representative workloads before optimizing; I/O, allocation, and database calls often dominate.</li>
+            <li>Good polymorphic boundaries can improve maintainability and testability at negligible application-level cost.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">19 · Avoid brittle type decisions</p>
+          <h2>Common mistakes and design best practices</h2>
+          <div class="mistake-grid">
+            <article><h3>Unsafe downcast</h3><pre><code class="language-java">Dog d = (Dog) animal;</code></pre><p>Only valid if the referenced runtime object really is a Dog. Prefer an appropriate shared contract or check with <code>instanceof</code>.</p></article>
+            <article><h3>Overusing instanceof</h3><p>Long type-check chains often mean a missing operation or strategy boundary. Use checks when type-specific handling is genuinely required, not as the default dispatch design.</p></article>
+            <article><h3>Inheritance without substitutability</h3><p>A subtype must preserve the expectations of its parent contract. Reuse alone is not a sound reason to extend a class.</p></article>
+            <article><h3>Confusing static hiding with overriding</h3><p>Static methods are resolved from the qualifying type; they do not dynamically dispatch like overridden instance methods.</p></article>
+          </div>
+          <h3>Best-practice checklist</h3>
+          <ul class="check-list">
+            <li>Program to focused interfaces when they represent useful client contracts.</li>
+            <li>Favor composition when behaviors vary independently or an IS-A relationship is false.</li>
+            <li>Use constructor injection to make required collaborators explicit.</li>
+            <li>Minimize casts and centralize unavoidable narrowing with runtime checks.</li>
+            <li>Keep implementation contracts substitutable and align with SOLID principles.</li>
+            <li>Design extension points for known variation; avoid speculative abstraction.</li>
+          </ul>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="decision-tree-title">
+              <title id="decision-tree-title">Choose polymorphism when behavior varies behind a stable contract; otherwise keep the design simple</title>
+              <rect x="285" y="18" width="250" height="52" rx="12" class="diagram-node diagram-node-accent"/><text x="337" y="50" class="diagram-heading">Real variation?</text>
+              <path d="M410 72v31m0 0H212v20m198-20h198v20" class="diagram-arrow"/>
+              <rect x="81" y="127" width="267" height="58" rx="12" class="diagram-node diagram-node-good"/><text x="124" y="152" class="diagram-copy">Yes → focused contract + implementations</text><text x="158" y="174" class="diagram-copy">inject or select at a boundary</text>
+              <rect x="472" y="127" width="267" height="58" rx="12" class="diagram-node diagram-node-muted"/><text x="513" y="152" class="diagram-copy">No → keep the simpler concrete design</text><text x="519" y="174" class="diagram-copy">compose if relationship is HAS-A</text>
+              <text x="374" y="113" class="diagram-note">subtype?</text>
+            </svg>
+            <figcaption>Choose a polymorphic boundary for meaningful variation, not simply because a framework supports interfaces.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="best-practices" aria-label="Best-practice quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">20 · Compile and run these</p>
+          <h2>30 runnable Java 17 examples</h2>
+          <p>Each snippet is a standalone source file with a <code>main</code> method and no external dependencies. Save it as the matching class name and run <code>javac --release 17 ExampleName.java &amp;&amp; java ExampleName</code>.</p>
+          <div id="example-list" class="example-list"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">21 · Check your understanding</p>
+          <h2>25 interactive checkpoint quizzes</h2>
+          <p>Questions are embedded beside the related concepts above. Correct answers earn XP and are saved on this device; revisit any checkpoint to retry it.</p>
+          <ul class="quiz-topic-links">
+            <li><a href="#why">Foundations</a></li><li><a href="#types">Polymorphism types</a></li>
+            <li><a href="#overloading">Overloading</a></li><li><a href="#overriding">Overriding</a></li>
+            <li><a href="#casting">Casting</a></li><li><a href="#interfaces">Interfaces</a></li>
+            <li><a href="#dependency-injection">Design &amp; DI</a></li><li><a href="#jvm">JVM dispatch</a></li>
+            <li><a href="#modern-java">Modern Java</a></li><li><a href="#mistakes">Best practices</a></li>
+          </ul>
+          <div id="quiz-list" class="quiz-list"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">22 · Predict the result</p>
+          <h2>20 code prediction games</h2>
+          <p>Trace reference type, runtime type, overload selection, and casts before revealing the explanation.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">23 · Choose the right design tool</p>
+          <h2>20 enterprise design decision challenges</h2>
+          <p>Choose the most suitable approach for each scenario: polymorphism, inheritance, interface, or composition.</p>
+          <div id="decision-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">24 · Diagnose and repair</p>
+          <h2>20 polymorphism bug-fixing challenges</h2>
+          <p>Identify the broken type assumption, contract, or dispatch expectation, then reveal a focused explanation and fix.</p>
+          <div id="debug-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">25 · Build an extensible payment flow</p>
+          <h2>Mini project: Multi-Payment Gateway System</h2>
+          <div class="project-brief">
+            <h3>Challenge requirements</h3>
+            <ul>
+              <li>Define a small <code>PaymentProvider</code> interface with a clear result contract.</li>
+              <li>Create at least UPI, card, and wallet implementations.</li>
+              <li>Inject the selected provider into a checkout service using constructor injection.</li>
+              <li>Process a payment through the interface without provider-specific branches in checkout.</li>
+              <li>Explain how Spring configuration or a strategy registry could select the provider.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">import java.util.Map;
+import java.util.Objects;
+
+public class MultiPaymentGatewayProject {
+    interface PaymentProvider {
+        String pay(long cents);
+    }
+
+    static final class UpiProvider implements PaymentProvider {
+        public String pay(long cents) { return "UPI paid " + cents; }
+    }
+
+    static final class CardProvider implements PaymentProvider {
+        public String pay(long cents) { return "Card paid " + cents; }
+    }
+
+    static final class WalletProvider implements PaymentProvider {
+        public String pay(long cents) { return "Wallet paid " + cents; }
+    }
+
+    static final class CheckoutService {
+        private final PaymentProvider provider;
+        CheckoutService(PaymentProvider provider) {
+            this.provider = Objects.requireNonNull(provider);
+        }
+        String checkout(long cents) {
+            if (cents &lt;= 0) throw new IllegalArgumentException("cents");
+            return provider.pay(cents);
+        }
+    }
+
+    public static void main(String[] args) {
+        Map&lt;String, PaymentProvider&gt; providers = Map.of(
+            "upi", new UpiProvider(),
+            "card", new CardProvider(),
+            "wallet", new WalletProvider()
+        );
+        CheckoutService checkout = new CheckoutService(providers.get("upi"));
+        System.out.println(checkout.checkout(2500));
+    }
+}</code></pre>
+            <p>Production code should validate provider selection, handle idempotency and failures, protect credentials, and use a transaction-safe payment workflow.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">26 · Review with a guided recap</p>
+          <h2>Mastering Polymorphism Step-by-Step</h2>
+          <div class="slideshow" aria-roledescription="carousel" aria-label="Polymorphism lesson slideshow">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter" aria-live="polite">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">27 · Switch to interview practice</p>
+          <div class="interview-heading">
+            <div><h2>Interview questions and answers</h2><p>Review model answers, follow-ups, and common interviewer traps.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+          <h3 class="faq-heading">Expandable quick FAQs</h3>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Is polymorphism the same as inheritance?</summary>
+              <p>No. Inheritance is one mechanism that can create subtype relationships. Polymorphism is the ability to use a shared operation/type while behavior varies; interfaces and overloads also participate.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does Java choose an overloaded method at runtime?</summary>
+              <p>No. The compiler resolves overloads from compile-time argument types and method applicability. Runtime dispatch chooses the overriding body for an instance method.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I cast a parent reference to any child class?</summary>
+              <p>The cast may be syntactically allowed, but it succeeds only when the referenced runtime object is compatible. Otherwise it throws ClassCastException. Check with instanceof before narrowing.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are fields and static methods polymorphic?</summary>
+              <p>They do not use overridden instance-method dispatch. Fields are hidden and selected by the reference type; static methods may be hidden and are selected using the qualifying type.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does Spring dependency injection require an interface for every service?</summary>
+              <p>No. Introduce a contract when it expresses a meaningful boundary, variation, or test seam. Spring can also manage concrete classes.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does the JVM have to use a vtable?</summary>
+              <p>No. A vtable is a common explanation and implementation technique, but Java specifies observable behavior, not a required object layout.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="lesson-section revision-section" id="revision">
+          <p class="section-kicker">Quick revision</p>
+          <h2>Polymorphism in six points</h2>
+          <ul class="check-list">
+            <li>Overloading: compile-time choice among method declarations based on argument types and arity.</li>
+            <li>Overriding: runtime dispatch of an instance method based on the actual object class.</li>
+            <li>Declared reference type controls which members are available at compile time.</li>
+            <li>Upcasting is safe widening; downcasting must be justified by the runtime object.</li>
+            <li>Interfaces, DI, and strategies support interchangeable implementations when they express real variation.</li>
+            <li>Vtables are a common implementation model, not a Java specification guarantee.</li>
+          </ul>
+          <div class="callout callout-important"><strong>Decision guide:</strong> depend on a focused contract for real variation; use inheritance only for a valid subtype; compose independently varying behavior; check before narrowing.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

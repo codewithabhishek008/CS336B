@@ -1,1 +1,496 @@
-<!doctype html><html><head><title>User Defined Exceptions</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>User Defined Exceptions</h1><a class="btn btn-secondary" href="builtin-exceptions.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="checked-unchecked-exceptions.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="user-defined-exceptions" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for User Defined Exceptions.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for User Defined Exceptions</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Design Java custom exceptions for business and technical failures with checked and unchecked contracts, Spring Boot advice, error codes, interactive labs, and 40 runnable examples.">
+  <title>User-Defined Exceptions in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/user-defined-exceptions.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/user-defined-exceptions.js" defer></script>
+</head>
+<body class="lesson-page custom-exceptions-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <svg class="custom-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="custom-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="custom-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Domain exception design</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>User-Defined Exceptions in Java</h1>
+    <p class="lesson-subtitle">Replace vague failures with business meaning. Design checked and unchecked exception contracts, preserve causes, and map application errors to safe Spring Boot API responses.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Enterprise design lab</span><span>40 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="builtin-exceptions.html">← Previous: Built-in Exceptions</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="checked-unchecked-exceptions.html">Next: Checked &amp; Unchecked →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard custom-scoreboard" aria-labelledby="custom-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="custom-quest-title">Exception Design Workshop</h2>
+          <p>Translate a domain rule into a meaningful type, preserve technical causes, and build safe responses at application boundaries.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="custom-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="custom-quiz-progress" max="25" value="0" aria-label="Custom exceptions quiz progress">0 of 25</progress>
+        <p id="custom-quiz-status" role="status" aria-live="polite">Start with the bank: replace `throw new Exception(...)` with a failure whose name explains the business rule.</p>
+      </div>
+      <div class="custom-xp-row"><span id="custom-xp">0 XP</span><span id="custom-challenge-count">0 / 20 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Give failures a name your whole system understands.</h2>
+        <p>Learn exception class design, business and technical boundaries, API error contracts, Spring Boot mapping, and enterprise debugging practices.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="user-defined-exceptions" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Banking problem</a><a href="#definition">What are custom exceptions?</a><a href="#why">Why create them?</a>
+        <a href="#checked">Checked custom exception</a><a href="#unchecked">Unchecked custom exception</a><a href="#comparison">Checked vs unchecked</a>
+        <a href="#hierarchy">Exception hierarchy</a><a href="#validation">Business validation examples</a><a href="#scenarios">Scenario explorer</a><a href="#codes">Error codes</a>
+        <a href="#chaining">Exception chaining</a><a href="#business-technical">Business vs technical</a>
+        <a href="#spring">Spring Boot layers</a><a href="#global-handler">Global exception handling</a><a href="#api-response">REST error response</a>
+        <a href="#architecture">Enterprise architecture</a><a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#examples">40 runnable examples</a><a href="#quizzes">25 quizzes</a><a href="#predictions">20 predictions</a>
+        <a href="#detective">20 detective challenges</a><a href="#design-challenges">20 design challenges</a><a href="#debugging">25 bug fixes</a>
+        <a href="#project">Banking mini-project</a><a href="#slideshow">10-slide recap</a><a href="#interview">Interview mode &amp; FAQs</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a business rule</p>
+          <h2>A withdrawal request is 50,000; available balance is 1,000</h2>
+          <p>This works technically, but the exception type tells a reader almost nothing:</p>
+          <pre><code class="language-java">throw new Exception("Insufficient Balance");</code></pre>
+          <p>A named exception communicates the business event in code and gives the API boundary a stable type to map:</p>
+          <pre><code class="language-java">throw new InsufficientBalanceException(
+    "BANK_101",
+    "Withdrawal exceeds available balance"
+);</code></pre>
+          <div class="custom-risk-flow" aria-label="A vague error is replaced by a business-specific exception and a meaningful response">
+            <span>Business rule fails</span><b aria-hidden="true">→</b><span>Named domain exception</span><b aria-hidden="true">→</b><span>Caller understands</span><b aria-hidden="true">→</b><strong>Safe response</strong>
+          </div>
+          <figure class="infographic custom-svg">
+            <svg viewBox="0 0 820 185" role="img" aria-labelledby="bank-title bank-desc">
+              <title id="bank-title">Insufficient balance becomes a meaningful banking exception</title><desc id="bank-desc">A withdrawal request is checked against the available balance, an InsufficientBalanceException carries a code, and a response boundary returns a safe message.</desc>
+              <rect x="22" y="49" width="160" height="70" rx="12" class="diagram-node"/><text x="102" y="78" text-anchor="middle" class="diagram-heading">withdraw(50000)</text><text x="102" y="100" text-anchor="middle" class="diagram-copy">balance 1000</text>
+              <path d="M184 84h45" class="diagram-arrow"/><rect x="231" y="49" width="162" height="70" rx="12" class="diagram-node diagram-node-accent"/><text x="312" y="78" text-anchor="middle" class="diagram-heading">Validate rule</text><text x="312" y="100" text-anchor="middle" class="diagram-copy">funds unavailable</text>
+              <path d="M395 84h44" class="diagram-arrow"/><rect x="441" y="49" width="196" height="70" rx="12" class="diagram-node diagram-node-warn"/><text x="539" y="78" text-anchor="middle" class="diagram-heading">InsufficientBalance</text><text x="539" y="100" text-anchor="middle" class="diagram-copy">BANK_101</text>
+              <path d="M639 84h42" class="diagram-arrow"/><rect x="683" y="49" width="120" height="70" rx="12" class="diagram-node diagram-node-good"/><text x="743" y="78" text-anchor="middle" class="diagram-heading">API maps</text><text x="743" y="100" text-anchor="middle" class="diagram-copy">safe response</text>
+              <text x="410" y="158" text-anchor="middle" class="diagram-copy">Meaningful type · stable code · actionable message · original cause when relevant</text>
+            </svg>
+            <figcaption>Exception names become part of the shared language between domain code, services, tests, and API handling.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Give domain failures a type</p>
+          <h2>What are user-defined exceptions?</h2>
+          <p>A user-defined exception is an application-owned class that extends <code>Exception</code>, <code>RuntimeException</code>, or another appropriate throwable type. It describes a failure that standard Java exceptions cannot express with enough application-specific meaning.</p>
+          <div class="custom-token-row"><code>InvalidAgeException</code><code>InsufficientBalanceException</code><code>ProductNotFoundException</code><code>SeatUnavailableException</code><code>UserAlreadyExistsException</code></div>
+          <div class="custom-equation"><span>Failure meaning</span><b>+</b><span>Domain type</span><b>+</b><span>Code / safe message</span><b>+</b><span>Cause when translated</span></div>
+          <p>Custom exceptions should be small and purposeful. Create one when the name, metadata, or handling policy adds a stable distinction—not merely to wrap every method call.</p>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Clarity across layers</p>
+          <h2>Why custom exceptions are useful</h2>
+          <div class="before-after-grid">
+            <article><span class="state-label state-bad">Generic failure</span><h3>Meaning is hidden</h3><pre><code class="language-java">throw new Exception("failed");</code></pre><p>Callers cannot tell whether this means a business rejection, missing data, or infrastructure outage.</p><div class="mini-flow"><span>Generic type</span><b>→</b><span>Broad catch / unclear API</span></div></article>
+            <article><span class="state-label state-good">Domain failure</span><h3>Intent is explicit</h3><pre><code class="language-java">throw new ProductOutOfStockException(sku);</code></pre><p>Tests, logs, service policy, and an API handler can distinguish a stock conflict from a database outage.</p><div class="mini-flow"><span>Named type</span><b>→</b><span>Focused handling</span></div></article>
+          </div>
+          <ul class="outcome-list"><li>Improve readability and debugging by naming the failed rule.</li><li>Support domain-driven design without leaking database or framework types upward.</li><li>Centralize exception-to-HTTP mapping at a web boundary.</li><li>Give clients stable error codes and safe messages.</li><li>Preserve the original technical cause for production support.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="checked">
+          <p class="section-kicker">04 · A compiler-enforced contract</p>
+          <h2>Creating a checked custom exception</h2>
+          <pre><code class="language-java">public class InvalidAgeException extends Exception {
+    public InvalidAgeException(String message) {
+        super(message);
+    }
+}</code></pre>
+          <ol class="line-walkthrough">
+            <li><code>extends Exception</code> (not RuntimeException) makes this checked.</li>
+            <li>The public constructor accepts a useful caller-facing explanation.</li>
+            <li><code>super(message)</code> stores it in the standard Throwable message.</li>
+            <li>Methods that throw it must catch it or declare it with <code>throws InvalidAgeException</code>.</li>
+          </ol>
+          <pre><code class="language-java">static void register(int age) throws InvalidAgeException {
+    if (age &lt; 18) throw new InvalidAgeException("must be at least 18");
+}</code></pre>
+          <p>Use a checked custom exception when requiring callers to acknowledge a failure is part of the intended API contract and callers can make a meaningful recovery decision.</p>
+        </section>
+
+        <section class="lesson-section" id="unchecked">
+          <p class="section-kicker">05 · A flexible application contract</p>
+          <h2>Creating an unchecked custom exception</h2>
+          <pre><code class="language-java">public class InsufficientBalanceException extends RuntimeException {
+    public InsufficientBalanceException(String message) {
+        super(message);
+    }
+}</code></pre>
+          <p>Extending <code>RuntimeException</code> means callers are not forced to catch or declare it. Spring Boot service and domain layers commonly use unchecked application exceptions and centralize web mapping with advice.</p>
+          <div class="callout"><strong>Design choice:</strong> unchecked does not mean “ignore.” Choose based on whether compiler-enforced handling improves the API, not because one style is universally correct.</div>
+        </section>
+
+        <section class="lesson-section" id="comparison">
+          <p class="section-kicker">06 · Choose a caller contract</p>
+          <h2>Checked vs unchecked custom exceptions</h2>
+          <div class="comparison-toolbar" role="group" aria-label="Highlight checked or unchecked custom exception">
+            <button type="button" class="compare-filter" data-exception-kind="all" aria-pressed="true">Show all</button>
+            <button type="button" class="compare-filter" data-exception-kind="checked" aria-pressed="false">Checked</button>
+            <button type="button" class="compare-filter" data-exception-kind="unchecked" aria-pressed="false">Unchecked</button>
+          </div>
+          <div class="table-wrap" role="region" aria-label="Scrollable checked and unchecked custom exception comparison" tabindex="0">
+            <table class="comparison-table" id="custom-comparison">
+              <thead><tr><th>Dimension</th><th data-kind="checked">Checked</th><th data-kind="unchecked">Unchecked</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Parent</th><td data-kind="checked">Exception (not RuntimeException)</td><td data-kind="unchecked">RuntimeException</td></tr>
+                <tr><th scope="row">Compiler enforcement</th><td data-kind="checked">Caller catches or declares</td><td data-kind="unchecked">No catch-or-declare requirement</td></tr>
+                <tr><th scope="row">Recovery expectation</th><td data-kind="checked">Caller can reasonably choose a recovery</td><td data-kind="unchecked">Often invalid input/state or centralized application policy</td></tr>
+                <tr><th scope="row">Business validation</th><td data-kind="checked">Useful when obligation belongs in API contract</td><td data-kind="unchecked">Common in service/domain layers when policy is centralized</td></tr>
+                <tr><th scope="row">Spring Boot practice</th><td data-kind="checked">Propagate where checked API obligation is valuable</td><td data-kind="unchecked">Commonly mapped by ControllerAdvice</td></tr>
+                <tr><th scope="row">Example</th><td data-kind="checked"><code>InvalidAgeException extends Exception</code></td><td data-kind="unchecked"><code>ProductNotFoundException extends RuntimeException</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="comparison-result" class="simulator-result" role="status" aria-live="polite">Both types can carry domain meaning; the difference is the compiler contract.</p>
+        </section>
+
+        <section class="lesson-section" id="hierarchy">
+          <p class="section-kicker">07 · Keep related failures discoverable</p>
+          <h2>Designing an exception hierarchy</h2>
+          <p>A modest hierarchy lets handlers group related failures without erasing specific types. Keep the root application exception abstract or focused; avoid deep trees built only for naming.</p>
+          <figure class="infographic custom-svg">
+            <svg viewBox="0 0 820 330" role="img" aria-labelledby="hierarchy-title hierarchy-desc">
+              <title id="hierarchy-title">Application exceptions branch into business and technical families</title><desc id="hierarchy-desc">ApplicationException branches into BusinessException and TechnicalException. BusinessException includes InvalidAge, InsufficientBalance, and ProductNotFound. TechnicalException includes Database, Network, and Cache exceptions.</desc>
+              <rect x="318" y="12" width="184" height="48" rx="11" class="diagram-node diagram-node-accent"/><text x="410" y="42" text-anchor="middle" class="diagram-heading">ApplicationException</text>
+              <path d="M363 62l-144 42m244-42 144 42" class="diagram-arrow"/>
+              <rect x="98" y="106" width="240" height="48" rx="11" class="diagram-node diagram-node-good"/><text x="218" y="136" text-anchor="middle" class="diagram-heading">BusinessException</text>
+              <rect x="482" y="106" width="240" height="48" rx="11" class="diagram-node diagram-node-warn"/><text x="602" y="136" text-anchor="middle" class="diagram-heading">TechnicalException</text>
+              <path d="M154 156l-65 42m126-42 0 42m126-42 64 42m-158 0v15m-95 0-19 20m114-20 0 20m0-20 114 20" class="diagram-arrow"/>
+              <path d="M540 156l-85 42m147-42 0 42m0-42 85 42m-232 0v15m-80 0-22 20m102-20 0 20m0-20 98 20" class="diagram-arrow"/>
+              <rect x="14" y="200" width="150" height="42" rx="9" class="diagram-node"/><text x="89" y="226" text-anchor="middle" class="diagram-copy">InvalidAge</text>
+              <rect x="175" y="200" width="180" height="42" rx="9" class="diagram-node"/><text x="265" y="226" text-anchor="middle" class="diagram-copy">InsufficientBalance</text>
+              <rect x="369" y="200" width="150" height="42" rx="9" class="diagram-node"/><text x="444" y="226" text-anchor="middle" class="diagram-copy">ProductNotFound</text>
+              <rect x="532" y="200" width="150" height="42" rx="9" class="diagram-node"/><text x="607" y="226" text-anchor="middle" class="diagram-copy">DatabaseFailure</text>
+              <rect x="18" y="276" width="150" height="42" rx="9" class="diagram-node"/><text x="93" y="302" text-anchor="middle" class="diagram-copy">NetworkFailure</text>
+              <rect x="176" y="276" width="150" height="42" rx="9" class="diagram-node"/><text x="251" y="302" text-anchor="middle" class="diagram-copy">CacheFailure</text>
+              <text x="603" y="300" text-anchor="middle" class="diagram-copy">specific leaf types for policy</text>
+            </svg>
+            <figcaption>Choose a parent class deliberately—BusinessException and TechnicalException can be distinct families.</figcaption>
+          </figure>
+          <div class="callout"><strong>Hierarchy rule:</strong> every child shares its parent's checked or unchecked behavior. A checked parent extending Exception makes all subclasses checked; a parent extending RuntimeException makes them unchecked.</div>
+        </section>
+
+        <section class="lesson-section" id="validation">
+          <p class="section-kicker">08 · Domain rules in practice</p>
+          <h2>Custom validation examples</h2>
+          <div class="domain-grid">
+            <article><h3>Student registration</h3><p><code>InvalidAgeException</code> names an enrollment policy failure.</p><pre><code class="language-java">if (age &lt; 16) throw new InvalidAgeException("minimum age is 16");</code></pre></article>
+            <article><h3>Banking</h3><p><code>InsufficientBalanceException</code> distinguishes a declined withdrawal.</p><pre><code class="language-java">if (amount &gt; balance) throw new InsufficientBalanceException(...);</code></pre></article>
+            <article><h3>E-commerce</h3><p><code>ProductOutOfStockException</code> lets checkout explain an inventory conflict.</p><pre><code class="language-java">throw new ProductOutOfStockException(sku, available);</code></pre></article>
+            <article><h3>Airline reservation</h3><p><code>SeatUnavailableException</code> represents a concurrency-sensitive booking conflict.</p><pre><code class="language-java">throw new SeatUnavailableException(flightId, seat);</code></pre></article>
+            <article><h3>Hospital management</h3><p><code>PatientNotFoundException</code> identifies an absent patient record without exposing protected data.</p><pre><code class="language-java">throw new PatientNotFoundException(patientId);</code></pre></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">09 · Explore real-life business rules</p>
+          <h2>Custom exception scenario explorer</h2>
+          <p>Reveal a focused exception design for each domain, including the response boundary and safety concern.</p>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="codes">
+          <p class="section-kicker">10 · Stable operational vocabulary</p>
+          <h2>Error codes, monitoring, and production support</h2>
+          <div class="error-code-grid">
+            <article><code>BANK_101</code><strong>Insufficient funds</strong><span>Business decline; no debit occurs.</span></article>
+            <article><code>USER_201</code><strong>User already exists</strong><span>Registration conflict; safe retry path.</span></article>
+            <article><code>ORDER_301</code><strong>Order not found</strong><span>Lookup result mapped to not-found response.</span></article>
+            <article><code>PAYMENT_401</code><strong>Payment rejected</strong><span>Stable support and monitoring identifier.</span></article>
+          </div>
+          <p>Keep codes stable, documented, and non-sensitive. Include them in structured logs and API responses; attach correlation/trace IDs for support. Avoid encoding stack traces, SQL, credentials, or personal data in a public code or message.</p>
+        </section>
+
+        <section class="lesson-section" id="chaining">
+          <p class="section-kicker">10 · Preserve the original evidence</p>
+          <h2>Exception chaining and root cause preservation</h2>
+          <pre><code class="language-java">try {
+    repository.transfer(from, to, amount);
+} catch (SQLException cause) {
+    throw new TransferFailedException(
+        "BANK_109",
+        "Transfer could not be completed",
+        cause
+    );
+}</code></pre>
+          <p>A higher-level exception can explain application meaning while retaining a lower-level cause. The cause chain helps operators diagnose the database, network, or vendor failure without making infrastructure types part of every upper-layer API.</p>
+          <div class="chain-flow"><span>SQLException</span><b>cause</b><span>TransferFailedException</span><b>maps to</b><span>safe response + trace ID</span></div>
+          <div class="callout"><strong>Logging strategy:</strong> preserve causes and log once where the application has useful context. Avoid logging and rethrowing the same stack at every layer.</div>
+        </section>
+
+        <section class="lesson-section" id="business-technical">
+          <p class="section-kicker">11 · Separate domain intent from infrastructure</p>
+          <h2>Business exceptions vs technical exceptions</h2>
+          <div class="table-wrap" role="region" aria-label="Scrollable business versus technical exception comparison" tabindex="0">
+            <table class="comparison-table">
+              <thead><tr><th>Dimension</th><th>Business exception</th><th>Technical exception</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Meaning</th><td>Domain rule or expected business outcome</td><td>Infrastructure or integration failure</td></tr>
+                <tr><th scope="row">Examples</th><td>InvalidAgeException, InsufficientBalanceException, SeatUnavailableException</td><td>SQLException, IOException, ConnectException</td></tr>
+                <tr><th scope="row">Typical response</th><td>Validation message, conflict, or domain result</td><td>Retry policy, rollback, fallback, or service-unavailable response</td></tr>
+                <tr><th scope="row">Ownership</th><td>Domain/application layer</td><td>Adapter/repository/integration layer</td></tr>
+                <tr><th scope="row">Cause handling</th><td>May have no technical cause</td><td>Preserve low-level cause while translating when useful</td></tr>
+                <tr><th scope="row">Client detail</th><td>Stable code and safe actionable message</td><td>Generic safe response plus correlation ID</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Do not convert every technical failure into a business rejection. A database outage is not “customer not found,” and a business decline is not an internal-server error by default.</p>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">12 · Keep responsibilities at the right layer</p>
+          <h2>Custom exceptions in Spring Boot</h2>
+          <div class="spring-exception-grid">
+            <article><h3>Service layer</h3><pre><code class="language-java">throw new EmployeeNotFoundException(employeeId);</code></pre><p>Express domain/application meaning; avoid HTTP details in core services.</p></article>
+            <article><h3>Validation layer</h3><pre><code class="language-java">throw new InvalidUserException("USER_201", message);</code></pre><p>Use Bean Validation for declarative constraints and domain types for business rules.</p></article>
+            <article><h3>Repository layer</h3><pre><code class="language-java">throw new EmployeeStoreException("EMP_503", cause);</code></pre><p>Translate vendor exceptions only when the abstraction adds value; preserve cause.</p></article>
+          </div>
+          <figure class="infographic custom-svg">
+            <svg viewBox="0 0 820 165" role="img" aria-labelledby="spring-title">
+              <title id="spring-title">Spring Boot layers propagate application exceptions to a global handler</title>
+              <rect x="20" y="44" width="145" height="65" rx="12" class="diagram-node"/><text x="92" y="71" text-anchor="middle" class="diagram-heading">Controller</text><text x="92" y="93" text-anchor="middle" class="diagram-copy">HTTP boundary</text>
+              <path d="M167 76h37" class="diagram-arrow"/><rect x="206" y="44" width="145" height="65" rx="12" class="diagram-node diagram-node-accent"/><text x="278" y="71" text-anchor="middle" class="diagram-heading">Service</text><text x="278" y="93" text-anchor="middle" class="diagram-copy">business exception</text>
+              <path d="M353 76h37" class="diagram-arrow"/><rect x="392" y="44" width="145" height="65" rx="12" class="diagram-node"/><text x="464" y="71" text-anchor="middle" class="diagram-heading">Repository</text><text x="464" y="93" text-anchor="middle" class="diagram-copy">technical cause</text>
+              <path d="M539 76h37" class="diagram-arrow"/><rect x="578" y="44" width="220" height="65" rx="12" class="diagram-node diagram-node-good"/><text x="688" y="71" text-anchor="middle" class="diagram-heading">ControllerAdvice</text><text x="688" y="93" text-anchor="middle" class="diagram-copy">status + safe body</text>
+              <text x="410" y="145" text-anchor="middle" class="diagram-copy">Translate only at boundaries; keep domain logic independent of web response classes.</text>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="global-handler">
+          <p class="section-kicker">13 · One consistent web boundary</p>
+          <h2>Global exception handling with ControllerAdvice</h2>
+          <p>In Spring MVC, <code>@ControllerAdvice</code> and <code>@ExceptionHandler</code> centralize exception-to-response mapping. Here is a complete illustrative handler; framework imports are intentionally omitted from the standalone Java demo collection.</p>
+          <pre><code class="language-java">@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(InsufficientBalanceException.class)
+    ResponseEntity&lt;ApiError&gt; insufficientFunds(InsufficientBalanceException error) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(new ApiError(error.getCode(), "Withdrawal exceeds available balance"));
+    }
+}</code></pre>
+          <ul><li>Map known business types to documented statuses and safe messages.</li><li>Map unexpected technical failures to a generic response and correlation ID.</li><li>Keep detailed causes in protected logs/telemetry.</li><li>Do not duplicate the same catch-and-log code in every controller.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="api-response">
+          <p class="section-kicker">14 · Stable client contracts</p>
+          <h2>REST API error response design</h2>
+          <pre><code class="language-json">{
+  "errorCode": "BANK_101",
+  "message": "Insufficient balance",
+  "timestamp": "2026-12-01T10:15:00",
+  "traceId": "01J4K8..."
+}</code></pre>
+          <p>Enterprise error responses should use stable machine-readable codes, concise safe messages, consistent timestamps, and trace identifiers. Do not expose Java class names, raw SQL, stack traces, credentials, or customer data.</p>
+          <figure class="infographic custom-svg">
+            <svg viewBox="0 0 820 150" role="img" aria-labelledby="api-title">
+              <title id="api-title">A custom exception maps to a structured and safe REST error response</title>
+              <rect x="20" y="42" width="165" height="62" rx="12" class="diagram-node diagram-node-warn"/><text x="102" y="68" text-anchor="middle" class="diagram-heading">Domain error</text><text x="102" y="90" text-anchor="middle" class="diagram-copy">typed exception</text>
+              <path d="M187 73h38" class="diagram-arrow"/><rect x="227" y="42" width="165" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="309" y="68" text-anchor="middle" class="diagram-heading">Global handler</text><text x="309" y="90" text-anchor="middle" class="diagram-copy">type → status</text>
+              <path d="M394 73h38" class="diagram-arrow"/><rect x="434" y="42" width="180" height="62" rx="12" class="diagram-node diagram-node-good"/><text x="524" y="68" text-anchor="middle" class="diagram-heading">Safe error body</text><text x="524" y="90" text-anchor="middle" class="diagram-copy">code · message</text>
+              <path d="M616 73h38" class="diagram-arrow"/><rect x="656" y="42" width="146" height="62" rx="12" class="diagram-node"/><text x="729" y="68" text-anchor="middle" class="diagram-heading">Trace ID</text><text x="729" y="90" text-anchor="middle" class="diagram-copy">support lookup</text>
+            </svg>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="architecture">
+          <p class="section-kicker">15 · Enterprise exception architecture</p>
+          <h2>Propagate meaning through layers</h2>
+          <p>Infrastructure failures start near repositories or integrations. Translate them only when moving across an abstraction boundary that adds meaning. The global handler then maps an application outcome to a REST response.</p>
+          <div class="architecture-flow"><span>Controller</span><b>↓</b><span>Service</span><b>↓</b><span>Repository</span><b>↓</b><span>Database</span></div>
+          <div class="architecture-flow architecture-exception"><span>Repository Exception</span><b>↓</b><span>Application / Business Exception</span><b>↓</b><span>Global Handler</span><b>↓</b><span>REST Response</span></div>
+          <figure class="infographic custom-svg">
+            <svg viewBox="0 0 820 165" role="img" aria-labelledby="pipeline-title">
+              <title id="pipeline-title">Repository failures are translated into application meaning and handled globally</title>
+              <rect x="20" y="44" width="160" height="65" rx="12" class="diagram-node diagram-node-warn"/><text x="100" y="70" text-anchor="middle" class="diagram-heading">Repository</text><text x="100" y="92" text-anchor="middle" class="diagram-copy">SQLException</text>
+              <path d="M182 76h38" class="diagram-arrow"/><rect x="222" y="44" width="180" height="65" rx="12" class="diagram-node"/><text x="312" y="70" text-anchor="middle" class="diagram-heading">Translate</text><text x="312" y="92" text-anchor="middle" class="diagram-copy">preserve cause</text>
+              <path d="M404 76h38" class="diagram-arrow"/><rect x="444" y="44" width="166" height="65" rx="12" class="diagram-node diagram-node-accent"/><text x="527" y="70" text-anchor="middle" class="diagram-heading">Application</text><text x="527" y="92" text-anchor="middle" class="diagram-copy">stable error code</text>
+              <path d="M612 76h38" class="diagram-arrow"/><rect x="652" y="44" width="152" height="65" rx="12" class="diagram-node diagram-node-good"/><text x="728" y="70" text-anchor="middle" class="diagram-heading">API handler</text><text x="728" y="92" text-anchor="middle" class="diagram-copy">safe response</text>
+            </svg>
+            <figcaption>Keep technical details for diagnostics and business semantics for application policy.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">16 · Design intentionally</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="mistake-grid">
+            <article><h3>Exception class with no parent</h3><pre><code class="language-java">class MyException { }</code></pre><p>It is not throwable. Extend Exception or RuntimeException.</p></article>
+            <article><h3>Poorly named generic type</h3><pre><code class="language-java">class Problem extends RuntimeException { }</code></pre><p>Name the domain condition, such as ProductOutOfStockException.</p></article>
+            <article><h3>Throw generic Exception</h3><pre><code class="language-java">throw new Exception();</code></pre><p>It forces broad handling and hides the business reason.</p></article>
+            <article><h3>Discard the cause</h3><pre><code class="language-java">throw new StoreException(e.getMessage());</code></pre><p>Use a cause constructor so operators retain the root failure.</p></article>
+            <article><h3>Put HTTP status in domain core</h3><pre><code class="language-java">throw new ResponseStatusException(...);</code></pre><p>Keep transport mapping at the web boundary where possible.</p></article>
+            <article><h3>Overbuild the hierarchy</h3><pre><code class="language-java">class BaseFailure extends Exception { }</code></pre><p>Add parent classes only when callers use shared policy or metadata.</p></article>
+          </div>
+          <ul class="best-practice-list"><li>Use business-oriented names and focused exception classes.</li><li>Choose checked vs unchecked based on caller responsibility.</li><li>Include stable error codes and actionable, non-sensitive messages.</li><li>Preserve root causes when wrapping technical exceptions.</li><li>Map known application exceptions centrally and return structured API responses.</li><li>Log once at the boundary with context, trace ID, and protected diagnostics.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">17 · Learn by running</p>
+          <h2>40 runnable Java 17 examples</h2>
+          <p>All demos are self-contained classes and use only the JDK. Copy each snippet into a file named after its public class, then compile with <code>javac --release 17 ExampleName.java</code>. Spring-specific patterns are standalone analogues unless stated otherwise.</p>
+          <div id="example-list" class="custom-example-list"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">18 · Check your understanding</p>
+          <h2>25 interactive quizzes</h2>
+          <div id="quiz-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">19 · Predict before you run</p>
+          <h2>20 custom exception code predictions</h2>
+          <p>Predict the exception type, message, and whether control reaches a caller or handler.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="detective">
+          <p class="section-kicker">20 · Identify the contract</p>
+          <h2>20 Exception Detective challenges</h2>
+          <p>Study the requirement and snippet. Before revealing the diagnosis, decide the root cause, exception type, business name, and safe message.</p>
+          <div id="detective-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="design-challenges">
+          <p class="section-kicker">21 · Choose an exception strategy</p>
+          <h2>20 Exception Design Challenges</h2>
+          <p>Choose whether this failure calls for a checked custom exception, an unchecked custom exception, or an existing Java exception.</p>
+          <div id="design-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">22 · Find and fix the bug</p>
+          <h2>25 custom exception bug-fixing challenges</h2>
+          <div id="debug-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="project">
+          <p class="section-kicker">23 · Put the pieces together</p>
+          <h2>Mini-project: Enterprise Banking System</h2>
+          <p>Design a small banking flow using a custom exception hierarchy, validation exceptions, stable error codes, global handling, REST response shape, and a deliberate logging strategy.</p>
+          <div class="project-requirements">
+            <article><strong>Hierarchy</strong><span>ApplicationException → BusinessException / TechnicalException.</span></article>
+            <article><strong>Validation</strong><span>Reject malformed account numbers and invalid amount/state.</span></article>
+            <article><strong>Error contract</strong><span>Use BANK_101 and safe messages; preserve technical causes.</span></article>
+            <article><strong>Global mapping</strong><span>Translate application errors to HTTP-style responses once.</span></article>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">public class EnterpriseBankingProject {
+    static class ApplicationException extends RuntimeException {
+        private final String code;
+        ApplicationException(String code, String message) { super(message); this.code = code; }
+        ApplicationException(String code, String message, Throwable cause) { super(message, cause); this.code = code; }
+        String code() { return code; }
+    }
+    static final class InsufficientBalanceException extends ApplicationException {
+        InsufficientBalanceException() { super("BANK_101", "Withdrawal exceeds available balance"); }
+    }
+    static final class TechnicalFailure extends ApplicationException {
+        TechnicalFailure(Throwable cause) { super("BANK_503", "Banking service temporarily unavailable", cause); }
+    }
+    static final class Account {
+        private int balance;
+        Account(int balance) {
+            if (balance &lt; 0) throw new IllegalArgumentException("balance cannot be negative");
+            this.balance = balance;
+        }
+        int withdraw(int amount) {
+            if (amount &lt;= 0) throw new IllegalArgumentException("amount must be positive");
+            if (amount &gt; balance) throw new InsufficientBalanceException();
+            balance -= amount;
+            return balance;
+        }
+    }
+    record ApiError(String errorCode, String message, String traceId) {}
+    static ApiError map(ApplicationException error, String traceId) {
+        return new ApiError(error.code(), error.getMessage(), traceId);
+    }
+    public static void main(String[] args) {
+        Account account = new Account(1_000);
+        try {
+            System.out.println("remaining=" + account.withdraw(50_000));
+        } catch (ApplicationException error) {
+            ApiError response = map(error, "TRACE-42");
+            System.out.println(response.errorCode() + ": " + response.message());
+        }
+    }
+}</code></pre>
+            <p>In production, keep this application contract independent of HTTP classes. A ControllerAdvice mapper selects status codes, while structured logs record the trace ID and protected cause once.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">24 · Review in ten steps</p>
+          <h2>Mastering User Defined Exceptions Step-by-Step</h2>
+          <div class="slideshow custom-slideshow" aria-roledescription="carousel">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">25 · Explain your reasoning</p><h2>Interview mode</h2><p>Turn on follow-up questions and interviewer traps while reviewing model answers.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+          <h3>Quick reference FAQs</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>When should I create a custom exception?</summary><p>Create one when the failure has stable domain/application meaning that helps callers, tests, monitoring, or API mapping distinguish it.</p></details>
+            <details class="faq-item"><summary>Should custom exceptions extend Exception or RuntimeException?</summary><p>Choose based on whether catch-or-declare enforcement meaningfully improves the public contract and caller recovery.</p></details>
+            <details class="faq-item"><summary>Should exception classes contain HTTP status codes?</summary><p>Usually keep domain exceptions transport-independent and map them to HTTP at the web boundary.</p></details>
+            <details class="faq-item"><summary>Why preserve a cause?</summary><p>The cause chain retains low-level diagnostic evidence after translating into application meaning.</p></details>
+            <details class="faq-item"><summary>Should I create a hierarchy for every exception?</summary><p>No. Add shared parents only when they provide common policy, metadata, or handling behavior.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section custom-takeaways">
+          <p class="section-kicker">The short version</p><h2>Key takeaways</h2>
+          <ul><li>Custom exceptions give application failures names that reflect domain meaning.</li><li>Extending Exception creates a checked type; extending RuntimeException creates an unchecked type.</li><li>Build shallow hierarchies around real caller policies, not taxonomy for its own sake.</li><li>Preserve technical causes and use stable error codes with safe messages.</li><li>Keep services transport-independent and map errors centrally at the web boundary.</li><li>Log once with context and trace IDs; never leak secrets or stack traces to API clients.</li></ul>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

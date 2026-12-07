@@ -1,1 +1,592 @@
-<!doctype html><html><head><title>Exceptions Overview</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Exceptions Overview</h1><a class="btn btn-secondary" href="interface.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="try-catch-finally.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="exceptions-overview" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Exceptions Overview.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Exceptions Overview</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java exceptions with checked and unchecked types, propagation, stack traces, JVM flow, Spring Boot foundations, interactive challenges, and 30 runnable Java 17 examples.">
+  <title>Exceptions in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/exceptions-overview.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/exceptions-overview.js" defer></script>
+</head>
+<body class="lesson-page exceptions-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <svg class="exceptions-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="exception-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="exceptions-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Robust program flow</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Exceptions in Java</h1>
+    <p class="lesson-subtitle">Understand how Java represents failures, how the JVM searches for a handler, and how to design clear recovery paths—from a first stack trace to Spring Boot boundaries.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>30 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="interface.html">← Previous: Interfaces</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="try-catch-finally.html">Next: Try, Catch &amp; Finally →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard exceptions-scoreboard" aria-labelledby="exception-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="exception-quest-title">Exception Response Studio</h2>
+          <p>Trace failures, distinguish recoverable conditions from serious JVM problems, and practice choosing a useful response.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="exception-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="exception-quiz-progress" max="25" value="0" aria-label="Exception quiz progress">0 of 25</progress>
+        <p id="exception-quiz-announcement" role="status" aria-live="polite">Start with the ATM: a failed withdrawal is a condition to handle, not a reason to crash the whole app.</p>
+      </div>
+      <div class="exception-xp-row"><span id="exception-xp">0 XP</span><span id="exception-challenge-count">0 / 20 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Make failure explicit. Keep the system dependable.</h2>
+        <p>Learn throwable types, checked contracts, runtime bugs, propagation, stack traces, safe recovery, and enterprise exception boundaries.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="exceptions-overview" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">ATM problem</a><a href="#definition">What is an exception?</a><a href="#why">Why handling matters</a>
+        <a href="#hierarchy">Throwable hierarchy</a><a href="#errors">Errors</a><a href="#checked">Checked exceptions</a>
+        <a href="#unchecked">Unchecked exceptions</a><a href="#comparison">Checked vs unchecked</a><a href="#common-runtime">Runtime exceptions</a>
+        <a href="#lifecycle">Exception lifecycle</a><a href="#default-handler">Default JVM handler</a><a href="#propagation">Propagation</a>
+        <a href="#stack-trace">Read a stack trace</a><a href="#flow">Program flow</a><a href="#enterprise">Enterprise scenarios</a>
+        <a href="#scenarios">Scenario explorer</a><a href="#spring">Spring Boot</a><a href="#api-errors">API error responses</a><a href="#sources">Common sources</a>
+        <a href="#strategy">Handling strategy</a><a href="#mistakes">Best practices</a><a href="#jvm">JVM perspective</a>
+        <a href="#modern">Modern Java</a><a href="#examples">30 runnable examples</a><a href="#quizzes">25 quizzes</a>
+        <a href="#predictions">20 predictions</a><a href="#decisions">20 design challenges</a><a href="#debugging">20 debugging exercises</a>
+        <a href="#mini-project">ATM mini project</a><a href="#slideshow">10-slide recap</a><a href="#interview">Interview mode &amp; FAQs</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a real failure</p>
+          <h2>A bank customer asks to withdraw 5,000</h2>
+          <p>A withdrawal can fail for understandable reasons: insufficient balance, a bad PIN, a network timeout, or an unavailable ledger. The application should protect account state, explain what happened, and recover where it can—not terminate the entire service.</p>
+          <pre><code class="language-java">withdraw(5_000);</code></pre>
+          <div class="exception-risk-flow" aria-label="Unexpected problem leads to an application crash without controlled recovery">
+            <span>Unexpected problem</span><b aria-hidden="true">→</b><span>Uncontrolled failure</span><b aria-hidden="true">→</b><span>Poor user experience</span><b aria-hidden="true">→</b><strong>Controlled response</strong>
+          </div>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 218" role="img" aria-labelledby="atm-flow-title atm-flow-desc">
+              <title id="atm-flow-title">ATM failure workflow</title><desc id="atm-flow-desc">A withdrawal request is validated, a failure is represented, a handler chooses a recovery, and the customer receives a safe response.</desc>
+              <rect x="22" y="62" width="160" height="78" rx="14" class="diagram-node"/><text x="102" y="92" text-anchor="middle" class="diagram-heading">Withdrawal</text><text x="102" y="117" text-anchor="middle" class="diagram-copy">request</text>
+              <path d="M183 101h55" class="diagram-arrow"/><rect x="240" y="62" width="168" height="78" rx="14" class="diagram-node diagram-node-accent"/><text x="324" y="92" text-anchor="middle" class="diagram-heading">Validate</text><text x="324" y="117" text-anchor="middle" class="diagram-copy">PIN · funds · ledger</text>
+              <path d="M409 101h55" class="diagram-arrow"/><rect x="466" y="62" width="155" height="78" rx="14" class="diagram-node diagram-node-warn"/><text x="543" y="92" text-anchor="middle" class="diagram-heading">Failure</text><text x="543" y="117" text-anchor="middle" class="diagram-copy">exception condition</text>
+              <path d="M622 101h55" class="diagram-arrow"/><rect x="679" y="62" width="120" height="78" rx="14" class="diagram-node diagram-node-good"/><text x="739" y="92" text-anchor="middle" class="diagram-heading">Respond</text><text x="739" y="117" text-anchor="middle" class="diagram-copy">safe message</text>
+              <text x="410" y="187" text-anchor="middle" class="diagram-copy">Handle known failures deliberately; preserve the original cause when translating an error.</text>
+            </svg>
+            <figcaption>Exceptions separate ordinary success flow from exceptional conditions so a boundary can choose a response.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · The core idea</p>
+          <h2>What is an exception?</h2>
+          <p>An <strong>exception</strong> is an object describing an abnormal condition that interrupts the current normal flow. When an operation cannot complete as expected, Java creates or receives a throwable object and transfers control to a matching handler—or lets the condition propagate.</p>
+          <div class="exception-equation" aria-label="An exception consists of a type, message, and optional cause and stack trace">
+            <span>Throwable type</span><b>+</b><span>Message</span><b>+</b><span>Cause / stack trace</span>
+          </div>
+          <p>For example, integer division by zero causes an <code>ArithmeticException</code>. The statement after the division does not run unless a suitable handler recovers control.</p>
+          <pre><code class="language-java">System.out.println(10 / 0); // throws ArithmeticException before printing a result
+System.out.println("This line is skipped if the exception is uncaught");</code></pre>
+          <div class="callout"><strong>Vocabulary:</strong> “throw” means a throwable is raised; “catch” means a handler accepts it. The language mechanism is useful for failures, but it does not replace input validation or normal conditional logic.</div>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Reliability</p>
+          <h2>Why exception handling exists</h2>
+          <div class="before-after-grid">
+            <article><span class="state-label state-bad">Without a response plan</span><h3>Failure leaks outward</h3><p>The process may terminate, a request may return an opaque server error, or partially changed data may remain. Users and operators receive little guidance.</p><div class="mini-flow"><span>Failure</span><b>→</b><span>Crash / confusing output</span></div></article>
+            <article><span class="state-label state-good">With deliberate handling</span><h3>Recover or fail safely</h3><p>Validate at the boundary, handle expected conditions, preserve diagnostics, and return a clear outcome. Reliability means controlled failure—not pretending every operation succeeds.</p><div class="mini-flow"><span>Failure</span><b>→</b><span>Useful recovery / response</span></div></article>
+          </div>
+          <ul class="outcome-list"><li>Keep unrelated requests and workflows available.</li><li>Protect invariants and avoid reporting false success.</li><li>Give users actionable messages while retaining details for operations staff.</li><li>Make failures visible to monitoring and logs without exposing secrets.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="hierarchy">
+          <p class="section-kicker">04 · Every throwable has a type</p>
+          <h2>The Java exception hierarchy</h2>
+          <p><code>Throwable</code> is the root type for objects that can be thrown. Its two direct branches are <code>Error</code> and <code>Exception</code>. <code>RuntimeException</code> is a subclass of <code>Exception</code>.</p>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 290" role="img" aria-labelledby="hierarchy-title hierarchy-desc">
+              <title id="hierarchy-title">Java Throwable hierarchy</title><desc id="hierarchy-desc">Object is the parent of Throwable; Throwable branches to Error and Exception; Exception branches to RuntimeException and other checked exceptions.</desc>
+              <rect x="336" y="16" width="148" height="48" rx="12" class="diagram-node"/><text x="410" y="46" text-anchor="middle" class="diagram-heading">Object</text>
+              <path d="M410 65v28" class="diagram-arrow"/><rect x="336" y="95" width="148" height="48" rx="12" class="diagram-node diagram-node-accent"/><text x="410" y="125" text-anchor="middle" class="diagram-heading">Throwable</text>
+              <path d="M370 144l-138 36m218-36 138 36" class="diagram-arrow"/>
+              <rect x="124" y="184" width="180" height="52" rx="12" class="diagram-node diagram-node-warn"/><text x="214" y="216" text-anchor="middle" class="diagram-heading">Error</text>
+              <rect x="516" y="184" width="180" height="52" rx="12" class="diagram-node diagram-node-good"/><text x="606" y="216" text-anchor="middle" class="diagram-heading">Exception</text>
+              <path d="M570 237l-55 27m146-27 55 27" class="diagram-arrow"/>
+              <rect x="406" y="259" width="206" height="27" rx="9" class="diagram-node"/><text x="509" y="278" text-anchor="middle" class="diagram-copy">RuntimeException (unchecked)</text>
+              <rect x="630" y="259" width="174" height="27" rx="9" class="diagram-node"/><text x="717" y="278" text-anchor="middle" class="diagram-copy">Other exceptions (checked)</text>
+            </svg>
+            <figcaption>RuntimeException is unchecked; other Exception subtypes are checked, except Error branches which are also unchecked.</figcaption>
+          </figure>
+          <div class="callout"><strong>Compiler rule:</strong> checked means the compiler requires handling or declaration for relevant operations. It does not mean “more serious”; unchecked does not mean “unimportant.”</div>
+        </section>
+
+        <section class="lesson-section" id="errors">
+          <p class="section-kicker">05 · Errors are not ordinary application failures</p>
+          <h2>Errors vs exceptions</h2>
+          <div class="error-exception-grid">
+            <article><span class="state-label state-bad">Error</span><h3>Serious JVM or environment problem</h3><p>Examples include <code>OutOfMemoryError</code>, <code>StackOverflowError</code>, and <code>VirtualMachineError</code>. Applications generally should not catch <code>Error</code> to continue as if the system were healthy.</p><p>Cleanup and controlled shutdown may matter, but recovery is often unreliable because runtime invariants or resources may already be compromised.</p></article>
+            <article><span class="state-label state-good">Exception</span><h3>Condition application code may handle</h3><p>Examples include invalid user input, an unavailable file, or a network timeout. Code can often retry, ask for corrected input, return a failure result, or translate the exception at a boundary.</p><p>Do not catch broadly just because recovery is possible in theory. Catch only when you can make a meaningful decision.</p></article>
+          </div>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 160" role="img" aria-labelledby="error-tree-title">
+              <title id="error-tree-title">Error and exception are sibling branches under Throwable</title>
+              <rect x="337" y="10" width="146" height="42" rx="10" class="diagram-node diagram-node-accent"/><text x="410" y="37" text-anchor="middle" class="diagram-heading">Throwable</text>
+              <path d="M372 53l-146 40m222-40 146 40" class="diagram-arrow"/>
+              <rect x="132" y="97" width="190" height="48" rx="12" class="diagram-node diagram-node-warn"/><text x="227" y="126" text-anchor="middle" class="diagram-heading">Error · serious condition</text>
+              <rect x="498" y="97" width="190" height="48" rx="12" class="diagram-node diagram-node-good"/><text x="593" y="126" text-anchor="middle" class="diagram-heading">Exception · application</text>
+            </svg>
+            <figcaption>Both can be thrown, but they signal different recovery expectations.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="checked">
+          <p class="section-kicker">06 · Compile-time contract</p>
+          <h2>Checked exceptions</h2>
+          <p>A checked exception is an <code>Exception</code> subtype that is not a <code>RuntimeException</code>. If a call may throw one, Java requires the caller to <strong>catch</strong> it or declare it with <code>throws</code> (unless a broader permitted declaration applies).</p>
+          <div class="exception-workflow"><span>API declares checked failure</span><b>→</b><span>Caller considers handling</span><b>→</b><span>Catch or propagate in signature</span></div>
+          <p>Typical examples are <code>IOException</code>, <code>FileNotFoundException</code>, <code>SQLException</code>, and <code>ClassNotFoundException</code>. These types often describe environmental or integration failures a caller might reasonably recover from.</p>
+          <pre><code class="language-java">static String readFirstLine(Path path) throws IOException {
+    try (var reader = Files.newBufferedReader(path)) {
+        return reader.readLine();
+    }
+}</code></pre>
+          <p><code>throws</code> documents possible propagation; it does not handle the problem. A caller farther up the stack must make the response decision.</p>
+        </section>
+
+        <section class="lesson-section" id="unchecked">
+          <p class="section-kicker">07 · Runtime contract</p>
+          <h2>Unchecked exceptions</h2>
+          <p>Unchecked exceptions are <code>RuntimeException</code> subtypes. Java does not require each method to catch or declare them. They often signal programming defects, violated preconditions, or invalid state; prevent them with validation and sound invariants where possible.</p>
+          <div class="exception-token-row"><code>NullPointerException</code><code>ArithmeticException</code><code>ArrayIndexOutOfBoundsException</code><code>NumberFormatException</code><code>ClassCastException</code></div>
+          <p>Some unchecked exceptions are appropriate for caller mistakes, such as <code>IllegalArgumentException</code> for a value outside an API's accepted range. “Unchecked” is a compiler classification, not a recommendation to ignore the failure.</p>
+        </section>
+
+        <section class="lesson-section" id="comparison">
+          <p class="section-kicker">08 · Choose based on contract, not severity</p>
+          <h2>Checked vs unchecked exceptions</h2>
+          <div class="comparison-toolbar" role="group" aria-label="Highlight exception comparison">
+            <button type="button" class="compare-filter" data-exception-filter="all" aria-pressed="true">Show all</button>
+            <button type="button" class="compare-filter" data-exception-filter="checked" aria-pressed="false">Checked</button>
+            <button type="button" class="compare-filter" data-exception-filter="unchecked" aria-pressed="false">Unchecked</button>
+          </div>
+          <div class="table-wrap" role="region" aria-label="Scrollable checked and unchecked comparison" tabindex="0">
+            <table class="comparison-table exception-comparison" id="exception-comparison">
+              <thead><tr><th>Dimension</th><th data-kind="checked">Checked</th><th data-kind="unchecked">Unchecked</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Hierarchy</th><td data-kind="checked">Exception subtype, not RuntimeException</td><td data-kind="unchecked">RuntimeException subtype (or Error)</td></tr>
+                <tr><th scope="row">Compiler</th><td data-kind="checked">Must catch or declare</td><td data-kind="unchecked">No catch/declare requirement</td></tr>
+                <tr><th scope="row">Common meaning</th><td data-kind="checked">Recoverable environmental condition may be part of API contract</td><td data-kind="unchecked">Programming defect, invalid argument, or violated invariant often</td></tr>
+                <tr><th scope="row">Examples</th><td data-kind="checked">IOException, SQLException</td><td data-kind="unchecked">NullPointerException, IllegalArgumentException</td></tr>
+                <tr><th scope="row">Caller choice</th><td data-kind="checked">Handle here or propagate explicitly</td><td data-kind="unchecked">Validate, fix defect, or handle at a meaningful boundary</td></tr>
+                <tr><th scope="row">Severity</th><td colspan="2">Neither category by itself expresses severity or recoverability; use domain context.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">Modern APIs often favor unchecked exceptions when forcing every caller to handle the condition would add noise without improving recovery. Choose deliberately and document the contract.</div>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 164" role="img" aria-labelledby="checked-flow-title">
+              <title id="checked-flow-title">Checked and unchecked exceptions differ by compiler obligation</title>
+              <rect x="22" y="46" width="175" height="70" rx="12" class="diagram-node diagram-node-accent"/><text x="109" y="75" text-anchor="middle" class="diagram-heading">Checked type</text><text x="109" y="98" text-anchor="middle" class="diagram-copy">catch or declare</text>
+              <rect x="240" y="46" width="140" height="70" rx="12" class="diagram-node"/><text x="310" y="75" text-anchor="middle" class="diagram-heading">Compiler</text><text x="310" y="98" text-anchor="middle" class="diagram-copy">enforces handling</text>
+              <path d="M198 81h40" class="diagram-arrow"/>
+              <rect x="444" y="46" width="175" height="70" rx="12" class="diagram-node diagram-node-good"/><text x="531" y="75" text-anchor="middle" class="diagram-heading">Unchecked type</text><text x="531" y="98" text-anchor="middle" class="diagram-copy">no declaration rule</text>
+              <rect x="642" y="46" width="158" height="70" rx="12" class="diagram-node"/><text x="721" y="75" text-anchor="middle" class="diagram-heading">Still handle</text><text x="721" y="98" text-anchor="middle" class="diagram-copy">where useful</text>
+              <path d="M620 81h20" class="diagram-arrow"/>
+            </svg>
+            <figcaption>The compiler obligation changes; the need for sensible validation and recovery does not.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="common-runtime">
+          <p class="section-kicker">09 · Common runtime failures</p>
+          <h2>Six exceptions developers meet early</h2>
+          <div class="runtime-exception-grid">
+            <article><h3>ArithmeticException</h3><code>10 / 0</code><p>Invalid integer arithmetic operation.</p></article>
+            <article><h3>NullPointerException</h3><code>name.length()</code><p>A reference is null when dereferenced.</p></article>
+            <article><h3>ClassCastException</h3><code>(String) value</code><p>Runtime object cannot be cast to the requested type.</p></article>
+            <article><h3>NumberFormatException</h3><code>Integer.parseInt("x")</code><p>Text is not a valid representation for the requested number.</p></article>
+            <article><h3>ArrayIndexOutOfBoundsException</h3><code>items[items.length]</code><p>An index is outside the valid array range.</p></article>
+            <article><h3>IllegalArgumentException</h3><code>setAge(-1)</code><p>A method receives an argument outside its documented domain.</p></article>
+          </div>
+          <div class="callout"><strong>Prevention:</strong> validate at untrusted boundaries, make invalid states harder to represent, and preserve clear invariants. Catching a predictable programming bug is not a substitute for fixing its cause.</div>
+        </section>
+
+        <section class="lesson-section" id="lifecycle">
+          <p class="section-kicker">10 · What the runtime does</p>
+          <h2>The exception lifecycle</h2>
+          <p>When execution reaches a throw point, control leaves the current expression and the runtime looks for an eligible handler. If none exists in that method, the method exits exceptionally and its caller is examined in turn.</p>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 850 224" role="img" aria-labelledby="lifecycle-title lifecycle-desc">
+              <title id="lifecycle-title">Exception lifecycle and handler search</title><desc id="lifecycle-desc">An exception is created at a failing operation, thrown, matched against handlers up the call stack, then handled or reaches the thread's uncaught exception handler.</desc>
+              <rect x="18" y="66" width="145" height="68" rx="12" class="diagram-node"/><text x="90" y="94" text-anchor="middle" class="diagram-heading">Failure</text><text x="90" y="116" text-anchor="middle" class="diagram-copy">at operation</text>
+              <path d="M164 100h40" class="diagram-arrow"/><rect x="206" y="66" width="150" height="68" rx="12" class="diagram-node diagram-node-accent"/><text x="281" y="94" text-anchor="middle" class="diagram-heading">Throwable</text><text x="281" y="116" text-anchor="middle" class="diagram-copy">object thrown</text>
+              <path d="M357 100h40" class="diagram-arrow"/><rect x="399" y="66" width="160" height="68" rx="12" class="diagram-node"/><text x="479" y="94" text-anchor="middle" class="diagram-heading">Search handlers</text><text x="479" y="116" text-anchor="middle" class="diagram-copy">current frame → caller</text>
+              <path d="M560 100h40" class="diagram-arrow"/><rect x="602" y="28" width="226" height="54" rx="12" class="diagram-node diagram-node-good"/><text x="715" y="61" text-anchor="middle" class="diagram-heading">Handler found: recover / translate</text>
+              <path d="M560 102v73h40" class="diagram-arrow"/><rect x="602" y="148" width="226" height="54" rx="12" class="diagram-node diagram-node-warn"/><text x="715" y="181" text-anchor="middle" class="diagram-heading">No handler: uncaught report</text>
+            </svg>
+            <figcaption>Handler matching follows Java's catch rules; the first applicable handler in the unwinding call path receives control.</figcaption>
+          </figure>
+          <button type="button" class="btn" id="lifecycle-run">Animate lifecycle</button>
+          <p id="lifecycle-result" class="simulator-result" role="status" aria-live="polite">Activate the animation to follow the exception object to a handler.</p>
+        </section>
+
+        <section class="lesson-section" id="default-handler">
+          <p class="section-kicker">11 · If nobody catches it</p>
+          <h2>Default JVM exception handling</h2>
+          <p>If an exception escapes the thread's entry point, Java's uncaught-exception handling reports the exception type, message, and stack trace. For the main thread, the process commonly exits with a non-zero status; a server thread's uncaught failure does not necessarily terminate every other process thread.</p>
+          <pre><code class="language-java">public static void main(String[] args) {
+    int result = 10 / 0; // ArithmeticException is uncaught
+    System.out.println(result); // never reached
+}</code></pre>
+          <p>A stack trace is diagnostic evidence, not a user-facing error page. Do not expose implementation details, credentials, or raw database messages to end users.</p>
+        </section>
+
+        <section class="lesson-section" id="propagation">
+          <p class="section-kicker">12 · Calls unwind until a handler is found</p>
+          <h2>Exception propagation</h2>
+          <p>Suppose method A calls B, and B calls C. If C throws and cannot handle the condition, C exits exceptionally; B is then searched, followed by A. This is called propagation or stack unwinding.</p>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 260" role="img" aria-labelledby="propagation-title propagation-desc">
+              <title id="propagation-title">Exception propagates from C through B to A</title><desc id="propagation-desc">Method A calls B, B calls C, C throws an exception, and the exception moves back through B until A handles it.</desc>
+              <rect x="288" y="16" width="244" height="50" rx="12" class="diagram-node diagram-node-good"/><text x="410" y="47" text-anchor="middle" class="diagram-heading">A · handler catches</text>
+              <path d="M410 67v28" class="diagram-arrow"/><rect x="288" y="97" width="244" height="50" rx="12" class="diagram-node"/><text x="410" y="128" text-anchor="middle" class="diagram-heading">B · call C</text>
+              <path d="M410 148v28" class="diagram-arrow"/><rect x="288" y="178" width="244" height="50" rx="12" class="diagram-node diagram-node-warn"/><text x="410" y="209" text-anchor="middle" class="diagram-heading">C · throws IOException</text>
+              <path d="M545 202h110v-80h-110m-10 0h-28" class="diagram-arrow"/>
+              <text x="675" y="171" text-anchor="middle" class="diagram-copy">Unwind</text><text x="675" y="191" text-anchor="middle" class="diagram-copy">toward caller</text>
+            </svg>
+            <figcaption>A can catch the failure or declare it onward; a handler may also translate the cause into an application-specific exception.</figcaption>
+          </figure>
+          <div class="exception-call-stack" aria-label="Call stack visualization">
+            <div class="stack-frame stack-top"><strong>Frame C</strong><span>read file · throws IOException</span></div>
+            <div class="stack-frame"><strong>Frame B</strong><span>load settings · not handled</span></div>
+            <div class="stack-frame stack-handler"><strong>Frame A</strong><span>request boundary · handler found</span></div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="stack-trace">
+          <p class="section-kicker">13 · Debugging skill</p>
+          <h2>Read a stack trace from the top</h2>
+          <pre class="trace-sample"><code>Exception in thread "main" java.lang.NumberFormatException: For input string: "abc"
+    at java.base/java.lang.Integer.parseInt(Integer.java:...)
+    at app.demo.StudentService.parseScore(StudentService.java:24)
+    at app.demo.StudentController.submit(StudentController.java:11)
+    at app.demo.Main.main(Main.java:7)</code></pre>
+          <ol class="trace-breakdown">
+            <li><strong>Exception in thread "main"</strong> identifies the thread where the exception escaped.</li>
+            <li><strong>NumberFormatException</strong> is the exception type; the text after the colon is its message.</li>
+            <li><strong>at ...StudentService.java:24</strong> is an application frame and often the best starting point.</li>
+            <li><strong>Later frames</strong> show callers. Read downward for the call path; propagation unwinds upward toward a handler.</li>
+          </ol>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 164" role="img" aria-labelledby="trace-map-title">
+              <title id="trace-map-title">Stack trace parts identify the exception, message, throw site, and callers</title>
+              <rect x="20" y="46" width="178" height="70" rx="12" class="diagram-node diagram-node-warn"/><text x="109" y="75" text-anchor="middle" class="diagram-heading">Type + message</text><text x="109" y="98" text-anchor="middle" class="diagram-copy">what failed</text>
+              <path d="M200 81h34" class="diagram-arrow"/><rect x="236" y="46" width="178" height="70" rx="12" class="diagram-node diagram-node-accent"/><text x="325" y="75" text-anchor="middle" class="diagram-heading">Application frame</text><text x="325" y="98" text-anchor="middle" class="diagram-copy">source line to inspect</text>
+              <path d="M416 81h34" class="diagram-arrow"/><rect x="452" y="46" width="150" height="70" rx="12" class="diagram-node"/><text x="527" y="75" text-anchor="middle" class="diagram-heading">Caller frames</text><text x="527" y="98" text-anchor="middle" class="diagram-copy">how it arrived</text>
+              <path d="M604 81h34" class="diagram-arrow"/><rect x="640" y="46" width="166" height="70" rx="12" class="diagram-node diagram-node-good"/><text x="723" y="75" text-anchor="middle" class="diagram-heading">Root cause</text><text x="723" y="98" text-anchor="middle" class="diagram-copy">inspect inputs/state</text>
+            </svg>
+            <figcaption>Use the trace as a path from symptom toward the input and state that caused it.</figcaption>
+          </figure>
+          <p>Line numbers point to compiled source mappings and can differ for generated code. Start with the first relevant application frame, then inspect the input and call chain that led there.</p>
+        </section>
+
+        <section class="lesson-section" id="flow">
+          <p class="section-kicker">14 · Two possible paths</p>
+          <h2>Normal flow vs exceptional flow</h2>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 198" role="img" aria-labelledby="flow-title flow-desc">
+              <title id="flow-title">Normal and exceptional execution flow</title><desc id="flow-desc">Successful execution continues to the next step. A failure transfers control to a handler that can recover or report a safe failure.</desc>
+              <rect x="18" y="64" width="148" height="62" rx="12" class="diagram-node"/><text x="92" y="102" text-anchor="middle" class="diagram-heading">Operation</text>
+              <path d="M167 83h83" class="diagram-arrow"/><text x="208" y="72" text-anchor="middle" class="diagram-copy">success</text><rect x="252" y="36" width="180" height="58" rx="12" class="diagram-node diagram-node-good"/><text x="342" y="71" text-anchor="middle" class="diagram-heading">Next normal step</text>
+              <path d="M167 108h83v53h166" class="diagram-arrow"/><text x="208" y="144" text-anchor="middle" class="diagram-copy">failure</text><rect x="432" y="132" width="170" height="58" rx="12" class="diagram-node diagram-node-warn"/><text x="517" y="167" text-anchor="middle" class="diagram-heading">Handler / boundary</text>
+              <path d="M603 161h48" class="diagram-arrow"/><rect x="653" y="132" width="151" height="58" rx="12" class="diagram-node diagram-node-accent"/><text x="728" y="158" text-anchor="middle" class="diagram-heading">Recover or</text><text x="728" y="177" text-anchor="middle" class="diagram-copy">fail safely</text>
+            </svg>
+            <figcaption>Do not make an exceptional outcome look like a successful result.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">15 · Business impact</p>
+          <h2>Exception thinking in enterprise systems</h2>
+          <div class="enterprise-exception-grid">
+            <article><h3>Banking</h3><p>Reject insufficient funds before committing a debit; keep transaction boundaries consistent and audit the outcome.</p></article>
+            <article><h3>E-commerce</h3><p>Distinguish declined payments from temporary gateway outages; avoid duplicate charges on retries.</p></article>
+            <article><h3>Hospital</h3><p>Handle unavailable patient records with safe fallback and clear escalation, without leaking sensitive data.</p></article>
+            <article><h3>Airline booking</h3><p>Resolve a seat conflict as a domain outcome and preserve reservation consistency when a downstream service fails.</p></article>
+          </div>
+          <div class="callout"><strong>Boundary rule:</strong> translate infrastructure-specific failures only where the new abstraction adds meaning. Preserve the original cause for diagnostics.</div>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">16 · Explore familiar systems</p>
+          <h2>Real-life exception scenario explorer</h2>
+          <p>Open a scenario to see how its business rule and failure boundary shape the response.</p>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">17 · Spring Boot foundation</p>
+          <h2>Exceptions across Spring layers</h2>
+          <p>Services enforce application rules, repositories may encounter persistence failures, and controllers or global advice translate application outcomes into HTTP responses. The exception overview prepares you for Spring's mechanisms; it does not mean every failure should become an HTTP 500.</p>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 212" role="img" aria-labelledby="spring-title spring-desc">
+              <title id="spring-title">Spring Boot exception architecture</title><desc id="spring-desc">A request passes from controller to service to repository. A thrown failure propagates back to an exception boundary that maps it to a safe HTTP response and logs diagnostics.</desc>
+              <rect x="23" y="55" width="155" height="64" rx="12" class="diagram-node"/><text x="100" y="82" text-anchor="middle" class="diagram-heading">Controller</text><text x="100" y="103" text-anchor="middle" class="diagram-copy">HTTP boundary</text>
+              <path d="M180 87h44" class="diagram-arrow"/><rect x="226" y="55" width="155" height="64" rx="12" class="diagram-node diagram-node-accent"/><text x="303" y="82" text-anchor="middle" class="diagram-heading">Service</text><text x="303" y="103" text-anchor="middle" class="diagram-copy">business rules</text>
+              <path d="M383 87h44" class="diagram-arrow"/><rect x="429" y="55" width="155" height="64" rx="12" class="diagram-node"/><text x="506" y="82" text-anchor="middle" class="diagram-heading">Repository</text><text x="506" y="103" text-anchor="middle" class="diagram-copy">data access</text>
+              <path d="M584 87h44" class="diagram-arrow"/><rect x="630" y="55" width="166" height="64" rx="12" class="diagram-node diagram-node-warn"/><text x="713" y="82" text-anchor="middle" class="diagram-heading">Exception advice</text><text x="713" y="103" text-anchor="middle" class="diagram-copy">@ControllerAdvice</text>
+              <path d="M713 120v45h-300" class="diagram-arrow"/><text x="560" y="190" text-anchor="middle" class="diagram-copy">map expected failures to safe status + response; log unexpected failures with context</text>
+            </svg>
+            <figcaption>Keep business meaning in the application layer and HTTP mapping at the web boundary.</figcaption>
+          </figure>
+          <pre><code class="language-java">@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(OrderNotFoundException.class)
+    ResponseEntity&lt;ProblemDetail&gt; notFound(OrderNotFoundException error) {
+        var body = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+        body.setDetail("The requested order was not found.");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+}</code></pre>
+          <p>This Spring snippet illustrates the framework pattern and is not one of the dependency-free compile demos. The 30 runnable demos use only the JDK.</p>
+        </section>
+
+        <section class="lesson-section" id="api-errors">
+          <p class="section-kicker">18 · Useful API failures</p>
+          <h2>Map failures to an API contract</h2>
+          <div class="api-response-grid">
+            <article><span class="http-code">400</span><h3>Bad request</h3><p>Malformed or invalid client input. Return a clear field-level explanation without a stack trace.</p></article>
+            <article><span class="http-code">404</span><h3>Not found</h3><p>A requested resource does not exist or is intentionally not disclosed.</p></article>
+            <article><span class="http-code">409</span><h3>Conflict</h3><p>A valid request conflicts with current state, such as an already-reserved seat.</p></article>
+            <article><span class="http-code">500</span><h3>Unexpected failure</h3><p>Keep the client message generic; log sanitized diagnostic details with a correlation ID.</p></article>
+          </div>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 164" role="img" aria-labelledby="api-flow-title">
+              <title id="api-flow-title">API error handling maps failure to safe response and operational log</title>
+              <rect x="18" y="52" width="170" height="60" rx="12" class="diagram-node diagram-node-warn"/><text x="103" y="88" text-anchor="middle" class="diagram-heading">Application failure</text>
+              <path d="M190 82h58" class="diagram-arrow"/><rect x="250" y="52" width="168" height="60" rx="12" class="diagram-node"/><text x="334" y="88" text-anchor="middle" class="diagram-heading">Classify outcome</text>
+              <path d="M420 82h58" class="diagram-arrow"/><rect x="480" y="24" width="148" height="52" rx="12" class="diagram-node diagram-node-good"/><text x="554" y="56" text-anchor="middle" class="diagram-heading">Safe response</text>
+              <path d="M420 84v53h58" class="diagram-arrow"/><rect x="480" y="112" width="148" height="44" rx="12" class="diagram-node diagram-node-accent"/><text x="554" y="140" text-anchor="middle" class="diagram-heading">Sanitized log</text>
+              <path d="M630 50h58" class="diagram-arrow"/><rect x="690" y="24" width="115" height="52" rx="12" class="diagram-node"/><text x="747" y="56" text-anchor="middle" class="diagram-copy">Client</text>
+            </svg>
+            <figcaption>Separate what the caller needs to know from what operators need to diagnose.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="sources">
+          <p class="section-kicker">19 · Diagnose the source</p>
+          <h2>Common exception sources</h2>
+          <div class="source-grid">
+            <article><h3>Invalid input</h3><p>Parse and validate at the edge; return actionable validation feedback.</p></article>
+            <article><h3>Null or missing data</h3><p>Establish null contracts, check absence explicitly, and avoid dereferencing unknown values.</p></article>
+            <article><h3>Files and permissions</h3><p>Missing paths, locked files, and permission failures often surface as IOException types.</p></article>
+            <article><h3>Network / API</h3><p>Timeouts and remote failures need bounded retry, idempotency, and a clear failure result.</p></article>
+            <article><h3>Database</h3><p>Constraint, connectivity, or transaction failures should not leak raw SQL or vendor messages.</p></article>
+            <article><h3>Programming defect</h3><p>Invalid indexes, casts, or state often indicate a bug; fix the invariant rather than hiding it.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="strategy">
+          <p class="section-kicker">20 · A response strategy</p>
+          <h2>Catch, propagate, translate, or fail clearly</h2>
+          <div class="strategy-decision">
+            <label for="strategy-scenario">Choose a failure scenario</label>
+            <select id="strategy-scenario">
+              <option value="input">Invalid user input</option><option value="timeout">Temporary upstream timeout</option>
+              <option value="bug">Unexpected programming defect</option><option value="not-found">Requested record absent</option>
+            </select>
+            <button type="button" class="btn" id="strategy-run">Show response strategy</button>
+          </div>
+          <p id="strategy-result" class="simulator-result" role="status" aria-live="polite">Choose a scenario to get a high-level response strategy.</p>
+          <ul class="strategy-list"><li><strong>Catch</strong> when this layer can recover, add context, or map to a meaningful outcome.</li><li><strong>Propagate</strong> when a higher layer owns the recovery decision.</li><li><strong>Translate</strong> when moving across an architectural boundary; preserve the cause.</li><li><strong>Log once at the right boundary</strong> with useful, sanitized context; avoid logging and rethrowing at every layer.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">21 · Avoid silent failure</p>
+          <h2>Best practices and common mistakes</h2>
+          <div class="mistake-grid">
+            <article><h3>Empty catch</h3><pre><code class="language-java">try { save(); } catch (Exception ignored) { }</code></pre><p>The error disappears and callers may believe the save succeeded.</p></article>
+            <article><h3>Catch too broad</h3><pre><code class="language-java">catch (Exception error) { return null; }</code></pre><p>Unrelated defects become ambiguous nulls; the original cause is lost.</p></article>
+            <article><h3>Generic message</h3><pre><code class="language-java">throw new RuntimeException("failed");</code></pre><p>Give the failure domain context and preserve the cause when translating.</p></article>
+            <article><h3>Success-shaped fallback</h3><pre><code class="language-java">catch (IOException error) { return ""; }</code></pre><p>A fake success can corrupt data or conceal a system outage.</p></article>
+          </div>
+          <ul class="best-practice-list"><li>Handle expected failures at the layer that can make a useful decision.</li><li>Never use an empty catch block; if intentionally ignored, document why.</li><li>Log meaningful, sanitized information and avoid duplicate stack traces.</li><li>Use specific exception types and clear messages; retain the cause when wrapping.</li><li>Do not catch <code>Error</code> for ordinary application recovery.</li><li>Keep user-facing responses safe; keep diagnostics in access-controlled logs.</li></ul>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 174" role="img" aria-labelledby="best-practice-title">
+              <title id="best-practice-title">Best-practice decision tree chooses recovery, propagation, or safe failure</title>
+              <rect x="284" y="10" width="252" height="48" rx="12" class="diagram-node diagram-node-accent"/><text x="410" y="40" text-anchor="middle" class="diagram-heading">Can this layer recover meaningfully?</text>
+              <path d="M334 59l-154 42m306-42 154 42" class="diagram-arrow"/>
+              <rect x="42" y="104" width="276" height="54" rx="12" class="diagram-node diagram-node-good"/><text x="180" y="136" text-anchor="middle" class="diagram-heading">Yes → recover or map outcome</text>
+              <rect x="502" y="104" width="276" height="54" rx="12" class="diagram-node diagram-node-warn"/><text x="640" y="136" text-anchor="middle" class="diagram-heading">No → propagate with context</text>
+            </svg>
+            <figcaption>At the outer boundary, return a safe failure and retain sanitized diagnostics.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">22 · JVM perspective</p>
+          <h2>Exception object, call stack, and unwinding</h2>
+          <p>A throwable carries a type, detail message, optional cause, and stack trace. Throwing transfers control; stack frames are unwound until a compatible handler is found. Constructing a throwable and capturing its trace can be costly compared with ordinary branching, so exceptions are not a routine control-flow mechanism.</p>
+          <figure class="infographic exception-svg">
+            <svg viewBox="0 0 820 240" role="img" aria-labelledby="jvm-stack-title jvm-stack-desc">
+              <title id="jvm-stack-title">JVM call stack unwinds to the matching catch handler</title><desc id="jvm-stack-desc">Stack frames for main, service, and repository are shown. A throwable exits repository and service, then matches a handler in main.</desc>
+              <rect x="84" y="22" width="260" height="54" rx="12" class="diagram-node diagram-node-good"/><text x="214" y="55" text-anchor="middle" class="diagram-heading">main · catch IOException</text>
+              <rect x="84" y="88" width="260" height="54" rx="12" class="diagram-node"/><text x="214" y="121" text-anchor="middle" class="diagram-heading">service · loadDocument()</text>
+              <rect x="84" y="154" width="260" height="54" rx="12" class="diagram-node diagram-node-warn"/><text x="214" y="187" text-anchor="middle" class="diagram-heading">repository · read file throws</text>
+              <path d="M365 182h100v-66h-100m0 0h-20m120 0h100" class="diagram-arrow"/>
+              <rect x="590" y="86" width="190" height="64" rx="12" class="diagram-node diagram-node-accent"/><text x="685" y="113" text-anchor="middle" class="diagram-heading">Handler matched</text><text x="685" y="134" text-anchor="middle" class="diagram-copy">recover / map outcome</text>
+              <text x="474" y="210" text-anchor="middle" class="diagram-copy">stack frames unwind</text>
+            </svg>
+            <figcaption>JVM implementation details vary, but Java specifies observable exception semantics and stack traces.</figcaption>
+          </figure>
+          <div class="callout"><strong>Performance note:</strong> avoid using exceptions for expected high-frequency alternatives such as “not found” when a normal result type or explicit branch communicates the domain better. Measure before optimizing.</div>
+        </section>
+
+        <section class="lesson-section" id="modern">
+          <p class="section-kicker">23 · Modern Java options</p>
+          <h2>Exceptions alongside modern Java</h2>
+          <div class="modern-java-grid">
+            <article><h3>Optional</h3><p>Models a value that may be absent in return types. It is not a general replacement for exceptions or for every nullable field.</p><pre><code class="language-java">Optional&lt;User&gt; findUser(long id);</code></pre></article>
+            <article><h3>Records</h3><p>Compact immutable data carriers can model structured error results when failure is an ordinary domain outcome.</p><pre><code class="language-java">record Failure(String code, String message) {}</code></pre></article>
+            <article><h3>Streams</h3><p>Stream operations use functional interfaces that do not declare checked exceptions; use a clear adapter or keep checked I/O outside the pipeline.</p><pre><code class="language-java">Files.lines(path) // itself may throw IOException</code></pre></article>
+            <article><h3>CompletableFuture</h3><p>Async failures are represented in the completion stage and handled through APIs such as exceptionally or handle.</p><pre><code class="language-java">future.exceptionally(error -&gt; fallback);</code></pre></article>
+          </div>
+          <div class="callout">Choose between exception and result types by asking whether the condition is exceptional to the operation contract or a normal alternative the caller is expected to branch on.</div>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">24 · Learn by running</p>
+          <h2>30 runnable Java 17 examples</h2>
+          <p>Each example is a self-contained Java class using only the JDK. Copy it into a file with the shown class name and run with Java 17. Examples that demonstrate failures catch or otherwise safely report them, so the demo itself completes successfully.</p>
+          <div id="example-list" class="exception-example-list"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">25 · Check your understanding</p>
+          <h2>25 interactive quizzes</h2>
+          <p>Answer each checkpoint. Correct answers add to your saved score; missed questions can be retried.</p>
+          <div id="quiz-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">26 · Predict before you run</p>
+          <h2>20 code prediction games</h2>
+          <p>For each snippet, decide whether it prints output, fails to compile, or throws at runtime. The answer explains the precise Java behavior.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">27 · Design for the caller</p>
+          <h2>20 exception type decisions</h2>
+          <p>Choose whether a scenario suggests a checked exception, unchecked exception, or Error. Think about recovery, abstraction, and contract—not just whether the failure is serious.</p>
+          <div id="decision-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">28 · Find the root cause</p>
+          <h2>20 debugging exercises</h2>
+          <p>Inspect each buggy example, identify the likely failure, then reveal a focused fix.</p>
+          <div id="debug-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">29 · Put the pieces together</p>
+          <h2>Mini project: ATM transaction processor</h2>
+          <p>Build a small ATM workflow that validates input, finds an account, checks the balance, applies a withdrawal exactly once, and returns a safe message. Distinguish invalid requests from an unavailable account and preserve balances when a transaction fails.</p>
+          <div class="project-requirements">
+            <article><strong>Input</strong><span>Reject zero or negative withdrawal amounts.</span></article>
+            <article><strong>Lookup</strong><span>Report an unknown account without exposing internal data.</span></article>
+            <article><strong>Balance</strong><span>Reject overdrafts without changing state.</span></article>
+            <article><strong>Response</strong><span>Return a clear receipt or safe failure message.</span></article>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">public class AtmProject {
+    static final class Account {
+        private int balance;
+        Account(int balance) {
+            if (balance &lt; 0) throw new IllegalArgumentException("balance cannot be negative");
+            this.balance = balance;
+        }
+        int withdraw(int amount) {
+            if (amount &lt;= 0) throw new IllegalArgumentException("amount must be positive");
+            if (amount &gt; balance) throw new IllegalStateException("insufficient funds");
+            balance -= amount;
+            return balance;
+        }
+    }
+    public static void main(String[] args) {
+        Account account = new Account(8_000);
+        try {
+            System.out.println("Approved; remaining balance: " + account.withdraw(2_000));
+        } catch (IllegalArgumentException | IllegalStateException error) {
+            System.out.println("Withdrawal declined: " + error.getMessage());
+        }
+    }
+}</code></pre>
+            <p>In a production API, consider explicit domain exceptions and map them at the service or HTTP boundary. Avoid using message text to identify error types.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">30 · Review in ten steps</p>
+          <h2>Mastering Java Exceptions Step-by-Step</h2>
+          <div class="slideshow exception-slideshow" aria-roledescription="carousel">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter" aria-live="polite">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">31 · Explain your reasoning</p><h2>Interview mode</h2><p>Switch on follow-ups and common traps while reviewing the model answers.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+          <h3>Quick reference FAQs</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Is every exception recoverable?</summary><p>No. An exception is a throwable condition; whether recovery is sensible depends on the type and the application's state.</p></details>
+            <details class="faq-item"><summary>Are checked exceptions more severe?</summary><p>No. Checked describes a compile-time handling/declaration rule, not severity.</p></details>
+            <details class="faq-item"><summary>Should I catch Throwable?</summary><p>Usually not in ordinary application code. It includes Error; broad catches can hide serious runtime conditions.</p></details>
+            <details class="faq-item"><summary>Does throws handle an exception?</summary><p>No. It declares that the exception may propagate to the caller; a handler must still be found at runtime.</p></details>
+            <details class="faq-item"><summary>Should a REST API return the stack trace?</summary><p>No. Return a safe, useful error representation and keep sanitized diagnostics in protected logs.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section exception-takeaways">
+          <p class="section-kicker">The short version</p><h2>Key takeaways</h2>
+          <ul><li><code>Throwable</code> branches into <code>Error</code> and <code>Exception</code>.</li><li>Checked exceptions require catch-or-declare; unchecked exceptions do not.</li><li>Unhandled exceptions propagate up the call stack; handlers are searched as frames unwind.</li><li>Catch only when you can recover, translate, or produce a meaningful response.</li><li>Preserve causes, protect sensitive details, and never turn failure into fake success.</li><li>Use exceptions for exceptional conditions, not routine branching.</li></ul>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

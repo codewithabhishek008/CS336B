@@ -1,1 +1,395 @@
-<!doctype html><html><head><title>Synchronization</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Synchronization</h1><a class="btn btn-secondary" href="thread-priorities.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="index.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="synchronization" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Synchronization.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Synchronization</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java synchronization, intrinsic monitors, synchronized methods and blocks, happens-before visibility, wait and notify, volatile, atomics, deadlocks, runnable examples, and quick OneCompiler practice.">
+  <title>Synchronization in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/thread.css">
+  <link rel="stylesheet" href="assets/synchronization.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page thread-page synchronization-page">
+  <svg class="sync-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="sync-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="thread-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Concurrency foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Synchronization in Java</h1>
+    <p class="lesson-subtitle">Protect shared state, make updates visible, and coordinate threads using intrinsic monitors. Learn when to use synchronized, wait/notify, volatile, atomics, or higher-level concurrency tools.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>OneCompiler included</span><span>Runnable concurrency demo</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="thread-priorities.html">← Previous: Thread Priorities</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="index.html">Unit 1 Topics</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Make shared-state rules explicit</h2>
+        <p>Understand race conditions, intrinsic monitors, mutual exclusion, visibility, monitor coordination, and the trade-offs between synchronized code and other concurrency primitives.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="synchronization" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#scenario">The shared account problem</a>
+        <a href="#definition">What synchronization does</a>
+        <a href="#race">Race conditions</a>
+        <a href="#monitor">Intrinsic monitors</a>
+        <a href="#methods">Synchronized methods</a>
+        <a href="#blocks">Synchronized blocks</a>
+        <a href="#visibility">Happens-before and visibility</a>
+        <a href="#wait-notify">wait(), notify(), notifyAll()</a>
+        <a href="#volatile">volatile and atomics</a>
+        <a href="#lock">ReentrantLock</a>
+        <a href="#deadlocks">Deadlocks and performance</a>
+        <a href="#demo">Runnable bank example</a>
+        <a href="#compiler">Try OneCompiler</a>
+        <a href="#best-practices">Best practices</a>
+        <a href="#interview">Interview questions</a>
+        <a href="#quiz">10-question self-check</a>
+        <a href="#takeaways">Key takeaways</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="scenario">
+          <p class="section-kicker">01 · Start with a real failure</p>
+          <h2>Two withdrawals update one account at the same time</h2>
+          <p>An account has a balance of 1,000. Two threads each try to withdraw 800. If both read 1,000 before either writes a new balance, both may conclude the withdrawal is allowed. The final state can then violate the business rule that the account must not be overdrawn.</p>
+          <pre><code class="language-java">if (balance &gt;= amount) {
+    balance = balance - amount;
+}</code></pre>
+          <p>The check and update form one logical operation. Synchronization makes that critical section behave as one indivisible operation with respect to other threads using the same lock.</p>
+          <div class="sync-flow" aria-label="Threads coordinate on a shared lock to protect the account's check-and-update operation">
+            <span>Thread A</span><b aria-hidden="true">→</b><span>Acquire account lock</span><b aria-hidden="true">→</b><strong>Check and update atomically</strong>
+          </div>
+          <div class="callout sync-warning"><strong>Important:</strong> synchronization protects correctness only when every access that participates in the invariant follows the same locking protocol.</div>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Coordinate access</p>
+          <h2>What is synchronization?</h2>
+          <p>Synchronization is a set of Java mechanisms for coordinating threads that share data. With an intrinsic monitor, entering a synchronized region acquires a lock; leaving it releases the lock. The monitor also establishes memory-visibility guarantees between threads that synchronize on the same object.</p>
+          <div class="sync-definition-grid">
+            <article><span class="sync-label">Mutual exclusion</span><h3>One lock owner at a time</h3><p>Only one thread at a time can hold a given object's intrinsic monitor.</p></article>
+            <article><span class="sync-label sync-label-green">Visibility</span><h3>Publish updates safely</h3><p>Unlocking a monitor happens-before a later successful lock of that same monitor.</p></article>
+          </div>
+          <figure class="infographic sync-diagram">
+            <svg viewBox="0 0 820 220" role="img" aria-labelledby="sync-title sync-desc">
+              <title id="sync-title">Two threads coordinate through one monitor</title>
+              <desc id="sync-desc">Thread A owns the shared account monitor and performs the protected operation. Thread B waits to acquire the same monitor and enters after A releases it.</desc>
+              <rect x="28" y="46" width="166" height="60" rx="12" class="sync-node"/>
+              <text x="111" y="72" text-anchor="middle" class="sync-heading">Thread A</text>
+              <text x="111" y="93" text-anchor="middle" class="sync-copy">acquires lock</text>
+              <rect x="326" y="39" width="190" height="74" rx="12" class="sync-node sync-node-lock"/>
+              <text x="421" y="70" text-anchor="middle" class="sync-heading">Account monitor</text>
+              <text x="421" y="93" text-anchor="middle" class="sync-copy">critical section</text>
+              <rect x="624" y="46" width="166" height="60" rx="12" class="sync-node"/>
+              <text x="707" y="72" text-anchor="middle" class="sync-heading">Thread B</text>
+              <text x="707" y="93" text-anchor="middle" class="sync-copy">waits for lock</text>
+              <path d="M198 76h120m200 0h98" class="sync-arrow"/>
+              <path d="M707 117v48H421v-47" class="sync-arrow"/>
+              <text x="560" y="183" text-anchor="middle" class="sync-copy">after A releases, B can acquire and continue</text>
+              <text x="421" y="208" text-anchor="middle" class="sync-copy">Same monitor coordinates access and establishes visibility</text>
+            </svg>
+            <figcaption>Mutual exclusion and visibility are related guarantees of synchronization on the same monitor.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="race">
+          <p class="section-kicker">03 · Understand the bug</p>
+          <h2>A race condition is about interleaving</h2>
+          <p>Operations that look like one line of Java may consist of several steps. For example, <code>counter++</code> conceptually reads a value, adds one, and writes the result. Without coordination, two threads can interleave these steps and lose an update.</p>
+          <div class="sync-interleaving">
+            <div><strong>Thread A</strong><span>reads 7</span><span>computes 8</span><span>writes 8</span></div>
+            <div><strong>Thread B</strong><span>reads 7</span><span>computes 8</span><span>writes 8</span></div>
+          </div>
+          <p>Both increments ran, but the final value is 8 rather than 9. A race condition exists when the program's result depends on the uncontrolled timing of concurrent operations.</p>
+          <p>Synchronization must guard the complete invariant-bearing operation. Synchronizing only the assignment while leaving the check unprotected does not make a check-then-act sequence safe.</p>
+        </section>
+
+        <section class="lesson-section" id="monitor">
+          <p class="section-kicker">04 · Intrinsic locks</p>
+          <h2>Every Java object can act as a monitor</h2>
+          <p>Each object has an associated intrinsic monitor. A thread entering <code>synchronized (lock)</code> must acquire that object's monitor. If another thread owns it, the contender becomes blocked until it can acquire the same monitor.</p>
+          <ul>
+            <li>Threads synchronize only when they use the same lock object.</li>
+            <li>A different lock object protects a different critical section, even if it is used around the same fields.</li>
+            <li>Intrinsic monitors are reentrant: a thread that already owns a monitor can acquire it again, including through a nested synchronized method.</li>
+            <li>Monitor release happens automatically when the synchronized block or method exits, including through <code>return</code> or an exception.</li>
+          </ul>
+          <div class="callout"><strong>Lock identity matters:</strong> synchronize on a stable, private lock or on the object whose state is being protected. Avoid locking on publicly accessible objects, strings, or boxed values that unrelated code may also use.</div>
+        </section>
+
+        <section class="lesson-section" id="methods">
+          <p class="section-kicker">05 · Synchronize an instance method</p>
+          <h2>Synchronized instance and static methods</h2>
+          <pre><code class="language-java">class Counter {
+    private int value;
+
+    public synchronized void increment() {
+        value++;
+    }
+
+    public synchronized int getValue() {
+        return value;
+    }
+}</code></pre>
+          <p>A synchronized instance method acquires the monitor of <code>this</code>. In this example, <code>increment()</code> and <code>getValue()</code> synchronize with each other when called on the same Counter object.</p>
+          <pre><code class="language-java">class AppConfig {
+    private static int reloadCount;
+
+    public static synchronized void recordReload() {
+        reloadCount++;
+    }
+}</code></pre>
+          <p>A synchronized static method acquires the monitor of the class object—in this example, <code>AppConfig.class</code>. That monitor is distinct from the monitor of any individual <code>AppConfig</code> instance.</p>
+          <p>Synchronized methods lock the full method body. If the protected portion is small and the rest does not need the lock, a synchronized block can make the lock scope clearer.</p>
+        </section>
+
+        <section class="lesson-section" id="blocks">
+          <p class="section-kicker">06 · Choose a lock scope</p>
+          <h2>Synchronized blocks</h2>
+          <pre><code class="language-java">private final Object lock = new Object();
+private int balance;
+
+void deposit(int amount) {
+    validate(amount);
+    synchronized (lock) {
+        balance += amount;
+    }
+    publishReceipt();
+}</code></pre>
+          <p>The block acquires the monitor of <code>lock</code> before running its body and releases it on every exit path. Validation and receipt publishing happen outside the critical section, reducing the time the lock is held.</p>
+          <p>Use a private final lock when you need a dedicated monitor. Do not synchronize on <code>this</code> or a class object if external code could acquire that same monitor and create unexpected contention or lock ordering.</p>
+        </section>
+
+        <section class="lesson-section" id="visibility">
+          <p class="section-kicker">07 · The memory-model guarantee</p>
+          <h2>Mutual exclusion and happens-before visibility</h2>
+          <p>Synchronization is not only about allowing one thread into a critical section. It also creates a happens-before relationship: an unlock of a monitor happens-before every subsequent lock of that same monitor.</p>
+          <div class="sync-flow sync-flow-memory" aria-label="Writes before unlocking a monitor become visible after a later thread locks the same monitor">
+            <span>Thread A writes shared state</span><b aria-hidden="true">→</b><span>Unlock monitor</span><b aria-hidden="true">→</b><span>Thread B locks same monitor</span><b aria-hidden="true">→</b><strong>Thread B sees prior writes</strong>
+          </div>
+          <p>This guarantee relies on using the same monitor. Synchronizing the writer on one object and the reader on another does not establish this relationship. Similarly, a plain unsynchronized read can race with a synchronized write.</p>
+          <p>Make the synchronization discipline consistent: all reads and writes that require protection should use the same lock, unless another well-defined Java Memory Model mechanism provides the required visibility and atomicity.</p>
+        </section>
+
+        <section class="lesson-section" id="wait-notify">
+          <p class="section-kicker">08 · Coordinate on a condition</p>
+          <h2><code>wait()</code>, <code>notify()</code>, and <code>notifyAll()</code></h2>
+          <p>These methods coordinate threads waiting for a condition guarded by an object's monitor. The current thread must own that monitor before calling them; otherwise Java throws <code>IllegalMonitorStateException</code>.</p>
+          <pre><code class="language-java">synchronized (queue) {
+    while (queue.isEmpty()) {
+        queue.wait();
+    }
+    return queue.remove();
+}</code></pre>
+          <ul>
+            <li><code>wait()</code> releases the monitor for the object on which it is called while the thread waits. Before returning, it must reacquire that monitor.</li>
+            <li><code>notify()</code> wakes one waiting thread chosen by the JVM. The notifying thread continues to own the monitor until it exits the synchronized region.</li>
+            <li><code>notifyAll()</code> wakes all waiters; each must reacquire the monitor and re-check its own condition.</li>
+            <li>Always test a condition in a <code>while</code> loop. Wake-ups can be spurious, and another thread may consume or change the condition before the awakened thread reacquires the lock.</li>
+          </ul>
+          <p>For producer-consumer designs, prefer a <code>BlockingQueue</code> when it expresses the requirement. Higher-level utilities reduce manual signaling errors.</p>
+        </section>
+
+        <section class="lesson-section" id="volatile">
+          <p class="section-kicker">09 · Select the right primitive</p>
+          <h2><code>volatile</code> and atomic variables are not the same as synchronized</h2>
+          <div class="sync-compare-grid">
+            <article>
+              <h3><code>volatile</code></h3>
+              <p>Provides visibility and ordering guarantees for reads and writes of that variable. It does not make compound operations such as <code>count++</code> atomic and does not provide mutual exclusion.</p>
+              <pre><code class="language-java">private volatile boolean stopped;</code></pre>
+            </article>
+            <article>
+              <h3><code>AtomicInteger</code></h3>
+              <p>Offers atomic operations for a single integer, such as increment-and-get. It does not automatically make a multi-variable invariant atomic.</p>
+              <pre><code class="language-java">private final AtomicInteger count =
+        new AtomicInteger();</code></pre>
+            </article>
+            <article>
+              <h3><code>synchronized</code></h3>
+              <p>Provides mutual exclusion and visibility for a critical section guarded by the same monitor. It can protect a multi-step invariant spanning several fields.</p>
+              <pre><code class="language-java">synchronized (lock) {
+    checkAndUpdateState();
+}</code></pre>
+            </article>
+          </div>
+          <p>Do not replace a lock with <code>volatile</code> unless the operation is truly limited to visibility/ordering of the volatile variable and all other state remains correct.</p>
+        </section>
+
+        <section class="lesson-section" id="lock">
+          <p class="section-kicker">10 · Explicit lock API</p>
+          <h2>When might ReentrantLock be useful?</h2>
+          <p><code>ReentrantLock</code> can provide capabilities beyond intrinsic monitors, such as timed acquisition with <code>tryLock()</code>, interruptible lock acquisition, and multiple <code>Condition</code> objects. It also requires explicit release, so unlock in a <code>finally</code> block.</p>
+          <pre><code class="language-java">lock.lock();
+try {
+    updateSharedState();
+} finally {
+    lock.unlock();
+}</code></pre>
+          <p>Use the simpler <code>synchronized</code> construct when it meets the requirement: automatic release makes its lock lifetime easier to reason about. Do not use a more complex lock only for presumed speed; measure real contention first.</p>
+        </section>
+
+        <section class="lesson-section" id="deadlocks">
+          <p class="section-kicker">11 · Liveness and cost</p>
+          <h2>Deadlocks, contention, and performance</h2>
+          <p>A deadlock can occur when threads acquire locks in inconsistent orders. For example, A owns lock 1 and waits for lock 2 while B owns lock 2 and waits for lock 1. Neither can proceed.</p>
+          <div class="sync-flow sync-flow-warning" aria-label="Two threads each wait for a lock held by the other">
+            <span>A owns lock 1</span><b aria-hidden="true">→</b><span>A waits for lock 2</span><b aria-hidden="true">↔</b><span>B owns lock 2</span><b aria-hidden="true">→</b><strong>B waits for lock 1</strong>
+          </div>
+          <ul>
+            <li>Acquire multiple locks in a consistent order across the codebase.</li>
+            <li>Keep critical sections small; avoid network calls, slow I/O, or callbacks while holding locks.</li>
+            <li>Do not call unknown or overridable code from inside a locked region unless the lock behavior is understood.</li>
+            <li>Use thread dumps to investigate threads stuck in <code>BLOCKED</code> or waiting states.</li>
+          </ul>
+          <p>Synchronization has coordination cost and can limit parallelism under contention. Modern JVMs optimize many uncontended lock paths, so prioritize correctness and clarity; benchmark before redesigning synchronization for performance.</p>
+        </section>
+
+        <section class="lesson-section" id="demo">
+          <p class="section-kicker">12 · Runnable Java 17 example</p>
+          <h2>Protect a bank account's check-and-withdraw operation</h2>
+          <p>Save as <code>SynchronizedBankDemo.java</code>. Two threads attempt to withdraw 800 from a balance of 1,000. The synchronized method ensures exactly one withdrawal succeeds.</p>
+          <pre><code class="language-java">import java.util.concurrent.atomic.AtomicInteger;
+
+public class SynchronizedBankDemo {
+    static final class Account {
+        private int balance = 1_000;
+
+        public synchronized boolean withdraw(int amount) {
+            if (amount &lt;= 0) {
+                throw new IllegalArgumentException("amount must be positive");
+            }
+            if (balance &lt; amount) {
+                return false;
+            }
+            balance -= amount;
+            return true;
+        }
+
+        public synchronized int getBalance() {
+            return balance;
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Account account = new Account();
+        AtomicInteger successes = new AtomicInteger();
+
+        Runnable withdrawal = () -&gt; {
+            if (account.withdraw(800)) {
+                successes.incrementAndGet();
+            }
+        };
+
+        Thread first = new Thread(withdrawal, "withdrawal-1");
+        Thread second = new Thread(withdrawal, "withdrawal-2");
+        first.start();
+        second.start();
+        first.join();
+        second.join();
+
+        System.out.println("Successful withdrawals: " + successes.get());
+        System.out.println("Remaining balance: " + account.getBalance());
+    }
+}</code></pre>
+          <p>Expected final values: one successful withdrawal and a balance of 200. Which worker succeeds is nondeterministic; the account invariant remains protected because both withdrawal attempts use the same account monitor.</p>
+        </section>
+
+        <section class="lesson-section" id="compiler">
+          <p class="section-kicker">13 · Quick code execution</p>
+          <h2>Run the synchronization example with OneCompiler</h2>
+          <p>Paste <code>SynchronizedBankDemo</code> into the editor and select <strong>Run</strong>. Try removing <code>synchronized</code> from <code>withdraw</code> and repeating the test. A race may be difficult to reproduce every time; one correct-looking run does not prove unsynchronized code is safe.</p>
+          <div class="runner-frame">
+            <iframe id="java-runner" src="https://onecompiler.com/embed/java" title="Interactive Java code editor and runner" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+          </div>
+          <p class="runner-note">The free interactive editor is provided by OneCompiler. Code you enter and run is sent to OneCompiler for compilation and execution under its service and privacy terms. If the editor does not load, <a href="https://onecompiler.com/java" target="_blank" rel="noopener noreferrer">open the Java compiler in a new tab</a>.</p>
+          <div class="callout"><strong>Version note:</strong> This example targets Java 17. If OneCompiler offers a language-version selector, choose Java 17 for a matching environment.</div>
+        </section>
+
+        <section class="lesson-section" id="best-practices">
+          <p class="section-kicker">14 · Safer concurrency checklist</p>
+          <h2>Best practices</h2>
+          <ul class="outcome-list">
+            <li>Identify the shared invariant first, then choose one consistent synchronization strategy for all participating accesses.</li>
+            <li>Prefer immutable objects, thread confinement, and concurrent collections where they fit.</li>
+            <li>Use the same lock for related reads and writes; lock identity is part of the design.</li>
+            <li>Keep critical sections short and avoid external or blocking work while holding a monitor.</li>
+            <li>Use <code>while</code> loops around <code>wait()</code> and consider higher-level utilities first.</li>
+            <li>Do not confuse <code>volatile</code> visibility with atomic compound updates.</li>
+            <li>Design lock ordering, interruption, cancellation, and shutdown explicitly.</li>
+            <li>Prefer correctness and clarity; benchmark before tuning lock performance.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">15 · Interview preparation</p>
+          <h2>Common synchronization questions</h2>
+          <details class="thread-question"><summary>1. What does synchronized provide?</summary><p>Mutual exclusion on the same intrinsic monitor and a happens-before visibility relationship between monitor unlock and a later lock of that monitor.</p></details>
+          <details class="thread-question"><summary>2. What object does a synchronized instance method lock?</summary><p>The receiver, or <code>this</code>.</p></details>
+          <details class="thread-question"><summary>3. What object does a static synchronized method lock?</summary><p>The <code>Class</code> object for the declaring class, such as <code>Example.class</code>.</p></details>
+          <details class="thread-question"><summary>4. Is count++ atomic?</summary><p>No. It is a read-modify-write operation. Use synchronization or an atomic operation when increments are shared concurrently.</p></details>
+          <details class="thread-question"><summary>5. Does volatile make count++ atomic?</summary><p>No. Volatile provides visibility and ordering for accesses to the variable, not mutual exclusion or atomicity of the compound increment.</p></details>
+          <details class="thread-question"><summary>6. What does wait() do to the monitor?</summary><p>It releases the monitor on which it waits, then reacquires it before returning. The caller must own that monitor before invoking wait().</p></details>
+          <details class="thread-question"><summary>7. Why is wait() used inside a while loop?</summary><p>Wake-ups can be spurious and the condition may no longer be true when the thread reacquires the lock.</p></details>
+          <details class="thread-question"><summary>8. Does notify() release the monitor?</summary><p>No. The notifying thread keeps the monitor until it exits the synchronized region.</p></details>
+          <details class="thread-question"><summary>9. How can deadlock be reduced?</summary><p>Acquire locks in a consistent order, keep critical sections short, and avoid nested locks or unknown callbacks where possible.</p></details>
+          <details class="thread-question"><summary>10. When might ReentrantLock be useful?</summary><p>When features such as timed or interruptible acquisition or multiple Condition queues are needed. Always release it in a finally block.</p></details>
+        </section>
+
+        <section class="lesson-section" id="quiz">
+          <p class="section-kicker">16 · Check your understanding</p>
+          <h2>10-question self-check</h2>
+          <p>Try each question before opening the answer.</p>
+          <ol class="thread-quiz">
+            <li><strong>Do two synchronized blocks coordinate if they lock different objects?</strong><details><summary>Reveal answer</summary><p>No. They need to acquire the same monitor to exclude each other and establish the associated happens-before relationship.</p></details></li>
+            <li><strong>What does a synchronized instance method lock?</strong><details><summary>Reveal answer</summary><p>The current object's monitor, <code>this</code>.</p></details></li>
+            <li><strong>What does a static synchronized method lock?</strong><details><summary>Reveal answer</summary><p>The declaring class's <code>Class</code> object.</p></details></li>
+            <li><strong>Is a read-modify-write increment automatically atomic?</strong><details><summary>Reveal answer</summary><p>No. Use synchronization or an appropriate atomic type for shared increments.</p></details></li>
+            <li><strong>Does volatile replace synchronization for check-then-act?</strong><details><summary>Reveal answer</summary><p>No. Volatile alone does not make a multi-step check-and-update operation atomic.</p></details></li>
+            <li><strong>What must be true before calling Object.wait()?</strong><details><summary>Reveal answer</summary><p>The current thread must own the monitor of that object.</p></details></li>
+            <li><strong>Does wait() release every lock held by the thread?</strong><details><summary>Reveal answer</summary><p>No. It releases only the monitor on which it waits; other locks remain held.</p></details></li>
+            <li><strong>When does a notifying thread release the monitor?</strong><details><summary>Reveal answer</summary><p>When it exits the synchronized region or method, not at the instant notify() is called.</p></details></li>
+            <li><strong>What is the key idea behind avoiding deadlock with multiple locks?</strong><details><summary>Reveal answer</summary><p>Use a consistent lock acquisition order throughout the program.</p></details></li>
+            <li><strong>What is the purpose of OneCompiler in this lesson?</strong><details><summary>Reveal answer</summary><p>It provides a quick external editor and runner for trying the Java synchronization example; code entered there is processed by OneCompiler.</p></details></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="takeaways">
+          <p class="section-kicker">17 · Revision card</p>
+          <h2>Key takeaways</h2>
+          <ul class="outcome-list">
+            <li>Synchronize the whole operation that protects a shared invariant.</li>
+            <li>Threads must use the same monitor for mutual exclusion and the monitor-based happens-before guarantee.</li>
+            <li>Instance synchronized methods lock <code>this</code>; static synchronized methods lock the class object.</li>
+            <li><code>wait()</code> releases only its target monitor and must be guarded by a condition loop.</li>
+            <li><code>volatile</code> is not mutual exclusion; atomic variables cover specific atomic operations.</li>
+            <li>Use explicit lock ordering and short critical sections to reduce deadlocks and contention.</li>
+            <li>OneCompiler is optional quick practice; never paste secrets or sensitive data into a third-party editor.</li>
+          </ul>
+          <div class="callout"><strong>Next step:</strong> Use the runnable example in OneCompiler, then remove synchronization and reason about which shared invariant becomes vulnerable.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

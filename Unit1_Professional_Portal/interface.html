@@ -1,1 +1,786 @@
-<!doctype html><html><head><title>Interface</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Interface</h1><a class="btn btn-secondary" href="polymorphism.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="exceptions-overview.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="interface" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Interface.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Interface</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java interfaces with default and private methods, functional interfaces, DI, Spring examples, 35 runnable demos, interactive quizzes, challenges, and interview prep.">
+  <title>Interfaces in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/interface.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/interface.js" defer></script>
+</head>
+<body class="lesson-page interface-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <header>
+    <div class="interface-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Object-oriented foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Interfaces in Java</h1>
+    <p class="lesson-subtitle">Define small, stable contracts that let implementations vary. Learn interface rules, default and private methods, lambdas, Spring dependency injection, design patterns, and JVM dispatch through visual labs and runnable Java 17 examples.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive learning lab</span><span>35 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="polymorphism.html">← Previous: Polymorphism</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="exceptions-overview.html">Next: Exceptions →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard interface-scoreboard" aria-labelledby="interface-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="interface-quest-title">Interface Contract Studio</h2>
+          <p>Design focused capabilities, resolve default methods, and practice selecting abstractions for real systems.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="interface-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="interface-quiz-progress" max="25" value="0" aria-label="Interface quiz progress">0 of 25</progress>
+        <p id="interface-quiz-announcement" role="status" aria-live="polite">Start with the payment providers: what behavior should they share?</p>
+      </div>
+      <div class="interface-xp-row"><span id="interface-xp">0 XP</span><span id="interface-decision-count">0 / 20 design challenges</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Depend on the capability, not the provider</h2>
+        <p>From interface syntax to modern Java features, learn to design contracts that make implementations replaceable, testable, and clear.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="interface" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">Payment-system problem</a>
+        <a href="#definition">What interfaces are</a>
+        <a href="#why">Why Java needs them</a>
+        <a href="#scenarios">Scenario explorer</a>
+        <a href="#syntax">Syntax &amp; implementation</a>
+        <a href="#rules">Interface rules</a>
+        <a href="#methods">Abstract, default, static, private</a>
+        <a href="#constants">Interface variables</a>
+        <a href="#inheritance">Interface inheritance</a>
+        <a href="#multiple">Multiple inheritance</a>
+        <a href="#functional">Functional interfaces &amp; lambdas</a>
+        <a href="#marker">Marker interfaces</a>
+        <a href="#polymorphism">Polymorphism</a>
+        <a href="#compare">Interface vs abstract class</a>
+        <a href="#classes">Interface vs class</a>
+        <a href="#di">Dependency injection</a>
+        <a href="#spring">Spring Boot</a>
+        <a href="#patterns">Design patterns</a>
+        <a href="#modern">Modern Java, records, sealed</a>
+        <a href="#enterprise">Enterprise architecture</a>
+        <a href="#jvm">JVM &amp; performance</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a>
+        <a href="#examples">35 runnable examples</a>
+        <a href="#quizzes">25 quizzes</a>
+        <a href="#predictions">20 predictions</a>
+        <a href="#decisions">20 design challenges</a>
+        <a href="#debugging">20 debug exercises</a>
+        <a href="#mini-project">Payment project</a>
+        <a href="#slideshow">10-slide recap</a>
+        <a href="#interview">Interview mode &amp; FAQs</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a coupling problem</p>
+          <h2>Five payment providers. How many clients know their details?</h2>
+          <p>UPI, card, PayPal, and wallet providers speak different protocols. If checkout constructs and calls every provider directly, business logic becomes coupled to provider classes and grows a branch for each new integration.</p>
+          <pre><code class="language-java">UPIPayment upi = new UPIPayment();
+CardPayment card = new CardPayment();
+WalletPayment wallet = new WalletPayment();
+// Which implementation should this checkout path call?</code></pre>
+          <div class="interface-risk-flow" aria-label="Many concrete providers create tight coupling and motivate a shared contract">
+            <span>Many implementations</span><b aria-hidden="true">→</b><span>Tight coupling</span><b aria-hidden="true">→</b><span>Fragile clients</span><b aria-hidden="true">→</b><span>Common contract</span>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 225" role="img" aria-labelledby="payment-title payment-desc">
+              <title id="payment-title">Checkout depends on one Payment contract implemented by multiple providers</title>
+              <desc id="payment-desc">Checkout calls charge on a Payment interface. UPI, card, wallet, and PayPal implementations provide provider-specific behavior behind that contract.</desc>
+              <rect x="22" y="71" width="157" height="82" rx="13" class="diagram-node"/><text x="54" y="103" class="diagram-heading">Checkout</text><text x="45" y="132" class="diagram-code">pay(order)</text>
+              <path d="M182 112h59m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="247" y="55" width="210" height="112" rx="14" class="diagram-node diagram-node-accent"/><text x="306" y="87" class="diagram-heading">Payment</text><text x="283" y="119" class="diagram-code">charge(amount)</text><text x="296" y="146" class="diagram-copy">shared contract</text>
+              <path d="M459 110h51m0-60v116m0-116h33m-9-9 9 9-9 9m-33 49h33m-9-9 9 9-9 9m-33 48h33m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="548" y="27" width="230" height="39" rx="9" class="diagram-node diagram-node-muted"/><text x="632" y="52" class="diagram-copy">UPI</text>
+              <rect x="548" y="78" width="230" height="39" rx="9" class="diagram-node diagram-node-muted"/><text x="631" y="103" class="diagram-copy">Card</text>
+              <rect x="548" y="129" width="230" height="39" rx="9" class="diagram-node diagram-node-muted"/><text x="625" y="154" class="diagram-copy">Wallet</text>
+              <rect x="548" y="180" width="230" height="39" rx="9" class="diagram-node diagram-node-good"/><text x="626" y="205" class="diagram-copy">PayPal</text>
+            </svg>
+            <figcaption>Checkout expresses the payment intent; each provider owns the details of fulfilling the contract.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Define the contract</p>
+          <h2>What is an interface?</h2>
+          <p>A Java interface defines a reference type and a contract of operations or constants. A class can implement the contract, allowing callers to depend on a capability without depending on one implementation.</p>
+          <pre><code class="language-java">interface Payment {
+    Receipt pay(long amountInCents);
+}</code></pre>
+          <div class="interface-equation" aria-label="An interface defines a contract that implementations fulfill"><span>Contract</span><b aria-hidden="true">+</b><span>Implementations</span><b aria-hidden="true">=</b><strong>Replaceable behavior</strong></div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="contract-title contract-desc">
+              <title id="contract-title">An interface contract separates what callers need from how providers implement it</title>
+              <desc id="contract-desc">A caller uses Payment.pay. The contract points to UPI and card implementation classes whose internal details remain separate.</desc>
+              <rect x="30" y="67" width="172" height="72" rx="12" class="diagram-node"/><text x="71" y="99" class="diagram-heading">Caller</text><text x="57" y="124" class="diagram-copy">needs capability</text>
+              <path d="M204 103h67m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="277" y="48" width="225" height="112" rx="14" class="diagram-node diagram-node-accent"/><text x="350" y="82" class="diagram-heading">Payment</text><text x="314" y="114" class="diagram-code">pay(amount)</text><text x="330" y="141" class="diagram-copy">contract only</text>
+              <path d="M504 104h55m0-51v103m0-103h40m-9-9 9 9-9 9m-40 42h40m-9-9 9 9-9 9m-40 42h40m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="603" y="31" width="184" height="43" rx="10" class="diagram-node"/><text x="655" y="59" class="diagram-copy">UPI details</text>
+              <rect x="603" y="82" width="184" height="43" rx="10" class="diagram-node"/><text x="642" y="110" class="diagram-copy">Card details</text>
+              <rect x="603" y="133" width="184" height="43" rx="10" class="diagram-node diagram-node-good"/><text x="640" y="161" class="diagram-copy">Wallet details</text>
+              <text x="214" y="192" class="diagram-note">Contract says what; implementation decides how.</text>
+            </svg>
+            <figcaption>A good interface is designed for its clients, not as a mirror of every implementation detail.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="foundation" aria-label="Interface foundation quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Connect interfaces to architecture</p>
+          <h2>Why Java developers use interfaces</h2>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Loose coupling</h3><p>Clients depend on a stable capability rather than a provider SDK or storage class.</p></article>
+            <article class="info-card"><h3>Extensibility</h3><p>Add an implementation behind an existing contract without rewriting every caller.</p></article>
+            <article class="info-card"><h3>Testability</h3><p>Provide a fake or in-memory implementation at a meaningful boundary.</p></article>
+            <article class="info-card"><h3>Multiple capabilities</h3><p>A class can implement several interfaces even though it has only one direct superclass.</p></article>
+            <article class="info-card"><h3>Clear ownership</h3><p>A small interface explains which operations a client may rely on.</p></article>
+            <article class="info-card"><h3>Framework integration</h3><p>Spring and persistence libraries can assemble components through contracts when useful.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="scenarios">
+          <p class="section-kicker">04 · Discover capability boundaries</p>
+          <h2>Real-life interface explorer</h2>
+          <p>Open a scenario to see what the client needs and why an interface may help.</p>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="syntax">
+          <p class="section-kicker">05 · Read the syntax</p>
+          <h2>Declare and implement an interface</h2>
+          <pre><code class="language-java">interface Payment {
+    Receipt pay(long amountInCents);
+}
+
+final class UpiPayment implements Payment {
+    @Override
+    public Receipt pay(long amountInCents) {
+        return new Receipt("upi", amountInCents);
+    }
+}</code></pre>
+          <div class="syntax-breakdown">
+            <article><strong><code>interface</code></strong><span>declares a reference type and contract</span></article>
+            <article><strong><code>implements</code></strong><span>states that a class fulfills the interface contract</span></article>
+            <article><strong><code>@Override</code></strong><span>asks the compiler to verify the method matches</span></article>
+            <article><strong><code>public</code></strong><span>interface abstract methods are public; implementations cannot narrow access</span></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="implement-title">
+              <title id="implement-title">A class implements each required public interface operation</title>
+              <rect x="44" y="45" width="258" height="90" rx="13" class="diagram-node diagram-node-accent"/><text x="119" y="78" class="diagram-heading">Payment</text><text x="90" y="108" class="diagram-code">pay(amount)</text>
+              <path d="M306 91h117m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="432" y="45" width="336" height="90" rx="13" class="diagram-node diagram-node-good"/><text x="531" y="78" class="diagram-heading">UpiPayment</text><text x="486" y="108" class="diagram-code">public Receipt pay(...)</text>
+              <text x="218" y="169" class="diagram-note">Compiler checks contract fulfillment for concrete classes.</text>
+            </svg>
+            <figcaption>A non-abstract class must implement inherited abstract methods or inherit a valid implementation.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="rules">
+          <p class="section-kicker">06 · Know the language rules</p>
+          <h2>Interface rules at a glance</h2>
+          <ul class="interface-rules">
+            <li><span>✓</span>Abstract interface methods are implicitly <code>public abstract</code>.</li>
+            <li><span>✓</span>A class may implement multiple interfaces.</li>
+            <li><span>✓</span>Fields are implicitly <code>public static final</code>.</li>
+            <li><span>✓</span>Default and static methods are supported (Java 8+).</li>
+            <li><span>✓</span>Private helper methods are supported (Java 9+).</li>
+            <li><span>✓</span>An interface can extend one or more interfaces.</li>
+            <li><span>✕</span>Interfaces cannot be instantiated directly and have no constructors.</li>
+            <li><span>✕</span>Interfaces do not declare per-instance fields or mutable instance state.</li>
+          </ul>
+          <div class="quiz-slot" data-quiz-group="rules" aria-label="Interface rule quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="methods">
+          <p class="section-kicker">07 · Understand interface methods</p>
+          <h2>Abstract, default, static, and private methods</h2>
+          <div class="method-grid">
+            <article><h3>Abstract · contract</h3><p>Traditional interface operation; concrete implementers supply a public implementation.</p><pre><code class="language-java">Receipt pay(long cents);</code></pre></article>
+            <article><h3>Default · inherited behavior</h3><p>Java 8+ lets an interface add behavior with an implementation, helping evolve existing APIs. Classes may override it.</p><pre><code class="language-java">default String label() {
+    return "payment";
+}</code></pre></article>
+            <article><h3>Static · interface utility</h3><p>Java 8+ static methods belong to the declaring interface and are called by its name.</p><pre><code class="language-java">static boolean valid(long cents) {
+    return cents > 0;
+}</code></pre></article>
+            <article><h3>Private · helper reuse</h3><p>Java 9+ private methods factor logic used by default or static methods; implementers do not inherit them as API methods.</p><pre><code class="language-java">private String normalize(String s) {
+    return s.trim();
+}</code></pre></article>
+          </div>
+          <div class="callout callout-important"><strong>Default-method conflict rule:</strong> if unrelated interfaces provide conflicting defaults, the implementing class must resolve the conflict explicitly. A class method takes precedence over an interface default.</div>
+          <div class="method-lab">
+            <h3>Method-kind lookup simulator</h3>
+            <div class="simulator-controls">
+              <label for="method-kind">Choose a call</label>
+              <select id="method-kind"><option value="default">object.label()</option><option value="static">PaymentRules.valid(10)</option><option value="private">interface helper from default method</option></select>
+              <button type="button" class="btn" id="method-run">Explain resolution</button>
+            </div>
+            <p id="method-result" class="simulator-result" role="status" aria-live="polite">Select a method kind to see where it belongs.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="methods" aria-label="Interface method quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="constants">
+          <p class="section-kicker">08 · Understand interface fields</p>
+          <h2>Interface variables are constants</h2>
+          <p>A field declared in an interface is implicitly <code>public static final</code>. It belongs to the interface type, is shared rather than per-instance, and must be initialized. Use constants only for stable values that genuinely belong to the contract.</p>
+          <pre><code class="language-java">interface RetryPolicy {
+    int DEFAULT_LIMIT = 3; // public static final
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="constant-title constant-desc">
+              <title id="constant-title">Interface constants belong to the interface type rather than each implementing object</title>
+              <desc id="constant-desc">A shared static final DEFAULT_LIMIT constant is associated with RetryPolicy and read by several worker objects; each worker does not own a mutable copy.</desc>
+              <rect x="277" y="24" width="266" height="70" rx="13" class="diagram-node diagram-node-accent"/><text x="344" y="54" class="diagram-heading">RetryPolicy</text><text x="326" y="79" class="diagram-code">DEFAULT_LIMIT = 3</text>
+              <path d="M409 96v28m0 0H147v21m262-21h262v21" class="diagram-arrow"/>
+              <rect x="43" y="151" width="209" height="42" rx="10" class="diagram-node"/><text x="108" y="178" class="diagram-copy">Worker A reads</text>
+              <rect x="304" y="151" width="209" height="42" rx="10" class="diagram-node"/><text x="368" y="178" class="diagram-copy">Worker B reads</text>
+              <rect x="565" y="151" width="209" height="42" rx="10" class="diagram-node"/><text x="630" y="178" class="diagram-copy">Worker C reads</text>
+              <text x="238" y="218" class="diagram-note">Shared type constant; no per-object mutable interface field.</text>
+            </svg>
+            <figcaption>Constant fields are not a place for mutable configuration or per-instance state.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="inheritance">
+          <p class="section-kicker">09 · Compose contracts into capabilities</p>
+          <h2>Interface inheritance</h2>
+          <p>An interface can extend one or more interfaces. The child contract combines inherited operations and may add new ones.</p>
+          <pre><code class="language-java">interface Camera {
+    void takePhoto();
+}
+interface SmartCamera extends Camera {
+    void recordVideo();
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 170" role="img" aria-labelledby="inherit-title">
+              <title id="inherit-title">SmartCamera extends Camera and adds a video-recording capability</title>
+              <rect x="279" y="17" width="262" height="58" rx="12" class="diagram-node diagram-node-accent"/><text x="373" y="43" class="diagram-heading">Camera</text><text x="352" y="64" class="diagram-code">takePhoto()</text>
+              <path d="M410 77v34m0 0v7" class="diagram-arrow"/>
+              <rect x="279" y="120" width="262" height="43" rx="10" class="diagram-node diagram-node-good"/><text x="331" y="148" class="diagram-code">SmartCamera adds recordVideo()</text>
+            </svg>
+            <figcaption>A class implementing SmartCamera must fulfill the full inherited contract.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="inheritance" aria-label="Interface inheritance quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="multiple">
+          <p class="section-kicker">10 · Combine independent capabilities</p>
+          <h2>Multiple interface inheritance and the diamond question</h2>
+          <p>A class may implement multiple interfaces. This supports capability composition without multiple inheritance of class state. If unrelated interfaces supply conflicting default methods, the class must override and resolve them explicitly.</p>
+          <pre><code class="language-java">interface Camera { void takePhoto(); }
+interface MusicPlayer { void playTrack(); }
+final class Smartphone implements Camera, MusicPlayer {
+    public void takePhoto() { System.out.println("photo"); }
+    public void playTrack() { System.out.println("music"); }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 210" role="img" aria-labelledby="multiple-title">
+              <title id="multiple-title">A Smartphone implements separate Camera and MusicPlayer contracts</title>
+              <rect x="68" y="35" width="245" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="150" y="61" class="diagram-heading">Camera</text><text x="121" y="84" class="diagram-code">takePhoto()</text>
+              <rect x="507" y="35" width="245" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="563" y="61" class="diagram-heading">MusicPlayer</text><text x="560" y="84" class="diagram-code">playTrack()</text>
+              <path d="M190 99v45m440-45v45m-440 0h440m-220 0v20" class="diagram-arrow"/>
+              <rect x="287" y="165" width="246" height="40" rx="10" class="diagram-node diagram-node-good"/><text x="361" y="191" class="diagram-copy">Smartphone implements both</text>
+            </svg>
+            <figcaption>The class combines capabilities; each interface remains independently usable by a caller.</figcaption>
+          </figure>
+          <div class="class-diamond">
+            <h3>Class multiple inheritance vs interface capabilities</h3>
+            <div class="diamond-grid">
+              <div><strong>Multiple class inheritance</strong><p>Java classes have one direct superclass; inheriting state and implementation from multiple class parents can create ambiguity.</p></div>
+              <div><strong>Multiple interfaces</strong><p>A class can implement many contracts. Conflicting defaults require an explicit override; there is no automatic ambiguity about which implementation wins.</p></div>
+            </div>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="diamond-title">
+              <title id="diamond-title">Conflicting interface defaults require an explicit implementation rather than an implicit choice</title>
+              <rect x="48" y="28" width="255" height="53" rx="11" class="diagram-node"/><text x="104" y="61" class="diagram-copy">Printable default render()</text>
+              <rect x="518" y="28" width="255" height="53" rx="11" class="diagram-node"/><text x="561" y="61" class="diagram-copy">Shareable default render()</text>
+              <path d="M175 83v36h235m270-36v36H410m0 0v15" class="diagram-arrow"/>
+              <rect x="286" y="137" width="248" height="43" rx="10" class="diagram-node diagram-node-good"/><text x="326" y="165" class="diagram-copy">Document implements render()</text>
+            </svg>
+            <figcaption>The implementing class explicitly chooses or combines the behaviors via qualified interface-super calls.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="functional">
+          <p class="section-kicker">11 · Treat behavior as a value</p>
+          <h2>Functional interfaces and lambda expressions</h2>
+          <p>A functional interface has exactly one abstract method (SAM). It may also contain default, static, and private methods. Lambdas and method references provide concise implementations; standard examples include <code>Runnable</code>, <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, and <code>Supplier</code>.</p>
+          <pre><code class="language-java">@FunctionalInterface
+interface PriceRule {
+    long apply(long cents);
+}
+PriceRule tenPercentOff = cents -> cents * 90 / 100;</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="lambda-title">
+              <title id="lambda-title">A lambda expression supplies the single abstract method implementation of a functional interface</title>
+              <rect x="29" y="61" width="218" height="78" rx="13" class="diagram-node diagram-node-accent"/><text x="83" y="94" class="diagram-heading">PriceRule</text><text x="77" y="120" class="diagram-code">apply(cents)</text>
+              <path d="M249 100h93m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="350" y="43" width="198" height="112" rx="14" class="diagram-node"/><text x="411" y="77" class="diagram-heading">Lambda</text><text x="372" y="110" class="diagram-code">c -&gt; c * 90 / 100</text><text x="395" y="137" class="diagram-copy">behavior value</text>
+              <path d="M550 100h63m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="620" y="61" width="172" height="78" rx="13" class="diagram-node diagram-node-good"/><text x="660" y="94" class="diagram-heading">Invocation</text><text x="659" y="120" class="diagram-copy">apply(1000)</text>
+              <text x="223" y="184" class="diagram-note">The target functional-interface type gives the lambda its method signature.</text>
+            </svg>
+            <figcaption>A lambda is not an anonymous class declaration in source syntax; it provides behavior compatible with the target functional interface.</figcaption>
+          </figure>
+          <div class="lambda-playground">
+            <h3>Functional interface playground</h3>
+            <div class="simulator-controls">
+              <label for="lambda-operation">Operation</label>
+              <select id="lambda-operation"><option value="predicate">Predicate&lt;Integer&gt;</option><option value="function">Function&lt;String, String&gt;</option><option value="consumer">Consumer&lt;String&gt;</option><option value="supplier">Supplier&lt;String&gt;</option></select>
+              <button type="button" class="btn" id="lambda-run">Run example</button>
+            </div>
+            <p id="lambda-result" class="simulator-result" role="status" aria-live="polite">Choose a functional interface to see its input/output shape.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="functional" aria-label="Functional interface quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="marker">
+          <p class="section-kicker">12 · Recognize type metadata contracts</p>
+          <h2>Marker interfaces</h2>
+          <p>A marker interface has no abstract methods; implementing it communicates a type-level property to APIs or frameworks. Examples include <code>Serializable</code> and <code>Cloneable</code>. Modern code may instead use annotations or explicit capability methods when those express intent better.</p>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Serializable</h3><p>Signals that an object graph may participate in Java serialization; serialization still requires careful security and compatibility design.</p></article>
+            <article class="info-card"><h3>Cloneable</h3><p>Legacy marker associated with <code>Object.clone()</code>; it does not itself define a public cloning contract. Prefer copy constructors or factories for most new code.</p></article>
+          </div>
+          <div class="callout"><strong>Design note:</strong> marker interfaces can participate in type checks. Avoid adding one unless consumers have a clear way to use that marker meaningfully.</div>
+        </section>
+
+        <section class="lesson-section" id="polymorphism">
+          <p class="section-kicker">13 · Use a contract as the reference type</p>
+          <h2>Interfaces and runtime polymorphism</h2>
+          <pre><code class="language-java">Payment payment = new UpiPayment();
+payment.pay(2500);</code></pre>
+          <p>The reference type controls which members are available at compile time. The runtime object supplies the implementation for the invoked overridden instance method. This lets one client work with multiple providers.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 195" role="img" aria-labelledby="dispatch-title">
+              <title id="dispatch-title">An interface reference points to an implementation object and dispatches its method</title>
+              <rect x="27" y="59" width="207" height="76" rx="12" class="diagram-node"/><text x="73" y="90" class="diagram-heading">Payment p</text><text x="64" y="117" class="diagram-code">p.pay(...)</text>
+              <path d="M236 97h81m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="321" y="39" width="224" height="116" rx="14" class="diagram-node diagram-node-accent"/><text x="383" y="73" class="diagram-heading">UPI object</text><text x="351" y="106" class="diagram-code">runtime class</text><text x="362" y="133" class="diagram-copy">implements Payment</text>
+              <path d="M547 97h59m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="612" y="59" width="183" height="76" rx="12" class="diagram-node diagram-node-good"/><text x="659" y="91" class="diagram-heading">UPI.pay()</text><text x="654" y="117" class="diagram-copy">selected method</text>
+              <text x="241" y="179" class="diagram-note">Contract checks at compile time; runtime object chooses the implementation.</text>
+            </svg>
+            <figcaption>Dynamic dispatch is for overridden instance methods—not fields or static interface methods.</figcaption>
+          </figure>
+          <div class="dispatch-lab">
+            <h3>Runtime interface dispatch simulator</h3>
+            <div class="simulator-controls">
+              <label for="provider-choice">Injected provider</label>
+              <select id="provider-choice"><option>UPI</option><option>Card</option><option>Wallet</option></select>
+              <button type="button" class="btn" id="provider-run">Call Payment.pay()</button>
+            </div>
+            <div class="dispatch-track" aria-label="Payment call is dispatched to the injected provider"><span>Payment reference</span><b aria-hidden="true">→</b><span>runtime provider</span><b aria-hidden="true">→</b><strong id="provider-target">UPI.pay()</strong></div>
+            <p id="provider-result" class="simulator-result" role="status" aria-live="polite">The selected implementation handles the shared operation.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="compare">
+          <p class="section-kicker">14 · Choose a useful contract boundary</p>
+          <h2>Interface vs abstract class</h2>
+          <div class="table-wrap">
+            <table class="comparison-table">
+              <thead><tr><th>Concern</th><th>Interface</th><th>Abstract class</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Purpose</th><td>Capability or client-facing contract</td><td>Shared base for a related class family</td></tr>
+                <tr><th scope="row">Constructors</th><td>None</td><td>Can have constructors</td></tr>
+                <tr><th scope="row">Instance state</th><td>No per-instance fields; fields are constants</td><td>Can hold instance fields and state</td></tr>
+                <tr><th scope="row">Inheritance</th><td>A class can implement many; an interface can extend many</td><td>A class can extend one class</td></tr>
+                <tr><th scope="row">Methods</th><td>Abstract, default, static, and private methods (version rules apply)</td><td>Abstract and concrete methods with normal access control</td></tr>
+                <tr><th scope="row">Coupling</th><td>Usually lighter and supports unrelated implementers</td><td>Shares state/implementation and couples subclasses to base</td></tr>
+                <tr><th scope="row">Use when</th><td>Several types share a capability</td><td>Related types need shared state or a template implementation</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="comparison-lab">
+            <button type="button" class="btn compare-choice" data-compare="interface" aria-pressed="true">Interface</button>
+            <button type="button" class="btn compare-choice" data-compare="abstract" aria-pressed="false">Abstract class</button>
+            <p id="comparison-result" role="status" aria-live="polite">Use a Payment interface when multiple providers share a capability without sharing implementation state.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="comparison" aria-label="Interface comparison quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="classes">
+          <p class="section-kicker">15 · Distinguish reference types</p>
+          <h2>Interface vs class</h2>
+          <div class="type-grid">
+            <article><h3>Interface</h3><p>Defines a contract/capability. Cannot be instantiated; no constructors or per-instance fields. Types may implement multiple interfaces.</p></article>
+            <article><h3>Class</h3><p>Defines object construction and implementation, may own instance state, and may extend one class while implementing many interfaces.</p></article>
+          </div>
+          <p>Interfaces and classes complement each other: interfaces describe caller-facing behavior; classes provide object state and implementation. An interface is a reference type, not an object factory.</p>
+        </section>
+
+        <section class="lesson-section" id="di">
+          <p class="section-kicker">16 · Assemble implementations at a boundary</p>
+          <h2>Interfaces and dependency injection</h2>
+          <p>A service may hold a <code>PaymentService</code> or <code>Payment</code> reference and receive a UPI, card, wallet, or test implementation through its constructor. Dependency injection supplies the dependency; polymorphism lets the service call it through the contract.</p>
+          <pre><code class="language-java">final class CheckoutService {
+    private final Payment payment;
+    CheckoutService(Payment payment) {
+        this.payment = payment;
+    }
+    Receipt checkout(long cents) {
+        return payment.pay(cents);
+    }
+}</code></pre>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 220" role="img" aria-labelledby="di-title di-desc">
+              <title id="di-title">Configuration injects a chosen Payment implementation into CheckoutService</title>
+              <desc id="di-desc">The composition root selects a provider and injects it into a checkout service that depends only on the Payment interface.</desc>
+              <rect x="26" y="72" width="187" height="79" rx="12" class="diagram-node diagram-node-muted"/><text x="52" y="103" class="diagram-heading">Configuration</text><text x="58" y="130" class="diagram-copy">chooses bean</text>
+              <path d="M215 111h72m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="291" y="49" width="223" height="124" rx="14" class="diagram-node diagram-node-accent"/><text x="334" y="83" class="diagram-heading">CheckoutService</text><text x="326" y="116" class="diagram-code">depends on Payment</text><text x="352" y="145" class="diagram-copy">constructor injection</text>
+              <path d="M516 111h57m0-58v116m0-116h41m-9-9 9 9-9 9m-41 49h41m-9-9 9 9-9 9m-41 49h41m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="619" y="28" width="177" height="45" rx="10" class="diagram-node"/><text x="676" y="57" class="diagram-copy">UPI bean</text>
+              <rect x="619" y="88" width="177" height="45" rx="10" class="diagram-node"/><text x="671" y="117" class="diagram-copy">Card bean</text>
+              <rect x="619" y="148" width="177" height="45" rx="10" class="diagram-node diagram-node-good"/><text x="660" y="177" class="diagram-copy">Test fake</text>
+            </svg>
+            <figcaption>Constructor injection makes required dependencies explicit and facilitates testing with substitutes.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="design" aria-label="Dependency-injection quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">17 · Put contracts into application layers</p>
+          <h2>Interfaces in Spring Boot</h2>
+          <div class="architecture-flow" aria-label="Controller delegates through a service contract to domain and repository boundaries">
+            <span>Controller</span><b aria-hidden="true">→</b><span>EmployeeService</span><b aria-hidden="true">→</b><span>Repository</span><b aria-hidden="true">→</b><span>Database</span>
+          </div>
+          <div class="card-grid two">
+            <article class="info-card"><h3>Service layer</h3><p>An interface can express an application port when it separates a meaningful boundary, multiple implementations, or a test seam.</p></article>
+            <article class="info-card"><h3>Repository layer</h3><p>Spring Data's <code>JpaRepository</code> is an interface whose runtime implementation is provided by the framework.</p></article>
+            <article class="info-card"><h3>Security</h3><p><code>UserDetailsService</code> is a Spring Security contract for retrieving user details; adapt it to application-owned identity and authorization design.</p></article>
+            <article class="info-card"><h3>Best practice</h3><p>Do not add a one-to-one interface for every <code>@Service</code> class by habit. Add an interface for a real boundary, variation, or ownership reason.</p></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="spring-title">
+              <title id="spring-title">Spring application layers depend on interfaces at useful boundaries</title>
+              <rect x="25" y="58" width="172" height="70" rx="12" class="diagram-node"/><text x="80" y="88" class="diagram-heading">Controller</text><text x="67" y="113" class="diagram-copy">HTTP adapter</text>
+              <path d="M199 93h46m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="251" y="47" width="184" height="92" rx="12" class="diagram-node diagram-node-accent"/><text x="302" y="78" class="diagram-heading">Service port</text><text x="286" y="108" class="diagram-copy">use-case contract</text>
+              <path d="M437 93h46m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="490" y="47" width="160" height="92" rx="12" class="diagram-node"/><text x="535" y="78" class="diagram-heading">Adapter</text><text x="525" y="108" class="diagram-copy">Spring bean</text>
+              <path d="M652 93h46m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="705" y="58" width="94" height="70" rx="12" class="diagram-node diagram-node-good"/><text x="721" y="99" class="diagram-copy">DB / API</text>
+              <text x="231" y="172" class="diagram-note">Choose abstractions for architectural boundaries—not interface-per-class ceremony.</text>
+            </svg>
+            <figcaption>Framework interfaces are useful when they define extension or infrastructure boundaries; application interfaces should stay purposeful.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="patterns">
+          <p class="section-kicker">18 · Recognize interfaces in patterns</p>
+          <h2>Strategy, factory, adapter, command, and observer</h2>
+          <div class="pattern-grid">
+            <article><h3>Strategy</h3><p>Swap algorithms behind one contract: payment routing, discounts, or tax calculation.</p><code>interface Discount { long apply(...); }</code></article>
+            <article><h3>Factory</h3><p>Choose and construct an implementation while returning an abstraction.</p><code>Payment create(Method method)</code></article>
+            <article><h3>Adapter</h3><p>Translate a third-party API into an application-owned port.</p><code>LegacyGatewayAdapter implements Payment</code></article>
+            <article><h3>Command</h3><p>Represent a request as an object with an executable operation.</p><code>interface Command { void execute(); }</code></article>
+            <article><h3>Observer</h3><p>Notify subscribers through a listener contract when an event occurs.</p><code>interface Listener { void onEvent(...); }</code></article>
+          </div>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 195" role="img" aria-labelledby="strategy-title">
+              <title id="strategy-title">A checkout context delegates payment behavior to a selected strategy implementation</title>
+              <rect x="28" y="61" width="178" height="76" rx="12" class="diagram-node"/><text x="71" y="92" class="diagram-heading">Checkout</text><text x="61" y="118" class="diagram-copy">delegates</text>
+              <path d="M208 99h70m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="284" y="43" width="227" height="112" rx="14" class="diagram-node diagram-node-accent"/><text x="348" y="77" class="diagram-heading">PaymentStrategy</text><text x="333" y="108" class="diagram-code">charge(cents)</text><text x="352" y="136" class="diagram-copy">contract</text>
+              <path d="M513 99h54m0-50v101m0-101h44m-9-9 9 9-9 9m-35 42h44m-9-9 9 9-9 9m-44 42h44m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="616" y="27" width="174" height="42" rx="10" class="diagram-node"/><text x="657" y="54" class="diagram-copy">UPI strategy</text>
+              <rect x="616" y="78" width="174" height="42" rx="10" class="diagram-node"/><text x="648" y="105" class="diagram-copy">Card strategy</text>
+              <rect x="616" y="129" width="174" height="42" rx="10" class="diagram-node diagram-node-good"/><text x="644" y="156" class="diagram-copy">Wallet strategy</text>
+            </svg>
+            <figcaption>Patterns give reusable names to relationships; they should simplify a real design, not add layers without a need.</figcaption>
+          </figure>
+          <div class="pattern-lab">
+            <h3>Pattern chooser</h3>
+            <div class="simulator-controls">
+              <label for="pattern-choice">Goal</label>
+              <select id="pattern-choice"><option value="strategy">Swap pricing algorithms</option><option value="factory">Hide provider construction</option><option value="adapter">Translate a vendor API</option><option value="observer">Notify listeners of an event</option></select>
+              <button type="button" class="btn" id="pattern-run">Show matching pattern</button>
+            </div>
+            <p id="pattern-result" class="simulator-result" role="status" aria-live="polite">Choose a design goal to see a matching interface role.</p>
+          </div>
+          <div class="quiz-slot" data-quiz-group="patterns" aria-label="Interface pattern quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="modern">
+          <p class="section-kicker">19 · Use modern Java features thoughtfully</p>
+          <h2>Java 8, 9, 17+: records and sealed interfaces</h2>
+          <div class="version-timeline">
+            <article><strong>Java 8</strong><p>Default and static interface methods; lambda expressions and functional interfaces.</p></article>
+            <article><strong>Java 9</strong><p>Private interface methods to share implementation among defaults and static methods.</p></article>
+            <article><strong>Java 17</strong><p>Sealed interfaces are permanent; records can implement interfaces. Type-pattern switch is preview in Java 17, not a standard feature there.</p></article>
+          </div>
+          <pre><code class="language-java">interface Identified {
+    String id();
+}
+record Employee(String id, String name) implements Identified {}</code></pre>
+          <pre><code class="language-java">sealed interface Outcome permits Accepted, Rejected {}
+record Accepted(String reference) implements Outcome {}
+record Rejected(String reason) implements Outcome {}</code></pre>
+          <p>Records provide final component fields and accessors; mutable components still require defensive copying when deep immutability matters. Sealed interfaces restrict their direct permitted implementers while keeping polymorphic use.</p>
+          <div class="callout"><strong>Java 17 compatibility:</strong> the examples use stable Java 17 features and avoid preview switch patterns.</div>
+          <div class="quiz-slot" data-quiz-group="modern" aria-label="Modern Java interface quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">20 · Design for real system boundaries</p>
+          <h2>Enterprise interface architecture</h2>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="enterprise-title">
+              <title id="enterprise-title">Application use cases depend on ports implemented by infrastructure adapters</title>
+              <rect x="25" y="63" width="180" height="80" rx="12" class="diagram-node"/><text x="60" y="95" class="diagram-heading">Use case</text><text x="49" y="122" class="diagram-copy">business policy</text>
+              <path d="M207 103h63m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="276" y="45" width="228" height="116" rx="14" class="diagram-node diagram-node-accent"/><text x="339" y="79" class="diagram-heading">Application port</text><text x="312" y="111" class="diagram-code">Payment · Storage</text><text x="337" y="139" class="diagram-copy">owned contract</text>
+              <path d="M506 103h55m0-51v103m0-103h41m-9-9 9 9-9 9m-32 42h41m-9-9 9 9-9 9m-41 42h41m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="605" y="29" width="190" height="44" rx="10" class="diagram-node"/><text x="651" y="57" class="diagram-copy">Vendor adapter</text>
+              <rect x="605" y="82" width="190" height="44" rx="10" class="diagram-node"/><text x="652" y="110" class="diagram-copy">Database adapter</text>
+              <rect x="605" y="135" width="190" height="44" rx="10" class="diagram-node diagram-node-good"/><text x="660" y="163" class="diagram-copy">Test fake</text>
+            </svg>
+            <figcaption>Application-owned ports can invert dependencies when infrastructure is volatile; not every internal class needs a port.</figcaption>
+          </figure>
+          <div class="enterprise-grid">
+            <article><h3>Payments</h3><p>Provider contract + adapters for UPI, card, wallet, or PayPal.</p></article>
+            <article><h3>Notifications</h3><p>Channel contract + SMS, email, push, or WhatsApp implementations.</p></article>
+            <article><h3>Cloud storage</h3><p>Blob storage port + provider-specific SDK adapters.</p></article>
+            <article><h3>Shipping</h3><p>Carrier contract for quotes, labels, and tracking.</p></article>
+            <article><h3>Banking</h3><p>Transaction policy contracts with explicit authorization and auditing.</p></article>
+            <article><h3>Logging</h3><p>Logging facade decouples application calls from backend implementations.</p></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">21 · Follow the call to its implementation</p>
+          <h2>JVM perspective: interface method resolution</h2>
+          <p>The compiler verifies a call against the declared interface type. At runtime, an invocation such as <code>invokeinterface</code> dispatches to a concrete implementation for the receiver object. JVM implementations may use inline caches, tables, or other techniques; “vtable” and “itable” are explanatory models, not mandated object layouts.</p>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 220" role="img" aria-labelledby="jvm-title jvm-desc">
+              <title id="jvm-title">The declared interface checks method availability while the runtime class supplies the method body</title>
+              <desc id="jvm-desc">A Payment reference permits pay. The reference points to a Card object. Runtime resolution selects CardPayment.pay, while the implementation's lookup strategy is JVM-specific.</desc>
+              <rect x="23" y="68" width="195" height="78" rx="12" class="diagram-node"/><text x="70" y="99" class="diagram-heading">Payment p</text><text x="61" y="126" class="diagram-code">p.pay()</text>
+              <path d="M220 107h69m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="294" y="48" width="219" height="118" rx="14" class="diagram-node diagram-node-accent"/><text x="358" y="83" class="diagram-heading">Card object</text><text x="331" y="116" class="diagram-code">runtime receiver</text><text x="335" y="143" class="diagram-copy">implements Payment</text>
+              <path d="M515 107h57m-9-9 9 9-9 9" class="diagram-arrow"/>
+              <rect x="578" y="58" width="218" height="98" rx="13" class="diagram-node diagram-node-good"/><text x="624" y="91" class="diagram-heading">CardPayment.pay</text><text x="610" y="121" class="diagram-copy">resolved target</text><text x="609" y="144" class="diagram-copy">lookup is JVM-specific</text>
+              <text x="217" y="198" class="diagram-note">Compiler checks interface signature; runtime uses actual receiver class.</text>
+            </svg>
+            <figcaption>Describe specified behavior separately from the JVM's internal dispatch data structures.</figcaption>
+          </figure>
+          <div class="performance-notes">
+            <article><h3>Interface call</h3><p>Has dynamic dispatch semantics, not a guaranteed fixed cost or required table representation.</p></article>
+            <article><h3>JIT optimization</h3><p>HotSpot and other JVMs may inline or devirtualize calls when runtime profiling makes it safe.</p></article>
+            <article><h3>Trade-off</h3><p>Prefer clear boundaries. Measure representative workloads before changing designs for presumed dispatch overhead.</p></article>
+          </div>
+          <div class="quiz-slot" data-quiz-group="jvm" aria-label="JVM interface resolution quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">22 · Keep contracts useful and small</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="mistake-grid">
+            <article><h3>Interface for every class</h3><pre><code class="language-java">interface UserManager {
+    void save(User user);
+}
+final class UserManagerImpl implements UserManager { ... }</code></pre><p>A same-method interface with one implementation and no meaningful boundary may add ceremony rather than flexibility.</p></article>
+            <article><h3>Fat interface</h3><pre><code class="language-java">interface SystemService {
+    void charge(); void ship(); void email();
+    void export(); void authenticate();
+}</code></pre><p>Unrelated clients and implementations inherit methods they do not need. Split cohesive capabilities.</p></article>
+            <article><h3>Broken Interface Segregation</h3><p>Do not force a basic printer to implement scan and fax methods it cannot support. Model smaller client-specific contracts.</p></article>
+            <article><h3>Conflicting default methods</h3><p>Resolve unrelated inherited defaults explicitly with an override; do not assume the JVM picks one arbitrarily.</p></article>
+            <article><h3>Implementation details in a contract</h3><p>A public interface should describe stable behavior, not leak vendor SDK request types or mutable implementation state.</p></article>
+            <article><h3>Incorrect hierarchy</h3><p>Interfaces model substitutable capabilities. Use composition for HAS-A relationships and avoid speculative inheritance trees.</p></article>
+          </div>
+          <ul class="best-practice-list">
+            <li>Program to focused interfaces at real boundaries.</li><li>Favor composition for independently varying behavior.</li>
+            <li>Keep contracts small and client-oriented; follow Interface Segregation.</li>
+            <li>Document method semantics, failure modes, and nullability.</li>
+            <li>Use defaults for compatible API evolution, not as a dumping ground for unrelated logic.</li>
+            <li>Use constructor injection and avoid exposing provider details upstream.</li>
+          </ul>
+          <figure class="infographic">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="best-title">
+              <title id="best-title">A decision path helps determine whether an interface is useful</title>
+              <rect x="285" y="17" width="250" height="53" rx="12" class="diagram-node diagram-node-accent"/><text x="337" y="50" class="diagram-heading">Real client contract?</text>
+              <path d="M410 72v31m0 0H210v20m200-20h200v20" class="diagram-arrow"/>
+              <rect x="72" y="127" width="278" height="58" rx="12" class="diagram-node diagram-node-good"/><text x="112" y="153" class="diagram-copy">Yes → focused interface at boundary</text><text x="119" y="175" class="diagram-copy">define semantics and implementations</text>
+              <rect x="470" y="127" width="278" height="58" rx="12" class="diagram-node diagram-node-muted"/><text x="508" y="153" class="diagram-copy">No → concrete class or composition</text><text x="512" y="175" class="diagram-copy">avoid interface-per-class ceremony</text>
+              <text x="379" y="117" class="diagram-note">variation / seam / ownership?</text>
+            </svg>
+            <figcaption>Start from the client and change boundary, then choose the lightest abstraction that serves it.</figcaption>
+          </figure>
+          <div class="quiz-slot" data-quiz-group="best-practices" aria-label="Interface best-practice quizzes"></div>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">23 · Compile and run these</p>
+          <h2>35 runnable Java 17 examples</h2>
+          <p>Each dependency-free sample is a complete source file with a <code>main</code> method. Save a snippet using its public class name, then run <code>javac --release 17 ExampleName.java &amp;&amp; java ExampleName</code>.</p>
+          <div id="example-list" class="example-list"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">24 · Check your understanding</p>
+          <h2>25 interactive checkpoint quizzes</h2>
+          <p>Questions appear alongside the concepts above. Correct answers earn XP and are saved on this device.</p>
+          <ul class="quiz-topic-links">
+            <li><a href="#definition">Foundation</a></li><li><a href="#rules">Rules</a></li><li><a href="#methods">Methods</a></li>
+            <li><a href="#inheritance">Inheritance</a></li><li><a href="#functional">Functional interfaces</a></li>
+            <li><a href="#di">Design &amp; DI</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#modern">Modern Java</a></li>
+            <li><a href="#jvm">JVM</a></li><li><a href="#mistakes">Best practices</a></li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">25 · Predict before you reveal</p>
+          <h2>20 interface code prediction games</h2>
+          <p>Trace the declared type, implementation, default-method rules, and interface constants before choosing what happens.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="decisions">
+          <p class="section-kicker">26 · Choose a right-sized contract</p>
+          <h2>20 enterprise design decision challenges</h2>
+          <p>Choose an interface, abstract class, concrete class, or record; then compare your choice with the domain reasoning.</p>
+          <div id="decision-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">27 · Find the contract problem</p>
+          <h2>20 interface bug-fixing challenges</h2>
+          <p>Spot the compiler error, leaky abstraction, default conflict, or oversized contract and reveal a practical fix.</p>
+          <div id="debug-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="mini-project">
+          <p class="section-kicker">28 · Build an extensible payment platform</p>
+          <h2>Mini project: Multi-Payment Processing Platform</h2>
+          <div class="project-brief">
+            <h3>Challenge requirements</h3>
+            <ul>
+              <li>Define an application-owned <code>PaymentProvider</code> contract.</li>
+              <li>Implement UPI, card, and wallet providers with distinct behavior.</li>
+              <li>Inject one provider into a checkout service through its constructor.</li>
+              <li>Use runtime polymorphism; keep provider-specific branching out of checkout.</li>
+              <li>Describe how a Spring configuration or strategy registry selects a provider.</li>
+              <li>Validate positive payment amounts and return a clear result.</li>
+            </ul>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">import java.util.Map;
+import java.util.Objects;
+
+public class MultiPaymentProcessingProject {
+    interface PaymentProvider {
+        String charge(long cents);
+    }
+    static final class Upi implements PaymentProvider {
+        public String charge(long cents) { return "UPI paid " + cents; }
+    }
+    static final class Card implements PaymentProvider {
+        public String charge(long cents) { return "Card paid " + cents; }
+    }
+    static final class Wallet implements PaymentProvider {
+        public String charge(long cents) { return "Wallet paid " + cents; }
+    }
+    static final class CheckoutService {
+        private final PaymentProvider provider;
+        CheckoutService(PaymentProvider provider) {
+            this.provider = Objects.requireNonNull(provider);
+        }
+        String checkout(long cents) {
+            if (cents &lt;= 0) throw new IllegalArgumentException("cents");
+            return provider.charge(cents);
+        }
+    }
+    public static void main(String[] args) {
+        Map&lt;String, PaymentProvider&gt; providers = Map.of(
+            "upi", new Upi(), "card", new Card(), "wallet", new Wallet()
+        );
+        CheckoutService service = new CheckoutService(providers.get("upi"));
+        System.out.println(service.checkout(2500));
+    }
+}</code></pre>
+            <p>This dependency-free project demonstrates interface-based design. A production integration also needs secure credentials, idempotency, provider error mapping, observability, authorization, and transaction-safe orchestration.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">29 · Review with a guided recap</p>
+          <h2>Mastering Interfaces Step-by-Step</h2>
+          <div class="slideshow" aria-roledescription="carousel" aria-label="Java interfaces slideshow">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter" aria-live="polite">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">30 · Switch to interview practice</p>
+          <div class="interview-heading">
+            <div><h2>Interview questions and answers</h2><p>Review model answers, follow-ups, and common interviewer traps.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+          <h3 class="faq-heading">Expandable quick FAQs</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Can an interface have a constructor?</summary><p>No. An interface cannot be instantiated and has no constructors. Implementing classes provide their own construction.</p></details>
+            <details class="faq-item"><summary>Can an interface have implemented methods?</summary><p>Yes. Java 8 added default and static methods; Java 9 added private helper methods. The kinds have different inheritance and call rules.</p></details>
+            <details class="faq-item"><summary>Can a class implement multiple interfaces?</summary><p>Yes. It must fulfill the abstract methods and resolve conflicting inherited default methods.</p></details>
+            <details class="faq-item"><summary>Are interface fields instance variables?</summary><p>No. Interface fields are implicitly public, static, and final constants.</p></details>
+            <details class="faq-item"><summary>Should every Spring service have a matching interface?</summary><p>No. Add an interface for a useful client contract, variation point, test seam, or architectural boundary—not by convention alone.</p></details>
+            <details class="faq-item"><summary>What is a sealed interface?</summary><p>A sealed interface restricts which direct classes or interfaces may implement or extend it, using permits rules and subclass modifiers such as final, sealed, or non-sealed.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section revision-section" id="revision">
+          <p class="section-kicker">Quick revision</p>
+          <h2>Interfaces in six points</h2>
+          <ul class="check-list">
+            <li>Interfaces define reference types and contracts/capabilities.</li>
+            <li>Concrete classes implement methods as public; a class may implement several interfaces.</li>
+            <li>Default/static methods arrived in Java 8; private interface methods in Java 9.</li>
+            <li>Functional interfaces have one abstract method and support lambdas/method references.</li>
+            <li>Records can implement interfaces; sealed interfaces can constrain a subtype set.</li>
+            <li>Introduce interfaces where they serve clients and boundaries; avoid interface-per-class ceremony.</li>
+          </ul>
+          <div class="callout callout-important"><strong>Decision guide:</strong> use an interface for a cohesive capability or client boundary; choose an abstract class when related types need shared state or construction; use a concrete class when no variation boundary is needed.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

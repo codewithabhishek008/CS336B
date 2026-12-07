@@ -1,1 +1,449 @@
-<!doctype html><html><head><title>Try Catch Finally</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Try Catch Finally</h1><a class="btn btn-secondary" href="exceptions-overview.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="throw-throws.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="try-catch-finally" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Try Catch Finally.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Try Catch Finally</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java try, catch, finally, exception flow, catch ordering, nested handlers, resource cleanup, and Spring error boundaries with interactive labs and runnable examples.">
+  <title>Try, Catch, Finally in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/try-catch-finally.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/try-catch-finally.js" defer></script>
+</head>
+<body class="lesson-page trycatch-page">
+  <div class="reading-track" aria-hidden="true"><span id="reading-progress"></span></div>
+  <svg class="trycatch-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="trycatch-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="trycatch-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Robust program flow</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Try, Catch, Finally in Java</h1>
+    <p class="lesson-subtitle">Follow a failure from the risky line to a matching handler, then learn how finally and try-with-resources keep cleanup reliable. Practice execution flow, propagation, nesting, and production boundaries.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Interactive execution lab</span><span>25 runnable examples</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="exceptions-overview.html">← Previous: Exceptions Overview</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="throw-throws.html">Next: Throw &amp; Throws →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="quest-dashboard trycatch-scoreboard" aria-labelledby="trycatch-quest-title">
+      <div class="quest-heading">
+        <div>
+          <p class="section-kicker">Learning lab · progress saved on this device</p>
+          <h2 id="trycatch-quest-title">Control-Flow Workshop</h2>
+          <p>Predict which block runs, simulate failures, and practice keeping resources and application state safe.</p>
+        </div>
+        <div class="quest-score" aria-label="Quiz score"><strong id="trycatch-quiz-score">0 / 25</strong><span>correct checkpoints</span></div>
+      </div>
+      <div class="quest-progress-wrap">
+        <progress id="trycatch-quiz-progress" max="25" value="0" aria-label="Try-catch quiz progress">0 of 25</progress>
+        <p id="trycatch-quiz-announcement" role="status" aria-live="polite">Start with the ATM: a failed withdrawal should be handled deliberately, without skipping cleanup.</p>
+      </div>
+      <div class="trycatch-xp-row"><span id="trycatch-xp">0 XP</span><span id="trycatch-challenge-count">0 / 20 flow predictions</span></div>
+    </section>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Handle the failure. Always think about cleanup.</h2>
+        <p>Learn try and catch syntax, precise handler matching, finally behavior, propagation, nested handling, resource safety, and enterprise exception boundaries.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="try-catch-finally" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#story">ATM problem</a><a href="#recap">Exception handling recap</a><a href="#why">Why try-catch</a>
+        <a href="#try-block">The try block</a><a href="#risky-code">Risky operations</a><a href="#catch-block">The catch block</a>
+        <a href="#multiple-catch">Multiple catches</a><a href="#finally">The finally block</a><a href="#simulator">Flow simulator</a>
+        <a href="#propagation">Propagation</a><a href="#nested">Nested try-catch</a><a href="#combinations">Block combinations</a>
+        <a href="#resources">Resource cleanup</a><a href="#enterprise">Enterprise scenarios</a><a href="#spring">Spring Boot</a>
+        <a href="#mistakes">Mistakes &amp; best practices</a><a href="#examples">25 runnable examples</a><a href="#quizzes">25 quizzes</a>
+        <a href="#predictions">20 predictions</a><a href="#debugging">15 debugging drills</a><a href="#project">ATM mini-project</a>
+        <a href="#slideshow">10-slide recap</a><a href="#interview">Interview mode &amp; FAQs</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="story">
+          <p class="section-kicker">01 · Start with a real failure</p>
+          <h2>An ATM withdrawal has more than one outcome</h2>
+          <p>A customer asks to withdraw 5,000. The account may be invalid, funds may be insufficient, the ledger may be offline, or the network may time out. Should one failure crash the ATM—or can the program protect the transaction, explain the result, and release resources?</p>
+          <pre><code class="language-java">withdrawAmount(5_000);</code></pre>
+          <div class="trycatch-risk-flow" aria-label="Unexpected error threatens normal execution and motivates controlled handling">
+            <span>Unexpected error</span><b aria-hidden="true">→</b><span>Program stops</span><b aria-hidden="true">→</b><span>Poor experience</span><b aria-hidden="true">→</b><strong>Try · catch · finally</strong>
+          </div>
+          <figure class="infographic trycatch-svg">
+            <svg viewBox="0 0 820 205" role="img" aria-labelledby="atm-title atm-desc">
+              <title id="atm-title">ATM withdrawal recovery workflow</title><desc id="atm-desc">A request enters a try block, a failure moves to a matching catch, and finally releases the session resource before the response is shown.</desc>
+              <rect x="18" y="58" width="145" height="66" rx="12" class="diagram-node"/><text x="90" y="86" text-anchor="middle" class="diagram-heading">Withdrawal</text><text x="90" y="107" text-anchor="middle" class="diagram-copy">request</text>
+              <path d="M165 91h45" class="diagram-arrow"/><rect x="212" y="58" width="145" height="66" rx="12" class="diagram-node diagram-node-accent"/><text x="284" y="86" text-anchor="middle" class="diagram-heading">try</text><text x="284" y="107" text-anchor="middle" class="diagram-copy">risky transaction</text>
+              <path d="M359 91h42" class="diagram-arrow"/><rect x="403" y="58" width="145" height="66" rx="12" class="diagram-node diagram-node-warn"/><text x="475" y="86" text-anchor="middle" class="diagram-heading">catch</text><text x="475" y="107" text-anchor="middle" class="diagram-copy">handle expected failure</text>
+              <path d="M550 91h42" class="diagram-arrow"/><rect x="594" y="58" width="112" height="66" rx="12" class="diagram-node diagram-node-good"/><text x="650" y="86" text-anchor="middle" class="diagram-heading">finally</text><text x="650" y="107" text-anchor="middle" class="diagram-copy">release resource</text>
+              <path d="M708 91h36" class="diagram-arrow"/><rect x="746" y="58" width="68" height="66" rx="12" class="diagram-node"/><text x="780" y="86" text-anchor="middle" class="diagram-copy">safe</text><text x="780" y="105" text-anchor="middle" class="diagram-copy">response</text>
+              <text x="410" y="170" text-anchor="middle" class="diagram-copy">Only a matching catch handles the exception; finally runs as control leaves the construct.</text>
+            </svg>
+            <figcaption>Use catch for a meaningful response and finally for cleanup that must happen on normal and exceptional exits.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="recap">
+          <p class="section-kicker">02 · Quick recap</p>
+          <h2>Exception handling, in one sentence</h2>
+          <div class="trycatch-equation"><span>Exception</span><b>=</b><strong>Unexpected runtime problem</strong><b>→</b><span>controlled recovery</span></div>
+          <p>Java exceptions represent conditions that interrupt normal execution. The <code>try</code> block marks operations that may fail, a compatible <code>catch</code> can handle a failure, and <code>finally</code> runs as control leaves the construct—typically for cleanup.</p>
+          <div class="callout"><strong>Important distinction:</strong> catching does not mean “continue as if successful.” Report an accurate outcome, preserve important diagnostics, and keep state consistent.</div>
+        </section>
+
+        <section class="lesson-section" id="why">
+          <p class="section-kicker">03 · Reliability</p>
+          <h2>Why try-catch exists</h2>
+          <div class="before-after-grid">
+            <article><span class="state-label state-bad">Without a handler</span><h3>Failure escapes</h3><p>Integer division by zero interrupts the current flow. If nobody catches it, the thread's uncaught-exception handler reports the failure and the thread terminates.</p><pre><code class="language-java">int result = 10 / 0;
+System.out.println("not reached");</code></pre></article>
+            <article><span class="state-label state-good">With a handler</span><h3>Application responds</h3><p>A matching catch can show a safe message or choose a meaningful fallback. The exception is handled only if the response is correct for the domain.</p><pre><code class="language-java">try { int result = 10 / 0; }
+catch (ArithmeticException error) {
+    System.out.println("Invalid calculation");
+}</code></pre></article>
+          </div>
+          <p>Exception handling does not make an application immune to failure. It gives each layer a chance to recover, translate, clean up, or fail clearly.</p>
+        </section>
+
+        <section class="lesson-section" id="try-block">
+          <p class="section-kicker">04 · Mark the risky region</p>
+          <h2>The try block</h2>
+          <p>A <code>try</code> block groups statements that may throw an exception and must be followed by one or more <code>catch</code> blocks, a <code>finally</code> block, or a resource specification. It is not a general-purpose wrapper around every line.</p>
+          <pre><code class="language-java">try {
+    // Code that may fail
+    int number = Integer.parseInt(userInput);
+    System.out.println(100 / number);
+}</code></pre>
+          <ul><li>Keep the protected region focused so it is clear which operation can fail.</li><li>Do not put unrelated business logic inside one enormous try block.</li><li>Checked exceptions from calls must still be caught or declared by the containing method.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="risky-code">
+          <p class="section-kicker">05 · Know the failure boundary</p>
+          <h2>What counts as risky code?</h2>
+          <div class="risky-operation-grid">
+            <article><h3>File I/O</h3><p>Path absent, permissions denied, device unavailable.</p><code>Files.readString(path)</code></article>
+            <article><h3>Database</h3><p>Connection loss, constraint violation, transaction failure.</p><code>repository.save(entity)</code></article>
+            <article><h3>Network / API</h3><p>Timeout, remote error, protocol or payload problem.</p><code>client.send(request)</code></article>
+            <article><h3>User input</h3><p>Malformed number, invalid range, missing required value.</p><code>Integer.parseInt(text)</code></article>
+            <article><h3>Collections</h3><p>Missing key, invalid index, unsafe type assumption.</p><code>values.get(index)</code></article>
+            <article><h3>Resource lifecycle</h3><p>Open/read/close may fail; release must happen on every exit.</p><code>reader.readLine()</code></article>
+          </div>
+          <p>Some failures are checked by the compiler; runtime exceptions may still happen even when a method signature does not declare them. Use specific catch types and avoid catching failures that the current layer cannot fix.</p>
+        </section>
+
+        <section class="lesson-section" id="catch-block">
+          <p class="section-kicker">06 · Match and respond</p>
+          <h2>The catch block</h2>
+          <p>A catch clause names a throwable type and a variable for the exception object. At runtime, Java selects the first compatible catch clause. A catch parameter provides the message, cause, and stack trace.</p>
+          <pre><code class="language-java">try {
+    int age = Integer.parseInt(input);
+} catch (NumberFormatException error) {
+    System.out.println("Enter age as a whole number.");
+}</code></pre>
+          <div class="catch-guidelines">
+            <article><strong>Do</strong><span>Handle, recover, translate, or report accurately.</span></article>
+            <article><strong>Do</strong><span>Preserve the cause when wrapping an exception.</span></article>
+            <article><strong>Do not</strong><span>Swallow the failure or return fake success.</span></article>
+            <article><strong>Do not</strong><span>Catch Throwable just to hide unknown failures.</span></article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="multiple-catch">
+          <p class="section-kicker">07 · Keep handlers precise</p>
+          <h2>Multiple catch blocks and catch ordering</h2>
+          <p>Use separate catches when different failures need different responses. Put more specific types before broader supertypes; a broad catch first makes later subtype handlers unreachable.</p>
+          <pre><code class="language-java">try {
+    readFile();
+    parseInput();
+} catch (java.io.FileNotFoundException error) {
+    showMissingFileMessage();
+} catch (java.io.IOException error) {
+    reportReadFailure(error);
+} catch (RuntimeException error) {
+    reportUnexpectedInput(error);
+}</code></pre>
+          <p>Java 7+ multi-catch can share a response for unrelated exception types: <code>catch (IOException | SQLException error)</code>. Alternatives must not be subtypes of one another, and the multi-catch parameter is effectively final.</p>
+          <div class="callout"><strong>Catch order:</strong> specific → general. Prefer catching the narrowest type that supports an appropriate response.</div>
+        </section>
+
+        <section class="lesson-section" id="finally">
+          <p class="section-kicker">08 · Cleanup on the way out</p>
+          <h2>The finally block</h2>
+          <p>A <code>finally</code> block executes when the associated try/catch completes, whether normally or abruptly through a return or an exception. It is commonly used to release a lock, close a legacy resource, or restore temporary state.</p>
+          <pre><code class="language-java">try {
+    System.out.println("work");
+} catch (RuntimeException error) {
+    System.out.println("handled");
+} finally {
+    System.out.println("cleanup");
+}</code></pre>
+          <div class="flow-matrix-wrap" role="region" aria-label="Scrollable finally execution table" tabindex="0">
+            <table class="flow-matrix">
+              <thead><tr><th>Path</th><th>Try</th><th>Catch</th><th>Finally</th></tr></thead>
+              <tbody><tr><th>Normal completion</th><td>Runs</td><td>Skipped</td><td>Runs</td></tr><tr><th>Matching exception</th><td>Runs until throw</td><td>Runs</td><td>Runs</td></tr><tr><th>Unmatched exception</th><td>Runs until throw</td><td>Skipped; propagates</td><td>Runs, then propagates</td></tr><tr><th>Return from try/catch</th><td>Runs</td><td>As needed</td><td>Runs before return</td></tr></tbody>
+            </table>
+          </div>
+          <div class="callout"><strong>Do not return or throw from finally.</strong> It can replace a pending return or suppress the original exception. A forced JVM/process termination or crash can prevent finally from completing.</div>
+        </section>
+
+        <section class="lesson-section" id="simulator">
+          <p class="section-kicker">09 · Try it yourself</p>
+          <h2>Interactive execution-flow simulator</h2>
+          <p>Select the path and watch the blocks that execute in order. This simulator illustrates control flow; it does not execute arbitrary Java.</p>
+          <div class="flow-simulator">
+            <label for="flow-scenario">Choose an execution path</label>
+            <select id="flow-scenario"><option value="normal">Try completes normally</option><option value="caught">Matching exception is caught</option><option value="uncaught">No matching catch</option><option value="return">Try returns a value</option><option value="catch-return">Catch returns a value</option></select>
+            <button type="button" class="btn" id="flow-run">Run flow</button>
+          </div>
+          <div id="flow-visual" class="flow-visual" aria-label="Try, catch, finally execution steps">
+            <span data-flow-step="try">try</span><b aria-hidden="true">→</b><span data-flow-step="catch">catch</span><b aria-hidden="true">→</b><span data-flow-step="finally">finally</span><b aria-hidden="true">→</b><span data-flow-step="after">next step / propagation</span>
+          </div>
+          <p id="flow-result" class="simulator-result" role="status" aria-live="polite">Choose a path and run the simulation.</p>
+        </section>
+
+        <section class="lesson-section" id="propagation">
+          <p class="section-kicker">10 · Control moves to a caller</p>
+          <h2>Exception propagation through method calls</h2>
+          <p>If a catch in the current method does not match, the method exits exceptionally and Java searches the caller's frame. Propagation continues until a matching handler is found or the thread's uncaught-exception handler is reached.</p>
+          <figure class="infographic trycatch-svg">
+            <svg viewBox="0 0 820 235" role="img" aria-labelledby="propagation-title">
+              <title id="propagation-title">Exception propagates from repository to service to controller handler</title>
+              <rect x="285" y="12" width="250" height="50" rx="12" class="diagram-node diagram-node-good"/><text x="410" y="43" text-anchor="middle" class="diagram-heading">Controller · catches / maps</text>
+              <path d="M410 64v27" class="diagram-arrow"/><rect x="285" y="94" width="250" height="50" rx="12" class="diagram-node"/><text x="410" y="125" text-anchor="middle" class="diagram-heading">Service · propagates</text>
+              <path d="M410 146v27" class="diagram-arrow"/><rect x="285" y="176" width="250" height="50" rx="12" class="diagram-node diagram-node-warn"/><text x="410" y="207" text-anchor="middle" class="diagram-heading">Repository · throws IOException</text>
+              <path d="M550 200h96v-80h-96m0 0h-15" class="diagram-arrow"/>
+              <text x="690" y="158" text-anchor="middle" class="diagram-copy">stack unwinds</text>
+            </svg>
+            <figcaption>Catch at the layer that can make the right decision; lower layers can declare or translate failures.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="nested">
+          <p class="section-kicker">11 · Nested control flow</p>
+          <h2>Nested try-catch blocks</h2>
+          <p>A nested try can isolate a smaller operation while an outer catch handles failures from a broader workflow. Use nesting only when the two scopes need genuinely different responses.</p>
+          <pre><code class="language-java">try {
+    connect();
+    try {
+        parseResponse();
+    } catch (NumberFormatException error) {
+        useValidationMessage();
+    }
+    saveResult();
+} catch (java.io.IOException error) {
+    reportUnavailableService(error);
+}</code></pre>
+          <p>The inner handler can recover locally; an exception it does not catch continues to the outer handler. A resource's lexical scope and cleanup should remain obvious.</p>
+        </section>
+
+        <section class="lesson-section" id="combinations">
+          <p class="section-kicker">12 · Legal block combinations</p>
+          <h2>Try-catch-finally combinations</h2>
+          <div class="table-wrap" role="region" aria-label="Scrollable valid try catch finally combinations" tabindex="0">
+            <table class="flow-matrix">
+              <thead><tr><th>Shape</th><th>Valid?</th><th>Use</th></tr></thead>
+              <tbody><tr><td>try + catch</td><td>Yes</td><td>Handle a matching exception.</td></tr><tr><td>try + finally</td><td>Yes</td><td>Cleanup without catching; exception can still propagate.</td></tr><tr><td>try + catch + finally</td><td>Yes</td><td>Handle and always perform cleanup.</td></tr><tr><td>try alone</td><td>No</td><td>Needs catch, finally, or a resource specification.</td></tr><tr><td>try + multiple catch</td><td>Yes</td><td>Different recovery for different exception types.</td></tr></tbody>
+            </table>
+          </div>
+          <pre><code class="language-java">try (var input = Files.newInputStream(path)) {
+    return input.readAllBytes();
+} catch (IOException error) {
+    reportReadFailure(error);
+}</code></pre>
+          <p>The final example uses try-with-resources, which automatically closes an <code>AutoCloseable</code> resource when the block exits. This is generally preferred over manually closing it in finally.</p>
+        </section>
+
+        <section class="lesson-section" id="resources">
+          <p class="section-kicker">13 · Resource safety</p>
+          <h2>Cleanup: finally and try-with-resources</h2>
+          <div class="resource-comparison">
+            <article><h3>Manual finally</h3><p>Useful for cleanup that is not an AutoCloseable resource, such as restoring a flag. Be careful not to hide an exception while closing.</p><pre><code class="language-java">Lock lock = getLock();
+lock.lock();
+try { update(); }
+finally { lock.unlock(); }</code></pre></article>
+            <article><h3>Try-with-resources</h3><p>Closes AutoCloseable resources in reverse declaration order, even when the body throws. If both body and close fail, the close failure is suppressed on the primary exception.</p><pre><code class="language-java">try (var reader = Files.newBufferedReader(path)) {
+    return reader.readLine();
+}</code></pre></article>
+          </div>
+          <p>Java 9+ also allows an effectively final resource variable in the resource specification. Do not rely on finally for work after <code>System.exit</code>, process termination, or a JVM crash.</p>
+        </section>
+
+        <section class="lesson-section" id="enterprise">
+          <p class="section-kicker">14 · Production patterns</p>
+          <h2>Enterprise scenarios and reliable responses</h2>
+          <div class="enterprise-grid">
+            <article><h3>Banking</h3><p>Validate before mutation; roll back transaction state after a failed debit and return a clear decline.</p></article>
+            <article><h3>E-commerce</h3><p>Distinguish payment decline from uncertain timeout; use idempotency before any retry.</p></article>
+            <article><h3>Hospital</h3><p>Fail safely on patient record outage; do not disclose protected data in exception details.</p></article>
+            <article><h3>Airline booking</h3><p>Handle seat conflicts as explicit business outcomes while preserving reservation consistency.</p></article>
+          </div>
+          <div class="callout"><strong>Enterprise rule:</strong> catch where the code can recover, translate at a boundary when that adds meaning, log sanitized details once, and never turn failure into a success-shaped response.</div>
+          <h3>Scenario explorer</h3>
+          <div id="scenario-grid" class="scenario-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="spring">
+          <p class="section-kicker">15 · Spring Boot perspective</p>
+          <h2>Try-catch in Spring Boot applications</h2>
+          <p>A service may catch a failure when it can retry safely or roll back a workflow. A controller advice layer can map known application exceptions to HTTP responses. Avoid wrapping every service call in a generic catch; let the framework boundary handle unexpected failures consistently.</p>
+          <figure class="infographic trycatch-svg">
+            <svg viewBox="0 0 820 180" role="img" aria-labelledby="spring-flow-title">
+              <title id="spring-flow-title">Spring request exceptions flow to controller advice</title>
+              <rect x="24" y="48" width="160" height="62" rx="12" class="diagram-node"/><text x="104" y="76" text-anchor="middle" class="diagram-heading">Controller</text><text x="104" y="97" text-anchor="middle" class="diagram-copy">request boundary</text>
+              <path d="M186 79h42" class="diagram-arrow"/><rect x="230" y="48" width="160" height="62" rx="12" class="diagram-node diagram-node-accent"/><text x="310" y="76" text-anchor="middle" class="diagram-heading">Service</text><text x="310" y="97" text-anchor="middle" class="diagram-copy">business policy</text>
+              <path d="M392 79h42" class="diagram-arrow"/><rect x="436" y="48" width="160" height="62" rx="12" class="diagram-node"/><text x="516" y="76" text-anchor="middle" class="diagram-heading">Repository</text><text x="516" y="97" text-anchor="middle" class="diagram-copy">database operation</text>
+              <path d="M598 79h38" class="diagram-arrow"/><rect x="638" y="48" width="170" height="62" rx="12" class="diagram-node diagram-node-warn"/><text x="723" y="76" text-anchor="middle" class="diagram-heading">ControllerAdvice</text><text x="723" y="97" text-anchor="middle" class="diagram-copy">safe HTTP response</text>
+              <path d="M723 112v38h-320" class="diagram-arrow"/><text x="555" y="169" text-anchor="middle" class="diagram-copy">one boundary maps failure; logs keep sanitized diagnostic context</text>
+            </svg>
+            <figcaption>Keep HTTP concerns at the web boundary and domain meaning in the application/service layer.</figcaption>
+          </figure>
+          <pre><code class="language-java">@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(OrderNotFoundException.class)
+    ResponseEntity&lt;ProblemDetail&gt; notFound(OrderNotFoundException error) {
+        var body = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+        body.setDetail("The requested order was not found.");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+}</code></pre>
+          <p>This Spring snippet illustrates the framework pattern and is not one of the dependency-free Java examples below.</p>
+        </section>
+
+        <section class="lesson-section" id="mistakes">
+          <p class="section-kicker">16 · Safe, meaningful handling</p>
+          <h2>Common mistakes and best practices</h2>
+          <div class="mistake-grid">
+            <article><h3>Empty catch</h3><pre><code class="language-java">catch (IOException ignored) { }</code></pre><p>Failure disappears; callers may assume the operation worked.</p></article>
+            <article><h3>Wrong order</h3><pre><code class="language-java">catch (Exception e) { }
+catch (IOException e) { }</code></pre><p>The second handler is unreachable.</p></article>
+            <article><h3>Fake fallback</h3><pre><code class="language-java">catch (Exception e) { return ""; }</code></pre><p>Operational failures look like valid empty results.</p></article>
+            <article><h3>Return in finally</h3><pre><code class="language-java">finally { return 0; }</code></pre><p>A pending exception or return can be lost.</p></article>
+          </div>
+          <ul class="best-practice-list"><li>Keep try blocks focused and catch specific exception types.</li><li>Handle only when the current layer can take a meaningful action.</li><li>Use finally for cleanup; prefer try-with-resources for AutoCloseable objects.</li><li>Preserve causes when translating exceptions and avoid duplicate logging.</li><li>Never expose stack traces, secrets, or vendor details in user-facing messages.</li><li>Do not catch Error or Throwable for routine recovery.</li></ul>
+        </section>
+
+        <section class="lesson-section" id="examples">
+          <p class="section-kicker">17 · Learn by running</p>
+          <h2>25 runnable Java 17 examples</h2>
+          <p>Each example is a standalone class. Copy the code into a matching <code>.java</code> file, compile with <code>javac --release 17 ExampleName.java</code>, then run with <code>java ExampleName</code>. Demos catch their expected failures so each completes successfully.</p>
+          <div id="example-list" class="trycatch-example-list"></div>
+        </section>
+
+        <section class="lesson-section" id="quizzes">
+          <p class="section-kicker">18 · Check your understanding</p>
+          <h2>25 interactive quizzes</h2>
+          <div id="quiz-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="predictions">
+          <p class="section-kicker">19 · Predict before you run</p>
+          <h2>20 code prediction games</h2>
+          <p>Choose output, compile-time error, or runtime exception. Each explanation calls out the Java rule.</p>
+          <div id="prediction-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="debugging">
+          <p class="section-kicker">20 · Find and fix the bug</p>
+          <h2>15 debugging challenges</h2>
+          <div id="debug-list" class="interactive-card-grid"></div>
+        </section>
+
+        <section class="lesson-section" id="project">
+          <p class="section-kicker">21 · Put the pieces together</p>
+          <h2>Mini-project: ATM transaction handler</h2>
+          <p>Implement the withdrawal flow: validate positive amounts, find the account, check available balance, avoid partial updates, and return a customer-safe result. Consider which conditions are expected domain outcomes and which should propagate as infrastructure failures.</p>
+          <div class="project-requirements">
+            <article><strong>Validate</strong><span>Reject zero or negative withdrawal amounts.</span></article>
+            <article><strong>Lookup</strong><span>Handle an unknown account without leaking account data.</span></article>
+            <article><strong>Balance</strong><span>Do not change the balance when funds are insufficient.</span></article>
+            <article><strong>Cleanup</strong><span>Release the session/connection even after an exception.</span></article>
+          </div>
+          <button type="button" class="btn reveal-button" id="project-reveal" aria-expanded="false" aria-controls="project-solution">Reveal reference implementation</button>
+          <div id="project-solution" class="revealed-panel" hidden>
+            <pre><code class="language-java">public class AtmTransactionProject {
+    static final class Account {
+        private int balance;
+        Account(int balance) {
+            if (balance &lt; 0) throw new IllegalArgumentException("invalid opening balance");
+            this.balance = balance;
+        }
+        int withdraw(int amount) {
+            if (amount &lt;= 0) throw new IllegalArgumentException("amount must be positive");
+            if (amount &gt; balance) throw new IllegalStateException("insufficient funds");
+            balance -= amount;
+            return balance;
+        }
+    }
+    static Account lookup(String id) {
+        if (!"A-17".equals(id)) throw new java.util.NoSuchElementException("account not found");
+        return new Account(8_000);
+    }
+    public static void main(String[] args) {
+        try {
+            Account account = lookup("A-17");
+            System.out.println("Approved; remaining balance=" + account.withdraw(2_000));
+        } catch (IllegalArgumentException | IllegalStateException | java.util.NoSuchElementException error) {
+            System.out.println("Declined: " + error.getMessage());
+        } finally {
+            System.out.println("ATM session closed");
+        }
+    }
+}</code></pre>
+            <p>A real system would use transaction management and domain-specific failure types; finally here illustrates a simple session cleanup action.</p>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="slideshow">
+          <p class="section-kicker">22 · Review in ten steps</p>
+          <h2>Mastering Try, Catch, Finally Step-by-Step</h2>
+          <div class="slideshow trycatch-slideshow" aria-roledescription="carousel">
+            <div id="slide-container" aria-live="polite"></div>
+            <div class="slide-controls">
+              <button type="button" class="btn" id="slide-prev" aria-label="Previous slide">← Previous</button>
+              <span id="slide-counter">Slide 1 of 10</span>
+              <div id="slide-dots" class="slide-dots" role="group" aria-label="Choose slide"></div>
+              <button type="button" class="btn" id="slide-next" aria-label="Next slide">Next →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <div class="interview-heading">
+            <div><p class="section-kicker">23 · Explain your reasoning</p><h2>Interview mode</h2><p>Turn on follow-up questions and interviewer traps while reviewing the model answers.</p></div>
+            <label class="interview-toggle"><input id="interview-mode" type="checkbox"> <span>🎯 Interview Mode</span></label>
+          </div>
+          <div id="interview-list" class="interview-list"></div>
+          <h3>Quick reference FAQs</h3>
+          <div class="faq-list">
+            <details class="faq-item"><summary>Does finally always execute?</summary><p>It runs as control leaves a try/catch under normal Java execution, including return and exception paths. Process termination, JVM failure, or forced halt can prevent it from running to completion.</p></details>
+            <details class="faq-item"><summary>Can try have finally without catch?</summary><p>Yes. The exception propagates after finally runs; try-with-resources is another valid try form.</p></details>
+            <details class="faq-item"><summary>Does catch handle subclasses?</summary><p>Yes. A catch parameter matches instances of its declared type and subtypes; order specific catches before broad ones.</p></details>
+            <details class="faq-item"><summary>Should I close a file in finally?</summary><p>Prefer try-with-resources for AutoCloseable resources; it handles closing and suppressed close failures more safely.</p></details>
+            <details class="faq-item"><summary>Can a catch block rethrow an exception?</summary><p>Yes. It can rethrow the same exception or wrap it with a clearer abstraction while preserving the original cause.</p></details>
+          </div>
+        </section>
+
+        <section class="lesson-section trycatch-takeaways">
+          <p class="section-kicker">The short version</p><h2>Key takeaways</h2>
+          <ul><li>Keep risky code in a focused try block.</li><li>Catch the most specific exception you can handle and order catches from specific to broad.</li><li>Use finally for cleanup that must happen on normal and exceptional exits; do not return or throw from it.</li><li>Prefer try-with-resources for AutoCloseable resources.</li><li>Let exceptions propagate to a layer that can make a meaningful recovery or response decision.</li></ul>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

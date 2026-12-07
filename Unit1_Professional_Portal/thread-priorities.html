@@ -1,1 +1,273 @@
-<!doctype html><html><head><title>Thread Priorities</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Thread Priorities</h1><a class="btn btn-secondary" href="creating-threads.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="synchronization.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="thread-priorities" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Thread Priorities.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Thread Priorities</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java thread priorities, priority constants, platform-dependent scheduling, limitations, safe examples, OneCompiler practice, interview questions, and common misconceptions.">
+  <title>Thread Priorities in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/thread.css">
+  <link rel="stylesheet" href="assets/thread-priorities.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page thread-page thread-priorities-page">
+  <header>
+    <div class="thread-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Concurrency foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Thread Priorities in Java</h1>
+    <p class="lesson-subtitle">Understand the priority API, its platform-dependent behavior, and why priority is only a scheduling hint—not a way to guarantee order, fairness, or correctness.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>OneCompiler included</span><span>Interview preparation</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="creating-threads.html">← Previous: Creating Threads</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="synchronization.html">Next: Synchronization →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Treat priority as a hint—not a contract</h2>
+        <p>Learn Java's priority constants and methods, what the JVM can and cannot promise, how to experiment safely, and which higher-level designs are better for expressing application importance.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="thread-priorities" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#scenario">The “urgent” task problem</a>
+        <a href="#definition">What priority means</a>
+        <a href="#constants">Priority constants</a>
+        <a href="#api">getPriority() and setPriority()</a>
+        <a href="#scheduling">How scheduling may respond</a>
+        <a href="#demo">Runnable Java example</a>
+        <a href="#myths">Guarantees and myths</a>
+        <a href="#risks">Priority inversion and starvation</a>
+        <a href="#alternatives">Better ways to express importance</a>
+        <a href="#compiler">Try OneCompiler</a>
+        <a href="#best-practices">Best practices</a>
+        <a href="#interview">Interview questions</a>
+        <a href="#quiz">10-question self-check</a>
+        <a href="#takeaways">Key takeaways</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="scenario">
+          <p class="section-kicker">01 · Start with a common misconception</p>
+          <h2>Will a “high priority” task always run first?</h2>
+          <p>Suppose a program has one thread that processes a payment and another that writes a report. A developer might set the payment thread to maximum priority and expect it to run first, finish sooner, or preempt the report thread.</p>
+          <div class="priority-flow" aria-label="Priority suggests relative importance but does not guarantee scheduling order">
+            <span>Set priority value</span><b aria-hidden="true">→</b><span>JVM / OS may consider it</span><b aria-hidden="true">→</b><strong>No execution-order guarantee</strong>
+          </div>
+          <p>That expectation is unsafe. Java does not guarantee a precise scheduling policy or that a higher-priority thread will run before a lower-priority one. Actual behavior depends on the JVM, operating system, available CPUs, other runnable threads, and workload.</p>
+          <div class="callout priority-warning"><strong>Rule for production:</strong> never use thread priority to enforce correctness, mutual exclusion, task ordering, deadlines, or fair access to a resource.</div>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · A scheduling hint</p>
+          <h2>What is thread priority?</h2>
+          <p>A Java thread has an integer priority from <code>Thread.MIN_PRIORITY</code> through <code>Thread.MAX_PRIORITY</code>. The value communicates relative scheduling preference to the runtime. It is not a percentage of CPU, a time slice, a deadline, or a guaranteed rank across platforms.</p>
+          <div class="priority-scale" role="img" aria-label="Thread priority ranges from minimum 1 to normal 5 to maximum 10">
+            <div class="priority-scale-line"><span></span></div>
+            <div class="priority-scale-labels">
+              <span><strong>1</strong> minimum</span>
+              <span><strong>5</strong> normal</span>
+              <span><strong>10</strong> maximum</span>
+            </div>
+          </div>
+          <p>In Java, a higher number expresses higher priority relative to another thread. What that preference changes in practice is deliberately not specified as a portable scheduling guarantee.</p>
+        </section>
+
+        <section class="lesson-section" id="constants">
+          <p class="section-kicker">03 · Use named constants</p>
+          <h2>The priority range and standard constants</h2>
+          <div class="priority-cards">
+            <article><span class="priority-number">1</span><h3><code>MIN_PRIORITY</code></h3><p>The lowest priority value defined by Java.</p></article>
+            <article><span class="priority-number priority-number-mid">5</span><h3><code>NORM_PRIORITY</code></h3><p>The normal priority value. The main thread typically starts here.</p></article>
+            <article><span class="priority-number priority-number-high">10</span><h3><code>MAX_PRIORITY</code></h3><p>The highest priority value defined by Java.</p></article>
+          </div>
+          <pre><code class="language-java">System.out.println(Thread.MIN_PRIORITY);  // 1
+System.out.println(Thread.NORM_PRIORITY); // 5
+System.out.println(Thread.MAX_PRIORITY); // 10</code></pre>
+          <p>Prefer these named constants to unexplained numeric literals. A newly created thread typically inherits the priority of the thread that creates it, subject to its thread group's maximum priority.</p>
+        </section>
+
+        <section class="lesson-section" id="api">
+          <p class="section-kicker">04 · Read and set a value</p>
+          <h2><code>getPriority()</code> and <code>setPriority(int)</code></h2>
+          <pre><code class="language-java">Thread worker = new Thread(task, "report-worker");
+worker.setPriority(Thread.NORM_PRIORITY + 1);
+System.out.println(worker.getPriority());</code></pre>
+          <ul>
+            <li><code>getPriority()</code> returns the thread's current priority value.</li>
+            <li><code>setPriority(int)</code> requests a priority in the range from 1 through 10.</li>
+            <li>An out-of-range value causes <code>IllegalArgumentException</code>.</li>
+            <li>The thread's <code>ThreadGroup</code> maximum can cap the requested priority.</li>
+            <li>Configure priority before starting when possible so the task starts with the intended request. Setting it is not synchronization.</li>
+          </ul>
+          <div class="callout"><strong>Keep the API separate from correctness:</strong> setting a value is easy; proving that a program behaves correctly because of that value is not portable.</div>
+        </section>
+
+        <section class="lesson-section" id="scheduling">
+          <p class="section-kicker">05 · Runtime and operating-system behavior</p>
+          <h2>How can scheduling respond?</h2>
+          <p>The Java API exposes priorities, but does not require every JVM and operating system to map each Java value to a distinct native scheduling level. A runtime may map several Java priorities to the same native value, treat them as a weak preference, or otherwise adapt them to platform rules.</p>
+          <div class="thread-priority-grid">
+            <article><h3>Portable Java contract</h3><p>The thread has a priority value within the documented range. The runtime may use it as a scheduling hint.</p></article>
+            <article><h3>Platform behavior</h3><p>Actual scheduling and preemption depend on the JVM implementation, operating system, hardware, and current system load.</p></article>
+            <article><h3>Program correctness</h3><p>Use locks, queues, futures, latches, and explicit policies for ordering and coordination; do not rely on priority.</p></article>
+          </div>
+          <p>Priority does not make a task execute in parallel, grant it exclusive access, ensure it completes sooner, or guarantee that lower-priority tasks will eventually run.</p>
+        </section>
+
+        <section class="lesson-section" id="demo">
+          <p class="section-kicker">06 · Experiment, don't infer guarantees</p>
+          <h2>Runnable Java 17 priority example</h2>
+          <p>This program prints each worker's configured priority. The order of the worker messages can vary. Run it on different machines to see why output order is not a reliable priority test.</p>
+          <pre><code class="language-java">public class ThreadPriorityDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Runnable task = () -&gt; {
+            Thread current = Thread.currentThread();
+            System.out.println(current.getName()
+                    + " has priority " + current.getPriority());
+        };
+
+        Thread low = new Thread(task, "low-priority-worker");
+        Thread high = new Thread(task, "high-priority-worker");
+
+        low.setPriority(Thread.MIN_PRIORITY);
+        high.setPriority(Thread.MAX_PRIORITY);
+
+        System.out.println("Configured priorities; start order is not guaranteed.");
+        low.start();
+        high.start();
+
+        low.join();
+        high.join();
+        System.out.println("Both workers completed.");
+    }
+}</code></pre>
+          <p><code>join()</code> ensures both workers finish before the final message. It does not impose an order on which worker prints first.</p>
+        </section>
+
+        <section class="lesson-section" id="myths">
+          <p class="section-kicker">07 · Separate fact from myth</p>
+          <h2>What thread priority does—and does not—guarantee</h2>
+          <div class="priority-myth-grid">
+            <article><span class="myth-label">Myth</span><h3>“Priority 10 always runs before priority 1.”</h3><p>Java does not promise a global run order based on priority.</p></article>
+            <article><span class="myth-label">Myth</span><h3>“A high priority gets more CPU time on every system.”</h3><p>Native mapping and scheduling policy vary by platform; some levels may have no distinguishable effect.</p></article>
+            <article><span class="myth-label">Myth</span><h3>“Priority makes a thread thread-safe.”</h3><p>Priority provides no mutual exclusion, atomicity, or memory-visibility guarantee.</p></article>
+            <article><span class="myth-label">Myth</span><h3>“Maximum priority is a deadline mechanism.”</h3><p>It is not a real-time guarantee. Use a suitable scheduling system and explicit deadline policy when deadlines matter.</p></article>
+          </div>
+          <p>Changing priorities is not a substitute for reducing contention, choosing a suitable executor, bounding queues, or fixing a slow task.</p>
+        </section>
+
+        <section class="lesson-section" id="risks">
+          <p class="section-kicker">08 · Liveness and fairness</p>
+          <h2>Starvation and priority inversion</h2>
+          <p><strong>Starvation</strong> means a thread makes little or no progress because it repeatedly fails to receive CPU time or access to a resource. Priority policies can contribute to starvation on some platforms, but the exact behavior is not portable.</p>
+          <p><strong>Priority inversion</strong> is a scheduling problem where a high-priority thread waits for a lock held by a lower-priority thread, while medium-priority work delays the lock holder. Some operating systems have priority-inheritance mechanisms, but application code cannot assume a uniform JVM behavior across platforms.</p>
+          <div class="callout priority-warning"><strong>Design response:</strong> keep critical sections short, avoid unnecessary shared locks, use appropriate concurrent utilities, and measure the actual system. Do not “fix” a lock problem by assigning maximum priority.</div>
+        </section>
+
+        <section class="lesson-section" id="alternatives">
+          <p class="section-kicker">09 · Express intent at the right level</p>
+          <h2>Better ways to prioritize application work</h2>
+          <ul class="outcome-list">
+            <li><strong>Separate bounded executors:</strong> isolate latency-sensitive work from bulk or blocking work to prevent one queue from consuming all workers.</li>
+            <li><strong>Priority queues:</strong> order tasks before execution when the application requires a defined queue policy. A priority queue alone does not guarantee fairness or preemption.</li>
+            <li><strong>Deadlines and timeouts:</strong> carry a deadline or timeout through the task and stop work that is no longer useful.</li>
+            <li><strong>Backpressure:</strong> limit submissions and reject, defer, or shed load intentionally when capacity is exhausted.</li>
+            <li><strong>Explicit synchronization:</strong> use locks, conditions, semaphores, latches, or message passing when ordering and access constraints are correctness requirements.</li>
+          </ul>
+          <p>These mechanisms express application policy more clearly than hoping the operating system will schedule a thread in a particular way.</p>
+        </section>
+
+        <section class="lesson-section" id="compiler">
+          <p class="section-kicker">10 · Quick code execution</p>
+          <h2>Try the priority example in OneCompiler</h2>
+          <p>Paste <code>ThreadPriorityDemo</code> into the editor and select <strong>Run</strong>. Change the priorities and compare the reported values. Observe the output order, but do not interpret a single run as proof of a scheduling guarantee.</p>
+          <div class="runner-frame">
+            <iframe id="java-runner" src="https://onecompiler.com/embed/java" title="Interactive Java code editor and runner" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+          </div>
+          <p class="runner-note">The free interactive editor is provided by OneCompiler. Code you enter and run is sent to OneCompiler for compilation and execution under its service and privacy terms. If the editor does not load, <a href="https://onecompiler.com/java" target="_blank" rel="noopener noreferrer">open the Java compiler in a new tab</a>.</p>
+          <div class="callout"><strong>Version note:</strong> The example targets Java 17. If the editor offers a Java version selector, choose Java 17 for a matching environment.</div>
+        </section>
+
+        <section class="lesson-section" id="best-practices">
+          <p class="section-kicker">11 · Use priorities cautiously</p>
+          <h2>Best practices</h2>
+          <ul class="outcome-list">
+            <li>Use <code>Thread.MIN_PRIORITY</code>, <code>NORM_PRIORITY</code>, and <code>MAX_PRIORITY</code> instead of unexplained numeric values.</li>
+            <li>Treat priority as a non-portable scheduling hint, not as a correctness or deadline mechanism.</li>
+            <li>Keep application importance in task scheduling and queue policy rather than low-level thread configuration.</li>
+            <li>Do not assign every worker maximum priority; that removes useful distinctions and may harm responsiveness.</li>
+            <li>Test and profile on the supported JVM and operating systems; never infer guarantees from one observed run.</li>
+            <li>Account for overload, starvation, cancellation, and shutdown explicitly.</li>
+          </ul>
+          <p>For virtual threads in newer Java releases, priority is fixed at normal priority and changing it has no scheduling effect. This lesson and its runnable example target Java 17 platform threads.</p>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">12 · Interview preparation</p>
+          <h2>Common questions about thread priority</h2>
+          <details class="thread-question"><summary>1. What is the Java thread priority range?</summary><p>From <code>Thread.MIN_PRIORITY</code> (1) through <code>Thread.MAX_PRIORITY</code> (10), with <code>Thread.NORM_PRIORITY</code> equal to 5.</p></details>
+          <details class="thread-question"><summary>2. Does a higher-priority thread always run first?</summary><p>No. Java does not guarantee thread scheduling order based on priority. Behavior depends on the JVM and operating system.</p></details>
+          <details class="thread-question"><summary>3. What does setPriority() do?</summary><p>It requests a priority value for a thread. The runtime may use it as a scheduling hint; it does not ensure a specific execution order or CPU share.</p></details>
+          <details class="thread-question"><summary>4. What happens if priority is outside 1–10?</summary><p><code>setPriority()</code> throws <code>IllegalArgumentException</code>.</p></details>
+          <details class="thread-question"><summary>5. What priority does a new thread start with?</summary><p>It typically inherits the creating thread's priority, subject to the thread group's maximum. The main thread typically uses normal priority.</p></details>
+          <details class="thread-question"><summary>6. Can priority make code thread-safe?</summary><p>No. Use synchronization or an appropriate concurrent data structure for safety and visibility.</p></details>
+          <details class="thread-question"><summary>7. What is starvation?</summary><p>A thread fails to make progress because it repeatedly does not receive needed CPU time or access to a resource.</p></details>
+          <details class="thread-question"><summary>8. What is priority inversion?</summary><p>A high-priority thread waits for a lock held by a lower-priority thread, which can itself be delayed by other work.</p></details>
+          <details class="thread-question"><summary>9. How should application work be prioritized reliably?</summary><p>Use an explicit executor, queue policy, task deadline, backpressure, and synchronization design appropriate to the requirement.</p></details>
+          <details class="thread-question"><summary>10. What is the priority behavior of virtual threads in newer Java?</summary><p>Virtual threads use normal priority; changing their priority has no scheduling effect. Virtual threads are not part of Java 17.</p></details>
+        </section>
+
+        <section class="lesson-section" id="quiz">
+          <p class="section-kicker">13 · Check your understanding</p>
+          <h2>10-question self-check</h2>
+          <p>Try each question before opening the answer.</p>
+          <ol class="thread-quiz">
+            <li><strong>What is the normal Java thread priority value?</strong><details><summary>Reveal answer</summary><p><code>Thread.NORM_PRIORITY</code>, whose value is 5.</p></details></li>
+            <li><strong>Does priority 10 guarantee execution before priority 1?</strong><details><summary>Reveal answer</summary><p>No. Java provides no such scheduling-order guarantee.</p></details></li>
+            <li><strong>What exception can an out-of-range setPriority value cause?</strong><details><summary>Reveal answer</summary><p><code>IllegalArgumentException</code>.</p></details></li>
+            <li><strong>Does priority replace synchronized or locks?</strong><details><summary>Reveal answer</summary><p>No. Priority does not provide mutual exclusion or memory visibility.</p></details></li>
+            <li><strong>Can two different Java priorities map to the same native priority?</strong><details><summary>Reveal answer</summary><p>Yes. The JVM and operating system may map or treat priority levels differently.</p></details></li>
+            <li><strong>Is thread priority a real-time deadline guarantee?</strong><details><summary>Reveal answer</summary><p>No. It is not a portable deadline or completion guarantee.</p></details></li>
+            <li><strong>What is starvation?</strong><details><summary>Reveal answer</summary><p>A thread does not make progress because it repeatedly fails to receive CPU time or resource access.</p></details></li>
+            <li><strong>Does OneCompiler output order prove which priority is favored?</strong><details><summary>Reveal answer</summary><p>No. One run is not proof; scheduling behavior is platform- and load-dependent.</p></details></li>
+            <li><strong>What should be used for defined task order?</strong><details><summary>Reveal answer</summary><p>An explicit queue, executor policy, or synchronization mechanism designed for the required ordering.</p></details></li>
+            <li><strong>Can Java 17 code use virtual threads?</strong><details><summary>Reveal answer</summary><p>No. Virtual threads became a permanent feature in a later Java release.</p></details></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="takeaways">
+          <p class="section-kicker">14 · Revision card</p>
+          <h2>Key takeaways</h2>
+          <ul class="outcome-list">
+            <li>Java priority values range from 1 to 10; the normal value is 5.</li>
+            <li>A priority is a scheduling hint whose effect is platform-dependent.</li>
+            <li>Priority cannot guarantee ordering, fairness, safety, or deadlines.</li>
+            <li>Starvation and priority inversion are scheduling concerns; design for liveness rather than relying on priority tweaks.</li>
+            <li>Use explicit task queues, executor policies, deadlines, and synchronization to express application requirements.</li>
+            <li>Use OneCompiler to experiment, but do not treat one platform's output as a portable Java guarantee.</li>
+          </ul>
+          <div class="callout"><strong>Next:</strong> Continue to <a href="synchronization.html">Synchronization</a> to learn how Java coordinates access to shared mutable state.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

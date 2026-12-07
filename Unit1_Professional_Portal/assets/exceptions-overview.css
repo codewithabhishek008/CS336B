@@ -1,0 +1,999 @@
+.exceptions-page .exceptions-header-tools {
+  display: flex;
+  width: min(100%, 1120px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto 1.2rem;
+}
+
+.exceptions-page .exceptions-header-tools .eyebrow {
+  margin: 0;
+  text-align: left;
+}
+
+.exceptions-page .lesson-aside,
+.exceptions-page .lesson-content {
+  min-width: 0;
+}
+
+.exceptions-page .header-theme-toggle {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: .55rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.exceptions-page .header-theme-toggle:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, .22);
+}
+
+.exceptions-page button:focus-visible,
+.exceptions-page select:focus-visible,
+.exceptions-page input:focus-visible,
+.exceptions-page summary:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+}
+
+.exception-xp-row,
+.comparison-toolbar,
+.slide-controls,
+.example-toolbar,
+.strategy-decision {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.exception-xp-row {
+  margin-top: 12px;
+  color: #52647e;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.exception-xp-row span:first-child {
+  color: #1769e0;
+}
+
+.exception-risk-flow,
+.exception-equation,
+.exception-workflow,
+.mini-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid rgba(23, 105, 224, .18);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f8fbff, #edf5ff);
+}
+
+.exception-risk-flow span,
+.exception-risk-flow strong,
+.exception-equation span,
+.exception-workflow span,
+.mini-flow span {
+  padding: 9px 12px;
+  border: 1px solid #cbd9eb;
+  border-radius: 10px;
+  color: #17345e;
+  background: #fff;
+  font-weight: 750;
+  text-align: center;
+}
+
+.exception-risk-flow span:nth-child(3),
+.exception-workflow span:last-child {
+  border-color: #efb4ad;
+  color: #8e2d27;
+  background: #fff5f4;
+}
+
+.exception-risk-flow strong,
+.exception-workflow span:last-child,
+.mini-flow span:last-child {
+  border-color: #9dc8b0;
+  color: #15583b;
+  background: #f0fbf4;
+}
+
+.exception-risk-flow b,
+.exception-equation b,
+.exception-workflow b,
+.mini-flow b {
+  color: #1769e0;
+}
+
+.exception-svg {
+  margin: 1.2rem 0;
+}
+
+.exceptions-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.exception-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+}
+
+.exception-svg .diagram-node {
+  fill: #fff;
+  stroke: #b7c8dd;
+  stroke-width: 2;
+}
+
+.exception-svg .diagram-node-accent {
+  fill: #edf5ff;
+  stroke: #6ea4f2;
+}
+
+.exception-svg .diagram-node-warn {
+  fill: #fff5f4;
+  stroke: #e59b94;
+}
+
+.exception-svg .diagram-node-good {
+  fill: #f0fbf4;
+  stroke: #89c5a1;
+}
+
+.exception-svg .diagram-heading {
+  fill: #10254b;
+  font: 700 15px system-ui, sans-serif;
+}
+
+.exception-svg .diagram-copy {
+  fill: #52647e;
+  font: 500 12px system-ui, sans-serif;
+}
+
+.exception-svg .diagram-arrow {
+  fill: none;
+  stroke: #3078d6;
+  stroke-width: 2.5;
+  marker-end: url(#exception-arrowhead);
+}
+
+.before-after-grid,
+.error-exception-grid,
+.enterprise-exception-grid,
+.api-response-grid,
+.source-grid,
+.runtime-exception-grid,
+.modern-java-grid,
+.scenario-grid,
+.project-requirements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 16px 0;
+}
+
+.before-after-grid article,
+.error-exception-grid article,
+.enterprise-exception-grid article,
+.scenario-grid article,
+.api-response-grid article,
+.source-grid article,
+.runtime-exception-grid article,
+.modern-java-grid article,
+.project-requirements article {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, .27);
+  border-radius: 14px;
+  background: #f8fbff;
+}
+
+.before-after-grid h3,
+.error-exception-grid h3,
+.enterprise-exception-grid h3,
+.scenario-grid h3,
+.api-response-grid h3,
+.source-grid h3,
+.runtime-exception-grid h3,
+.modern-java-grid h3 {
+  margin: 8px 0 5px;
+}
+
+.before-after-grid p,
+.error-exception-grid p,
+.enterprise-exception-grid p,
+.scenario-grid p,
+.api-response-grid p,
+.source-grid p,
+.runtime-exception-grid p,
+.modern-java-grid p {
+  margin: 0;
+}
+
+.state-label {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.state-bad {
+  color: #9d332c;
+  background: #ffebe8;
+}
+
+.state-good {
+  color: #17603d;
+  background: #e7f8ee;
+}
+
+.mini-flow {
+  justify-content: flex-start;
+  margin-bottom: 0;
+  padding: 9px;
+}
+
+.mini-flow span {
+  padding: 6px 9px;
+  font-size: .82rem;
+}
+
+.outcome-list,
+.best-practice-list,
+.strategy-list {
+  display: grid;
+  gap: 8px;
+}
+
+.exception-workflow {
+  justify-content: flex-start;
+}
+
+.exception-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.exception-token-row code {
+  padding: 7px 10px;
+  border: 1px solid #c9d9ed;
+  border-radius: 9px;
+  color: #174b8d;
+  background: #f1f7ff;
+  font-size: .86rem;
+}
+
+.comparison-toolbar {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.compare-filter,
+.prediction-options button,
+.decision-options button {
+  padding: .55rem .8rem;
+  border: 1px solid #c7d5e7;
+  border-radius: 10px;
+  color: #17345e;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.compare-filter[aria-pressed="true"] {
+  border-color: #1769e0;
+  color: #fff;
+  background: #1769e0;
+}
+
+.exception-comparison th,
+.exception-comparison td {
+  min-width: 150px;
+}
+
+.exception-comparison [data-highlight="true"] {
+  background: #eaf3ff;
+  box-shadow: inset 0 0 0 1px rgba(23, 105, 224, .25);
+}
+
+.http-code {
+  display: inline-grid;
+  min-width: 46px;
+  min-height: 38px;
+  place-items: center;
+  border-radius: 9px;
+  color: #fff;
+  background: #1769e0;
+  font-weight: 850;
+}
+
+.trace-sample {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.trace-breakdown {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.3rem;
+}
+
+.exception-call-stack {
+  display: grid;
+  max-width: 560px;
+  gap: 8px;
+  margin: 18px auto;
+  padding: 16px;
+  border: 1px solid #cbd9eb;
+  border-radius: 15px;
+  background: #edf3fa;
+}
+
+.stack-frame {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #c7d5e7;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.stack-frame span {
+  color: #52647e;
+}
+
+.stack-top {
+  border-color: #e49b94;
+}
+
+.stack-handler {
+  border-color: #89c5a1;
+}
+
+.strategy-decision {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.strategy-decision label {
+  font-weight: 750;
+}
+
+.strategy-decision select {
+  min-height: 42px;
+  padding: .45rem .7rem;
+  border: 1px solid #b9c9dc;
+  border-radius: 9px;
+  background: #fff;
+  font: inherit;
+}
+
+.simulator-result,
+.interactive-feedback {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  color: #52647e;
+  font-weight: 650;
+}
+
+.simulator-result.is-active {
+  animation: exception-pulse .48s ease both;
+}
+
+.mistake-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mistake-grid article {
+  min-width: 0;
+}
+
+.mistake-grid pre,
+.modern-java-grid pre,
+.interactive-card pre,
+.exception-example-card pre,
+.revealed-panel pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.exception-example-list,
+.interactive-card-grid,
+.interview-list,
+.faq-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.exception-example-card,
+.interactive-card,
+.interview-card,
+.faq-item {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(148, 163, 184, .27);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(25, 45, 80, .04);
+}
+
+.exception-example-card h3,
+.interactive-card h3,
+.interview-card h3 {
+  margin: 0 0 9px;
+}
+
+.example-toolbar {
+  align-items: flex-start;
+}
+
+.example-toolbar h3 {
+  min-width: 0;
+}
+
+.example-label {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #17603d;
+  background: #e7f8ee;
+  font-size: .72rem;
+  font-weight: 800;
+}
+
+.copy-code {
+  margin: 6px 0;
+  padding: .4rem .7rem;
+  border: 1px solid #b9c9dc;
+  border-radius: 8px;
+  color: #17345e;
+  background: #f5f8fc;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.copy-code.is-copied {
+  color: #17603d;
+  background: #e7f8ee;
+}
+
+.quiz-question fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz-question legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.choice-button {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c7d5e7;
+  border-radius: 10px;
+  color: #17345e;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.choice-button:hover,
+.prediction-options button:hover,
+.decision-options button:hover,
+.compare-filter:hover {
+  border-color: #1769e0;
+  background: #eef5ff;
+}
+
+.choice-button:disabled,
+.prediction-options button:disabled,
+.decision-options button:disabled {
+  cursor: default;
+  opacity: .8;
+}
+
+.interactive-card.is-correct,
+.quiz-question.is-correct {
+  border-color: #73b58c;
+  background: #f2fbf5;
+}
+
+.quiz-question.is-incorrect,
+.interactive-feedback.is-incorrect {
+  border-color: #e39b94;
+  color: #9d332c;
+}
+
+.interactive-feedback.is-correct {
+  color: #17603d;
+}
+
+.prediction-options,
+.decision-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reveal-button {
+  margin: 8px 0;
+}
+
+.scenario-details {
+  margin-top: 8px;
+  padding: 12px;
+  border-left: 3px solid #1769e0;
+  border-radius: 7px;
+  background: #f1f7ff;
+}
+
+.scenario-details[hidden],
+.interview-extra[hidden],
+.revealed-panel[hidden],
+.slide[hidden] {
+  display: none;
+}
+
+.project-requirements article {
+  display: grid;
+  gap: 5px;
+}
+
+.project-requirements article strong {
+  color: #174b8d;
+}
+
+.slideshow {
+  margin-top: 16px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid rgba(148, 163, 184, .3);
+  border-radius: 16px;
+  background: #f7faff;
+}
+
+.slide {
+  min-height: 320px;
+}
+
+.slide.active {
+  animation: exception-slide-in .28s ease both;
+}
+
+.slide-number {
+  color: #1769e0;
+  font-size: .75rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+}
+
+.slide h3 {
+  margin: 7px 0;
+  color: #10254b;
+}
+
+.slide-code {
+  overflow-x: auto;
+}
+
+.slide-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #cbd9eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.slide-diagram-node {
+  padding: 8px 11px;
+  border: 1px solid #a9c5e8;
+  border-radius: 9px;
+  color: #17345e;
+  background: #edf5ff;
+  font-weight: 750;
+}
+
+.slide-diagram-arrow {
+  color: #1769e0;
+  font-weight: 900;
+}
+
+.slide-interview {
+  padding: 10px;
+  border-left: 3px solid #14866d;
+  background: #effaf4;
+}
+
+.slide-controls {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.slide-counter {
+  color: #52647e;
+  font-weight: 750;
+}
+
+.slide-dots {
+  display: flex;
+  flex: 1 1 130px;
+  justify-content: center;
+  gap: 6px;
+}
+
+.slide-dots button {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b8c7d9;
+  cursor: pointer;
+}
+
+.slide-dots button[aria-current="true"] {
+  background: #1769e0;
+  transform: scale(1.25);
+}
+
+.interview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.interview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #c7d5e7;
+  border-radius: 999px;
+  color: #174b8d;
+  background: #edf5ff;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.interview-card > p {
+  margin: 6px 0;
+}
+
+.faq-item summary {
+  color: #10254b;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+}
+
+.exception-takeaways {
+  border-top: 4px solid #14866d;
+}
+
+.exception-page.dark .exceptions-scoreboard,
+.exception-page.dark .before-after-grid article,
+.exception-page.dark .error-exception-grid article,
+.exception-page.dark .enterprise-exception-grid article,
+.exception-page.dark .api-response-grid article,
+.exception-page.dark .source-grid article,
+.exception-page.dark .runtime-exception-grid article,
+.exception-page.dark .modern-java-grid article,
+.exception-page.dark .project-requirements article,
+.exception-page.dark .exception-example-card,
+.exception-page.dark .interactive-card,
+.exception-page.dark .interview-card,
+.exception-page.dark .faq-item,
+.exception-page.dark .slideshow {
+  border-color: rgba(148, 163, 184, .22);
+  background: #17243a;
+}
+
+.exception-page.dark .exceptions-scoreboard {
+  background: linear-gradient(135deg, #17243a, #1a2e4a);
+}
+
+.exception-page.dark .exception-xp-row,
+.exception-page.dark .simulator-result,
+.exception-page.dark .interactive-feedback,
+.exception-page.dark .before-after-grid p,
+.exception-page.dark .error-exception-grid p,
+.exception-page.dark .enterprise-exception-grid p,
+.exception-page.dark .api-response-grid p,
+.exception-page.dark .source-grid p,
+.exception-page.dark .runtime-exception-grid p,
+.exception-page.dark .modern-java-grid p,
+.exception-page.dark .stack-frame span {
+  color: #cbd5e1;
+}
+
+.exception-page.dark .exception-xp-row span:first-child,
+.exception-page.dark .project-requirements article strong,
+.exception-page.dark .slide-number {
+  color: #93c5fd;
+}
+
+.exception-page.dark .exception-risk-flow,
+.exception-page.dark .exception-equation,
+.exception-page.dark .exception-workflow,
+.exception-page.dark .mini-flow,
+.exception-page.dark .slide-diagram,
+.exception-page.dark .scenario-details,
+.exception-page.dark .stack-frame,
+.exception-page.dark .exception-call-stack,
+.exception-page.dark .interview-toggle {
+  border-color: #405472;
+  color: #e2e8f0;
+  background: #1e293b;
+}
+
+.exception-page.dark .exception-risk-flow span,
+.exception-page.dark .exception-risk-flow strong,
+.exception-page.dark .exception-equation span,
+.exception-page.dark .exception-workflow span,
+.exception-page.dark .mini-flow span,
+.exception-page.dark .slide-diagram-node,
+.exception-page.dark .strategy-decision select,
+.exception-page.dark .choice-button,
+.exception-page.dark .compare-filter,
+.exception-page.dark .prediction-options button,
+.exception-page.dark .decision-options button {
+  border-color: #405472;
+  color: #e2e8f0;
+  background: #26364f;
+}
+
+.exception-page.dark .exception-svg .diagram-node {
+  fill: #1e293b;
+  stroke: #526783;
+}
+
+.exception-page.dark .exception-svg .diagram-node-accent {
+  fill: #1e3a5f;
+  stroke: #6198e9;
+}
+
+.exception-page.dark .exception-svg .diagram-node-warn {
+  fill: #482b35;
+  stroke: #cc827d;
+}
+
+.exception-page.dark .exception-svg .diagram-node-good {
+  fill: #183c36;
+  stroke: #67b78a;
+}
+
+.exception-page.dark .exception-svg .diagram-heading {
+  fill: #e2e8f0;
+}
+
+.exception-page.dark .exception-svg .diagram-copy {
+  fill: #cbd5e1;
+}
+
+.exception-page.dark .exception-comparison [data-highlight="true"] {
+  background: #1e3a5f;
+}
+
+.exception-page.dark .exception-token-row code {
+  border-color: #405472;
+  color: #bfdbfe;
+  background: #1e3a5f;
+}
+
+.exception-page.dark .state-bad {
+  color: #fecaca;
+  background: #512e36;
+}
+
+.exception-page.dark .state-good {
+  color: #bbf7d0;
+  background: #193d35;
+}
+
+.exception-page.dark .stack-top {
+  border-color: #cc827d;
+}
+
+.exception-page.dark .stack-handler {
+  border-color: #67b78a;
+}
+
+.exception-page.dark .slide h3,
+.exception-page.dark .faq-item summary {
+  color: #e7efff;
+}
+
+.exception-page.dark .slide-interview {
+  color: #d1fae5;
+  background: #173a35;
+}
+
+.exception-page.dark .copy-code {
+  border-color: #405472;
+  color: #e2e8f0;
+  background: #26364f;
+}
+
+.exception-page.dark .interactive-card.is-correct,
+.exception-page.dark .quiz-question.is-correct {
+  border-color: #4c9d6d;
+  background: #183c36;
+}
+
+.exception-page.dark .interactive-feedback.is-correct {
+  color: #bbf7d0;
+}
+
+.exception-page.dark .exception-risk-flow span:nth-child(3),
+.exception-page.dark .exception-workflow span:last-child {
+  border-color: #cc827d;
+  color: #fecaca;
+  background: #482b35;
+}
+
+.exception-page.dark .exception-risk-flow strong,
+.exception-page.dark .exception-workflow span:last-child,
+.exception-page.dark .mini-flow span:last-child {
+  border-color: #67b78a;
+  color: #bbf7d0;
+  background: #183c36;
+}
+
+@keyframes exception-pulse {
+  0% { opacity: .55; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes exception-slide-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 760px) {
+  .before-after-grid,
+  .error-exception-grid,
+  .enterprise-exception-grid,
+  .scenario-grid,
+  .api-response-grid,
+  .source-grid,
+  .runtime-exception-grid,
+  .modern-java-grid,
+  .project-requirements,
+  .mistake-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .exception-svg svg {
+    min-width: 620px;
+  }
+
+  .exception-svg {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .exceptions-page .exceptions-header-tools {
+    align-items: flex-start;
+  }
+
+  .exceptions-page .header-theme-toggle {
+    min-height: 38px;
+    padding: .45rem .7rem;
+    font-size: .86rem;
+  }
+
+  .exception-xp-row,
+  .example-toolbar,
+  .interview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .slide-controls {
+    flex-wrap: wrap;
+  }
+
+  .slide-dots {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stack-frame {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .exception-risk-flow b,
+  .exception-equation b,
+  .exception-workflow b,
+  .mini-flow b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exceptions-page *,
+  .exceptions-page *::before,
+  .exceptions-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  .exceptions-page .reading-track,
+  .exceptions-page .lesson-aside,
+  .exceptions-page .nav,
+  .exceptions-page .header-theme-toggle,
+  .exceptions-page .comparison-toolbar,
+  .exceptions-page .copy-code,
+  .exceptions-page .interactive-card-grid,
+  .exceptions-page .slide-controls,
+  .exceptions-page .strategy-decision,
+  .exceptions-page .reveal-button {
+    display: none !important;
+  }
+
+  .exceptions-page .lesson-layout {
+    display: block;
+  }
+
+  .exceptions-page .lesson-section,
+  .exceptions-page .exception-example-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

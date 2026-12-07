@@ -1,0 +1,338 @@
+.thread-page .thread-header-tools {
+  display: flex;
+  width: min(100%, 1120px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 auto 1.2rem;
+}
+
+.thread-page .thread-header-tools .eyebrow {
+  margin: 0;
+  text-align: left;
+}
+
+.thread-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.thread-page .header-theme-toggle {
+  display: inline-flex;
+  min-height: 40px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: .55rem .9rem;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
+}
+
+.thread-page .header-theme-toggle:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, .22);
+}
+
+.thread-page button:focus-visible,
+.thread-page a:focus-visible,
+.thread-page summary:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+}
+
+.thread-page pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.thread-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid rgba(23, 105, 224, .18);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f8fbff, #edf5ff);
+}
+
+.thread-flow span,
+.thread-flow strong {
+  padding: 8px 11px;
+  border: 1px solid #cbd9eb;
+  border-radius: 10px;
+  color: #17345e;
+  background: #fff;
+  font-weight: 750;
+  text-align: center;
+}
+
+.thread-flow strong {
+  border-color: #9dc8b0;
+  color: #15583b;
+  background: #f0fbf4;
+}
+
+.thread-flow b {
+  color: #1769e0;
+}
+
+.thread-definition-grid,
+.thread-compare,
+.thread-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.thread-definition-grid > article,
+.thread-compare > article,
+.thread-practice-grid > article {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid rgba(148, 163, 184, .28);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .72);
+}
+
+.thread-definition-grid h3,
+.thread-compare h3,
+.thread-practice-grid h3 {
+  margin: 8px 0;
+}
+
+.thread-definition-grid article > :last-child,
+.thread-compare article > :last-child,
+.thread-practice-grid article > :last-child {
+  margin-bottom: 0;
+}
+
+.thread-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid #b7c8dd;
+  border-radius: 999px;
+  color: #174b8d;
+  background: #edf5ff;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.thread-label-accent {
+  border-color: #9dc8b0;
+  color: #15583b;
+  background: #f0fbf4;
+}
+
+.thread-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.thread-boundary {
+  fill: #f8fbff;
+  stroke: #b7c8dd;
+  stroke-width: 2;
+}
+
+.thread-node {
+  fill: #fff;
+  stroke: #b7c8dd;
+  stroke-width: 2;
+}
+
+.thread-node-shared {
+  fill: #edf5ff;
+  stroke: #6ea4f2;
+}
+
+.thread-node-done {
+  fill: #f0fbf4;
+  stroke: #89c5a1;
+}
+
+.thread-heading {
+  fill: #10254b;
+  font: 700 14px system-ui, sans-serif;
+}
+
+.thread-copy {
+  fill: #52647e;
+  font: 600 11px system-ui, sans-serif;
+}
+
+.thread-arrow {
+  fill: none;
+  stroke: #3078d6;
+  stroke-width: 2.5;
+  marker-end: url(#thread-arrowhead);
+}
+
+.thread-question {
+  margin: 10px 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(148, 163, 184, .28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .6);
+}
+
+.thread-question summary,
+.thread-quiz details summary {
+  color: #174b8d;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.thread-question p {
+  margin: 10px 0 0;
+}
+
+.thread-quiz > li {
+  padding: 10px 0;
+}
+
+.thread-quiz details {
+  margin-top: 6px;
+}
+
+.thread-quiz details p {
+  margin: 7px 0;
+}
+
+.thread-page.dark .thread-flow {
+  border-color: rgba(96, 165, 250, .35);
+  background: linear-gradient(135deg, #17243a, #1d304d);
+}
+
+.thread-page.dark .thread-flow span {
+  border-color: rgba(148, 163, 184, .35);
+  color: #dbeafe;
+  background: #1e293b;
+}
+
+.thread-page.dark .thread-flow strong {
+  border-color: rgba(74, 222, 128, .4);
+  color: #bbf7d0;
+  background: #17342d;
+}
+
+.thread-page.dark .thread-definition-grid > article,
+.thread-page.dark .thread-compare > article,
+.thread-page.dark .thread-practice-grid > article,
+.thread-page.dark .thread-question {
+  border-color: rgba(148, 163, 184, .25);
+  background: rgba(15, 23, 42, .55);
+}
+
+.thread-page.dark .thread-label {
+  border-color: rgba(96, 165, 250, .4);
+  color: #bfdbfe;
+  background: #1e3a5f;
+}
+
+.thread-page.dark .thread-label-accent {
+  border-color: rgba(74, 222, 128, .4);
+  color: #bbf7d0;
+  background: #17342d;
+}
+
+.thread-page.dark .thread-boundary {
+  fill: #17243a;
+  stroke: #64748b;
+}
+
+.thread-page.dark .thread-node {
+  fill: #1e293b;
+  stroke: #64748b;
+}
+
+.thread-page.dark .thread-node-shared {
+  fill: #1e3a5f;
+  stroke: #60a5fa;
+}
+
+.thread-page.dark .thread-node-done {
+  fill: #17342d;
+  stroke: #4ade80;
+}
+
+.thread-page.dark .thread-heading {
+  fill: #e2e8f0;
+}
+
+.thread-page.dark .thread-copy {
+  fill: #cbd5e1;
+}
+
+.thread-page.dark .thread-question summary,
+.thread-page.dark .thread-quiz details summary {
+  color: #93c5fd;
+}
+
+@media (max-width: 760px) {
+  .thread-definition-grid,
+  .thread-compare,
+  .thread-practice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .thread-page .thread-header-tools {
+    align-items: flex-start;
+  }
+
+  .thread-page .header-theme-toggle {
+    min-height: 38px;
+    padding: .45rem .7rem;
+    font-size: .86rem;
+  }
+
+  .thread-flow b {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thread-page *,
+  .thread-page *::before,
+  .thread-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media print {
+  .thread-page .thread-header-tools,
+  .thread-page .lesson > .nav,
+  .thread-page .lesson-aside,
+  .thread-page .completion,
+  .thread-page .header-theme-toggle {
+    display: none !important;
+  }
+
+  .thread-page .lesson-layout {
+    display: block;
+  }
+
+  .thread-page .lesson-section {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

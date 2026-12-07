@@ -1,1 +1,385 @@
-<!doctype html><html><head><title>Creating Threads</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Creating Threads</h1><a class="btn btn-secondary" href="thread-lifecycle.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="thread-priorities.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="creating-threads" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Creating Threads.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Creating Threads</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn how to create Java threads with Thread, Runnable, Callable, and ExecutorService. Includes Java 17 examples, an embedded OneCompiler, best practices, interview questions, and a self-check quiz.">
+  <title>Creating Threads in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/thread.css">
+  <link rel="stylesheet" href="assets/creating-threads.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page thread-page creating-threads-page">
+  <svg class="creating-threads-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="creating-threads-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="thread-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Concurrency foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Creating Threads in Java</h1>
+    <p class="lesson-subtitle">Turn work into concurrent tasks with Thread, Runnable, Callable, and ExecutorService. Learn which approach to choose, start work safely, and try the examples in the embedded OneCompiler.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible examples</span><span>OneCompiler included</span><span>Hands-on practice</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="thread-lifecycle.html">← Previous: Thread Life Cycle</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="thread-priorities.html">Next: Thread Priorities →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Describe work, then choose who runs it</h2>
+        <p>Learn how to define a task, start a Java thread, collect a result, and move from manual thread creation to managed executors when an application has many tasks.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="creating-threads" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#scenario">A task in the background</a>
+        <a href="#task-thread">Task vs thread</a>
+        <a href="#subclass">Extending Thread</a>
+        <a href="#runnable">Implementing Runnable</a>
+        <a href="#lambda">Runnable with a lambda</a>
+        <a href="#start-run">Start correctly</a>
+        <a href="#callable">Callable and Future</a>
+        <a href="#executor">ExecutorService</a>
+        <a href="#communication">Communicate safely</a>
+        <a href="#errors">Exceptions and interruption</a>
+        <a href="#daemon">Daemon threads and priority</a>
+        <a href="#compiler">Try OneCompiler</a>
+        <a href="#demo">Runnable examples</a>
+        <a href="#interview">Interview questions</a>
+        <a href="#quiz">10-question self-check</a>
+        <a href="#takeaways">Key takeaways</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="scenario">
+          <p class="section-kicker">01 · Start with a task</p>
+          <h2>Run a report while the application keeps working</h2>
+          <p>A report generator may take seconds to finish. Instead of making the calling thread perform all the work, represent the report as a task and arrange for a worker thread to execute it. This can improve responsiveness, but the result and failures still need an explicit path back to the caller.</p>
+          <div class="thread-flow" aria-label="Define a task, submit it to a worker, and coordinate completion">
+            <span>Define task</span><b aria-hidden="true">→</b><span>Choose an execution strategy</span><b aria-hidden="true">→</b><span>Worker performs work</span><b aria-hidden="true">→</b><strong>Collect result or failure</strong>
+          </div>
+          <p>Java separates the <em>work</em> from the mechanism that executes it. That separation is the key idea behind <code>Runnable</code>, <code>Callable</code>, and executors.</p>
+        </section>
+
+        <section class="lesson-section" id="task-thread">
+          <p class="section-kicker">02 · Separate responsibility</p>
+          <h2>A task is not the same thing as a thread</h2>
+          <div class="thread-definition-grid">
+            <article>
+              <span class="thread-label">Task</span>
+              <h3>What should be done?</h3>
+              <p><code>Runnable</code> describes work without a return value. <code>Callable&lt;V&gt;</code> describes work that returns a value and may throw an exception.</p>
+            </article>
+            <article>
+              <span class="thread-label thread-label-accent">Thread / executor</span>
+              <h3>Where and when should it run?</h3>
+              <p>A <code>Thread</code> starts one execution path. An <code>ExecutorService</code> manages task execution and usually reuses worker threads.</p>
+            </article>
+          </div>
+          <figure class="infographic creating-threads-diagram">
+            <svg viewBox="0 0 820 190" role="img" aria-labelledby="task-model-title task-model-desc">
+              <title id="task-model-title">A task is submitted to a thread or executor</title>
+              <desc id="task-model-desc">Runnable or Callable work is submitted to an execution mechanism. A Thread runs a task once, while an ExecutorService manages and reuses workers.</desc>
+              <rect x="28" y="52" width="216" height="82" rx="14" class="ct-node ct-node-task"/>
+              <text x="136" y="84" text-anchor="middle" class="ct-heading">Task</text>
+              <text x="136" y="108" text-anchor="middle" class="ct-copy">Runnable / Callable</text>
+              <path d="M248 93h68" class="ct-arrow"/>
+              <rect x="322" y="52" width="222" height="82" rx="14" class="ct-node"/>
+              <text x="433" y="84" text-anchor="middle" class="ct-heading">Execution mechanism</text>
+              <text x="433" y="108" text-anchor="middle" class="ct-copy">Thread / ExecutorService</text>
+              <path d="M548 93h60" class="ct-arrow"/>
+              <rect x="614" y="52" width="178" height="82" rx="14" class="ct-node ct-node-done"/>
+              <text x="703" y="84" text-anchor="middle" class="ct-heading">Work runs</text>
+              <text x="703" y="108" text-anchor="middle" class="ct-copy">result / completion</text>
+            </svg>
+            <figcaption>Defining work separately makes it easier to test and to move from direct threads to executor-managed tasks.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="subclass">
+          <p class="section-kicker">03 · One way to start</p>
+          <h2>Extend the Thread class</h2>
+          <p>Create a subclass and override <code>run()</code> with the work to perform. Call <code>start()</code> on its instance to launch a new thread.</p>
+          <pre><code class="language-java">class GreetingThread extends Thread {
+    @Override
+    public void run() {
+        System.out.println("Hello from " + getName());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        GreetingThread worker = new GreetingThread();
+        worker.setName("greeting-worker");
+        worker.start();
+    }
+}</code></pre>
+          <p>This works for simple demonstrations. In application code, extending <code>Thread</code> couples the task to its execution mechanism and uses Java's single class inheritance slot.</p>
+        </section>
+
+        <section class="lesson-section" id="runnable">
+          <p class="section-kicker">04 · Separate the task</p>
+          <h2>Implement Runnable</h2>
+          <p>Implement <code>Runnable</code> when you want to describe work independently, then pass the task to a <code>Thread</code> or executor.</p>
+          <pre><code class="language-java">class GreetingTask implements Runnable {
+    @Override
+    public void run() {
+        System.out.println("Hello from " + Thread.currentThread().getName());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Runnable task = new GreetingTask();
+        Thread worker = new Thread(task, "greeting-worker");
+        worker.start();
+    }
+}</code></pre>
+          <div class="table-wrap" role="region" aria-label="Comparison of extending Thread and implementing Runnable" tabindex="0">
+            <table class="ct-table">
+              <thead><tr><th scope="col">Approach</th><th scope="col">What it represents</th><th scope="col">Use when</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Extend <code>Thread</code></th><td>A thread object with custom run behavior</td><td>Small demonstrations or a genuine need to specialize Thread behavior</td></tr>
+                <tr><th scope="row">Implement <code>Runnable</code></th><td>A unit of work with no return value</td><td>Most simple tasks; separate work from scheduling</td></tr>
+                <tr><th scope="row">Implement <code>Callable&lt;V&gt;</code></th><td>A unit of work that returns a value and may throw</td><td>Submit to an executor and retrieve a result using Future</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="lambda">
+          <p class="section-kicker">05 · Concise task definition</p>
+          <h2>Use a lambda for a small Runnable</h2>
+          <p>Because <code>Runnable</code> is a functional interface, a lambda can implement its single <code>run()</code> method.</p>
+          <pre><code class="language-java">Runnable task = () -&gt; {
+    String workerName = Thread.currentThread().getName();
+    System.out.println("Generating report on " + workerName);
+};
+
+Thread worker = new Thread(task, "report-worker");
+worker.start();</code></pre>
+          <p>Keep a lambda short enough to understand. For substantial work, move the behavior into a named class or method and submit a method reference, such as <code>executor.submit(reportService::generate)</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="start-run">
+          <p class="section-kicker">06 · Launch it the right way</p>
+          <h2><code>start()</code> creates concurrent execution; <code>run()</code> does not</h2>
+          <div class="thread-compare">
+            <article>
+              <h3>Correct for a new thread</h3>
+              <pre><code class="language-java">Thread worker = new Thread(task);
+worker.start();</code></pre>
+              <p>The JVM schedules a new thread and invokes its <code>run()</code> method.</p>
+            </article>
+            <article>
+              <h3>Ordinary method call</h3>
+              <pre><code class="language-java">Thread worker = new Thread(task);
+worker.run();</code></pre>
+              <p>The method executes synchronously on the current thread. No new thread is created.</p>
+            </article>
+          </div>
+          <p>A <code>Thread</code> object may be started only once. To run the same task again, create a new <code>Thread</code> or submit it again to an executor if the task is reusable.</p>
+        </section>
+
+        <section class="lesson-section" id="callable">
+          <p class="section-kicker">07 · Return a result</p>
+          <h2>Callable and Future</h2>
+          <p><code>Runnable.run()</code> returns no value and cannot declare checked exceptions. <code>Callable&lt;V&gt;.call()</code> returns a value of type <code>V</code> and may throw checked exceptions. Submitting a Callable to an executor returns a <code>Future&lt;V&gt;</code>.</p>
+          <pre><code class="language-java">Callable&lt;Integer&gt; task = () -&gt; {
+    return 20 + 22;
+};
+
+Future&lt;Integer&gt; future = executor.submit(task);
+Integer answer = future.get(); // waits if the task is not finished yet
+System.out.println(answer);    // 42</code></pre>
+          <ul>
+            <li><code>get()</code> may block until the task completes.</li>
+            <li>It may throw <code>InterruptedException</code> if the waiting thread is interrupted.</li>
+            <li>Task failures are reported through <code>ExecutionException</code>; inspect its cause.</li>
+            <li><code>cancel(true)</code> requests interruption; task code must cooperate with cancellation.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="executor">
+          <p class="section-kicker">08 · Manage many tasks</p>
+          <h2>Use ExecutorService for managed execution</h2>
+          <p>For more than a one-off demonstration, an <code>ExecutorService</code> usually provides better lifecycle and resource management than manually constructing one thread per task. The executor can reuse a pool of workers and return Futures for submitted work.</p>
+          <pre><code class="language-java">import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class ExecutorExample {
+    public static void main(String[] args) {
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        try {
+            Future&lt;String&gt; result =
+                    executor.submit(() -&gt; "report ready");
+            System.out.println(result.get());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException e) {
+            throw new IllegalStateException("Task failed", e.getCause());
+        } finally {
+            executor.shutdown();
+        }
+    }
+}</code></pre>
+          <p>In production, decide how the executor is owned and closed. Configure capacity, queueing, timeouts, rejection behavior, cancellation, and shutdown deliberately; an unbounded queue or pool can turn overload into resource exhaustion.</p>
+          <div class="callout"><strong>Java 17 note:</strong> an <code>ExecutorService</code> is not yet <code>AutoCloseable</code> in Java 17. Shut it down explicitly or use a framework-managed executor. Virtual threads are a feature of later Java releases, not Java 17.</div>
+        </section>
+
+        <section class="lesson-section" id="communication">
+          <p class="section-kicker">09 · Share data deliberately</p>
+          <h2>Communicating with worker threads safely</h2>
+          <p>Threads in one JVM process can access shared heap objects. A task may capture a reference from its enclosing scope, but that does not make concurrent reads and writes safe automatically.</p>
+          <div class="thread-practice-grid">
+            <article><h3>Prefer immutable inputs</h3><p>Pass values that do not change while workers use them. Immutable data reduces coordination requirements.</p></article>
+            <article><h3>Return results explicitly</h3><p>Use a <code>Future</code>, completion stage, queue, or another clear handoff rather than polling a mutable field.</p></article>
+            <article><h3>Protect shared invariants</h3><p>Use synchronization, locks, atomics, or concurrent collections according to the invariant and access pattern.</p></article>
+            <article><h3>Do not depend on timing</h3><p><code>sleep()</code> is not a synchronization mechanism. Use a latch, barrier, queue, or future to express the dependency.</p></article>
+          </div>
+          <pre><code class="language-java">AtomicInteger completed = new AtomicInteger();
+Runnable task = completed::incrementAndGet;</code></pre>
+          <p>An atomic variable provides atomic operations for that variable; it does not make arbitrary multi-field invariants atomic. Select a synchronization design that protects the whole operation.</p>
+        </section>
+
+        <section class="lesson-section" id="errors">
+          <p class="section-kicker">10 · Cancellation and failure</p>
+          <h2>Handle interruption and task exceptions</h2>
+          <p>A direct <code>Runnable</code> cannot add checked exceptions to <code>run()</code>. Handle them inside the task or translate them to an appropriate unchecked failure. A <code>Callable</code> can throw; an executor reports its failure through <code>ExecutionException</code> when the result is retrieved.</p>
+          <pre><code class="language-java">Runnable task = () -&gt; {
+    try {
+        performInterruptibleWork();
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return;
+    }
+};</code></pre>
+          <p>Interruption is cooperative. A task should check the interrupt status during long-running work or use interruptible operations. Do not silently swallow <code>InterruptedException</code>; propagate it where possible or restore the flag and stop.</p>
+          <p>With a raw thread, an uncaught exception terminates that worker; it is not automatically thrown on the thread that called <code>start()</code>. With a Future, retrieve the result or otherwise observe task failure so it is not accidentally ignored.</p>
+        </section>
+
+        <section class="lesson-section" id="daemon">
+          <p class="section-kicker">11 · Lifecycle choices</p>
+          <h2>Daemon threads, priority, and shutdown</h2>
+          <ul>
+            <li><strong>Daemon:</strong> a daemon thread does not keep the JVM alive once all non-daemon threads have ended. Set daemon status before starting. Do not use a daemon for work that must finish or flush state reliably.</li>
+            <li><strong>Priority:</strong> a priority is a scheduling hint, not a correctness guarantee or a portable way to control execution order. Never rely on it for synchronization.</li>
+            <li><strong>Shutdown:</strong> define how tasks are cancelled and how resources are closed. For executors, call <code>shutdown()</code> to reject new tasks and finish submitted work, or use <code>shutdownNow()</code> to request interruption.</li>
+            <li><strong>Deprecated controls:</strong> avoid <code>Thread.stop()</code>, <code>suspend()</code>, and <code>resume()</code>; they can leave shared state inconsistent or deadlock.</li>
+          </ul>
+          <pre><code class="language-java">Thread worker = new Thread(task, "background-worker");
+worker.setDaemon(true); // configure before start()
+worker.start();</code></pre>
+          <p>Choose daemon status based on lifecycle requirements—not just to make a program exit despite unfinished work.</p>
+        </section>
+
+        <section class="lesson-section" id="compiler">
+          <p class="section-kicker">12 · Try it yourself</p>
+          <h2>Run Java code with OneCompiler</h2>
+          <p>Paste the <code>ThreadCreationDemo</code> example below into the editor and select <strong>Run</strong>. Try changing the thread name, adding a second task, or printing <code>Thread.currentThread().getName()</code> from each task.</p>
+          <div class="runner-frame">
+            <iframe id="java-runner" src="https://onecompiler.com/embed/java" title="Interactive Java code editor and runner" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+          </div>
+          <p class="runner-note">The interactive editor is provided by OneCompiler. Code you enter and run is sent to OneCompiler for compilation and execution under its service and privacy terms. If the editor does not load, <a href="https://onecompiler.com/java" target="_blank" rel="noopener noreferrer">open the Java compiler in a new tab</a>.</p>
+          <div class="callout"><strong>Version note:</strong> The lesson examples target Java 17. If OneCompiler offers a language-version selector, choose Java 17 for matching behavior; otherwise, the standard examples also work on newer Java versions.</div>
+        </section>
+
+        <section class="lesson-section" id="demo">
+          <p class="section-kicker">13 · Paste this into the compiler</p>
+          <h2>Complete Runnable and Thread example</h2>
+          <p>Save locally as <code>ThreadCreationDemo.java</code>, or paste it into OneCompiler. The main thread waits for the worker using <code>join()</code>, so the final message is printed after the task finishes.</p>
+          <pre><code class="language-java">public class ThreadCreationDemo {
+    public static void main(String[] args) {
+        Runnable task = () -&gt; {
+            String name = Thread.currentThread().getName();
+            System.out.println("Task running on " + name);
+        };
+
+        Thread worker = new Thread(task, "report-worker");
+        System.out.println("Main: starting task");
+        worker.start();
+
+        try {
+            worker.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("Main: interrupted while waiting");
+            return;
+        }
+
+        System.out.println("Main: task complete");
+    }
+}</code></pre>
+          <p>The worker's scheduling time is nondeterministic, but its output will appear between the main thread's “starting” and “task complete” lines because the main thread joins it.</p>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">14 · Interview preparation</p>
+          <h2>Common questions about creating threads</h2>
+          <details class="thread-question"><summary>1. What are the common ways to create concurrent work in Java?</summary><p>Define a <code>Runnable</code> or <code>Callable</code> task and execute it with a <code>Thread</code> or, commonly for managed workloads, an <code>ExecutorService</code>. Subclassing <code>Thread</code> is also possible.</p></details>
+          <details class="thread-question"><summary>2. Why is implementing Runnable usually preferred to extending Thread?</summary><p>It separates the task from execution, preserves the class's ability to extend another class, and lets the task be reused by an executor.</p></details>
+          <details class="thread-question"><summary>3. What is the difference between start() and run()?</summary><p><code>start()</code> requests a new thread of execution; a direct <code>run()</code> call is an ordinary method call on the current thread.</p></details>
+          <details class="thread-question"><summary>4. What is the difference between Runnable and Callable?</summary><p><code>Runnable</code> returns no result and cannot declare checked exceptions from <code>run()</code>. <code>Callable&lt;V&gt;</code> returns a value and may throw checked exceptions.</p></details>
+          <details class="thread-question"><summary>5. What does Future.get() do?</summary><p>It retrieves a task's result, waiting if necessary. It may throw <code>InterruptedException</code> or <code>ExecutionException</code>.</p></details>
+          <details class="thread-question"><summary>6. Why use an ExecutorService?</summary><p>It separates task submission from worker management, can reuse threads, supports results and cancellation, and provides lifecycle controls.</p></details>
+          <details class="thread-question"><summary>7. How do you signal a worker to stop?</summary><p>Use cooperative cancellation, commonly interruption or a cancellation token/flag, and have the task check and honor that signal.</p></details>
+          <details class="thread-question"><summary>8. Is a task's captured mutable variable automatically thread-safe?</summary><p>No. Sharing a reference does not provide synchronization, atomicity, or visibility guarantees.</p></details>
+          <details class="thread-question"><summary>9. What is a daemon thread?</summary><p>A background thread that does not keep the JVM alive after all non-daemon threads terminate. It is not suitable for work that must reliably finish.</p></details>
+          <details class="thread-question"><summary>10. Are Java virtual threads available in Java 17?</summary><p>No. Virtual threads became a permanent feature in a later Java release; use Java 17-compatible threads and executors for this lesson.</p></details>
+        </section>
+
+        <section class="lesson-section" id="quiz">
+          <p class="section-kicker">15 · Check your understanding</p>
+          <h2>10-question self-check</h2>
+          <p>Try each question before opening the answer.</p>
+          <ol class="thread-quiz">
+            <li><strong>Which call creates a new thread of execution?</strong><details><summary>Reveal answer</summary><p><code>start()</code>; a direct call to <code>run()</code> stays on the current thread.</p></details></li>
+            <li><strong>Which interface represents work with no return value?</strong><details><summary>Reveal answer</summary><p><code>Runnable</code>.</p></details></li>
+            <li><strong>Which interface can return a value and throw checked exceptions?</strong><details><summary>Reveal answer</summary><p><code>Callable&lt;V&gt;</code>.</p></details></li>
+            <li><strong>What does an ExecutorService manage?</strong><details><summary>Reveal answer</summary><p>Execution of submitted tasks and worker lifecycle, often reusing a pool of threads.</p></details></li>
+            <li><strong>Where does a task exception appear when submitted through an executor and observed via Future?</strong><details><summary>Reveal answer</summary><p>As the cause of an <code>ExecutionException</code> thrown by <code>Future.get()</code>.</p></details></li>
+            <li><strong>Does calling sleep() make shared data safe?</strong><details><summary>Reveal answer</summary><p>No. Sleeping is not a synchronization or memory-visibility guarantee.</p></details></li>
+            <li><strong>What should a task do if it catches InterruptedException but cannot propagate it?</strong><details><summary>Reveal answer</summary><p>Restore the interrupt flag with <code>Thread.currentThread().interrupt()</code> and honor cancellation.</p></details></li>
+            <li><strong>When should setDaemon(true) be called?</strong><details><summary>Reveal answer</summary><p>Before starting the thread. Daemon status cannot be changed after it has started.</p></details></li>
+            <li><strong>Does a daemon thread guarantee its task finishes before the JVM exits?</strong><details><summary>Reveal answer</summary><p>No. Daemon threads do not keep the JVM alive; unfinished daemon work may be abandoned at shutdown.</p></details></li>
+            <li><strong>What is the Java 17 approach for managing many concurrent tasks?</strong><details><summary>Reveal answer</summary><p>Use an appropriately configured <code>ExecutorService</code> or a framework-managed executor, with a deliberate shutdown and cancellation policy.</p></details></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="takeaways">
+          <p class="section-kicker">16 · Revision card</p>
+          <h2>Key takeaways</h2>
+          <ul class="outcome-list">
+            <li>Represent work as a <code>Runnable</code> or <code>Callable</code>; choose a thread or executor to run it.</li>
+            <li>Use <code>start()</code> to begin a new thread; <code>run()</code> is just a method call when invoked directly.</li>
+            <li>Prefer <code>Runnable</code> over extending <code>Thread</code> for most task definitions.</li>
+            <li>Use <code>Callable</code> and <code>Future</code> when a task produces a result or checked failure.</li>
+            <li>For many tasks, use a bounded, managed executor and define its lifecycle.</li>
+            <li>Coordinate shared state and cancellation explicitly; thread creation alone does not make code safe.</li>
+            <li>OneCompiler is embedded for practice; code entered there is processed by that external service.</li>
+          </ul>
+          <div class="callout"><strong>Next:</strong> Continue to <a href="thread-priorities.html">Thread Priorities</a> to learn what priority hints do—and why they should never be used for correctness.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

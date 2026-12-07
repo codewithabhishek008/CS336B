@@ -1,1 +1,361 @@
-<!doctype html><html><head><title>Thread Life Cycle</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Thread Life Cycle</h1><a class="btn btn-secondary" href="thread.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="creating-threads.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="thread-lifecycle" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Thread Life Cycle.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Thread Life Cycle</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Study the Java Thread.State lifecycle, legal state transitions, monitor blocking, waiting, interruption, thread-state inspection, runnable examples, and interview questions.">
+  <title>Thread Life Cycle in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/thread.css">
+  <link rel="stylesheet" href="assets/thread-lifecycle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page thread-page thread-life-page">
+  <svg class="thread-life-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="thread-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="thread-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Concurrency foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Thread Life Cycle in Java</h1>
+    <p class="lesson-subtitle">Explore the six states in Java's Thread.State model, learn what moves a thread between them, and distinguish monitor blocking from waiting and timed waiting.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>State-transition diagram</span><span>Interview preparation</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="thread.html">← Previous: Threads</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="creating-threads.html">Next: Creating Threads →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Read a thread's current state—and what it means</h2>
+        <p>Understand Java's six lifecycle states, the actions that cause common transitions, how monitor coordination works, and why state inspection is diagnostic rather than a synchronization strategy.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="thread-lifecycle" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#scenario">A worker that waits</a>
+        <a href="#overview">Lifecycle overview</a>
+        <a href="#states">The six Thread.State values</a>
+        <a href="#transitions">State transitions</a>
+        <a href="#blocked">BLOCKED vs WAITING</a>
+        <a href="#monitor">wait(), notify(), and monitors</a>
+        <a href="#sleep-join">Sleep, join, and interruption</a>
+        <a href="#inspect">Inspecting state safely</a>
+        <a href="#termination">Termination and restart</a>
+        <a href="#deadlock">Deadlock and liveness</a>
+        <a href="#demo">Runnable state example</a>
+        <a href="#best-practices">Best practices</a>
+        <a href="#interview">Interview questions</a>
+        <a href="#quiz">10-question self-check</a>
+        <a href="#takeaways">Key takeaways</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="scenario">
+          <p class="section-kicker">01 · Start with a worker</p>
+          <h2>A thread is created, waits for a lock, and eventually finishes</h2>
+          <p>Picture a report worker that needs a shared monitor before updating a result. Before it starts, it is <code>NEW</code>. After <code>start()</code>, it becomes eligible to run. If another thread owns the needed monitor, it may become <code>BLOCKED</code>. Once it acquires the lock, it can continue and eventually become <code>TERMINATED</code>.</p>
+          <div class="thread-flow" aria-label="A thread is created, scheduled, may wait for coordination, then completes">
+            <span>Created</span><b aria-hidden="true">→</b><span>Started</span><b aria-hidden="true">→</b><span>Runs or waits</span><b aria-hidden="true">→</b><strong>Completes</strong>
+          </div>
+          <p>These states are observations of a thread at a moment in time. A thread can move quickly between states, so a state read is not a promise about what it will be doing a moment later.</p>
+          <div class="callout"><strong>Key distinction:</strong> Java specifies six values in <code>Thread.State</code>. There is no separate <code>RUNNING</code> state; executing and ready-to-execute threads are both reported as <code>RUNNABLE</code>.</div>
+        </section>
+
+        <section class="lesson-section" id="overview">
+          <p class="section-kicker">02 · The lifecycle map</p>
+          <h2>Java's thread state model</h2>
+          <figure class="infographic thread-diagram">
+            <svg viewBox="0 0 840 330" role="img" aria-labelledby="life-title life-desc">
+              <title id="life-title">Java thread lifecycle state transitions</title>
+              <desc id="life-desc">A thread moves from NEW to RUNNABLE when started, and from RUNNABLE to TERMINATED when its run method ends. While active, it can become BLOCKED waiting for a monitor, WAITING for another action, or TIMED_WAITING for a bounded duration, then return to RUNNABLE.</desc>
+              <rect x="34" y="34" width="132" height="54" rx="12" class="thread-node"/>
+              <text x="100" y="68" text-anchor="middle" class="thread-heading">NEW</text>
+              <rect x="294" y="34" width="170" height="54" rx="12" class="thread-node thread-node-shared"/>
+              <text x="379" y="68" text-anchor="middle" class="thread-heading">RUNNABLE</text>
+              <rect x="674" y="34" width="132" height="54" rx="12" class="thread-node thread-node-done"/>
+              <text x="740" y="68" text-anchor="middle" class="thread-heading">TERMINATED</text>
+              <rect x="40" y="228" width="196" height="54" rx="12" class="thread-node"/>
+              <text x="138" y="262" text-anchor="middle" class="thread-heading">BLOCKED</text>
+              <rect x="322" y="228" width="196" height="54" rx="12" class="thread-node"/>
+              <text x="420" y="262" text-anchor="middle" class="thread-heading">WAITING</text>
+              <rect x="604" y="228" width="196" height="54" rx="12" class="thread-node"/>
+              <text x="702" y="262" text-anchor="middle" class="thread-heading">TIMED_WAITING</text>
+              <path d="M168 61H286 M472 61H666 M340 91C298 142 201 179 143 220 M143 220C201 178 286 139 348 91 M379 91C390 142 410 177 420 220 M429 220C417 177 397 142 388 91 M423 91C467 142 602 179 702 220 M702 220C602 178 467 139 435 91" class="thread-arrow"/>
+              <text x="225" y="49" text-anchor="middle" class="thread-copy">start()</text>
+              <text x="570" y="49" text-anchor="middle" class="thread-copy">run() returns</text>
+              <text x="138" y="305" text-anchor="middle" class="thread-copy">waiting for monitor</text>
+              <text x="420" y="305" text-anchor="middle" class="thread-copy">wait() / join()</text>
+              <text x="702" y="305" text-anchor="middle" class="thread-copy">sleep() / timed wait</text>
+            </svg>
+            <figcaption>Common transitions are shown; the precise state depends on the operation, lock ownership, and whether a timeout or notification has occurred.</figcaption>
+          </figure>
+          <p>The arrows are not a fixed sequence that every thread must follow. A simple task may move directly from <code>NEW</code> to <code>RUNNABLE</code> to <code>TERMINATED</code> without ever being blocked or waiting.</p>
+        </section>
+
+        <section class="lesson-section" id="states">
+          <p class="section-kicker">03 · Learn each state</p>
+          <h2>The six values in <code>Thread.State</code></h2>
+          <div class="thread-life-state-grid">
+            <article>
+              <span class="tl-state-tag">1 · NEW</span>
+              <h3>Created, not started</h3>
+              <p>A <code>Thread</code> object exists, but its <code>start()</code> method has not been called.</p>
+              <pre><code class="language-java">Thread worker = new Thread(task);
+System.out.println(worker.getState()); // NEW</code></pre>
+            </article>
+            <article>
+              <span class="tl-state-tag tl-state-blue">2 · RUNNABLE</span>
+              <h3>Eligible or executing</h3>
+              <p>The thread is executing in the JVM or may be scheduled to execute. The JVM state does not distinguish “running on a CPU” from “ready for CPU time.”</p>
+            </article>
+            <article>
+              <span class="tl-state-tag tl-state-amber">3 · BLOCKED</span>
+              <h3>Waiting for an intrinsic lock</h3>
+              <p>The thread is waiting to enter a <code>synchronized</code> block or method because another thread owns that object's monitor.</p>
+            </article>
+            <article>
+              <span class="tl-state-tag tl-state-purple">4 · WAITING</span>
+              <h3>Waiting without a time limit</h3>
+              <p>The thread waits for another action, for example <code>Object.wait()</code>, <code>Thread.join()</code> without a timeout, or <code>LockSupport.park()</code>.</p>
+            </article>
+            <article>
+              <span class="tl-state-tag tl-state-purple">5 · TIMED_WAITING</span>
+              <h3>Waiting for a bounded time</h3>
+              <p>The thread waits for a duration, for example through <code>Thread.sleep()</code>, timed <code>wait()</code>, timed <code>join()</code>, or timed parking.</p>
+            </article>
+            <article>
+              <span class="tl-state-tag tl-state-green">6 · TERMINATED</span>
+              <h3>Execution has ended</h3>
+              <p>The <code>run()</code> method has returned or finished because of an uncaught exception. The thread cannot be restarted.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="lesson-section" id="transitions">
+          <p class="section-kicker">04 · What changes the state?</p>
+          <h2>Common state transitions and their triggers</h2>
+          <div class="table-wrap" role="region" aria-label="Thread lifecycle transition reference" tabindex="0">
+            <table class="tl-table">
+              <thead><tr><th scope="col">Current state</th><th scope="col">Action or condition</th><th scope="col">Next state (typical)</th><th scope="col">Important detail</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">NEW</th><td>Call <code>start()</code></td><td>RUNNABLE</td><td>The JVM schedules the new thread; it may not execute immediately.</td></tr>
+                <tr><th scope="row">RUNNABLE</th><td>Try to enter a monitor owned by another thread</td><td>BLOCKED</td><td>It becomes eligible again after acquiring the monitor.</td></tr>
+                <tr><th scope="row">RUNNABLE</th><td>Call untimed <code>wait()</code>, <code>join()</code>, or <code>park()</code></td><td>WAITING</td><td>It waits for notification, target completion, or unpark as applicable.</td></tr>
+                <tr><th scope="row">RUNNABLE</th><td>Call <code>sleep()</code> or a timed wait/join/park</td><td>TIMED_WAITING</td><td>It can resume after the timeout or an applicable wake-up/interrupt.</td></tr>
+                <tr><th scope="row">WAITING</th><td>Notification, target completion, unpark, or interrupt</td><td>Often RUNNABLE</td><td>A waiter on a monitor may need to reacquire the monitor first.</td></tr>
+                <tr><th scope="row">TIMED_WAITING</th><td>Timeout or applicable notification/unpark/interrupt</td><td>Often RUNNABLE</td><td>The exact outcome depends on the operation that caused the wait.</td></tr>
+                <tr><th scope="row">RUNNABLE</th><td><code>run()</code> completes or exits exceptionally</td><td>TERMINATED</td><td>There is no transition back to NEW or RUNNABLE.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>“Often RUNNABLE” is deliberate: after notification, a monitor waiter must reacquire the monitor before leaving the wait set. If another thread still owns it, it can then be <code>BLOCKED</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="blocked">
+          <p class="section-kicker">05 · A useful distinction</p>
+          <h2><code>BLOCKED</code> vs <code>WAITING</code> vs <code>TIMED_WAITING</code></h2>
+          <div class="thread-life-compare">
+            <article>
+              <h3>BLOCKED</h3>
+              <p>Waiting to acquire an intrinsic monitor lock before entering synchronized code. Another thread currently owns that monitor.</p>
+              <pre><code class="language-java">synchronized (lock) {
+    updateSharedState();
+}</code></pre>
+            </article>
+            <article>
+              <h3>WAITING</h3>
+              <p>Waiting indefinitely for a particular action, such as a notification or another thread completing.</p>
+              <pre><code class="language-java">synchronized (lock) {
+    lock.wait();
+}</code></pre>
+            </article>
+            <article>
+              <h3>TIMED_WAITING</h3>
+              <p>Waiting for a bounded duration. A timeout does not guarantee precise scheduling at the exact deadline.</p>
+              <pre><code class="language-java">Thread.sleep(500);</code></pre>
+            </article>
+          </div>
+          <p><code>Thread.sleep()</code> does not release monitors the current thread owns. <code>Object.wait()</code> releases the monitor for the object on which it is called while the thread waits, then reacquires it before returning.</p>
+        </section>
+
+        <section class="lesson-section" id="monitor">
+          <p class="section-kicker">06 · Coordinate with a condition</p>
+          <h2><code>wait()</code>, <code>notify()</code>, and monitor ownership</h2>
+          <p><code>wait()</code>, <code>notify()</code>, and <code>notifyAll()</code> must be called by a thread that owns the same object's monitor—normally from inside a synchronized block or method.</p>
+          <pre><code class="language-java">synchronized (lock) {
+    while (!conditionIsReady()) {
+        lock.wait(); // releases lock while waiting
+    }
+    useReadyResource();
+}</code></pre>
+          <ul>
+            <li>Use a <code>while</code> loop to re-check the condition after waking. A wake-up does not prove that the condition is true.</li>
+            <li><code>notify()</code> wakes one waiting thread chosen by the JVM; it does not immediately release the monitor.</li>
+            <li><code>notifyAll()</code> wakes all waiters, which then compete to reacquire the monitor and re-check their conditions.</li>
+            <li>Higher-level tools such as <code>BlockingQueue</code>, <code>CountDownLatch</code>, and <code>Condition</code> often provide clearer coordination than hand-written wait/notify logic.</li>
+          </ul>
+          <div class="callout"><strong>Condition-first design:</strong> coordinate around a condition or task, not around guesses about how long another thread might take.</div>
+        </section>
+
+        <section class="lesson-section" id="sleep-join">
+          <p class="section-kicker">07 · Common waiting operations</p>
+          <h2><code>sleep()</code>, <code>join()</code>, and interruption</h2>
+          <div class="thread-life-state-grid">
+            <article><h3><code>sleep()</code></h3><p>Pauses the current thread for a requested duration. It does not relinquish owned monitors and can throw <code>InterruptedException</code>.</p></article>
+            <article><h3><code>join()</code></h3><p>Makes the calling thread wait for a target thread to terminate. With no timeout, the caller is in <code>WAITING</code>; a timed join can put it in <code>TIMED_WAITING</code>.</p></article>
+            <article><h3><code>interrupt()</code></h3><p>Signals cooperative cancellation. Blocking methods may respond by throwing <code>InterruptedException</code>; code should propagate or preserve the signal.</p></article>
+          </div>
+          <p>When <code>InterruptedException</code> is thrown by methods such as <code>sleep()</code> or <code>wait()</code>, the interrupted status is cleared. If a method cannot propagate the exception, restore the status before returning or translating it.</p>
+          <pre><code class="language-java">try {
+    Thread.sleep(1_000);
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt();
+    return;
+}</code></pre>
+        </section>
+
+        <section class="lesson-section" id="inspect">
+          <p class="section-kicker">08 · Observe, don't orchestrate</p>
+          <h2>Inspecting a thread's state</h2>
+          <p><code>getState()</code> returns a snapshot of a thread's state. <code>isAlive()</code> returns true after a thread has been started and before it has terminated. Neither method is a synchronization primitive.</p>
+          <pre><code class="language-java">Thread worker = new Thread(task);
+System.out.println(worker.getState()); // NEW
+
+worker.start();
+System.out.println(worker.isAlive());  // may be true
+
+worker.join();
+System.out.println(worker.getState()); // TERMINATED</code></pre>
+          <p>The middle observation can vary: a very short task may finish before <code>isAlive()</code> is checked. Never write code that assumes a particular state will be observed at a particular instant.</p>
+          <p>For diagnostics, thread dumps and monitoring tools show where threads are blocked or waiting. In application logic, coordinate with locks, futures, queues, latches, or other concurrency utilities instead of polling <code>getState()</code>.</p>
+        </section>
+
+        <section class="lesson-section" id="termination">
+          <p class="section-kicker">09 · Terminal means terminal</p>
+          <h2>Thread termination and restart rules</h2>
+          <p>A thread reaches <code>TERMINATED</code> when its <code>run()</code> method returns or ends due to an uncaught exception. Its resources can then be reclaimed, but the same <code>Thread</code> object cannot be started again.</p>
+          <pre><code class="language-java">Thread worker = new Thread(task);
+worker.start();
+worker.join();
+
+// IllegalThreadStateException: this Thread was already started
+worker.start();</code></pre>
+          <p>To perform work again, create a new <code>Thread</code> or submit a task to an executor. In managed applications, prefer executor lifecycle management over retaining and restarting raw thread objects.</p>
+        </section>
+
+        <section class="lesson-section" id="deadlock">
+          <p class="section-kicker">10 · Liveness matters too</p>
+          <h2>Deadlock and other liveness problems</h2>
+          <p>A thread can remain blocked or waiting indefinitely even though the program has not crashed. A deadlock occurs when threads form a cycle of lock dependencies—for example, thread A holds lock 1 and waits for lock 2 while thread B holds lock 2 and waits for lock 1.</p>
+          <div class="thread-flow" aria-label="A deadlock cycle occurs when threads wait on locks held by one another">
+            <span>Thread A owns lock 1</span><b aria-hidden="true">→</b><span>Needs lock 2</span><b aria-hidden="true">↔</b><span>Thread B owns lock 2</span><b aria-hidden="true">→</b><strong>Needs lock 1</strong>
+          </div>
+          <ul>
+            <li>Acquire multiple locks in a consistent global order.</li>
+            <li>Keep synchronized regions small and avoid calling unknown external code while holding a lock.</li>
+            <li>Use timeouts where the API and recovery policy support them.</li>
+            <li>Use thread dumps to investigate threads stuck in <code>BLOCKED</code> or waiting states.</li>
+          </ul>
+          <p>Other liveness risks include starvation (a thread repeatedly fails to make progress) and livelock (threads remain active but keep reacting in ways that prevent progress).</p>
+        </section>
+
+        <section class="lesson-section" id="demo">
+          <p class="section-kicker">11 · Runnable Java 17 example</p>
+          <h2>Observe NEW and TERMINATED deterministically</h2>
+          <p>Save as <code>ThreadLifecycleDemo.java</code>, then run <code>javac ThreadLifecycleDemo.java</code> and <code>java ThreadLifecycleDemo</code>. <code>join()</code> ensures the worker has finished before the final state is printed.</p>
+          <pre><code class="language-java">public class ThreadLifecycleDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread worker = new Thread(
+                () -&gt; System.out.println("Worker is doing its task"),
+                "lifecycle-worker");
+
+        System.out.println("Before start: " + worker.getState());
+        worker.start();
+        worker.join();
+        System.out.println("After join: " + worker.getState());
+    }
+}</code></pre>
+          <p>Expected sequence: <code>NEW</code>, the worker's message, then <code>TERMINATED</code>. The worker's exact scheduling time is not under application control; <code>join()</code> provides the required completion ordering.</p>
+        </section>
+
+        <section class="lesson-section" id="best-practices">
+          <p class="section-kicker">12 · Build reliable concurrent code</p>
+          <h2>Best practices</h2>
+          <ul class="outcome-list">
+            <li>Use state names precisely: <code>RUNNABLE</code> includes both executing and schedulable threads.</li>
+            <li>Use synchronization or concurrency utilities to coordinate; do not poll thread states to decide when to proceed.</li>
+            <li>Use a <code>while</code> condition loop around <code>wait()</code>.</li>
+            <li>Preserve interruption or propagate <code>InterruptedException</code>; do not silently discard cancellation.</li>
+            <li>Never attempt to restart a terminated <code>Thread</code>.</li>
+            <li>Use thread dumps and observability tools to investigate hangs and deadlocks.</li>
+            <li>Prefer higher-level concurrency abstractions when they express the coordination intent more clearly.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">13 · Interview preparation</p>
+          <h2>Common thread lifecycle questions</h2>
+          <details class="thread-question"><summary>1. How many states are defined by Java's Thread.State?</summary><p>Six: <code>NEW</code>, <code>RUNNABLE</code>, <code>BLOCKED</code>, <code>WAITING</code>, <code>TIMED_WAITING</code>, and <code>TERMINATED</code>.</p></details>
+          <details class="thread-question"><summary>2. Does Java have a RUNNING state?</summary><p>No. A thread that is executing or ready to execute is represented as <code>RUNNABLE</code>.</p></details>
+          <details class="thread-question"><summary>3. What makes a thread BLOCKED?</summary><p>It is waiting to acquire an intrinsic monitor lock to enter a synchronized block or method.</p></details>
+          <details class="thread-question"><summary>4. How is WAITING different from BLOCKED?</summary><p><code>WAITING</code> waits for another action such as a notification or target completion. <code>BLOCKED</code> specifically waits to acquire an intrinsic monitor.</p></details>
+          <details class="thread-question"><summary>5. Name operations that can cause WAITING.</summary><p>Examples include untimed <code>Object.wait()</code>, <code>Thread.join()</code>, and <code>LockSupport.park()</code>.</p></details>
+          <details class="thread-question"><summary>6. Name operations that can cause TIMED_WAITING.</summary><p>Examples include <code>Thread.sleep()</code>, timed <code>wait()</code>, timed <code>join()</code>, and timed parking.</p></details>
+          <details class="thread-question"><summary>7. Does sleep release a lock?</summary><p>No. Sleeping does not release monitors held by the current thread. <code>wait()</code> releases the monitor on which it waits.</p></details>
+          <details class="thread-question"><summary>8. Can a terminated Thread be restarted?</summary><p>No. Calling <code>start()</code> again on the same thread object throws <code>IllegalThreadStateException</code>.</p></details>
+          <details class="thread-question"><summary>9. Why is getState() not suitable for synchronization?</summary><p>It returns a momentary snapshot that can become outdated immediately. Use synchronization or a purpose-built coordination utility.</p></details>
+          <details class="thread-question"><summary>10. What is a deadlock?</summary><p>A liveness failure where threads wait cyclically for locks held by one another, so none can proceed.</p></details>
+        </section>
+
+        <section class="lesson-section" id="quiz">
+          <p class="section-kicker">14 · Check your understanding</p>
+          <h2>10-question self-check</h2>
+          <p>Answer each question, then expand the explanation to confirm your reasoning.</p>
+          <ol class="thread-quiz">
+            <li><strong>What state is a newly constructed thread in before <code>start()</code>?</strong><details><summary>Reveal answer</summary><p><code>NEW</code>.</p></details></li>
+            <li><strong>Which state is reported for a thread that is executing Java code?</strong><details><summary>Reveal answer</summary><p><code>RUNNABLE</code>; Java does not define a separate RUNNING state.</p></details></li>
+            <li><strong>Which state means waiting to acquire an intrinsic monitor?</strong><details><summary>Reveal answer</summary><p><code>BLOCKED</code>.</p></details></li>
+            <li><strong>Which state can an untimed <code>join()</code> put the calling thread in?</strong><details><summary>Reveal answer</summary><p><code>WAITING</code>, while it waits for the target thread to finish.</p></details></li>
+            <li><strong>Which state can <code>Thread.sleep(500)</code> cause?</strong><details><summary>Reveal answer</summary><p><code>TIMED_WAITING</code>.</p></details></li>
+            <li><strong>When does a thread reach <code>TERMINATED</code>?</strong><details><summary>Reveal answer</summary><p>When its <code>run()</code> method completes or exits due to an uncaught exception.</p></details></li>
+            <li><strong>Does <code>notify()</code> immediately release the object's monitor?</strong><details><summary>Reveal answer</summary><p>No. The notifying thread retains the monitor until it exits the synchronized region.</p></details></li>
+            <li><strong>Why should <code>wait()</code> normally appear in a <code>while</code> loop?</strong><details><summary>Reveal answer</summary><p>Because a wake-up does not guarantee the condition is true; the condition must be checked again after reacquiring the monitor.</p></details></li>
+            <li><strong>Can <code>getState()</code> safely coordinate two threads?</strong><details><summary>Reveal answer</summary><p>No. It is a diagnostic snapshot, not a synchronization mechanism.</p></details></li>
+            <li><strong>What should code usually do after catching interruption when it cannot propagate it?</strong><details><summary>Reveal answer</summary><p>Restore the interrupt flag with <code>Thread.currentThread().interrupt()</code> and stop or otherwise honor cancellation.</p></details></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="takeaways">
+          <p class="section-kicker">15 · Revision card</p>
+          <h2>Key takeaways</h2>
+          <ul class="outcome-list">
+            <li>Java defines six thread states; understand each by the condition the thread is in.</li>
+            <li><code>RUNNABLE</code> means executing or eligible—not necessarily running on a CPU at that exact instant.</li>
+            <li><code>BLOCKED</code> is monitor acquisition; <code>WAITING</code> and <code>TIMED_WAITING</code> await another action.</li>
+            <li><code>sleep()</code> does not release locks; <code>wait()</code> releases the monitor it waits on.</li>
+            <li>State queries are snapshots for diagnostics. Use explicit coordination for correctness.</li>
+            <li>A terminated thread cannot be restarted; use a new thread or an executor for more work.</li>
+          </ul>
+          <div class="callout"><strong>Next:</strong> Continue to <a href="creating-threads.html">Creating Threads</a> to learn the common Java APIs for defining and launching concurrent tasks.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

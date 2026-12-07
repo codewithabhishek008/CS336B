@@ -1,1 +1,370 @@
-<!doctype html><html><head><title>Thread</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Thread</h1><a class="btn btn-secondary" href="checked-unchecked-exceptions.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="thread-lifecycle.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button><hr><label><input class="complete" data-key="thread" type="checkbox"> Mark Complete</label><h2>Detailed Notes</h2><p>Placeholder content for Thread.</p><div class="mermaid">classDiagram ClassA <|-- ClassB</div><h2>Code Example</h2><button class="btn btn-warning btn-sm" onclick="copyCode('c1')">Copy</button><pre id="c1">// Java example for Thread</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 placeholder.</li><li>Interview Question 2 placeholder.</li><li>Interview Question 3 placeholder.</li><li>Interview Question 4 placeholder.</li><li>Interview Question 5 placeholder.</li><li>Interview Question 6 placeholder.</li><li>Interview Question 7 placeholder.</li><li>Interview Question 8 placeholder.</li><li>Interview Question 9 placeholder.</li><li>Interview Question 10 placeholder.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1 placeholder.</li><li>MCQ 2 placeholder.</li><li>MCQ 3 placeholder.</li><li>MCQ 4 placeholder.</li><li>MCQ 5 placeholder.</li><li>MCQ 6 placeholder.</li><li>MCQ 7 placeholder.</li><li>MCQ 8 placeholder.</li><li>MCQ 9 placeholder.</li><li>MCQ 10 placeholder.</li></ol></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Learn Java threads with practical Java 17 examples, thread lifecycle basics, concurrency concepts, safe interruption, synchronization, best practices, interview questions, and a self-check quiz.">
+  <title>Threads in Java | Unit 1</title>
+  <link rel="stylesheet" href="../Unit5_SpringBoot_Portal/style.css">
+  <link rel="stylesheet" href="assets/class-object.css">
+  <link rel="stylesheet" href="assets/lesson-page.css">
+  <link rel="stylesheet" href="assets/thread.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="lesson-page thread-page">
+  <svg class="thread-svg-defs" aria-hidden="true" focusable="false"><defs><marker id="thread-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3078d6"></path></marker></defs></svg>
+  <header>
+    <div class="thread-header-tools">
+      <p class="eyebrow">Unit 1 · Java Programming · Concurrency foundations</p>
+      <button class="header-theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme"><span aria-hidden="true">◐</span> Theme</button>
+    </div>
+    <h1>Threads in Java</h1>
+    <p class="lesson-subtitle">Learn how Java runs work concurrently, start threads correctly, understand shared state and interruption, and recognize when higher-level concurrency tools are a better fit.</p>
+    <div class="lesson-meta" aria-label="Lesson details"><span>Java 17 compatible</span><span>Runnable code example</span><span>Concurrency fundamentals</span></div>
+  </header>
+
+  <main class="container lesson">
+    <nav class="nav" aria-label="Lesson navigation">
+      <a class="btn" href="checked-unchecked-exceptions.html">← Previous: Checked &amp; Unchecked Exceptions</a>
+      <a class="btn" href="index.html">Unit 1 Home</a>
+      <a class="btn" href="thread-lifecycle.html">Next: Thread Life Cycle →</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </nav>
+
+    <section class="lesson-section lesson-intro" id="objectives" aria-labelledby="objectives-heading">
+      <div>
+        <p class="section-kicker">Your learning path</p>
+        <h2 id="objectives-heading">Understand the unit of concurrent work</h2>
+        <p>Learn what a thread is, how a JVM starts one, what happens when work overlaps, and how to avoid common bugs involving shared data, blocking, and cancellation.</p>
+      </div>
+      <label class="completion"><input class="complete" data-key="thread" type="checkbox"> Mark this lesson complete</label>
+    </section>
+
+    <div class="lesson-layout">
+      <aside class="lesson-aside" aria-label="Lesson contents">
+        <p class="aside-label">On this page</p>
+        <a href="#scenario">Why threads?</a>
+        <a href="#definition">Process and thread</a>
+        <a href="#concurrency">Concurrency and parallelism</a>
+        <a href="#jvm">Threads inside the JVM</a>
+        <a href="#creating">Thread and Runnable</a>
+        <a href="#start-run">start() vs run()</a>
+        <a href="#lifecycle">Thread states</a>
+        <a href="#coordination">Sleep, join, and interrupt</a>
+        <a href="#shared-state">Shared data and race conditions</a>
+        <a href="#executors">When to use executors</a>
+        <a href="#pitfalls">Common pitfalls</a>
+        <a href="#demo">Runnable example</a>
+        <a href="#interview">Interview questions</a>
+        <a href="#quiz">10-question self-check</a>
+        <a href="#takeaways">Key takeaways</a>
+      </aside>
+
+      <article class="lesson-content">
+        <section class="lesson-section" id="scenario">
+          <p class="section-kicker">01 · Start with a real task</p>
+          <h2>Keep an application responsive while work continues</h2>
+          <p>Imagine a desktop application downloading a large report. If the interface thread performs the entire download, the window may stop responding until the network operation finishes. Running the download as separate work allows the interface to remain responsive—provided the program coordinates shared state safely.</p>
+          <div class="thread-flow" aria-label="A task can run concurrently while the main thread remains responsive">
+            <span>Main thread</span><b aria-hidden="true">→</b><span>Starts worker task</span><b aria-hidden="true">→</b><span>Worker performs download</span><b aria-hidden="true">→</b><strong>Main remains responsive</strong>
+          </div>
+          <p>A thread is not automatically a performance win. Starting many threads has scheduling and memory costs, and parallel updates to shared data can introduce subtle bugs. Use concurrency when the work and coordination model justify it.</p>
+        </section>
+
+        <section class="lesson-section" id="definition">
+          <p class="section-kicker">02 · Two levels of execution</p>
+          <h2>What are a process and a thread?</h2>
+          <div class="thread-definition-grid">
+            <article>
+              <span class="thread-label">Process</span>
+              <h3>A running program environment</h3>
+              <p>A process has its own operating-system resources and address space. A Java application normally runs inside a JVM process.</p>
+            </article>
+            <article>
+              <span class="thread-label thread-label-accent">Thread</span>
+              <h3>A path of execution within that process</h3>
+              <p>A JVM can run multiple threads in one process. They share the process heap, but each thread has its own call stack and execution state.</p>
+            </article>
+          </div>
+          <p>Because threads in one process share objects, one thread can observe data changed by another. That makes communication convenient, but access to mutable shared state must be coordinated.</p>
+          <figure class="infographic thread-diagram">
+            <svg viewBox="0 0 820 230" role="img" aria-labelledby="thread-process-title thread-process-desc">
+              <title id="thread-process-title">Threads share a process heap but have separate stacks</title>
+              <desc id="thread-process-desc">One JVM process contains two threads. Each thread has an independent stack, and both can access shared heap objects.</desc>
+              <rect x="28" y="20" width="764" height="190" rx="16" class="thread-boundary"/>
+              <text x="54" y="50" class="thread-heading">One Java process · one JVM</text>
+              <rect x="60" y="75" width="210" height="64" rx="12" class="thread-node"/>
+              <text x="165" y="101" text-anchor="middle" class="thread-heading">Thread A stack</text>
+              <text x="165" y="122" text-anchor="middle" class="thread-copy">method calls · local variables</text>
+              <rect x="550" y="75" width="210" height="64" rx="12" class="thread-node"/>
+              <text x="655" y="101" text-anchor="middle" class="thread-heading">Thread B stack</text>
+              <text x="655" y="122" text-anchor="middle" class="thread-copy">method calls · local variables</text>
+              <rect x="325" y="93" width="170" height="84" rx="12" class="thread-node thread-node-shared"/>
+              <text x="410" y="125" text-anchor="middle" class="thread-heading">Shared heap</text>
+              <text x="410" y="147" text-anchor="middle" class="thread-copy">objects · shared state</text>
+              <path d="M272 107h48m175 0h48" class="thread-arrow"/>
+              <path d="M272 126h48m175 0h48" class="thread-arrow"/>
+            </svg>
+            <figcaption>Stacks are per-thread; heap objects belong to the process and may be shared between threads.</figcaption>
+          </figure>
+        </section>
+
+        <section class="lesson-section" id="concurrency">
+          <p class="section-kicker">03 · Related, not identical</p>
+          <h2>Concurrency vs parallelism</h2>
+          <div class="thread-definition-grid">
+            <article>
+              <h3>Concurrency</h3>
+              <p>Multiple tasks make progress during overlapping periods. A CPU can switch between tasks, even if only one task executes at a particular instant.</p>
+            </article>
+            <article>
+              <h3>Parallelism</h3>
+              <p>Multiple tasks execute at the same instant, typically on different CPU cores. Parallel execution is one way to achieve concurrency.</p>
+            </article>
+          </div>
+          <p>Concurrency can improve responsiveness and help overlap waiting for I/O. It does not guarantee faster execution: tasks may contend for locks, saturate a database, or spend more time coordinating than doing useful work.</p>
+        </section>
+
+        <section class="lesson-section" id="jvm">
+          <p class="section-kicker">04 · JVM perspective</p>
+          <h2>What happens when Java starts?</h2>
+          <p>When a Java program starts, the JVM creates an initial thread that invokes <code>main</code>. Code can create additional threads, and the JVM schedules them with the operating system. The order and timing of concurrent execution are generally not deterministic.</p>
+          <ul class="outcome-list">
+            <li>Each thread has its own execution stack and current call sequence.</li>
+            <li>Threads in the same process can share heap objects and class-level data.</li>
+            <li>Thread scheduling is not a promise that one particular thread runs first or finishes first.</li>
+            <li>Synchronization and the Java Memory Model define how threads coordinate access and observe updates.</li>
+          </ul>
+          <div class="callout"><strong>Important:</strong> two threads printing output can produce different interleavings on different runs. Do not write correctness logic that depends on a particular scheduling order unless you explicitly coordinate it.</div>
+        </section>
+
+        <section class="lesson-section" id="creating">
+          <p class="section-kicker">05 · Represent work separately</p>
+          <h2>Thread and Runnable</h2>
+          <p><code>Runnable</code> represents a task with a <code>run()</code> method and no result. <code>Thread</code> represents a thread of execution that can be started and controlled. Separating the task from the thread makes the work easier to reuse and test.</p>
+          <pre><code class="language-java">Runnable task = () -&gt; System.out.println(
+        "Running on " + Thread.currentThread().getName());
+
+Thread worker = new Thread(task, "report-worker");
+worker.start();</code></pre>
+          <p>You may also subclass <code>Thread</code> and override <code>run()</code>, but implementing <code>Runnable</code> is usually preferred: the task class stays separate from the thread mechanism and can still extend another class.</p>
+          <div class="callout"><strong>Task with a result:</strong> <code>Callable&lt;V&gt;</code> returns a value and may throw checked exceptions. It is commonly submitted to an <code>ExecutorService</code>, which gives back a <code>Future&lt;V&gt;</code>.</div>
+        </section>
+
+        <section class="lesson-section" id="start-run">
+          <p class="section-kicker">06 · A common interview question</p>
+          <h2><code>start()</code> is not the same as <code>run()</code></h2>
+          <div class="thread-compare">
+            <article>
+              <h3>Call <code>start()</code></h3>
+              <p>Requests that the JVM schedule a new thread. That new thread executes the target's <code>run()</code> method.</p>
+              <pre><code class="language-java">Thread t = new Thread(task);
+t.start(); // a new thread executes task</code></pre>
+            </article>
+            <article>
+              <h3>Call <code>run()</code> directly</h3>
+              <p>Performs an ordinary method call on the current thread. It does not create or start another thread.</p>
+              <pre><code class="language-java">Thread t = new Thread(task);
+t.run(); // task runs on the caller thread</code></pre>
+            </article>
+          </div>
+          <p>A <code>Thread</code> instance can be started only once. Calling <code>start()</code> again after it has started or terminated throws <code>IllegalThreadStateException</code>. Create a new <code>Thread</code> instance for another run.</p>
+        </section>
+
+        <section class="lesson-section" id="lifecycle">
+          <p class="section-kicker">07 · Preview the next lesson</p>
+          <h2>Thread states at a glance</h2>
+          <p>Java exposes six states through <code>Thread.State</code>. The <code>RUNNABLE</code> state covers a thread that is executing or ready to run; Java does not expose a separate <code>RUNNING</code> state.</p>
+          <figure class="infographic thread-diagram">
+            <svg viewBox="0 0 820 290" role="img" aria-labelledby="thread-states-title thread-states-desc">
+              <title id="thread-states-title">Simplified Java thread state transitions</title>
+              <desc id="thread-states-desc">A new thread moves to runnable when started. It can become blocked waiting for a monitor, waiting, or timed waiting, and later return to runnable. It terminates when its run method completes.</desc>
+              <rect x="24" y="30" width="128" height="52" rx="12" class="thread-node"/>
+              <text x="88" y="62" text-anchor="middle" class="thread-heading">NEW</text>
+              <rect x="218" y="30" width="150" height="52" rx="12" class="thread-node thread-node-shared"/>
+              <text x="293" y="62" text-anchor="middle" class="thread-heading">RUNNABLE</text>
+              <rect x="675" y="30" width="128" height="52" rx="12" class="thread-node thread-node-done"/>
+              <text x="739" y="62" text-anchor="middle" class="thread-heading">TERMINATED</text>
+              <rect x="50" y="204" width="165" height="50" rx="12" class="thread-node"/>
+              <text x="132" y="235" text-anchor="middle" class="thread-heading">BLOCKED</text>
+              <rect x="327" y="204" width="165" height="50" rx="12" class="thread-node"/>
+              <text x="409" y="235" text-anchor="middle" class="thread-heading">WAITING</text>
+              <rect x="604" y="204" width="170" height="50" rx="12" class="thread-node"/>
+              <text x="689" y="235" text-anchor="middle" class="thread-heading">TIMED_WAITING</text>
+              <path d="M154 56H212 M368 56H669 M255 84C230 129 180 170 132 196 M132 196C180 160 235 120 270 84 M293 84C320 130 380 165 409 196 M418 196C390 160 335 125 302 84 M330 84C400 130 550 165 689 196 M689 196C550 160 400 125 330 84" class="thread-arrow"/>
+              <text x="183" y="45" text-anchor="middle" class="thread-copy">start()</text>
+              <text x="520" y="45" text-anchor="middle" class="thread-copy">run() completes</text>
+              <text x="132" y="272" text-anchor="middle" class="thread-copy">monitor lock</text>
+              <text x="409" y="272" text-anchor="middle" class="thread-copy">wait() / join()</text>
+              <text x="689" y="272" text-anchor="middle" class="thread-copy">sleep() / timeout</text>
+            </svg>
+            <figcaption>This is a conceptual map. The detailed lifecycle lesson covers the exact transition triggers and state-inspection APIs.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>NEW:</strong> created but not yet started.</li>
+            <li><strong>RUNNABLE:</strong> executing or eligible for CPU time.</li>
+            <li><strong>BLOCKED:</strong> waiting to acquire an intrinsic monitor lock.</li>
+            <li><strong>WAITING:</strong> waiting indefinitely for another action, such as a notification or another thread's completion.</li>
+            <li><strong>TIMED_WAITING:</strong> waiting for a bounded time, such as during <code>sleep</code> or timed <code>join</code>.</li>
+            <li><strong>TERMINATED:</strong> the <code>run()</code> method has completed or ended exceptionally.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="coordination">
+          <p class="section-kicker">08 · Coordinate and cancel</p>
+          <h2><code>sleep()</code>, <code>join()</code>, and interruption</h2>
+          <div class="thread-definition-grid">
+            <article><h3><code>sleep(milliseconds)</code></h3><p>Pauses the current thread for a time. It does not release locks that the thread already holds. It may throw checked <code>InterruptedException</code>.</p></article>
+            <article><h3><code>join()</code></h3><p>Makes the calling thread wait for another thread to finish. It is useful when subsequent work depends on that thread's completion.</p></article>
+            <article><h3><code>interrupt()</code></h3><p>Requests cooperative cancellation. It sets an interrupt status, and some blocking operations respond by throwing <code>InterruptedException</code>.</p></article>
+            <article><h3><code>wait()</code></h3><p>Waits on an object's monitor and releases that monitor while waiting. The thread must own the monitor to call it.</p></article>
+          </div>
+          <p>Interruption is a signal, not forced termination. Code should stop or propagate the cancellation request rather than ignoring it.</p>
+          <pre><code class="language-java">try {
+    worker.join();
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt(); // preserve the signal
+    return;
+}</code></pre>
+          <p>If a method can propagate interruption as part of its contract, declaring <code>throws InterruptedException</code> is often preferable to catching it.</p>
+        </section>
+
+        <section class="lesson-section" id="shared-state">
+          <p class="section-kicker">09 · Protect invariants</p>
+          <h2>Shared mutable state and race conditions</h2>
+          <p>A race condition occurs when correctness depends on the timing or interleaving of operations. For example, <code>count++</code> is a read-modify-write sequence, not one indivisible operation. Two threads can both read the same old value and overwrite each other's updates.</p>
+          <pre><code class="language-java">final class SafeCounter {
+    private int count;
+
+    synchronized void increment() {
+        count++;
+    }
+
+    synchronized int get() {
+        return count;
+    }
+}</code></pre>
+          <p>The synchronized methods use the same object's monitor, so only one thread at a time can execute either method on a particular <code>SafeCounter</code> instance. Other approaches include immutable data, confinement to one thread, concurrent collections, and atomic variables.</p>
+          <div class="callout"><strong>Visibility matters too:</strong> without a happens-before relationship, one thread is not guaranteed to observe another thread's updates promptly or consistently. Use established synchronization primitives rather than guessing based on timing.</div>
+        </section>
+
+        <section class="lesson-section" id="executors">
+          <p class="section-kicker">10 · Prefer managed work</p>
+          <h2>When to use an ExecutorService</h2>
+          <p>Creating a new raw thread for every task can waste resources and make lifecycle management difficult. An <code>ExecutorService</code> separates task submission from thread management and can reuse a bounded pool of worker threads.</p>
+          <pre><code class="language-java">ExecutorService pool = Executors.newFixedThreadPool(2);
+try {
+    Future&lt;String&gt; result = pool.submit(() -&gt; "report ready");
+    System.out.println(result.get());
+} catch (InterruptedException e) {
+    Thread.currentThread().interrupt();
+} catch (ExecutionException e) {
+    throw new IllegalStateException("report task failed", e.getCause());
+} finally {
+    pool.shutdown();
+}</code></pre>
+          <p>In production, choose pool size, queue capacity, rejection policy, timeouts, and shutdown behavior according to the workload. Do not create an unbounded pool simply to hide overload.</p>
+          <p>Virtual threads are not part of Java 17; they became a permanent feature in a later Java release. This lesson's examples intentionally target Java 17.</p>
+        </section>
+
+        <section class="lesson-section" id="pitfalls">
+          <p class="section-kicker">11 · Avoid concurrency traps</p>
+          <h2>Common mistakes and practical guidance</h2>
+          <div class="thread-practice-grid">
+            <article><h3>Calling <code>run()</code></h3><p>This does not start a new thread. Call <code>start()</code> once to create concurrent execution.</p></article>
+            <article><h3>Assuming a fixed order</h3><p>Scheduling varies. Use synchronization, latches, futures, or other coordination instead of sleeps as a timing guarantee.</p></article>
+            <article><h3>Ignoring interruption</h3><p>Swallowing <code>InterruptedException</code> can break cancellation and shutdown. Propagate it or restore the interrupt flag.</p></article>
+            <article><h3>Unsynchronized shared state</h3><p>Protect invariants with synchronization or use an appropriate concurrent or immutable design.</p></article>
+            <article><h3>Starting too many threads</h3><p>Thread stacks and scheduling consume resources. Use bounded executors for many tasks.</p></article>
+            <article><h3>Using deprecated control methods</h3><p>Avoid <code>Thread.stop()</code>, <code>suspend()</code>, and <code>resume()</code>; they can leave shared state inconsistent.</p></article>
+          </div>
+          <ul class="outcome-list">
+            <li>Prefer <code>Runnable</code> or <code>Callable</code> to separate work from execution.</li>
+            <li>Use a thread-safe handoff or synchronization for data shared between threads.</li>
+            <li>Design cancellation and shutdown before deploying background workers.</li>
+            <li>Use executors and higher-level concurrency utilities when managing pools or many tasks.</li>
+          </ul>
+        </section>
+
+        <section class="lesson-section" id="demo">
+          <p class="section-kicker">12 · Runnable Java 17 example</p>
+          <h2>Start a worker and wait for it safely</h2>
+          <p>Save as <code>ThreadBasicsDemo.java</code>, then run <code>javac ThreadBasicsDemo.java</code> and <code>java ThreadBasicsDemo</code>. The worker's exact scheduling time is not guaranteed, but <code>join()</code> ensures the final line appears after the worker finishes.</p>
+          <pre><code class="language-java">public class ThreadBasicsDemo {
+    public static void main(String[] args) {
+        Runnable task = () -&gt; System.out.println(
+                "Task running on " + Thread.currentThread().getName());
+
+        Thread worker = new Thread(task, "report-worker");
+        System.out.println("Main: starting worker");
+        worker.start();
+
+        try {
+            worker.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("Main: interrupted while waiting");
+            return;
+        }
+
+        System.out.println("Main: worker finished");
+    }
+}</code></pre>
+          <p>Expected ordering: <code>Main: starting worker</code> appears first; the worker's line appears before <code>Main: worker finished</code>. The worker can begin at a variable time between those two lines.</p>
+        </section>
+
+        <section class="lesson-section" id="interview">
+          <p class="section-kicker">13 · Interview preparation</p>
+          <h2>Common thread questions and answers</h2>
+          <details class="thread-question"><summary>1. What is a thread?</summary><p>A thread is an execution path within a process. Threads in the same process share heap objects but have separate stacks and execution state.</p></details>
+          <details class="thread-question"><summary>2. What is the difference between a process and a thread?</summary><p>A process is an operating-system program environment with its own address space. A thread is an execution unit within a process; multiple threads can share that process's memory.</p></details>
+          <details class="thread-question"><summary>3. What is the difference between <code>start()</code> and <code>run()</code>?</summary><p><code>start()</code> asks the JVM to schedule a new thread, which then invokes <code>run()</code>. Calling <code>run()</code> directly is an ordinary call on the current thread.</p></details>
+          <details class="thread-question"><summary>4. Why is Runnable often preferred to extending Thread?</summary><p>It separates the task from the thread mechanism, avoids using up Java's single class inheritance, and lets the task be submitted to an executor.</p></details>
+          <details class="thread-question"><summary>5. Does calling <code>sleep()</code> release a monitor lock?</summary><p>No. Sleeping pauses the current thread but does not release locks it holds. <code>Object.wait()</code> releases the monitor on which it waits.</p></details>
+          <details class="thread-question"><summary>6. What does <code>join()</code> do?</summary><p>The calling thread waits until the target thread terminates, optionally with a timeout.</p></details>
+          <details class="thread-question"><summary>7. How does interruption work?</summary><p>It is a cooperative cancellation signal. It sets the thread's interrupt status; blocking methods may respond by throwing <code>InterruptedException</code>.</p></details>
+          <details class="thread-question"><summary>8. What is a race condition?</summary><p>A defect where the result depends on the timing or interleaving of concurrent operations, often because shared mutable state is accessed without appropriate coordination.</p></details>
+          <details class="thread-question"><summary>9. What is the difference between concurrency and parallelism?</summary><p>Concurrency means tasks make progress during overlapping periods; parallelism means tasks execute at the same instant. Parallelism is one form of concurrency.</p></details>
+          <details class="thread-question"><summary>10. Why use an ExecutorService?</summary><p>It manages task execution and thread reuse, offers result and shutdown APIs, and avoids manually creating a new thread for every task.</p></details>
+        </section>
+
+        <section class="lesson-section" id="quiz">
+          <p class="section-kicker">14 · Check your understanding</p>
+          <h2>10-question self-check</h2>
+          <p>Answer each question, then expand the note to verify your reasoning.</p>
+          <ol class="thread-quiz">
+            <li><strong>Which call starts a separate thread of execution?</strong><details><summary>Reveal answer</summary><p><code>start()</code>. Calling <code>run()</code> directly does not start a new thread.</p></details></li>
+            <li><strong>Do threads in one JVM process share the heap?</strong><details><summary>Reveal answer</summary><p>Yes. Threads share process heap objects, while each thread has its own stack.</p></details></li>
+            <li><strong>Does Java expose a <code>RUNNING</code> thread state?</strong><details><summary>Reveal answer</summary><p>No. A running or ready thread is represented by <code>RUNNABLE</code>.</p></details></li>
+            <li><strong>Can a Thread instance be started twice?</strong><details><summary>Reveal answer</summary><p>No. A second call to <code>start()</code> throws <code>IllegalThreadStateException</code>.</p></details></li>
+            <li><strong>Does <code>sleep()</code> release locks?</strong><details><summary>Reveal answer</summary><p>No. It pauses the current thread without releasing monitors it owns.</p></details></li>
+            <li><strong>What does <code>join()</code> wait for?</strong><details><summary>Reveal answer</summary><p>It makes the caller wait for the target thread to terminate.</p></details></li>
+            <li><strong>Is interruption the same as forcibly killing a thread?</strong><details><summary>Reveal answer</summary><p>No. It is a cooperative signal that code should observe and respond to.</p></details></li>
+            <li><strong>What is the usual danger of unsynchronized shared mutable state?</strong><details><summary>Reveal answer</summary><p>Race conditions and visibility errors can make results inconsistent or incorrect.</p></details></li>
+            <li><strong>Does concurrency always make a program faster?</strong><details><summary>Reveal answer</summary><p>No. Scheduling, contention, coordination, and resource limits can outweigh benefits.</p></details></li>
+            <li><strong>Are virtual threads available in Java 17?</strong><details><summary>Reveal answer</summary><p>No. They became a permanent feature in a later Java release.</p></details></li>
+          </ol>
+        </section>
+
+        <section class="lesson-section" id="takeaways">
+          <p class="section-kicker">15 · Revision card</p>
+          <h2>Key takeaways</h2>
+          <ul class="outcome-list">
+            <li>A thread is an execution path within a process; threads share heap objects but have separate stacks.</li>
+            <li>Use <code>start()</code> to launch a new thread. A direct <code>run()</code> call stays on the current thread.</li>
+            <li>Concurrent execution order is not guaranteed. Coordinate instead of relying on timing.</li>
+            <li>Protect shared mutable state and preserve interruption signals.</li>
+            <li>Use executors to manage groups of tasks and reuse bounded worker threads.</li>
+            <li>Java 17 has platform threads; virtual threads are outside this lesson's version scope.</li>
+          </ul>
+          <div class="callout"><strong>Next:</strong> Continue to <a href="thread-lifecycle.html">Thread Life Cycle</a> to explore Java's thread states and their transitions in greater detail.</div>
+        </section>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
