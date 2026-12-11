@@ -1,2 +1,504 @@
-<!doctype html><html><head><title>MySQL CRUD</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>MySQL CRUD</h1><div class="mb-3"><a class="btn btn-secondary" href="jdbc-drivers.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="mvc-architecture.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button></div><label><input type="checkbox" class="complete" data-key="mysql-crud"> Mark Complete</label><h2>Detailed Notes</h2><p>MySQL CRUD covers fundamental Spring concepts, architecture, configuration, lifecycle, practical usage and enterprise application development. Extend this section with syllabus notes.</p><div class="mermaid">graph LR; Client-->Controller; Controller-->Service; Service-->Repository; Repository-->DB;</div><h2>Code Example</h2><button class="btn btn-sm btn-warning" onclick="copyCode('c1')">Copy Code</button><pre id="c1">@Component
-public class Example { }</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 with answer.</li><li>Interview Question 2 with answer.</li><li>Interview Question 3 with answer.</li><li>Interview Question 4 with answer.</li><li>Interview Question 5 with answer.</li><li>Interview Question 6 with answer.</li><li>Interview Question 7 with answer.</li><li>Interview Question 8 with answer.</li><li>Interview Question 9 with answer.</li><li>Interview Question 10 with answer.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1: Sample question and answer.</li><li>MCQ 2: Sample question and answer.</li><li>MCQ 3: Sample question and answer.</li><li>MCQ 4: Sample question and answer.</li><li>MCQ 5: Sample question and answer.</li><li>MCQ 6: Sample question and answer.</li><li>MCQ 7: Sample question and answer.</li><li>MCQ 8: Sample question and answer.</li><li>MCQ 9: Sample question and answer.</li><li>MCQ 10: Sample question and answer.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Beginner-friendly notes on MySQL CRUD operations with simple SQL examples and interactive practice.">
+  <title>MySQL CRUD Operations | Unit 4</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/jdbc-lesson.css">
+  <script src="assets/app.js" defer></script>
+  <script src="assets/jdbc-lesson.js" defer></script>
+</head>
+<body class="jdbc-lesson">
+  <main class="container py-4">
+    <h1>MySQL CRUD Operations</h1>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../index.html">Website Home</a></li>
+        <li><a href="../index.html#course-overview">Java Home</a></li>
+        <li><a href="index.html">Unit Home (JDBC)</a></li>
+        <li aria-current="page">MySQL CRUD Operations</li>
+      </ol>
+    </nav>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="btn btn-secondary" href="jdbc-drivers.html">← Previous Topic: JDBC Drivers</a>
+      <a class="btn" href="index.html">Unit Home</a>
+      <a class="btn" href="mvc-architecture.html">Next Topic: MVC Architecture →</a>
+      <button class="btn btn-secondary theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme" aria-pressed="false">Theme</button>
+      <button class="btn btn-success" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <label class="completion"><input type="checkbox" class="complete" data-key="mysql-crud"> Mark this lesson complete</label>
+
+    <section class="lesson-section" aria-labelledby="crud-heading">
+      <p class="section-kicker">Unit 4 · Working with MySQL</p>
+      <h2 id="crud-heading">What is CRUD?</h2>
+      <p><strong>CRUD</strong> is a short name for the four basic actions an application performs on stored records:</p>
+      <ul>
+        <li><strong>Create:</strong> add a new record.</li>
+        <li><strong>Read:</strong> retrieve and view records.</li>
+        <li><strong>Update:</strong> change information in a record.</li>
+        <li><strong>Delete:</strong> remove a record.</li>
+      </ul>
+      <p>These actions are commonly implemented in SQL with <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, and <code>DELETE</code>. In this lesson, <code>CREATE TABLE</code> defines a table, while CRUD's Create action inserts a record into that table.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="importance-heading">
+      <p class="section-kicker">Why it matters</p>
+      <h2 id="importance-heading">Why are CRUD operations important?</h2>
+      <p>Most applications need to save information, show it later, correct it when it changes, and remove it when it is no longer needed. CRUD provides a simple way to think about these everyday data tasks and the SQL commands that support them.</p>
+      <div class="info-grid" aria-label="Why CRUD is useful">
+        <article class="card info-card">
+          <span class="card-tag">Organize</span>
+          <h3>Represent common tasks</h3>
+          <p>Map familiar actions—add, view, edit, and remove—to a table of records.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Build</span>
+          <h3>Power application features</h3>
+          <p>Use CRUD as the foundation for forms, lists, profiles, and simple admin screens.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Understand</span>
+          <h3>Connect Java and SQL</h3>
+          <p>Recognize which basic SQL command a Java application needs for each user action.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="tables-heading">
+      <p class="section-kicker">Where data lives</p>
+      <h2 id="tables-heading">MySQL tables and records</h2>
+      <p>A <strong>table</strong> stores related information in columns and rows. A column describes one kind of value, such as a student's name. A row, also called a <strong>record</strong>, contains the values for one student.</p>
+      <div class="comparison-scroll" role="region" aria-label="Example Student table with two records" tabindex="0">
+        <table class="comparison-table">
+          <caption>Student table: each row is one record</caption>
+          <thead>
+            <tr>
+              <th scope="col">student_id</th>
+              <th scope="col">name</th>
+              <th scope="col">branch</th>
+              <th scope="col">year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">101</th>
+              <td>Asha</td>
+              <td>CSE</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <th scope="row">102</th>
+              <td>Ravi</td>
+              <td>IT</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="lifecycle-heading">
+      <p class="section-kicker">The four actions</p>
+      <h2 id="lifecycle-heading">CRUD lifecycle infographic</h2>
+      <ol class="architecture-flow" aria-label="Create, read, update, and delete lifecycle">
+        <li><strong>Create · INSERT</strong><span>Add a new row to a table</span></li>
+        <li><strong>Read · SELECT</strong><span>Find and display saved rows</span></li>
+        <li><strong>Update · UPDATE</strong><span>Change selected row values</span></li>
+        <li><strong>Delete · DELETE</strong><span>Remove selected rows</span></li>
+      </ol>
+      <p>Think of CRUD as a cycle: a record is added, viewed, kept up to date, and eventually removed when it is no longer required.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="operations-heading">
+      <p class="section-kicker">Basic SQL in action</p>
+      <h2 id="operations-heading">The four CRUD operations</h2>
+
+      <article aria-labelledby="create-heading">
+        <h3 id="create-heading">Create: insert a record</h3>
+        <p>Use <code>INSERT INTO</code> to add a new row to an existing table. List the columns and provide a value for each one in the same order.</p>
+        <p>See the <code>INSERT</code> example in the SQL editor below.</p>
+      </article>
+
+      <article aria-labelledby="read-heading">
+        <h3 id="read-heading">Read: retrieve records</h3>
+        <p>Use <code>SELECT</code> to retrieve values. Select the columns you need; use <code>*</code> only when you want every column.</p>
+        <p>The editor below shows a <code>SELECT</code> statement that reads the student records.</p>
+      </article>
+
+      <article aria-labelledby="update-heading">
+        <h3 id="update-heading">Update: modify a record</h3>
+        <p>Use <code>UPDATE</code> with <code>SET</code> to provide the new value. The <code>WHERE</code> condition below selects the student record to change.</p>
+        <p>In the editor below, <code>WHERE student_id = 101</code> selects the row to update.</p>
+      </article>
+
+      <article aria-labelledby="delete-heading">
+        <h3 id="delete-heading">Delete: remove a record</h3>
+        <p>Use <code>DELETE FROM</code> with a condition to remove a chosen record. Always check the condition before running a delete command.</p>
+        <p>The editor below uses <code>WHERE</code> to remove only the chosen student record.</p>
+      </article>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="table-sql-heading">
+      <p class="section-kicker">Put the commands together</p>
+      <h2 id="table-sql-heading">Create a table and try CRUD</h2>
+      <p>This short example defines the table, adds two students, reads the rows, changes one student's branch, and removes that student.</p>
+      <h3>Create the table structure</h3>
+      <p><code>CREATE TABLE</code> defines the columns that records will use. This prepares the table before the CRUD Create operation inserts rows.</p>
+      <h3>SQL example in one editor</h3>
+      <div class="code-editor" role="region" aria-label="SQL example for creating a table and performing CRUD">
+        <div class="editor-titlebar" aria-hidden="true">
+          <span class="editor-lights"><span></span><span></span><span></span></span>
+          <span class="editor-tab"><span class="editor-file-icon">S</span>student-crud.sql</span>
+          <span class="editor-language">SQL</span>
+        </div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-comment">-- Create the table structure</span></span>
+<span class="code-line"><span class="syntax-keyword">CREATE TABLE</span> Student (</span>
+<span class="code-line">    student_id <span class="syntax-type">INT</span> <span class="syntax-keyword">PRIMARY KEY</span>,</span>
+<span class="code-line">    name <span class="syntax-type">VARCHAR</span>(<span class="syntax-number">50</span>),</span>
+<span class="code-line">    branch <span class="syntax-type">VARCHAR</span>(<span class="syntax-number">40</span>),</span>
+<span class="code-line">    year <span class="syntax-type">INT</span></span>
+<span class="code-line">);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-comment">-- Create: add a record</span></span>
+<span class="code-line"><span class="syntax-keyword">INSERT INTO</span> Student (student_id, name, branch, year)</span>
+<span class="code-line"><span class="syntax-keyword">VALUES</span> (<span class="syntax-number">101</span>, <span class="syntax-string">'Asha'</span>, <span class="syntax-string">'CSE'</span>, <span class="syntax-number">2</span>);</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-comment">-- Read: view records</span></span>
+<span class="code-line"><span class="syntax-keyword">SELECT</span> student_id, name, branch, year <span class="syntax-keyword">FROM</span> Student;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-comment">-- Update: change one student's branch</span></span>
+<span class="code-line"><span class="syntax-keyword">UPDATE</span> Student <span class="syntax-keyword">SET</span> branch = <span class="syntax-string">'CSE-DS'</span> <span class="syntax-keyword">WHERE</span> student_id = <span class="syntax-number">101</span>;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-comment">-- Delete: remove that student</span></span>
+<span class="code-line"><span class="syntax-keyword">DELETE FROM</span> Student <span class="syntax-keyword">WHERE</span> student_id = <span class="syntax-number">101</span>;</span></code></pre>
+      </div>
+      <p>Run the commands in order in a MySQL learning database. The example uses <code>WHERE</code> to target a specific student for the update and delete.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="java-crud-heading">
+      <p class="section-kicker">Complete JDBC example</p>
+      <h2 id="java-crud-heading">Java program: connect and perform CRUD</h2>
+      <p>This standalone class creates the <code>Student</code> table if needed, connects to MySQL, inserts a student, reads the table, updates the student's branch, and deletes that student. It uses standard JDBC classes and needs the MySQL JDBC driver available to the project.</p>
+      <p>Before running it, create a MySQL database named <code>college</code>. Replace the example username and password with your local MySQL settings. Keep real credentials out of source control.</p>
+      <div class="code-editor" role="region" aria-label="Complete Java JDBC CRUD program">
+        <div class="editor-titlebar" aria-hidden="true">
+          <span class="editor-lights"><span></span><span></span><span></span></span>
+          <span class="editor-tab"><span class="editor-file-icon">J</span>StudentCrudApp.java</span>
+          <span class="editor-language">Java</span>
+        </div>
+        <pre class="editor-code" tabindex="0" aria-label="Scrollable Java source code"><code><span class="code-line"><span class="syntax-keyword">import</span> java.sql.Connection;</span>
+<span class="code-line"><span class="syntax-keyword">import</span> java.sql.DriverManager;</span>
+<span class="code-line"><span class="syntax-keyword">import</span> java.sql.PreparedStatement;</span>
+<span class="code-line"><span class="syntax-keyword">import</span> java.sql.ResultSet;</span>
+<span class="code-line"><span class="syntax-keyword">import</span> java.sql.SQLException;</span>
+<span class="code-line"><span class="syntax-keyword">import</span> java.sql.Statement;</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">public class</span> StudentCrudApp {</span>
+<span class="code-line">    <span class="syntax-keyword">private static final</span> String URL = <span class="syntax-string">"jdbc:mysql://localhost:3306/college"</span>;</span>
+<span class="code-line">    <span class="syntax-keyword">private static final</span> String USER = <span class="syntax-string">"root"</span>;</span>
+<span class="code-line">    <span class="syntax-keyword">private static final</span> String PASSWORD = <span class="syntax-string">"your_password"</span>;</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">public static void</span> main(String[] args) {</span>
+<span class="code-line">        <span class="syntax-keyword">try</span> (<span class="syntax-type">Connection</span> connection = DriverManager.getConnection(URL, USER, PASSWORD)) {</span>
+<span class="code-line">            createTable(connection);</span>
+<span class="code-line">            <span class="syntax-keyword">int</span> studentId = <span class="syntax-number">101</span>;</span>
+<span class="code-line"></span>
+<span class="code-line">            insertStudent(connection, studentId, <span class="syntax-string">"Asha"</span>, <span class="syntax-string">"CSE"</span>, <span class="syntax-number">2</span>);</span>
+<span class="code-line">            readStudents(connection);</span>
+<span class="code-line">            updateBranch(connection, studentId, <span class="syntax-string">"CSE-DS"</span>);</span>
+<span class="code-line">            readStudents(connection);</span>
+<span class="code-line">            deleteStudent(connection, studentId);</span>
+<span class="code-line">            readStudents(connection);</span>
+<span class="code-line">        } <span class="syntax-keyword">catch</span> (SQLException e) {</span>
+<span class="code-line">            System.err.println(<span class="syntax-string">"Database operation failed: "</span> + e.getMessage());</span>
+<span class="code-line">        }</span>
+<span class="code-line">    }</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">private static void</span> createTable(<span class="syntax-type">Connection</span> connection) <span class="syntax-keyword">throws</span> SQLException {</span>
+<span class="code-line">        String sql = <span class="syntax-string">"CREATE TABLE IF NOT EXISTS Student ("</span></span>
+<span class="code-line">                + <span class="syntax-string">"student_id INT PRIMARY KEY, "</span></span>
+<span class="code-line">                + <span class="syntax-string">"name VARCHAR(50), branch VARCHAR(40), year INT)"</span>;</span>
+<span class="code-line">        <span class="syntax-keyword">try</span> (<span class="syntax-type">Statement</span> statement = connection.createStatement()) {</span>
+<span class="code-line">            statement.execute(sql);</span>
+<span class="code-line">        }</span>
+<span class="code-line">    }</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">private static void</span> insertStudent(<span class="syntax-type">Connection</span> connection, <span class="syntax-keyword">int</span> id,</span>
+<span class="code-line">            String name, String branch, <span class="syntax-keyword">int</span> year) <span class="syntax-keyword">throws</span> SQLException {</span>
+<span class="code-line">        String sql = <span class="syntax-string">"INSERT INTO Student (student_id, name, branch, year) VALUES (?, ?, ?, ?)"</span>;</span>
+<span class="code-line">        <span class="syntax-keyword">try</span> (<span class="syntax-type">PreparedStatement</span> statement = connection.prepareStatement(sql)) {</span>
+<span class="code-line">            statement.setInt(<span class="syntax-number">1</span>, id);</span>
+<span class="code-line">            statement.setString(<span class="syntax-number">2</span>, name);</span>
+<span class="code-line">            statement.setString(<span class="syntax-number">3</span>, branch);</span>
+<span class="code-line">            statement.setInt(<span class="syntax-number">4</span>, year);</span>
+<span class="code-line">            System.out.println(statement.executeUpdate() + <span class="syntax-string">" student record added."</span>);</span>
+<span class="code-line">        }</span>
+<span class="code-line">    }</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">private static void</span> readStudents(<span class="syntax-type">Connection</span> connection) <span class="syntax-keyword">throws</span> SQLException {</span>
+<span class="code-line">        String sql = <span class="syntax-string">"SELECT student_id, name, branch, year FROM Student"</span>;</span>
+<span class="code-line">        <span class="syntax-keyword">try</span> (<span class="syntax-type">Statement</span> statement = connection.createStatement();</span>
+<span class="code-line">             <span class="syntax-type">ResultSet</span> results = statement.executeQuery(sql)) {</span>
+<span class="code-line">            <span class="syntax-keyword">while</span> (results.next()) {</span>
+<span class="code-line">                System.out.printf(<span class="syntax-string">"%d | %s | %s | %d%n"</span>,</span>
+<span class="code-line">                        results.getInt(<span class="syntax-string">"student_id"</span>), results.getString(<span class="syntax-string">"name"</span>),</span>
+<span class="code-line">                        results.getString(<span class="syntax-string">"branch"</span>), results.getInt(<span class="syntax-string">"year"</span>));</span>
+<span class="code-line">            }</span>
+<span class="code-line">        }</span>
+<span class="code-line">    }</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">private static void</span> updateBranch(<span class="syntax-type">Connection</span> connection, <span class="syntax-keyword">int</span> id,</span>
+<span class="code-line">            String newBranch) <span class="syntax-keyword">throws</span> SQLException {</span>
+<span class="code-line">        String sql = <span class="syntax-string">"UPDATE Student SET branch = ? WHERE student_id = ?"</span>;</span>
+<span class="code-line">        <span class="syntax-keyword">try</span> (<span class="syntax-type">PreparedStatement</span> statement = connection.prepareStatement(sql)) {</span>
+<span class="code-line">            statement.setString(<span class="syntax-number">1</span>, newBranch);</span>
+<span class="code-line">            statement.setInt(<span class="syntax-number">2</span>, id);</span>
+<span class="code-line">            System.out.println(statement.executeUpdate() + <span class="syntax-string">" student record updated."</span>);</span>
+<span class="code-line">        }</span>
+<span class="code-line">    }</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">private static void</span> deleteStudent(<span class="syntax-type">Connection</span> connection, <span class="syntax-keyword">int</span> id)</span>
+<span class="code-line">            <span class="syntax-keyword">throws</span> SQLException {</span>
+<span class="code-line">        String sql = <span class="syntax-string">"DELETE FROM Student WHERE student_id = ?"</span>;</span>
+<span class="code-line">        <span class="syntax-keyword">try</span> (<span class="syntax-type">PreparedStatement</span> statement = connection.prepareStatement(sql)) {</span>
+<span class="code-line">            statement.setInt(<span class="syntax-number">1</span>, id);</span>
+<span class="code-line">            System.out.println(statement.executeUpdate() + <span class="syntax-string">" student record deleted."</span>);</span>
+<span class="code-line">        }</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span></code></pre>
+      </div>
+      <p>The program reads the rows before and after the update, then reads them again after deletion. It uses <code>PreparedStatement</code> for values and try-with-resources to close JDBC objects.</p>
+      <p>When you run it again, the previous run's student has been deleted, so ID <code>101</code> can be inserted again. If you stop the program before deletion, choose a different unused ID.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="workflow-heading">
+      <p class="section-kicker">From user action to stored result</p>
+      <h2 id="workflow-heading">Step-by-step CRUD workflow</h2>
+      <ol class="workflow">
+        <li><strong>Choose the action.</strong> Decide whether the user is adding, viewing, editing, or removing a record.</li>
+        <li><strong>Match it to SQL.</strong> Use <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, or <code>DELETE</code> for the requested action.</li>
+        <li><strong>Send the command.</strong> The application sends the SQL statement to MySQL.</li>
+        <li><strong>Use the result.</strong> Display retrieved rows or show whether the requested change was made.</li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="flashcards-heading">
+      <p class="section-kicker">Tap to reveal</p>
+      <h2 id="flashcards-heading">SQL command flashcards</h2>
+      <div class="info-grid">
+        <details class="card info-card">
+          <summary><code>CREATE TABLE</code> · define columns</summary>
+          <p>Defines a new table structure.</p>
+          <p><code>CREATE TABLE Student (student_id INT, name VARCHAR(50));</code></p>
+        </details>
+        <details class="card info-card">
+          <summary><code>INSERT</code> · add a record</summary>
+          <p>Adds a row to a table.</p>
+          <p><code>INSERT INTO Student (student_id, name) VALUES (101, 'Asha');</code></p>
+        </details>
+        <details class="card info-card">
+          <summary><code>SELECT</code> · read records</summary>
+          <p>Retrieves selected columns from a table.</p>
+          <p><code>SELECT name FROM Student;</code></p>
+        </details>
+        <details class="card info-card">
+          <summary><code>UPDATE</code> · change a record</summary>
+          <p>Changes a value for the row selected by the condition.</p>
+          <p><code>UPDATE Student SET name = 'Asha' WHERE student_id = 101;</code></p>
+        </details>
+        <details class="card info-card">
+          <summary><code>DELETE</code> · remove a record</summary>
+          <p>Removes the row selected by the condition.</p>
+          <p><code>DELETE FROM Student WHERE student_id = 101;</code></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="scenarios-heading">
+      <p class="section-kicker">Connect SQL to familiar apps</p>
+      <h2 id="scenarios-heading">Real-world CRUD scenarios</h2>
+      <div class="info-grid">
+        <article class="card info-card">
+          <span class="card-tag">Student portal</span>
+          <h3>Student records</h3>
+          <p>Add a student, view a class list, correct a branch, or remove a duplicate record.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Office system</span>
+          <h3>Employee directory</h3>
+          <p>Register an employee, find contact details, update a phone number, or remove an old profile.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Library catalog</span>
+          <h3>Book records</h3>
+          <p>Add a book, browse available titles, edit a book's details, or remove an outdated entry.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Banking app</span>
+          <h3>Customer details</h3>
+          <p>Create a customer profile, read account details, update a mailing address, or remove a closed profile according to the bank's rules.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mistakes-heading">
+      <p class="section-kicker">Learn from common slips</p>
+      <h2 id="mistakes-heading">Common beginner mistakes</h2>
+      <ul>
+        <li><strong>Confusing table creation with CRUD Create:</strong> <code>CREATE TABLE</code> defines columns; <code>INSERT</code> adds a record.</li>
+        <li><strong>Forgetting <code>WHERE</code>:</strong> an <code>UPDATE</code> or <code>DELETE</code> without a condition can affect every row. Check the target condition before running it.</li>
+        <li><strong>Mismatching values and columns:</strong> provide values in the same order as the column list, and use values that fit the column types.</li>
+        <li><strong>Using quotes incorrectly:</strong> text values such as names need single quotes; numeric values are normally written without quotes.</li>
+        <li><strong>Misspelling a table or column:</strong> check the names in your statement against the table definition.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="checkpoints-heading">
+      <p class="section-kicker">Pause and recall</p>
+      <h2 id="checkpoints-heading">Quick knowledge checkpoints</h2>
+      <details>
+        <summary>In CRUD, which action adds a new record?</summary>
+        <p>Create; the SQL command commonly used is <code>INSERT</code>.</p>
+      </details>
+      <details>
+        <summary>What is the difference between a table and a record?</summary>
+        <p>A table groups data into columns and rows. A record is one row in that table.</p>
+      </details>
+      <details>
+        <summary>Which SQL command retrieves records?</summary>
+        <p><code>SELECT</code>.</p>
+      </details>
+      <details>
+        <summary>Why should an update or delete usually have a <code>WHERE</code> condition?</summary>
+        <p>It identifies the row or rows you intend to change or remove.</p>
+      </details>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="slideshow-heading">
+      <p class="section-kicker">Interactive recap</p>
+      <h2 id="slideshow-heading">CRUD concept slideshow</h2>
+      <div class="slideshow lesson-slideshow" aria-live="polite">
+        <article data-slide>
+          <p class="slide-count">Concept 1 of 4</p>
+          <h3>Create with INSERT</h3>
+          <p>Add a new row by naming the table, columns, and values.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 2 of 4</p>
+          <h3>Read with SELECT</h3>
+          <p>Retrieve the columns and records you want to display.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 3 of 4</p>
+          <h3>Update with UPDATE</h3>
+          <p>Set a new value and use a condition to target the intended record.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 4 of 4</p>
+          <h3>Delete with DELETE</h3>
+          <p>Remove the intended record by specifying the table and condition.</p>
+        </article>
+        <div class="slide-controls">
+          <button type="button" data-slide-previous aria-label="Previous concept" disabled>← Previous</button>
+          <button type="button" data-slide-next aria-label="Next concept">Next →</button>
+          <span data-slide-status class="visually-hidden" role="status">Showing concept 1 of 4</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="quiz-heading">
+      <p class="section-kicker">Try it yourself</p>
+      <h2 id="quiz-heading">Mini quiz: 5 questions</h2>
+      <form class="lesson-quiz">
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. What does CRUD stand for?</legend>
+          <label class="quiz-option"><input type="radio" name="q1" value="a"> Connect, Run, Use, Display</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="b"> Create, Read, Update, Delete</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="c"> Compile, Read, Upload, Debug</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>2. Which SQL command commonly adds a record?</legend>
+          <label class="quiz-option"><input type="radio" name="q2" value="a"> INSERT</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="b"> SELECT</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="c"> DELETE</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>3. Which command retrieves records?</legend>
+          <label class="quiz-option"><input type="radio" name="q3" value="a"> UPDATE</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="b"> INSERT</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="c"> SELECT</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. Which clause identifies the row to update in the lesson example?</legend>
+          <label class="quiz-option"><input type="radio" name="q4" value="a"> VALUES</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="b"> WHERE</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="c"> TABLE</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. Which SQL command removes a selected record?</legend>
+          <label class="quiz-option"><input type="radio" name="q5" value="a"> DELETE</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="b"> SELECT</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="c"> CREATE</label>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit">Check answers</button>
+          <button type="reset" class="btn-secondary">Try again</button>
+        </div>
+        <p class="quiz-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="takeaways-heading">
+      <p class="section-kicker">Remember these ideas</p>
+      <h2 id="takeaways-heading">Key takeaways</h2>
+      <ul>
+        <li>CRUD describes Create, Read, Update, and Delete actions on records.</li>
+        <li>Use <code>INSERT</code> to add records, <code>SELECT</code> to read them, <code>UPDATE</code> to change them, and <code>DELETE</code> to remove them.</li>
+        <li><code>CREATE TABLE</code> defines a table; it is different from CRUD's Create action.</li>
+        <li>A table contains columns and rows; each row is a record.</li>
+        <li>Use a clear condition when updating or deleting a specific record.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="viva-heading">
+      <p class="section-kicker">Oral exam practice</p>
+      <h2 id="viva-heading">Viva questions</h2>
+      <details>
+        <summary>1. What does CRUD stand for?</summary>
+        <p>Create, Read, Update, and Delete.</p>
+      </details>
+      <details>
+        <summary>2. Which SQL command inserts a record into a table?</summary>
+        <p><code>INSERT INTO</code>.</p>
+      </details>
+      <details>
+        <summary>3. What is the difference between <code>CREATE TABLE</code> and CRUD Create?</summary>
+        <p><code>CREATE TABLE</code> defines the table structure. CRUD Create generally adds a record using <code>INSERT</code>.</p>
+      </details>
+      <details>
+        <summary>4. What do the rows and columns of a table represent?</summary>
+        <p>A row is a record; a column describes one kind of value stored in each record.</p>
+      </details>
+      <details>
+        <summary>5. Why should an <code>UPDATE</code> statement use a suitable <code>WHERE</code> condition?</summary>
+        <p>It limits the change to the row or rows that match the condition.</p>
+      </details>
+      <details>
+        <summary>6. Which command reads records from a table?</summary>
+        <p><code>SELECT</code>.</p>
+      </details>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Topic navigation">
+      <a class="btn btn-secondary" href="jdbc-drivers.html">← Previous: JDBC Drivers</a>
+      <a class="btn" href="mvc-architecture.html">Next: MVC Architecture →</a>
+    </nav>
+  </main>
+</body>
+</html>

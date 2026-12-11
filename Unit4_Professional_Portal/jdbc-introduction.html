@@ -1,2 +1,297 @@
-<!doctype html><html><head><title>JDBC Introduction</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>JDBC Introduction</h1><div class="mb-3"><a class="btn btn-secondary" href="index.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="jdbc-drivers.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button></div><label><input type="checkbox" class="complete" data-key="jdbc-introduction"> Mark Complete</label><h2>Detailed Notes</h2><p>JDBC Introduction covers fundamental Spring concepts, architecture, configuration, lifecycle, practical usage and enterprise application development. Extend this section with syllabus notes.</p><div class="mermaid">graph LR; Client-->Controller; Controller-->Service; Service-->Repository; Repository-->DB;</div><h2>Code Example</h2><button class="btn btn-sm btn-warning" onclick="copyCode('c1')">Copy Code</button><pre id="c1">@Component
-public class Example { }</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 with answer.</li><li>Interview Question 2 with answer.</li><li>Interview Question 3 with answer.</li><li>Interview Question 4 with answer.</li><li>Interview Question 5 with answer.</li><li>Interview Question 6 with answer.</li><li>Interview Question 7 with answer.</li><li>Interview Question 8 with answer.</li><li>Interview Question 9 with answer.</li><li>Interview Question 10 with answer.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1: Sample question and answer.</li><li>MCQ 2: Sample question and answer.</li><li>MCQ 3: Sample question and answer.</li><li>MCQ 4: Sample question and answer.</li><li>MCQ 5: Sample question and answer.</li><li>MCQ 6: Sample question and answer.</li><li>MCQ 7: Sample question and answer.</li><li>MCQ 8: Sample question and answer.</li><li>MCQ 9: Sample question and answer.</li><li>MCQ 10: Sample question and answer.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Beginner-friendly notes introducing JDBC, its architecture, components, and workflow.">
+  <title>JDBC Introduction | Unit 4</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/jdbc-lesson.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body class="jdbc-lesson">
+  <main class="container py-4">
+    <h1>JDBC Introduction</h1>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../index.html">Website Home</a></li>
+        <li><a href="../index.html#course-overview">Java Home</a></li>
+        <li><a href="index.html">Unit Home (JDBC)</a></li>
+        <li aria-current="page">JDBC Introduction</li>
+      </ol>
+    </nav>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="btn btn-secondary" href="index.html">← Previous Topic: Unit Home</a>
+      <a class="btn" href="index.html">Unit Home</a>
+      <a class="btn" href="jdbc-drivers.html">Next Topic: JDBC Drivers →</a>
+      <button class="btn btn-secondary theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme" aria-pressed="false">Theme</button>
+      <button class="btn btn-success" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <label class="completion"><input type="checkbox" class="complete" data-key="jdbc-introduction"> Mark this lesson complete</label>
+
+    <section class="lesson-section" aria-labelledby="jdbc-heading">
+      <p class="section-kicker">Unit 4 · Database connectivity</p>
+      <h2 id="jdbc-heading">What is JDBC?</h2>
+      <p><strong>JDBC</strong> means <strong>Java Database Connectivity</strong>. It is the standard Java API that lets a Java program connect to a relational database, send SQL statements, and work with the results. JDBC defines the common interfaces; a database-specific JDBC driver does the database-specific communication.</p>
+      <p>For example, a college portal can use JDBC to save a student's profile or retrieve a list of enrolled courses from a database.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="why-heading">
+      <p class="section-kicker">The need</p>
+      <h2 id="why-heading">Why is JDBC needed?</h2>
+      <p>A Java program's variables disappear when the program stops. Databases keep useful information for later, but each database has its own communication details. JDBC gives Java programs a shared set of APIs for database work, while a suitable driver handles the database-specific protocol.</p>
+      <div class="info-grid" aria-label="Why JDBC is useful">
+        <article class="card info-card">
+          <span class="card-tag">Persistence</span>
+          <h3>Keep data</h3>
+          <p>Store student, course, fee, or library records beyond one program run.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Communication</span>
+          <h3>Use SQL from Java</h3>
+          <p>Send queries and updates through familiar Java objects and methods.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Common API</span>
+          <h3>Reduce vendor-specific code</h3>
+          <p>Keep most application code based on JDBC interfaces when changing database vendors, with configuration and SQL differences still considered.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="concept-heading">
+      <p class="section-kicker">Interactive recap</p>
+      <h2 id="concept-heading">JDBC concept slideshow</h2>
+      <div class="slideshow lesson-slideshow" id="jdbc-slideshow" aria-live="polite">
+        <article class="slide" data-slide>
+          <p class="slide-count">Concept 1 of 3</p>
+          <h3>Java asks</h3>
+          <p>Your application uses JDBC interfaces to describe the database work it needs to do.</p>
+        </article>
+        <article class="slide" data-slide hidden>
+          <p class="slide-count">Concept 2 of 3</p>
+          <h3>The driver translates</h3>
+          <p>The JDBC driver turns those calls into communication understood by the chosen database.</p>
+        </article>
+        <article class="slide" data-slide hidden>
+          <p class="slide-count">Concept 3 of 3</p>
+          <h3>Results return</h3>
+          <p>Your Java code processes returned rows or checks whether an update succeeded, then releases resources.</p>
+        </article>
+        <div class="slide-controls">
+          <button type="button" data-slide-previous aria-label="Previous concept" disabled>← Previous</button>
+          <button type="button" data-slide-next aria-label="Next concept">Next →</button>
+          <span data-slide-status class="visually-hidden" role="status">Showing concept 1 of 3</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="architecture-heading">
+      <p class="section-kicker">How the parts connect</p>
+      <h2 id="architecture-heading">JDBC architecture: a simple view</h2>
+      <p>The application talks to the JDBC API, which works with a driver. The driver communicates with the database and carries results back to the application.</p>
+      <ol class="architecture-flow" aria-label="JDBC architecture, from application to database and back">
+        <li><strong>Java application</strong><span>Requests a database task</span></li>
+        <li><strong>JDBC API</strong><span>Provides standard Java interfaces</span></li>
+        <li><strong>DriverManager</strong><span>Finds a suitable registered driver</span></li>
+        <li><strong>JDBC driver</strong><span>Communicates using the database's protocol</span></li>
+        <li><strong>Database</strong><span>Runs SQL and returns a response</span></li>
+      </ol>
+      <p><strong>Remember:</strong> the API is the common contract; the driver is the database-specific bridge.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="components-heading">
+      <p class="section-kicker">The building blocks</p>
+      <h2 id="components-heading">Main components of JDBC</h2>
+      <div class="info-grid">
+        <article class="card info-card">
+          <span class="card-tag">Connect</span>
+          <h3><code>DriverManager</code> and <code>Connection</code></h3>
+          <p><code>DriverManager</code> helps obtain a connection. A <code>Connection</code> represents the active link to a database and can also manage transactions.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Send SQL</span>
+          <h3><code>Statement</code> and <code>PreparedStatement</code></h3>
+          <p>These objects execute SQL. A <code>PreparedStatement</code> uses parameter placeholders and is usually the better choice for values supplied at runtime.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Read results</span>
+          <h3><code>ResultSet</code></h3>
+          <p>A query's <code>ResultSet</code> lets Java move through returned rows and read their columns.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Handle errors</span>
+          <h3><code>SQLException</code></h3>
+          <p>JDBC methods report database and access problems with <code>SQLException</code>, which your program should handle meaningfully.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Bridge</span>
+          <h3>JDBC driver</h3>
+          <p>A driver implements JDBC interfaces for a particular database. Add the appropriate driver dependency to your project.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="benefits-heading">
+      <p class="section-kicker">What you gain</p>
+      <h2 id="benefits-heading">Benefits of JDBC</h2>
+      <ul>
+        <li><strong>Standard Java API:</strong> the same core interfaces work across supported databases.</li>
+        <li><strong>Structured access:</strong> execute SQL and read results using Java types and methods.</li>
+        <li><strong>Database choice:</strong> a suitable driver lets Java connect to different JDBC-supported databases.</li>
+        <li><strong>Transaction support:</strong> group related operations so they can be committed together or rolled back on failure.</li>
+        <li><strong>Resource control:</strong> explicitly close connections and statements, or use try-with-resources to close them automatically.</li>
+      </ul>
+      <p>JDBC does not make every database identical: SQL dialects, driver availability, and database configuration can still differ.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="workflow-heading">
+      <p class="section-kicker">From request to result</p>
+      <h2 id="workflow-heading">Step-by-step JDBC workflow</h2>
+      <ol class="workflow">
+        <li><strong>Make the driver available.</strong> Add the database's JDBC driver to the project. Modern drivers are commonly discovered automatically.</li>
+        <li><strong>Open a connection.</strong> Use <code>DriverManager.getConnection(url, user, password)</code> with the right database URL and credentials.</li>
+        <li><strong>Prepare a statement.</strong> Create a <code>PreparedStatement</code> for the SQL and set any parameter values.</li>
+        <li><strong>Execute and process.</strong> Use a query method such as <code>executeQuery()</code> for rows, or an update method such as <code>executeUpdate()</code> for changes.</li>
+        <li><strong>Handle errors and close resources.</strong> Catch or propagate <code>SQLException</code>; use try-with-resources so JDBC resources are released.</li>
+      </ol>
+      <h3>Example: read a student's name</h3>
+      <div class="code-editor" role="region" aria-label="Java JDBC code example">
+        <div class="editor-titlebar" aria-hidden="true">
+          <span class="editor-lights"><span></span><span></span><span></span></span>
+          <span class="editor-tab"><span class="editor-file-icon">J</span>JdbcExample.java</span>
+          <span class="editor-language">Java</span>
+        </div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-keyword">try</span> (<span class="syntax-type">Connection</span> connection = DriverManager.getConnection(url, user, password);</span>
+<span class="code-line">     <span class="syntax-type">PreparedStatement</span> statement = connection.prepareStatement(</span>
+<span class="code-line">         <span class="syntax-string">"SELECT name FROM students WHERE roll_no = ?"</span>)) {</span>
+<span class="code-line">    statement.setInt(<span class="syntax-number">1</span>, rollNumber);</span>
+<span class="code-line">    <span class="syntax-keyword">try</span> (<span class="syntax-type">ResultSet</span> results = statement.executeQuery()) {</span>
+<span class="code-line">        <span class="syntax-keyword">while</span> (results.next()) {</span>
+<span class="code-line">            System.out.println(results.getString(<span class="syntax-string">"name"</span>));</span>
+<span class="code-line">        }</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span></code></pre>
+      </div>
+      <p>The example uses a placeholder for the roll number and closes the result set, statement, and connection automatically.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="checkpoints-heading">
+      <p class="section-kicker">Pause and recall</p>
+      <h2 id="checkpoints-heading">Quick knowledge checkpoints</h2>
+      <details>
+        <summary>Which part translates JDBC calls into database-specific communication?</summary>
+        <p>The database's JDBC driver.</p>
+      </details>
+      <details>
+        <summary>Which JDBC object represents an active database link?</summary>
+        <p>A <code>Connection</code>.</p>
+      </details>
+      <details>
+        <summary>Which object do you commonly use to read rows returned by a query?</summary>
+        <p>A <code>ResultSet</code>.</p>
+      </details>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="analogy-heading">
+      <p class="section-kicker">Make it memorable</p>
+      <h2 id="analogy-heading">A simple real-world analogy</h2>
+      <p>Imagine ordering a meal at a restaurant. You (the Java application) tell the waiter (JDBC API) what you need. The waiter communicates with the kitchen in its own language (the JDBC driver). The kitchen (database) prepares the order, and the result comes back to you. You do not need to know the kitchen's internal process to place a clear order.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="quiz-heading">
+      <p class="section-kicker">Try it yourself</p>
+      <h2 id="quiz-heading">Mini quiz: 5 questions</h2>
+      <form id="jdbc-quiz" class="lesson-quiz">
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. What does JDBC stand for?</legend>
+          <label class="quiz-option"><input type="radio" name="q1" value="a"> Java Data Class</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="b"> Java Database Connectivity</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="c"> Joint Database Control</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>2. Which component provides database-specific communication?</legend>
+          <label class="quiz-option"><input type="radio" name="q2" value="a"> ResultSet</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="b"> Driver</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="c"> Java compiler</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>3. Which object represents an open database link?</legend>
+          <label class="quiz-option"><input type="radio" name="q3" value="a"> Connection</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="b"> ResultSet</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="c"> SQLException</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>4. Which object is used to read rows returned by a query?</legend>
+          <label class="quiz-option"><input type="radio" name="q4" value="a"> DriverManager</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="b"> PreparedStatement</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="c"> ResultSet</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>5. What is a good way to make sure JDBC resources are closed?</legend>
+          <label class="quiz-option"><input type="radio" name="q5" value="a"> Leave them open until the program exits</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="b"> Use try-with-resources</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="c"> Call <code>next()</code></label>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit">Check answers</button>
+          <button type="reset" class="btn-secondary">Try again</button>
+        </div>
+        <p class="quiz-result" id="quiz-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="takeaways-heading">
+      <p class="section-kicker">Remember these ideas</p>
+      <h2 id="takeaways-heading">Key takeaways</h2>
+      <ul>
+        <li>JDBC is Java's standard API for working with relational databases.</li>
+        <li>The JDBC driver connects the standard API to a specific database's communication protocol.</li>
+        <li><code>Connection</code>, <code>PreparedStatement</code>, and <code>ResultSet</code> are common JDBC building blocks.</li>
+        <li>Queries produce results to process; updates report how many rows changed.</li>
+        <li>Handle database errors and close JDBC resources, preferably with try-with-resources.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="viva-heading">
+      <p class="section-kicker">Oral exam practice</p>
+      <h2 id="viva-heading">Viva questions</h2>
+      <details>
+        <summary>1. What is JDBC?</summary>
+        <p>JDBC is the Java API used by applications to connect to databases, execute SQL, and process results.</p>
+      </details>
+      <details>
+        <summary>2. What is the role of a JDBC driver?</summary>
+        <p>It implements JDBC interfaces and communicates with a particular database using its protocol.</p>
+      </details>
+      <details>
+        <summary>3. How are <code>Statement</code> and <code>PreparedStatement</code> different?</summary>
+        <p>A <code>Statement</code> executes SQL directly. A <code>PreparedStatement</code> supports parameter placeholders and is generally safer and clearer for variable input.</p>
+      </details>
+      <details>
+        <summary>4. What is a <code>ResultSet</code>?</summary>
+        <p>It is the JDBC object used to move through and read rows returned by a query.</p>
+      </details>
+      <details>
+        <summary>5. Why should JDBC resources be closed?</summary>
+        <p>Connections, statements, and result sets use limited resources. Closing them releases those resources; try-with-resources can do this automatically.</p>
+      </details>
+      <details>
+        <summary>6. What exception is commonly used to report JDBC errors?</summary>
+        <p><code>SQLException</code>.</p>
+      </details>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Topic navigation">
+      <a class="btn btn-secondary" href="index.html">← Unit Home</a>
+      <a class="btn" href="jdbc-drivers.html">Next Topic: JDBC Drivers →</a>
+    </nav>
+  </main>
+
+  <script src="assets/jdbc-lesson.js" defer></script>
+</body>
+</html>

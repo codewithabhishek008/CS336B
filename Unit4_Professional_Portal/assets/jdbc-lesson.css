@@ -1,0 +1,330 @@
+.jdbc-lesson .breadcrumbs,
+.jdbc-lesson .lesson-nav,
+.jdbc-lesson .slide-controls,
+.jdbc-lesson .quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jdbc-lesson .breadcrumbs {
+  margin-top: 0;
+  padding: 0;
+  list-style: none;
+  color: #64748b;
+  font-size: .9rem;
+}
+
+.jdbc-lesson .breadcrumbs li:not(:last-child)::after {
+  margin-left: 8px;
+  color: #94a3b8;
+  content: "/";
+}
+
+.jdbc-lesson a { color: #1769e0; }
+.jdbc-lesson a:focus-visible,
+.jdbc-lesson button:focus-visible,
+.jdbc-lesson summary:focus-visible,
+.jdbc-lesson input:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+.jdbc-lesson .lesson-nav {
+  margin-top: 14px;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, .24);
+  border-radius: 14px;
+  background: #f7faff;
+}
+
+.jdbc-lesson .btn {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: .45rem .78rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #fff;
+  background: #1769e0;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jdbc-lesson .btn-secondary { background: #475569; }
+.jdbc-lesson .btn-success { background: #16845b; }
+.jdbc-lesson .btn:hover { filter: brightness(.92); }
+.jdbc-lesson .completion { display: inline-flex; gap: 8px; align-items: center; }
+
+.jdbc-lesson .lesson-section {
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid rgba(148, 163, 184, .24);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .76);
+  box-shadow: 0 8px 24px rgba(25, 45, 80, .045);
+}
+
+.jdbc-lesson .lesson-section h2 {
+  margin: 0 0 10px;
+  color: #10254b;
+  font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+  line-height: 1.25;
+}
+
+.jdbc-lesson .lesson-section h3 { margin: 20px 0 8px; color: #10254b; }
+.jdbc-lesson .lesson-section > :last-child { margin-bottom: 0; }
+.jdbc-lesson .section-kicker { margin: 0 0 6px; color: #1769e0; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.jdbc-lesson .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin-top: 16px; }
+.jdbc-lesson .info-card { min-height: 0; justify-content: flex-start; padding: 18px; }
+.jdbc-lesson .info-card h3 { position: relative; z-index: 1; margin: 0 0 6px; }
+.jdbc-lesson .info-card p { color: #475569; }
+.jdbc-lesson .card-tag { display: inline-block; margin-bottom: 8px; color: #1769e0; font-size: .76rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+
+.jdbc-lesson .slideshow {
+  padding: 20px;
+  border-radius: 14px;
+  color: #e8eff8;
+  background: #171e2b;
+}
+
+.jdbc-lesson .slide-count { margin: 0 0 6px; color: #b9d8ff; font-size: .84rem; font-weight: 700; }
+.jdbc-lesson .slideshow h3 { margin: 0 0 6px; color: #fff; }
+.jdbc-lesson .slideshow p { margin: 0; }
+.jdbc-lesson .slide-controls { margin-top: 16px; }
+.jdbc-lesson .slide-controls button,
+.jdbc-lesson .quiz-actions button { min-height: 40px; padding: .5rem .85rem; border: 0; border-radius: 9px; color: #fff; background: #1769e0; font: inherit; font-weight: 750; cursor: pointer; }
+.jdbc-lesson .slide-controls button:disabled { opacity: .55; cursor: not-allowed; }
+
+.jdbc-lesson .architecture-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 18px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: architecture;
+}
+
+.jdbc-lesson .architecture-flow li {
+  position: relative;
+  display: grid;
+  min-height: 118px;
+  align-content: center;
+  justify-items: center;
+  padding: 16px 12px;
+  border: 1px solid rgba(23, 105, 224, .2);
+  border-radius: 14px;
+  background: #f3f7ff;
+  text-align: center;
+  counter-increment: architecture;
+}
+
+.jdbc-lesson .architecture-flow li::before {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 8px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #1769e0;
+  content: counter(architecture);
+  font-size: .85rem;
+  font-weight: 800;
+}
+
+.jdbc-lesson .architecture-flow li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -17px;
+  z-index: 1;
+  color: #1769e0;
+  content: "→";
+  font-size: 1.2rem;
+  font-weight: 900;
+  transform: translateY(-50%);
+}
+
+.jdbc-lesson .architecture-flow strong { color: #10254b; }
+.jdbc-lesson .architecture-flow span { color: #475569; font-size: .88rem; }
+.jdbc-lesson .workflow { display: grid; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: workflow; }
+.jdbc-lesson .workflow li { position: relative; padding: 14px 16px 14px 58px; border-left: 3px solid #1769e0; border-radius: 0 12px 12px 0; background: #f3f7ff; counter-increment: workflow; }
+.jdbc-lesson .workflow li::before { position: absolute; top: 13px; left: 14px; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; color: #fff; background: #1769e0; content: counter(workflow); font-weight: 800; }
+.jdbc-lesson .workflow strong { color: #10254b; }
+
+.jdbc-lesson .code-editor {
+  overflow: hidden;
+  margin: 14px 0;
+  border: 1px solid #34383e;
+  border-radius: 11px;
+  background: #1e1e1e;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, .16);
+}
+
+.jdbc-lesson .editor-titlebar {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 14px;
+  padding: 0 13px;
+  color: #c5c5c5;
+  background: #252526;
+  font: 12px/1.4 "Segoe UI", sans-serif;
+}
+
+.jdbc-lesson .editor-lights { display: inline-flex; gap: 6px; }
+.jdbc-lesson .editor-lights span { width: 9px; height: 9px; border-radius: 50%; }
+.jdbc-lesson .editor-lights span:nth-child(1) { background: #f16b64; }
+.jdbc-lesson .editor-lights span:nth-child(2) { background: #e5bf4a; }
+.jdbc-lesson .editor-lights span:nth-child(3) { background: #61c454; }
+.jdbc-lesson .editor-tab { display: flex; min-height: 42px; align-items: center; gap: 8px; padding: 0 12px; border-top: 2px solid #007acc; color: #e7e7e7; background: #1e1e1e; }
+.jdbc-lesson .editor-file-icon { color: #75beff; font-weight: 800; }
+.jdbc-lesson .editor-language { margin-left: auto; color: #9da0a6; }
+.jdbc-lesson .editor-code { margin: 0; padding: 14px 0; overflow: auto; border: 0; border-radius: 0; color: #d4d4d4; background: #1e1e1e; font: .88rem/1.65 Consolas, "Courier New", monospace; tab-size: 4; }
+.jdbc-lesson .editor-code code { display: block; min-width: max-content; counter-reset: editor-line; white-space: normal; }
+.jdbc-lesson .code-line { display: block; min-height: 1.65em; padding-right: 20px; white-space: pre; }
+.jdbc-lesson .code-line::before { display: inline-block; width: 3.5em; margin-right: 1.2em; padding-right: 1em; border-right: 1px solid #383838; color: #858585; content: counter(editor-line); counter-increment: editor-line; text-align: right; user-select: none; }
+.jdbc-lesson .syntax-keyword { color: #c586c0; }
+.jdbc-lesson .syntax-type { color: #4ec9b0; }
+.jdbc-lesson .syntax-method { color: #dcdcaa; }
+.jdbc-lesson .syntax-string { color: #ce9178; }
+.jdbc-lesson .syntax-number { color: #b5cea8; }
+.jdbc-lesson .syntax-comment { color: #6a9955; }
+
+.jdbc-lesson details {
+  margin-top: 10px;
+  padding: 13px 15px;
+  border: 1px solid rgba(148, 163, 184, .25);
+  border-radius: 11px;
+  background: #f7faff;
+}
+
+.jdbc-lesson summary { color: #10254b; font-weight: 750; cursor: pointer; }
+.jdbc-lesson details p { margin-bottom: 0; }
+.jdbc-lesson .quiz-question { margin: 14px 0; padding: 16px; border: 1px solid rgba(148, 163, 184, .28); border-radius: 12px; }
+.jdbc-lesson .quiz-question legend { padding: 0 6px; color: #10254b; font-weight: 750; }
+.jdbc-lesson .quiz-option { display: block; margin: 7px 0; }
+.jdbc-lesson .quiz-result { min-height: 1.6em; margin: 10px 0 0; color: #10254b; font-weight: 750; }
+
+.jdbc-lesson .driver-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: driver-era;
+}
+
+.jdbc-lesson .driver-timeline li {
+  position: relative;
+  min-height: 150px;
+  padding: 18px 18px 18px 54px;
+  border: 1px solid rgba(23, 105, 224, .2);
+  border-radius: 14px;
+  background: #f3f7ff;
+  counter-increment: driver-era;
+}
+
+.jdbc-lesson .driver-timeline li::before {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #1769e0;
+  content: counter(driver-era);
+  font-size: .84rem;
+  font-weight: 800;
+}
+
+.jdbc-lesson .driver-timeline h3 { margin: 0 0 6px; color: #10254b; font-size: 1rem; }
+.jdbc-lesson .driver-timeline p { margin: 0; color: #475569; font-size: .92rem; }
+.jdbc-lesson .comparison-scroll { overflow-x: auto; margin-top: 16px; border: 1px solid rgba(148, 163, 184, .3); border-radius: 12px; }
+.jdbc-lesson .comparison-table { width: 100%; min-width: 720px; border-collapse: collapse; background: rgba(255, 255, 255, .86); text-align: left; }
+.jdbc-lesson .comparison-table caption { padding: 12px 14px; color: #64748b; font-weight: 700; text-align: left; }
+.jdbc-lesson .comparison-table th,
+.jdbc-lesson .comparison-table td { padding: 12px 14px; border-top: 1px solid rgba(148, 163, 184, .22); vertical-align: top; }
+.jdbc-lesson .comparison-table thead th { color: #fff; background: #10254b; }
+.jdbc-lesson .comparison-table tbody th { color: #10254b; white-space: nowrap; }
+.jdbc-lesson .comparison-table tbody tr:nth-child(even) { background: #f3f7ff; }
+.jdbc-lesson .comparison-table .type-four th,
+.jdbc-lesson .comparison-table .type-four td { background: #e8f3ff; }
+.jdbc-lesson .selection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; margin-top: 16px; }
+.jdbc-lesson .selection-grid .info-card { border-top: 3px solid #1769e0; }
+.jdbc-lesson .selection-recommendation { margin-top: 16px; padding: 16px; border-left: 4px solid #1769e0; border-radius: 0 11px 11px 0; background: #f3f7ff; }
+.jdbc-lesson .mvc-component summary { display: grid; gap: 4px; }
+.jdbc-lesson .mvc-component summary strong { color: #10254b; font-size: 1.08rem; }
+.jdbc-lesson .mvc-component[open] summary { margin-bottom: 10px; }
+.jdbc-lesson .mvc-demo-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px; max-width: 580px; margin-top: 14px; }
+.jdbc-lesson .mvc-demo-form label { display: grid; gap: 6px; color: #10254b; font-weight: 700; }
+.jdbc-lesson .mvc-demo-form input { width: 100%; min-height: 42px; padding: .55rem .7rem; border: 1px solid rgba(148, 163, 184, .55); border-radius: 9px; color: #17233b; background: #fff; font: inherit; }
+.jdbc-lesson .mvc-demo-result { min-height: 1.6em; margin: 14px 0 0; color: #10254b; font-weight: 700; }
+.jdbc-lesson .mvc-demo:hover { transform: none; }
+.jdbc-lesson .mvc-demo::after { pointer-events: none; }
+
+.jdbc-lesson.dark .lesson-section { border-color: #2a3952; background: rgba(20, 29, 46, .88); }
+.jdbc-lesson.dark .lesson-section h2,
+.jdbc-lesson.dark .lesson-section h3,
+.jdbc-lesson.dark .info-card h3,
+.jdbc-lesson.dark .architecture-flow strong,
+.jdbc-lesson.dark .workflow strong,
+.jdbc-lesson.dark summary,
+.jdbc-lesson.dark .quiz-question legend,
+.jdbc-lesson.dark .quiz-result,
+.jdbc-lesson.dark .driver-timeline h3,
+.jdbc-lesson.dark .mvc-component summary strong,
+.jdbc-lesson.dark .mvc-demo-form label,
+.jdbc-lesson.dark .mvc-demo-result,
+.jdbc-lesson.dark .comparison-table tbody th { color: #e7efff; }
+
+.jdbc-lesson.dark .info-card p,
+.jdbc-lesson.dark .architecture-flow span,
+.jdbc-lesson.dark .driver-timeline p { color: #c5d0e0; }
+.jdbc-lesson.dark .lesson-nav,
+.jdbc-lesson.dark details,
+.jdbc-lesson.dark .architecture-flow li,
+.jdbc-lesson.dark .workflow li,
+.jdbc-lesson.dark .driver-timeline li,
+.jdbc-lesson.dark .selection-recommendation { border-color: #2a3952; background: #19253a; }
+.jdbc-lesson.dark .quiz-question { border-color: #2a3952; }
+.jdbc-lesson.dark .breadcrumbs { color: #b6c2d5; }
+.jdbc-lesson.dark .comparison-scroll { border-color: #2a3952; }
+.jdbc-lesson.dark .comparison-table { color: #dfe8f5; background: #19253a; }
+.jdbc-lesson.dark .comparison-table caption { color: #b6c2d5; }
+.jdbc-lesson.dark .comparison-table th,
+.jdbc-lesson.dark .comparison-table td { border-color: #2a3952; }
+.jdbc-lesson.dark .comparison-table tbody tr:nth-child(even) { background: #202e44; }
+.jdbc-lesson.dark .comparison-table .type-four th,
+.jdbc-lesson.dark .comparison-table .type-four td { background: #18395b; }
+.jdbc-lesson.dark .mvc-demo-form input { border-color: #475569; color: #eee; background: #1e293b; }
+
+@media (max-width: 600px) {
+  .jdbc-lesson .lesson-nav { align-items: stretch; }
+  .jdbc-lesson .lesson-nav .btn { flex: 1 1 145px; }
+  .jdbc-lesson .architecture-flow { gap: 10px; }
+  .jdbc-lesson .architecture-flow li:not(:last-child)::after { display: none; }
+  .jdbc-lesson .driver-timeline { grid-template-columns: 1fr; }
+  .jdbc-lesson .mvc-demo-form { grid-template-columns: 1fr; }
+  .jdbc-lesson .mvc-demo-form .btn { justify-self: start; }
+}
+
+@media print {
+  .jdbc-lesson .lesson-nav,
+  .jdbc-lesson .slide-controls,
+  .jdbc-lesson .quiz-actions,
+  .jdbc-lesson .completion { display: none; }
+  .jdbc-lesson .lesson-section,
+  .jdbc-lesson .code-editor { break-inside: avoid; box-shadow: none; }
+}
