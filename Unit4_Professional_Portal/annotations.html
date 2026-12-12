@@ -1,2 +1,658 @@
-<!doctype html><html><head><title>Annotations</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Annotations</h1><div class="mb-3"><a class="btn btn-secondary" href="autowiring.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="lifecycle-callbacks.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button></div><label><input type="checkbox" class="complete" data-key="annotations"> Mark Complete</label><h2>Detailed Notes</h2><p>Annotations covers fundamental Spring concepts, architecture, configuration, lifecycle, practical usage and enterprise application development. Extend this section with syllabus notes.</p><div class="mermaid">graph LR; Client-->Controller; Controller-->Service; Service-->Repository; Repository-->DB;</div><h2>Code Example</h2><button class="btn btn-sm btn-warning" onclick="copyCode('c1')">Copy Code</button><pre id="c1">@Component
-public class Example { }</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 with answer.</li><li>Interview Question 2 with answer.</li><li>Interview Question 3 with answer.</li><li>Interview Question 4 with answer.</li><li>Interview Question 5 with answer.</li><li>Interview Question 6 with answer.</li><li>Interview Question 7 with answer.</li><li>Interview Question 8 with answer.</li><li>Interview Question 9 with answer.</li><li>Interview Question 10 with answer.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1: Sample question and answer.</li><li>MCQ 2: Sample question and answer.</li><li>MCQ 3: Sample question and answer.</li><li>MCQ 4: Sample question and answer.</li><li>MCQ 5: Sample question and answer.</li><li>MCQ 6: Sample question and answer.</li><li>MCQ 7: Sample question and answer.</li><li>MCQ 8: Sample question and answer.</li><li>MCQ 9: Sample question and answer.</li><li>MCQ 10: Sample question and answer.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Beginner-friendly notes on common Spring annotations and annotation-based configuration.">
+  <title>Spring Annotations | Unit 4</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/jdbc-lesson.css">
+  <script src="assets/app.js" defer></script>
+  <script src="assets/jdbc-lesson.js" defer></script>
+  <style>
+    .ann-map {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .ann-map__step {
+      display: grid;
+      min-height: 120px;
+      align-content: center;
+      justify-items: center;
+      padding: 14px;
+      border: 1px solid rgba(23, 105, 224, .2);
+      border-radius: 14px;
+      background: #f3f7ff;
+      text-align: center;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .ann-map__step strong { color: #10254b; }
+    .ann-map__step span { color: #475569; font-size: .86rem; }
+    .ann-map__step.is-active { border-color: #1769e0; background: #dceaff; transform: translateY(-3px); }
+    .ann-flow-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .ann-flow-status { min-height: 1.6em; margin: 0; color: #475569; font-weight: 700; }
+    .ann-flashcard summary { display: grid; gap: 4px; }
+    .ann-flashcard[open] summary { margin-bottom: 10px; }
+    .ann-flashcard .card-tag { margin-bottom: 0; }
+    .ann-selection fieldset { margin: 14px 0; padding: 14px; border: 1px solid rgba(148, 163, 184, .3); border-radius: 12px; }
+    .ann-selection legend { padding: 0 6px; color: #10254b; font-weight: 750; }
+    .ann-selection label { display: inline-flex; gap: 6px; align-items: center; margin: 5px 12px 5px 0; }
+    .ann-selection-result { min-height: 1.6em; color: #10254b; font-weight: 750; }
+    .ann-prediction-options { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 12px 0; }
+    .ann-prediction-result { min-height: 1.6em; margin: 10px 0 0; font-weight: 750; }
+    @media (max-width: 760px) {
+      .ann-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .ann-map { grid-template-columns: 1fr; }
+    }
+    .jdbc-lesson.dark .ann-map__step { border-color: #2a3952; background: #19253a; }
+    .jdbc-lesson.dark .ann-map__step strong,
+    .jdbc-lesson.dark .ann-selection legend,
+    .jdbc-lesson.dark .ann-selection-result { color: #e7efff; }
+    .jdbc-lesson.dark .ann-map__step span,
+    .jdbc-lesson.dark .ann-flow-status { color: #c5d0e0; }
+    .jdbc-lesson.dark .ann-map__step.is-active { border-color: #5da3ff; background: #18395b; }
+    .jdbc-lesson.dark .ann-selection fieldset { border-color: #2a3952; }
+    @media (prefers-reduced-motion: reduce) {
+      .ann-map__step { transition: none; }
+      .ann-map__step.is-active { transform: none; }
+    }
+  </style>
+</head>
+<body class="jdbc-lesson">
+  <main class="container py-4">
+    <h1>Spring Annotations</h1>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../index.html">Website Home</a></li>
+        <li><a href="../index.html#course-overview">Java Home</a></li>
+        <li><a href="index.html">Unit Home (Spring Framework)</a></li>
+        <li aria-current="page">Spring Annotations</li>
+      </ol>
+    </nav>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="btn btn-secondary" href="autowiring.html">← Previous Topic: Autowiring</a>
+      <a class="btn" href="index.html">Unit Home</a>
+      <a class="btn" href="lifecycle-callbacks.html">Next Topic: Lifecycle Callbacks →</a>
+      <button class="btn btn-secondary theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme" aria-pressed="false">Theme</button>
+      <button class="btn btn-success" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <label class="completion"><input type="checkbox" class="complete" data-key="annotations"> Mark this lesson complete</label>
+
+    <section class="lesson-section" aria-labelledby="what-heading">
+      <p class="section-kicker">Unit 4 · Give Spring clear instructions in Java</p>
+      <h2 id="what-heading">What are Spring Annotations?</h2>
+      <p><strong>Annotations</strong> are labels written in Java source code that provide extra information to the compiler, tools, or a framework. Spring reads certain annotations to learn which classes are components, which methods create beans, and where dependencies should be supplied.</p>
+      <p>For example, <code>@Service</code> marks a class as an application service, while <code>@Bean</code> marks a configuration method whose return value should be managed by Spring.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="why-heading">
+      <p class="section-kicker">Keep common configuration close to the code</p>
+      <h2 id="why-heading">Why are annotations used?</h2>
+      <p>Annotations make Spring configuration easier to read by placing useful instructions beside the related class or method. Instead of describing every component in a separate configuration file, we can label classes and let Spring discover them.</p>
+      <div class="info-grid" aria-label="Reasons Spring annotations are useful">
+        <article class="card info-card">
+          <span class="card-tag">Readable</span>
+          <h3>See a class's role</h3>
+          <p>A stereotype annotation shows whether a class is a service, repository, or controller.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Less repeated setup</span>
+          <h3>Register components</h3>
+          <p>Component scanning can find annotated classes and register them as Spring beans.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Flexible</span>
+          <h3>Configure in Java</h3>
+          <p>Configuration classes and bean methods can define application objects without a large XML file.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="infographic-heading">
+      <p class="section-kicker">Follow a class from label to bean</p>
+      <h2 id="infographic-heading">Spring Annotations infographic</h2>
+      <p>Annotations help Spring classify classes, create beans, and connect dependencies.</p>
+      <div class="ann-map" aria-label="Spring annotation-based bean registration flow">
+        <div class="ann-map__step"><strong>Annotate Java code</strong><span>Mark a component or configuration method</span></div>
+        <div class="ann-map__step"><strong>Scan configuration</strong><span>Spring checks the configured packages</span></div>
+        <div class="ann-map__step"><strong>Register beans</strong><span>Discovered objects become Spring beans</span></div>
+        <div class="ann-map__step"><strong>Connect and use</strong><span>Spring supplies dependencies to the application</span></div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="xml-heading">
+      <p class="section-kicker">Two ways to describe configuration</p>
+      <h2 id="xml-heading">XML configuration vs annotation-based configuration</h2>
+      <div class="comparison-scroll" role="region" aria-label="XML configuration and annotation configuration comparison" tabindex="0">
+        <table class="comparison-table">
+          <caption>Both approaches can provide configuration information to Spring</caption>
+          <thead>
+            <tr><th scope="col">Point</th><th scope="col">XML configuration</th><th scope="col">Annotation-based configuration</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Where instructions go</th><td>In an XML configuration file</td><td>Beside Java classes and methods</td></tr>
+            <tr><th scope="row">How a component is registered</th><td>Declared as a bean in XML</td><td>Marked with a stereotype and found by component scanning</td></tr>
+            <tr><th scope="row">How a bean can be created</th><td>Described with a bean declaration</td><td>Marked with <code>@Component</code> or returned from a <code>@Bean</code> method</td></tr>
+            <tr><th scope="row">Main benefit</th><td>Configuration is separate from Java source</td><td>Related instructions are easy to find near the code</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Both approaches configure Spring; teams can choose the style that best suits their application. This lesson focuses on annotations and simple Java configuration.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="classification-heading">
+      <p class="section-kicker">Group annotations by the job they do</p>
+      <h2 id="classification-heading">Annotation classification cards</h2>
+      <div class="info-grid" aria-label="Categories of common Spring annotations">
+        <article class="card info-card">
+          <span class="card-tag">Stereotypes</span>
+          <h3>Mark component roles</h3>
+          <p><code>@Component</code>, <code>@Service</code>, <code>@Repository</code>, and <code>@Controller</code> identify Spring-managed application classes.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Dependency selection</span>
+          <h3>Connect matching beans</h3>
+          <p><code>@Autowired</code> requests injection; <code>@Qualifier</code> and <code>@Primary</code> help choose a bean when several match.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Configuration</span>
+          <h3>Describe bean creation</h3>
+          <p><code>@Configuration</code>, <code>@Bean</code>, and <code>@ComponentScan</code> tell Spring how to find or create application beans.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="components-heading">
+      <p class="section-kicker">Common class-role annotations</p>
+      <h2 id="components-heading">Component, Service, Repository, and Controller</h2>
+      <div class="info-grid" aria-label="Common Spring stereotype annotations">
+        <article class="card info-card">
+          <span class="card-tag">General component</span>
+          <h3>@Component</h3>
+          <p>A general label for a class Spring should discover and manage as a bean.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Business logic</span>
+          <h3>@Service</h3>
+          <p>Marks a class that holds application or business logic. It is a specialized component label.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Data access</span>
+          <h3>@Repository</h3>
+          <p>Marks a class responsible for accessing or storing application data.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Web requests</span>
+          <h3>@Controller</h3>
+          <p>Marks a class that handles web requests in a Spring web application.</p>
+        </article>
+      </div>
+      <p>These role names make an application's structure easier to understand. Each is a way to identify a Spring-managed component.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="dependency-heading">
+      <p class="section-kicker">Mark an injection point or choose a candidate</p>
+      <h2 id="dependency-heading">@Autowired, @Qualifier, and @Primary</h2>
+      <div class="info-grid" aria-label="Spring dependency injection annotations">
+        <article class="card info-card">
+          <span class="card-tag">Inject a dependency</span>
+          <h3>@Autowired</h3>
+          <p>Asks Spring to provide a matching bean at a constructor, setter, or field. Constructor injection is usually preferred for required dependencies.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Specific choice</span>
+          <h3>@Qualifier</h3>
+          <p>Names the bean to use when multiple beans have the same required type.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Preferred default</span>
+          <h3>@Primary</h3>
+          <p>Marks one bean as the preferred default candidate when several beans match.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="configuration-heading">
+      <p class="section-kicker">Find classes and define objects in Java</p>
+      <h2 id="configuration-heading">@Configuration, @Bean, and @ComponentScan</h2>
+      <div class="info-grid" aria-label="Spring configuration annotations">
+        <article class="card info-card">
+          <span class="card-tag">Configuration class</span>
+          <h3>@Configuration</h3>
+          <p>Marks a class that provides Spring configuration, often including methods that define beans.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Bean factory method</span>
+          <h3>@Bean</h3>
+          <p>Marks a method whose returned object should be registered as a bean in the Spring container.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Find components</span>
+          <h3>@ComponentScan</h3>
+          <p>Tells Spring which package to search for annotated components such as <code>@Component</code> and <code>@Service</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="flashcards-heading">
+      <p class="section-kicker">Open each card to reveal its reminder</p>
+      <h2 id="flashcards-heading">Interactive annotation flashcards</h2>
+      <div class="info-grid">
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Class role</span><strong>@Component</strong><span>General Spring-managed class</span></summary>
+          <p>Use it to mark a class that Spring should discover and manage as a bean.</p>
+        </details>
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Application logic</span><strong>@Service</strong><span>Business or service class</span></summary>
+          <p>It identifies the service role and helps readers understand the class's purpose.</p>
+        </details>
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Data access</span><strong>@Repository</strong><span>Data-focused component</span></summary>
+          <p>It marks a class that works with application data.</p>
+        </details>
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Dependency</span><strong>@Autowired</strong><span>Supply a matching bean</span></summary>
+          <p>Spring looks for a bean that matches the required dependency and injects it at the marked point.</p>
+        </details>
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Choose a bean</span><strong>@Qualifier</strong><span>Make a specific choice</span></summary>
+          <p>Use a qualifier name to distinguish between beans of the same type.</p>
+        </details>
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Default choice</span><strong>@Primary</strong><span>Prefer one candidate</span></summary>
+          <p>Mark one bean as Spring's preferred default when multiple candidates match.</p>
+        </details>
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Configuration</span><strong>@Configuration + @Bean</strong><span>Declare an object in Java</span></summary>
+          <p>A configuration class can contain a bean method that returns an object for Spring to manage.</p>
+        </details>
+        <details class="card info-card ann-flashcard">
+          <summary><span class="card-tag">Discovery</span><strong>@ComponentScan</strong><span>Search a package</span></summary>
+          <p>Spring scans the specified package to find annotated component classes.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="registration-heading">
+      <p class="section-kicker">See how Java labels become usable beans</p>
+      <h2 id="registration-heading">Spring Bean registration flow visualization</h2>
+      <div class="ann-map" id="ann-flow" aria-label="Bean registration flow: annotate, scan, register, inject, use">
+        <div class="ann-map__step"><strong>1. Annotate</strong><span>Mark a component or bean method</span></div>
+        <div class="ann-map__step"><strong>2. Scan</strong><span>Find components in configured packages</span></div>
+        <div class="ann-map__step"><strong>3. Register</strong><span>Add discovered objects to the context</span></div>
+        <div class="ann-map__step"><strong>4. Inject</strong><span>Connect dependencies where requested</span></div>
+      </div>
+      <div class="ann-flow-controls">
+        <button class="btn" type="button" id="run-ann-flow">Animate bean registration</button>
+        <p class="ann-flow-status" id="ann-flow-status" role="status" aria-live="polite">Ready: Spring will look for annotated classes.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="component-code-heading">
+      <p class="section-kicker">A simple way to register a class</p>
+      <h2 id="component-code-heading">Creating a bean using @Component</h2>
+      <p>With component scanning enabled for the package, Spring can discover and manage this class as a bean.</p>
+      <div class="code-editor" role="region" aria-label="Java example creating a Spring bean with Component">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>GreetingService.java</span>
+        </div>
+        <div class="editor-tab"><span class="editor-file-icon">J</span><span>GreetingService.java</span><span class="editor-language">Java · Spring Core</span></div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.stereotype.Component;</span><span class="code-line"></span><span class="code-line">@Component</span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">GreetingService</span> {</span><span class="code-line">    String greet() {</span><span class="code-line">        <span class="syntax-keyword">return</span> <span class="syntax-string">"Welcome to Spring!"</span>;</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="stereotype-code-heading">
+      <p class="section-kicker">Show roles and connect a dependency</p>
+      <h2 id="stereotype-code-heading">Using @Service and @Repository</h2>
+      <p>These role annotations make the purpose of each class easier to recognize. The service receives its repository through its constructor.</p>
+      <div class="code-editor" role="region" aria-label="Spring example with Service and Repository annotations">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>CourseService.java</span>
+        </div>
+        <div class="editor-tab"><span class="editor-file-icon">J</span><span>CourseService.java</span><span class="editor-language">Java · Spring Core</span></div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.stereotype.Repository;</span><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.stereotype.Service;</span><span class="code-line"></span><span class="code-line">@Repository</span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">CourseRepository</span> { }</span><span class="code-line"></span><span class="code-line">@Service</span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">CourseService</span> {</span><span class="code-line">    <span class="syntax-keyword">private final</span> CourseRepository repository;</span><span class="code-line"></span><span class="code-line">    CourseService(CourseRepository repository) {</span><span class="code-line">        <span class="syntax-keyword">this</span>.repository = repository;</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+      </div>
+      <p>Assuming component scanning covers these classes, Spring discovers both and supplies the repository bean to the service constructor.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="bean-code-heading">
+      <p class="section-kicker">Define a bean with a Java method</p>
+      <h2 id="bean-code-heading">Java configuration using @Configuration and @Bean</h2>
+      <p><code>@Bean</code> is useful when you want to create an object with a method, for example when the object's class is not itself marked as a component.</p>
+      <div class="code-editor" role="region" aria-label="Java configuration example with Configuration and Bean annotations">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>AppConfig.java</span>
+        </div>
+        <div class="editor-tab"><span class="editor-file-icon">J</span><span>AppConfig.java</span><span class="editor-language">Java · Spring Core</span></div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.annotation.Bean;</span><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.annotation.Configuration;</span><span class="code-line"></span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">WelcomeMessage</span> { }</span><span class="code-line"></span><span class="code-line">@Configuration</span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">AppConfig</span> {</span><span class="code-line">    @Bean</span><span class="code-line">    WelcomeMessage welcomeMessage() {</span><span class="code-line">        <span class="syntax-keyword">return new</span> WelcomeMessage();</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+      </div>
+      <p>Spring calls the bean method and manages the returned <code>WelcomeMessage</code> object.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="scan-code-heading">
+      <p class="section-kicker">Tell Spring which package to inspect</p>
+      <h2 id="scan-code-heading">Basic @ComponentScan example</h2>
+      <div class="code-editor" role="region" aria-label="Basic ComponentScan configuration example">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>AppConfig.java</span>
+        </div>
+        <div class="editor-tab"><span class="editor-file-icon">J</span><span>AppConfig.java</span><span class="editor-language">Java · Spring Core</span></div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.annotation.ComponentScan;</span><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.annotation.Configuration;</span><span class="code-line"></span><span class="code-line">@Configuration</span><span class="code-line">@ComponentScan(basePackages = <span class="syntax-string">"com.example"</span>)</span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">AppConfig</span> { }</span></code></pre>
+      </div>
+      <p>Spring scans the <code>com.example</code> package and its subpackages for component classes marked with annotations such as <code>@Component</code> or <code>@Service</code>.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="selection-heading">
+      <p class="section-kicker">Choose the annotation that fits the job</p>
+      <h2 id="selection-heading">Annotation selection challenge</h2>
+      <form class="ann-selection" id="ann-selection">
+        <fieldset data-answer="service">
+          <legend>1. Which annotation best labels a class containing course business logic?</legend>
+          <label><input type="radio" name="ann-q1" value="service"> @Service</label>
+          <label><input type="radio" name="ann-q1" value="bean"> @Bean</label>
+          <label><input type="radio" name="ann-q1" value="scan"> @ComponentScan</label>
+        </fieldset>
+        <fieldset data-answer="bean">
+          <legend>2. Which annotation marks a configuration method whose returned object should be managed?</legend>
+          <label><input type="radio" name="ann-q2" value="component"> @Component</label>
+          <label><input type="radio" name="ann-q2" value="bean"> @Bean</label>
+          <label><input type="radio" name="ann-q2" value="primary"> @Primary</label>
+        </fieldset>
+        <fieldset data-answer="qualifier">
+          <legend>3. There are two beans of the same type. Which annotation can select one by name?</legend>
+          <label><input type="radio" name="ann-q3" value="qualifier"> @Qualifier</label>
+          <label><input type="radio" name="ann-q3" value="repository"> @Repository</label>
+          <label><input type="radio" name="ann-q3" value="configuration"> @Configuration</label>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit">Check choices</button>
+          <button type="reset" class="btn-secondary">Try again</button>
+        </div>
+        <p class="ann-selection-result" id="ann-selection-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="mistakes-heading">
+      <p class="section-kicker">Avoid these common beginner mistakes</p>
+      <h2 id="mistakes-heading">Common beginner mistakes</h2>
+      <div class="info-grid" aria-label="Common Spring annotation mistakes">
+        <article class="card info-card">
+          <span class="card-tag">Discovery</span>
+          <h3>Forgetting component scanning</h3>
+          <p>An annotated class is not found if its package is outside the configured scan area and it is not registered another way.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Bean selection</span>
+          <h3>Leaving multiple matches ambiguous</h3>
+          <p>If multiple beans satisfy an injection point, use <code>@Qualifier</code> or mark the preferred default with <code>@Primary</code>.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Class role</span>
+          <h3>Using the wrong stereotype</h3>
+          <p>Pick a label that explains the class's role: service logic, data access, web request handling, or a general component.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Bean creation</span>
+          <h3>Confusing @Bean and @Component</h3>
+          <p><code>@Component</code> labels a class; <code>@Bean</code> labels a method that returns an object for Spring to manage.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="real-world-heading">
+      <p class="section-kicker">Think of annotations as useful labels</p>
+      <h2 id="real-world-heading">Real-world example: a campus help desk</h2>
+      <p>At a college help desk, colored labels can show whether a form belongs to student support, accounts, or course registration. Staff can sort and route each form by reading its label instead of guessing its purpose.</p>
+      <div class="info-grid" aria-label="Mapping campus help desk labels to Spring annotations">
+        <article class="card info-card">
+          <span class="card-tag">Label on a class</span>
+          <h3>Annotation</h3>
+          <p>A code label gives Spring and developers information about the class's role.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Sorting desk</span>
+          <h3>Component scanning</h3>
+          <p>Spring looks through configured packages to find classes it should register.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Routed form</span>
+          <h3>Spring bean</h3>
+          <p>The discovered class becomes an object Spring can provide to other parts of the application.</p>
+        </article>
+      </div>
+      <p>For example, a <code>@Repository</code> label tells readers that a class works with data, while <code>@Service</code> labels application logic.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="slideshow-heading">
+      <p class="section-kicker">Review the core ideas</p>
+      <h2 id="slideshow-heading">Spring Annotations concept slideshow</h2>
+      <div class="slideshow lesson-slideshow" aria-live="polite">
+        <article data-slide>
+          <p class="slide-count">Concept 1 of 4</p>
+          <h3>Annotations are code labels</h3>
+          <p>They provide information that Spring can read while configuring an application.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 2 of 4</p>
+          <h3>Stereotypes describe class roles</h3>
+          <p>Component, Service, Repository, and Controller help identify managed class responsibilities.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 3 of 4</p>
+          <h3>Configuration annotations register objects</h3>
+          <p>Configuration, Bean, and ComponentScan tell Spring how to create or discover beans.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 4 of 4</p>
+          <h3>Dependency annotations connect beans</h3>
+          <p>Autowired requests a dependency; Qualifier and Primary help resolve candidates.</p>
+        </article>
+        <div class="slide-controls">
+          <button type="button" data-slide-previous aria-label="Previous concept" disabled>← Previous</button>
+          <button type="button" data-slide-next aria-label="Next concept">Next →</button>
+          <span data-slide-status class="visually-hidden" role="status">Showing concept 1 of 4</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="prediction-heading">
+      <p class="section-kicker">Predict what Spring registers</p>
+      <h2 id="prediction-heading">Code prediction activity</h2>
+      <pre><code>@Bean
+CourseCatalog courseCatalog() {
+    return new CourseCatalog();
+}</code></pre>
+      <p>What does this method tell Spring to do?</p>
+      <form id="ann-prediction">
+        <div class="ann-prediction-options">
+          <label><input type="radio" name="ann-prediction" value="a"> Register the returned CourseCatalog object as a bean</label>
+          <label><input type="radio" name="ann-prediction" value="b"> Scan every Java package automatically</label>
+          <label><input type="radio" name="ann-prediction" value="c"> Inject every bean into CourseCatalog</label>
+        </div>
+        <button class="btn" type="submit">Check prediction</button>
+        <p class="ann-prediction-result" id="ann-prediction-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="advantages-heading">
+      <p class="section-kicker">Make configuration easier to understand</p>
+      <h2 id="advantages-heading">Advantages of Spring Annotations</h2>
+      <ul>
+        <li><strong>Readable roles:</strong> stereotype annotations tell readers what each class is for.</li>
+        <li><strong>Less separate setup:</strong> component scanning can discover annotated classes.</li>
+        <li><strong>Configuration near code:</strong> bean and configuration instructions are easy to find.</li>
+        <li><strong>Clear dependency wiring:</strong> injection annotations show how collaborating objects are connected.</li>
+        <li><strong>Flexible bean creation:</strong> choose a component annotation or a configuration method based on the object.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="quiz-heading">
+      <p class="section-kicker">Check your understanding</p>
+      <h2 id="quiz-heading">Mini quiz: 5 questions</h2>
+      <form class="lesson-quiz">
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. What is a Spring annotation?</legend>
+          <label class="quiz-option"><input type="radio" name="q1" value="a"> A special kind of Java loop</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="b"> A code label that can provide configuration information to Spring</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="c"> A database table</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>2. Which annotation marks a general class for component scanning?</legend>
+          <label class="quiz-option"><input type="radio" name="q2" value="a"> @Component</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="b"> @Bean</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="c"> @Qualifier</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>3. What does @Bean mark?</legend>
+          <label class="quiz-option"><input type="radio" name="q3" value="a"> A Java package to scan</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="b"> A constructor that must be private</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="c"> A method whose returned object Spring should manage</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. Which annotation can select a particular bean when multiple candidates match?</legend>
+          <label class="quiz-option"><input type="radio" name="q4" value="a"> @Repository</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="b"> @Qualifier</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="c"> @ComponentScan</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. What does @ComponentScan help Spring do?</legend>
+          <label class="quiz-option"><input type="radio" name="q5" value="a"> Search configured packages for annotated components</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="b"> Write Java source code automatically</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="c"> Choose a bean scope for every object</label>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit">Check answers</button>
+          <button type="reset" class="btn-secondary">Try again</button>
+        </div>
+        <p class="quiz-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="takeaways-heading">
+      <p class="section-kicker">Remember these ideas</p>
+      <h2 id="takeaways-heading">Key takeaways</h2>
+      <ul>
+        <li>Spring annotations are code labels that provide information about components, dependencies, and configuration.</li>
+        <li><code>@Component</code>, <code>@Service</code>, <code>@Repository</code>, and <code>@Controller</code> describe common component roles.</li>
+        <li><code>@Autowired</code> requests injection; <code>@Qualifier</code> and <code>@Primary</code> help resolve multiple candidates.</li>
+        <li><code>@Configuration</code> and <code>@Bean</code> define beans in Java; <code>@ComponentScan</code> finds annotated classes.</li>
+        <li>Spring must be configured to discover or register the annotated classes before it can manage them.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="viva-heading">
+      <p class="section-kicker">Practice for an oral exam</p>
+      <h2 id="viva-heading">Viva questions with answers</h2>
+      <details>
+        <summary>1. What are Spring annotations?</summary>
+        <p>They are Java code labels that give Spring information about components, dependencies, or configuration.</p>
+      </details>
+      <details>
+        <summary>2. What is the difference between @Component and @Bean?</summary>
+        <p>@Component marks a class for component scanning. @Bean marks a method whose returned object should be managed by Spring.</p>
+      </details>
+      <details>
+        <summary>3. What is the role of @Service?</summary>
+        <p>It identifies a class that contains application or business logic.</p>
+      </details>
+      <details>
+        <summary>4. What does @ComponentScan do?</summary>
+        <p>It tells Spring to search configured packages for annotated component classes.</p>
+      </details>
+      <details>
+        <summary>5. When would you use @Qualifier?</summary>
+        <p>When multiple beans match a dependency and you need to select one by its qualifier name.</p>
+      </details>
+      <details>
+        <summary>6. How does @Primary help?</summary>
+        <p>It marks one matching bean as the preferred default candidate.</p>
+      </details>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Topic navigation">
+      <a class="btn btn-secondary" href="autowiring.html">← Previous: Autowiring</a>
+      <a class="btn" href="index.html">Unit Home</a>
+      <a class="btn" href="lifecycle-callbacks.html">Next: Lifecycle Callbacks</a>
+    </nav>
+  </main>
+
+  <script>
+    const registrationSteps = Array.from(document.querySelectorAll("#ann-flow .ann-map__step"));
+    const registrationButton = document.getElementById("run-ann-flow");
+    const registrationStatus = document.getElementById("ann-flow-status");
+    const registrationDescriptions = [
+      "A Java class or method is marked with a Spring annotation.",
+      "Spring scans configured packages for annotated components.",
+      "Spring registers discovered components and bean-method results in its context.",
+      "The application can use the registered beans and their injected dependencies."
+    ];
+    let registrationTimer;
+
+    registrationButton.addEventListener("click", () => {
+      window.clearInterval(registrationTimer);
+      registrationSteps.forEach(step => step.classList.remove("is-active"));
+      registrationButton.disabled = true;
+      let activeStep = 0;
+
+      function showStep() {
+        registrationSteps.forEach((step, index) => step.classList.toggle("is-active", index === activeStep));
+        registrationStatus.textContent = registrationDescriptions[activeStep];
+        activeStep += 1;
+        if (activeStep === registrationSteps.length) {
+          window.clearInterval(registrationTimer);
+          registrationButton.disabled = false;
+        }
+      }
+
+      showStep();
+      registrationTimer = window.setInterval(showStep, 900);
+    });
+
+    document.getElementById("ann-selection").addEventListener("submit", event => {
+      event.preventDefault();
+      const questions = Array.from(event.currentTarget.querySelectorAll("fieldset[data-answer]"));
+      const missing = questions.filter(question => !question.querySelector("input:checked")).length;
+      const result = document.getElementById("ann-selection-result");
+      if (missing) {
+        result.textContent = `Answer all three situations before checking. ${missing} remaining.`;
+        return;
+      }
+      const correct = questions.filter(question =>
+        question.querySelector("input:checked").value === question.dataset.answer
+      ).length;
+      result.textContent = `You chose ${correct} out of ${questions.length} annotations correctly. ${
+        correct === questions.length ? "Well done!" : "Review the cards and try again."
+      }`;
+    });
+
+    document.getElementById("ann-selection").addEventListener("reset", () => {
+      document.getElementById("ann-selection-result").textContent = "";
+    });
+
+    document.getElementById("ann-prediction").addEventListener("submit", event => {
+      event.preventDefault();
+      const selected = document.querySelector('input[name="ann-prediction"]:checked');
+      const result = document.getElementById("ann-prediction-result");
+      if (!selected) {
+        result.textContent = "Choose an answer before checking your prediction.";
+        return;
+      }
+      result.textContent = selected.value === "a"
+        ? "Correct! Spring registers the CourseCatalog object returned by the @Bean method."
+        : "Not quite. A @Bean method tells Spring to manage the object returned from that method.";
+    });
+  </script>
+</body>
+</html>

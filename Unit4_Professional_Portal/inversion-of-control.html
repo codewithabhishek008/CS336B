@@ -1,2 +1,476 @@
-<!doctype html><html><head><title>Inversion of Control</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"><script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script><script>mermaid.initialize({startOnLoad:true});</script><script src="assets/app.js"></script></head><body><div class="container py-4"><h1>Inversion of Control</h1><div class="mb-3"><a class="btn btn-secondary" href="dependency-injection.html">Prev</a> <a class="btn btn-primary" href="index.html">Home</a> <a class="btn btn-secondary" href="spring-aop.html">Next</a> <button class="btn btn-dark" onclick="toggleTheme()">Theme</button> <button class="btn btn-success" onclick="window.print()">Print/PDF</button></div><label><input type="checkbox" class="complete" data-key="inversion-of-control"> Mark Complete</label><h2>Detailed Notes</h2><p>Inversion of Control covers fundamental Spring concepts, architecture, configuration, lifecycle, practical usage and enterprise application development. Extend this section with syllabus notes.</p><div class="mermaid">graph LR; Client-->Controller; Controller-->Service; Service-->Repository; Repository-->DB;</div><h2>Code Example</h2><button class="btn btn-sm btn-warning" onclick="copyCode('c1')">Copy Code</button><pre id="c1">@Component
-public class Example { }</pre><h2>Interview Questions</h2><ol><li>Interview Question 1 with answer.</li><li>Interview Question 2 with answer.</li><li>Interview Question 3 with answer.</li><li>Interview Question 4 with answer.</li><li>Interview Question 5 with answer.</li><li>Interview Question 6 with answer.</li><li>Interview Question 7 with answer.</li><li>Interview Question 8 with answer.</li><li>Interview Question 9 with answer.</li><li>Interview Question 10 with answer.</li></ol><h2>10 MCQs</h2><ol><li>MCQ 1: Sample question and answer.</li><li>MCQ 2: Sample question and answer.</li><li>MCQ 3: Sample question and answer.</li><li>MCQ 4: Sample question and answer.</li><li>MCQ 5: Sample question and answer.</li><li>MCQ 6: Sample question and answer.</li><li>MCQ 7: Sample question and answer.</li><li>MCQ 8: Sample question and answer.</li><li>MCQ 9: Sample question and answer.</li><li>MCQ 10: Sample question and answer.</li></ol></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Beginner-friendly notes on Inversion of Control, the Spring IoC container, and dependency injection.">
+  <title>Inversion of Control (IoC) | Unit 4</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/jdbc-lesson.css">
+  <script src="assets/app.js" defer></script>
+  <script src="assets/jdbc-lesson.js" defer></script>
+  <style>
+    .ioc-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .ioc-flow__node {
+      display: grid;
+      min-height: 120px;
+      align-content: center;
+      justify-items: center;
+      padding: 16px;
+      border: 1px solid rgba(23, 105, 224, .2);
+      border-radius: 14px;
+      background: #f3f7ff;
+      text-align: center;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .ioc-flow__node strong { color: #10254b; }
+    .ioc-flow__node span { color: #475569; font-size: .88rem; }
+    .ioc-flow__node.is-active {
+      border-color: #1769e0;
+      background: #dceaff;
+      transform: translateY(-3px);
+    }
+    .ioc-flow__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .ioc-flow__status { margin: 0; color: #475569; font-weight: 700; }
+    .ioc-concept summary { display: grid; gap: 4px; }
+    .ioc-concept[open] summary { margin-bottom: 10px; }
+    .ioc-concept .card-tag { margin-bottom: 0; }
+    .ioc-code-label { margin: 8px 0; color: #b9d8ff; font-size: .8rem; }
+    .ioc-prediction-options { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 12px 0; }
+    .ioc-prediction-result { min-height: 1.6em; margin: 10px 0 0; font-weight: 750; }
+    @media (max-width: 720px) {
+      .ioc-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 420px) {
+      .ioc-flow { grid-template-columns: 1fr; }
+    }
+    .jdbc-lesson.dark .ioc-flow__node { border-color: #2a3952; background: #19253a; }
+    .jdbc-lesson.dark .ioc-flow__node strong { color: #e7efff; }
+    .jdbc-lesson.dark .ioc-flow__node span,
+    .jdbc-lesson.dark .ioc-flow__status { color: #c5d0e0; }
+    .jdbc-lesson.dark .ioc-flow__node.is-active { border-color: #5da3ff; background: #18395b; }
+    @media (prefers-reduced-motion: reduce) {
+      .ioc-flow__node { transition: none; }
+      .ioc-flow__node.is-active { transform: none; }
+    }
+  </style>
+</head>
+<body class="jdbc-lesson">
+  <main class="container py-4">
+    <h1>Inversion of Control (IoC)</h1>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../index.html">Website Home</a></li>
+        <li><a href="../index.html#course-overview">Java Home</a></li>
+        <li><a href="index.html">Unit Home (Spring Framework)</a></li>
+        <li aria-current="page">Inversion of Control</li>
+      </ol>
+    </nav>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="btn btn-secondary" href="dependency-injection.html">← Previous Topic: Dependency Injection</a>
+      <a class="btn" href="index.html">Unit Home</a>
+      <a class="btn" href="spring-aop.html">Next Topic: Spring AOP →</a>
+      <button class="btn btn-secondary theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme" aria-pressed="false">Theme</button>
+      <button class="btn btn-success" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <label class="completion"><input type="checkbox" class="complete" data-key="inversion-of-control"> Mark this lesson complete</label>
+
+    <section class="lesson-section" aria-labelledby="what-heading">
+      <p class="section-kicker">Unit 4 · Let a framework coordinate objects</p>
+      <h2 id="what-heading">What is Inversion of Control (IoC)?</h2>
+      <p><strong>Inversion of Control (IoC)</strong> is a design principle in which a program gives a framework responsibility for creating and coordinating objects. Instead of our code deciding how every helper object is made, the framework supplies the objects that the code needs.</p>
+      <p>In Spring, the IoC container creates and manages application objects called <strong>beans</strong>. Your classes focus on their work; Spring helps connect them.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="why-heading">
+      <p class="section-kicker">From hand-built wiring to shared support</p>
+      <h2 id="why-heading">Why is IoC needed?</h2>
+      <p>A small program can create a few objects directly. As an application grows, many classes may create and depend on other classes, making changes harder. IoC gives object creation and coordination a central place.</p>
+      <div class="info-grid" aria-label="Reasons Inversion of Control is useful">
+        <article class="card info-card">
+          <span class="card-tag">Less coupling</span>
+          <h3>Reduce fixed choices</h3>
+          <p>A class can use a supplied helper instead of being tied to one concrete implementation.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">One responsibility</span>
+          <h3>Keep classes focused</h3>
+          <p>Application classes can concentrate on their task rather than coordinating all object setup.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Easier change</span>
+          <h3>Organize a growing app</h3>
+          <p>A central container makes it easier to assemble the objects used across an application.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="compare-heading">
+      <p class="section-kicker">Same task, different control</p>
+      <h2 id="compare-heading">Traditional Java vs IoC</h2>
+      <p>Without IoC, a class often creates the helper it uses. With IoC, an outside container creates the helper and provides it to the class.</p>
+      <div class="comparison-scroll" role="region" aria-label="Traditional Java and IoC comparison" tabindex="0">
+        <table class="comparison-table">
+          <caption>Who creates and connects the objects?</caption>
+          <thead>
+            <tr><th scope="col">Question</th><th scope="col">Traditional Java</th><th scope="col">Spring IoC</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Who creates the helper?</th><td>The application class, using <code>new</code>.</td><td>The Spring IoC container.</td></tr>
+            <tr><th scope="row">Who connects objects?</th><td>The developer wires them in application code.</td><td>The container supplies the configured dependency.</td></tr>
+            <tr><th scope="row">Can the implementation change?</th><td>Often requires editing the class that creates it.</td><td>Can be changed where the application is configured.</td></tr>
+            <tr><th scope="row">Main idea</th><td>Application code controls creation.</td><td>Control of creation is inverted to the framework.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="architecture-heading">
+      <p class="section-kicker">A visual map of object wiring</p>
+      <h2 id="architecture-heading">IoC architecture infographic</h2>
+      <p>Classes describe what the application needs. The Spring container creates the configured beans, supplies their dependencies, and the application uses the ready-to-use objects.</p>
+      <div class="ioc-flow" id="ioc-flow" aria-label="IoC flow: classes, Spring container, injected dependency, application uses beans">
+        <div class="ioc-flow__node"><strong>Java classes</strong><span>Describe the objects and their work</span></div>
+        <div class="ioc-flow__node"><strong>Spring container</strong><span>Creates configured beans</span></div>
+        <div class="ioc-flow__node"><strong>Dependencies supplied</strong><span>Connects the collaborating objects</span></div>
+        <div class="ioc-flow__node"><strong>Application uses beans</strong><span>Calls the objects to do its work</span></div>
+      </div>
+      <ol class="architecture-flow" aria-label="IoC object setup flow">
+        <li><strong>Define classes</strong><span>Write the Java types the application needs</span></li>
+        <li><strong>Configure Spring</strong><span>Describe which objects Spring should manage</span></li>
+        <li><strong>Get a bean</strong><span>Ask the container for a managed object</span></li>
+        <li><strong>Do the work</strong><span>Use the bean and its supplied collaborators</span></li>
+      </ol>
+      <div class="ioc-flow__controls">
+        <button class="btn" id="run-ioc-flow" type="button">Animate object flow</button>
+        <p class="ioc-flow__status" id="ioc-flow-status" role="status" aria-live="polite">Ready: the application asks Spring for a managed object.</p>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="container-heading">
+      <p class="section-kicker">The place where Spring manages objects</p>
+      <h2 id="container-heading">How IoC works in Spring</h2>
+      <p>The <strong>IoC container</strong> is the part of Spring that creates, configures, and keeps track of application objects. Spring-managed objects are called <strong>beans</strong>. At a beginner level, the flow is:</p>
+      <ol class="workflow">
+        <li><strong>Describe the objects.</strong> Write classes for the services and helpers your application needs.</li>
+        <li><strong>Tell Spring what to manage.</strong> Provide configuration that identifies the beans and how they fit together.</li>
+        <li><strong>Start the container.</strong> Spring reads the configuration and prepares the beans.</li>
+        <li><strong>Use the managed object.</strong> Application code asks the container for a bean and calls its methods.</li>
+      </ol>
+      <p>When Spring supplies one object to another, that is <strong>Dependency Injection (DI)</strong>. DI is a common way Spring puts the broader IoC principle into practice.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="containers-heading">
+      <p class="section-kicker">Two familiar Spring container types</p>
+      <h2 id="containers-heading">BeanFactory vs ApplicationContext</h2>
+      <div class="info-grid" aria-label="Basic differences between BeanFactory and ApplicationContext">
+        <article class="card info-card">
+          <span class="card-tag">Basic container</span>
+          <h3>BeanFactory</h3>
+          <p>The basic Spring container interface. It provides core bean creation and lookup functionality.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Richer container</span>
+          <h3>ApplicationContext</h3>
+          <p>Builds on BeanFactory and adds common application support such as events and internationalization. It is the usual choice in many Spring applications.</p>
+        </article>
+      </div>
+      <p><strong>Remember:</strong> both are ways to access Spring-managed beans; ApplicationContext offers additional framework features on top of the basic container.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="ioc-di-heading">
+      <p class="section-kicker">Related ideas, not competing ideas</p>
+      <h2 id="ioc-di-heading">IoC vs Dependency Injection</h2>
+      <div class="info-grid" aria-label="Relationship between Inversion of Control and Dependency Injection">
+        <article class="card info-card">
+          <span class="card-tag">Principle</span>
+          <h3>IoC</h3>
+          <p>The broad idea: control of creating and coordinating objects moves from application code to a framework or container.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Technique</span>
+          <h3>DI</h3>
+          <p>A practical technique: provide an object with the dependencies it needs, often through its constructor or another setup method.</p>
+        </article>
+      </div>
+      <p><strong>In short:</strong> IoC describes who controls object setup; DI is one common way to transfer the needed objects. In Spring, the container commonly applies IoC by injecting dependencies.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="analogy-heading">
+      <p class="section-kicker">A familiar campus example</p>
+      <h2 id="analogy-heading">Real-life analogy: the college AV desk</h2>
+      <p>Imagine organizing a college presentation. You request a projector and microphone from the campus AV desk. The desk prepares the equipment and makes it available; you focus on giving the presentation instead of buying, setting up, and maintaining every device yourself.</p>
+      <div class="info-grid" aria-label="Mapping the AV desk analogy to IoC">
+        <article class="card info-card">
+          <span class="card-tag">You</span>
+          <h3>Application class</h3>
+          <p>Does its main job: presenting the lesson or carrying out a feature.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">AV desk</span>
+          <h3>IoC container</h3>
+          <p>Coordinates and provides the equipment, much like Spring creates and supplies beans.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Projector / microphone</span>
+          <h3>Dependency</h3>
+          <p>A helper the main task needs and receives instead of creating itself.</p>
+        </article>
+      </div>
+      <p>This is only an analogy: software objects are configured in code, not physically borrowed from a desk.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="concepts-heading">
+      <p class="section-kicker">Open a card to explore</p>
+      <h2 id="concepts-heading">Interactive concept cards</h2>
+      <div class="info-grid">
+        <details class="card info-card ioc-concept">
+          <summary><span class="card-tag">Concept 1</span><strong>What is a bean?</strong><span>A Spring-managed object</span></summary>
+          <p>A bean is an object that Spring creates and manages for an application. A service class or a helper class can be defined as a bean.</p>
+        </details>
+        <details class="card info-card ioc-concept">
+          <summary><span class="card-tag">Concept 2</span><strong>What does the container do?</strong><span>Creates and connects objects</span></summary>
+          <p>The container reads the application's configuration, prepares the requested beans, and supplies their dependencies.</p>
+        </details>
+        <details class="card info-card ioc-concept">
+          <summary><span class="card-tag">Concept 3</span><strong>What is inverted?</strong><span>Responsibility for setup</span></summary>
+          <p>Instead of application classes controlling all object creation, the framework takes on that coordination role.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="traditional-code-heading">
+      <p class="section-kicker">First, create the helper directly</p>
+      <h2 id="traditional-code-heading">Java without IoC</h2>
+      <p>Here, <code>NotificationService</code> chooses and creates a concrete <code>EmailSender</code>. If we want another sender, we need to change the service.</p>
+      <div class="code-editor" role="region" aria-label="Java example creating an object without IoC">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>TraditionalJava.java</span>
+        </div>
+        <div class="editor-tab"><span class="editor-file-icon">J</span><span>NotificationService.java</span><span class="editor-language">Java</span></div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">EmailSender</span> {</span><span class="code-line">    <span class="syntax-keyword">void</span> send(String message) {</span><span class="code-line">        System.out.println(message);</span><span class="code-line">    }</span><span class="code-line">}</span><span class="code-line"></span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">NotificationService</span> {</span><span class="code-line">    <span class="syntax-keyword">private final</span> EmailSender sender = <span class="syntax-keyword">new</span> EmailSender();</span><span class="code-line"></span><span class="code-line">    <span class="syntax-keyword">void</span> notifyUser() {</span><span class="code-line">        sender.send(<span class="syntax-string">"Your result is ready."</span>);</span><span class="code-line">    }</span><span class="code-line">}</span><span class="code-line"></span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">Main</span> {</span><span class="code-line">    <span class="syntax-keyword">public static void</span> main(String[] args) {</span><span class="code-line">        <span class="syntax-keyword">new</span> NotificationService().notifyUser();</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="spring-code-heading">
+      <p class="section-kicker">Now let Spring manage and supply the objects</p>
+      <h2 id="spring-code-heading">Object management using Spring IoC</h2>
+      <p>This plain Spring example declares beans in a configuration class. Spring creates the <code>EmailSender</code>, supplies it to <code>NotificationService</code>, and lets the application retrieve the service.</p>
+      <div class="code-editor" role="region" aria-label="Spring IoC example with ApplicationContext and bean configuration">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>SpringIocExample.java</span>
+        </div>
+        <div class="editor-tab"><span class="editor-file-icon">J</span><span>AppConfig.java</span><span class="editor-language">Java · Spring Core</span></div>
+        <pre class="editor-code"><code><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.annotation.Bean;</span><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.annotation.Configuration;</span><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.ApplicationContext;</span><span class="code-line"><span class="syntax-keyword">import</span> org.springframework.context.annotation.AnnotationConfigApplicationContext;</span><span class="code-line"></span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">EmailSender</span> {</span><span class="code-line">    <span class="syntax-keyword">void</span> send(String message) { System.out.println(message); }</span><span class="code-line">}</span><span class="code-line"></span><span class="code-line">@Configuration</span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">AppConfig</span> {</span><span class="code-line">    @Bean</span><span class="code-line">    EmailSender emailSender() { <span class="syntax-keyword">return new</span> EmailSender(); }</span><span class="code-line"></span><span class="code-line">    @Bean</span><span class="code-line">    NotificationService notificationService(EmailSender sender) {</span><span class="code-line">        <span class="syntax-keyword">return new</span> NotificationService(sender);</span><span class="code-line">    }</span><span class="code-line">}</span><span class="code-line"></span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">NotificationService</span> {</span><span class="code-line">    <span class="syntax-keyword">private final</span> EmailSender sender;</span><span class="code-line">    NotificationService(EmailSender sender) { <span class="syntax-keyword">this</span>.sender = sender; }</span><span class="code-line">    <span class="syntax-keyword">void</span> notifyUser() { sender.send(<span class="syntax-string">"Your result is ready."</span>); }</span><span class="code-line">}</span><span class="code-line"></span><span class="code-line"><span class="syntax-keyword">class</span> <span class="syntax-type">Main</span> {</span><span class="code-line">    <span class="syntax-keyword">public static void</span> main(String[] args) {</span><span class="code-line">        ApplicationContext context = <span class="syntax-keyword">new</span> AnnotationConfigApplicationContext(AppConfig.class);</span><span class="code-line">        NotificationService service = context.getBean(NotificationService.class);</span><span class="code-line">        service.notifyUser();</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+      </div>
+      <p><strong>What changed?</strong> The application still has Java classes, but the container controls bean creation and provides the sender to the service. This is IoC in action, using DI.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="prediction-heading">
+      <p class="section-kicker">Pause and predict before revealing the answer</p>
+      <h2 id="prediction-heading">Code prediction activity</h2>
+      <p>After the Spring configuration above starts, what does the following line retrieve?</p>
+      <pre><code>NotificationService service = context.getBean(NotificationService.class);</code></pre>
+      <form id="ioc-prediction">
+        <div class="ioc-prediction-options">
+          <label><input type="radio" name="ioc-prediction" value="a"> A new <code>EmailSender</code></label>
+          <label><input type="radio" name="ioc-prediction" value="b"> The managed <code>NotificationService</code> bean</label>
+          <label><input type="radio" name="ioc-prediction" value="c"> The <code>AppConfig</code> source file</label>
+        </div>
+        <button class="btn" type="submit">Check prediction</button>
+        <p class="ioc-prediction-result" id="ioc-prediction-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="slideshow-heading">
+      <p class="section-kicker">Review one idea at a time</p>
+      <h2 id="slideshow-heading">IoC concept slideshow</h2>
+      <div class="slideshow lesson-slideshow" aria-live="polite">
+        <article data-slide>
+          <p class="slide-count">Concept 1 of 4</p>
+          <h3>Application code describes the work</h3>
+          <p>Java classes define the tasks and the collaborators they need.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 2 of 4</p>
+          <h3>The container takes charge of setup</h3>
+          <p>Spring creates the configured objects, known as beans.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 3 of 4</p>
+          <h3>Dependencies are supplied</h3>
+          <p>Spring can provide one bean to another so the objects can work together.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 4 of 4</p>
+          <h3>The application uses managed objects</h3>
+          <p>Your code asks the container for a bean and calls its methods.</p>
+        </article>
+        <div class="slide-controls">
+          <button type="button" data-slide-previous aria-label="Previous concept" disabled>← Previous</button>
+          <button type="button" data-slide-next aria-label="Next concept">Next →</button>
+          <span data-slide-status class="visually-hidden" role="status">Showing concept 1 of 4</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="advantages-heading">
+      <p class="section-kicker">Why developers use the principle</p>
+      <h2 id="advantages-heading">Advantages of IoC</h2>
+      <ul>
+        <li><strong>Less tight coupling:</strong> classes need not create and lock themselves to specific helper objects.</li>
+        <li><strong>Clearer responsibilities:</strong> business classes focus on application behavior while the container coordinates setup.</li>
+        <li><strong>Easier maintenance:</strong> object wiring is organized in one place rather than scattered throughout the code.</li>
+        <li><strong>Replaceable helpers:</strong> a class can work with another suitable implementation when configuration changes.</li>
+        <li><strong>Improved testability:</strong> a class that receives a dependency can be tested with a suitable test substitute.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="quiz-heading">
+      <p class="section-kicker">Check your understanding</p>
+      <h2 id="quiz-heading">Mini quiz: 5 questions</h2>
+      <form class="lesson-quiz">
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. What does IoC change?</legend>
+          <label class="quiz-option"><input type="radio" name="q1" value="a"> It removes the need to create objects</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="b"> It moves object setup control from application code to a framework or container</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="c"> It replaces Java classes with configuration files</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>2. What is a Spring bean?</legend>
+          <label class="quiz-option"><input type="radio" name="q2" value="a"> An object managed by Spring</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="b"> A Java package</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="c"> A database query</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>3. Which statement best describes the relationship between IoC and DI?</legend>
+          <label class="quiz-option"><input type="radio" name="q3" value="a"> They are unrelated Java keywords</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="b"> DI is a container that replaces IoC</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="c"> DI is a common technique used to apply the broader IoC principle</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. Which Spring container adds common features such as events to the basic bean access provided by BeanFactory?</legend>
+          <label class="quiz-option"><input type="radio" name="q4" value="a"> JVM</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="b"> ApplicationContext</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="c"> NotificationService</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. In the Spring example, who creates and supplies the configured beans?</legend>
+          <label class="quiz-option"><input type="radio" name="q5" value="a"> The IoC container</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="b"> The Java compiler</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="c"> The operating system</label>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit">Check answers</button>
+          <button type="reset" class="btn-secondary">Try again</button>
+        </div>
+        <p class="quiz-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="takeaways-heading">
+      <p class="section-kicker">Remember these ideas</p>
+      <h2 id="takeaways-heading">Key takeaways</h2>
+      <ul>
+        <li>IoC means that a framework or container takes responsibility for coordinating object creation.</li>
+        <li>Spring's IoC container manages application objects called beans.</li>
+        <li>Dependency Injection is a common way for Spring to provide beans with the objects they need.</li>
+        <li>BeanFactory is the basic container interface; ApplicationContext extends it with useful application features.</li>
+        <li>IoC can make classes easier to change, maintain, and test by reducing direct object creation.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="viva-heading">
+      <p class="section-kicker">Practice for an oral exam</p>
+      <h2 id="viva-heading">Viva questions with answers</h2>
+      <details>
+        <summary>1. What is Inversion of Control?</summary>
+        <p>It is a principle where a framework or container, rather than application code, coordinates the creation and setup of objects.</p>
+      </details>
+      <details>
+        <summary>2. What is the Spring IoC container?</summary>
+        <p>It is the Spring component that creates, configures, and manages application objects called beans.</p>
+      </details>
+      <details>
+        <summary>3. What is a bean in Spring?</summary>
+        <p>A bean is an object that is created and managed by the Spring container.</p>
+      </details>
+      <details>
+        <summary>4. How are IoC and Dependency Injection related?</summary>
+        <p>IoC is the broader principle of handing control to a framework. DI is a common technique Spring uses to provide an object with its dependencies.</p>
+      </details>
+      <details>
+        <summary>5. Give one basic difference between BeanFactory and ApplicationContext.</summary>
+        <p>BeanFactory provides basic bean management. ApplicationContext builds on it and includes additional application features such as events and internationalization.</p>
+      </details>
+      <details>
+        <summary>6. State one advantage of IoC.</summary>
+        <p>It can reduce tight coupling because a class does not need to create a particular helper implementation itself.</p>
+      </details>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Topic navigation">
+      <a class="btn btn-secondary" href="dependency-injection.html">← Previous: Dependency Injection</a>
+      <a class="btn" href="index.html">Unit Home</a>
+      <a class="btn" href="spring-aop.html">Next: Spring AOP →</a>
+    </nav>
+  </main>
+
+  <script>
+    const flowNodes = Array.from(document.querySelectorAll("#ioc-flow .ioc-flow__node"));
+    const flowStatus = document.getElementById("ioc-flow-status");
+    const flowButton = document.getElementById("run-ioc-flow");
+    const flowSteps = [
+      "Java classes describe the objects the application needs.",
+      "The Spring container creates configured beans.",
+      "The container supplies the dependencies that connect those beans.",
+      "The application uses the managed objects to do its work."
+    ];
+    let flowTimer;
+
+    flowButton.addEventListener("click", () => {
+      window.clearInterval(flowTimer);
+      let activeStep = 0;
+      flowNodes.forEach(node => node.classList.remove("is-active"));
+      flowButton.disabled = true;
+
+      function showStep() {
+        flowNodes.forEach((node, index) => node.classList.toggle("is-active", index === activeStep));
+        flowStatus.textContent = flowSteps[activeStep];
+        activeStep += 1;
+        if (activeStep === flowNodes.length) {
+          window.clearInterval(flowTimer);
+          flowButton.disabled = false;
+        }
+      }
+
+      showStep();
+      flowTimer = window.setInterval(showStep, 1000);
+    });
+
+    document.getElementById("ioc-prediction").addEventListener("submit", event => {
+      event.preventDefault();
+      const selected = document.querySelector('input[name="ioc-prediction"]:checked');
+      const result = document.getElementById("ioc-prediction-result");
+      if (!selected) {
+        result.textContent = "Choose an answer before checking your prediction.";
+        return;
+      }
+      result.textContent = selected.value === "b"
+        ? "Correct! getBean(NotificationService.class) returns the managed NotificationService bean."
+        : "Not quite. The requested type is NotificationService, so Spring returns that managed bean.";
+    });
+  </script>
+</body>
+</html>

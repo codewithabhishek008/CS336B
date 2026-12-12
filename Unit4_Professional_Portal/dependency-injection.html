@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10254b">
+  <meta name="description" content="Beginner-friendly notes on dependency injection, coupling, constructor injection, and setter injection in Java.">
+  <title>Dependency Injection (DI) | Unit 4</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/jdbc-lesson.css">
+  <script src="assets/app.js" defer></script>
+  <script src="assets/jdbc-lesson.js" defer></script>
+</head>
+<body class="jdbc-lesson">
+  <main class="container py-4">
+    <h1>Dependency Injection (DI)</h1>
+
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../index.html">Website Home</a></li>
+        <li><a href="../index.html#course-overview">Java Home</a></li>
+        <li><a href="index.html">Unit Home (Spring Framework)</a></li>
+        <li aria-current="page">Dependency Injection</li>
+      </ol>
+    </nav>
+
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="btn btn-secondary" href="spring-core-basics.html">← Previous Topic: Spring Core Basics</a>
+      <a class="btn" href="index.html">Unit Home</a>
+      <a class="btn" href="inversion-of-control.html">Next Topic: Inversion of Control →</a>
+      <button class="btn btn-secondary theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark theme" aria-pressed="false">Theme</button>
+      <button class="btn btn-success" type="button" onclick="window.print()">Print / PDF</button>
+    </nav>
+
+    <label class="completion"><input type="checkbox" class="complete" data-key="dependency-injection"> Mark this lesson complete</label>
+
+    <section class="lesson-section" aria-labelledby="what-heading">
+      <p class="section-kicker">Unit 4 · Making Java classes work together</p>
+      <h2 id="what-heading">What is Dependency Injection?</h2>
+      <p>A <strong>dependency</strong> is an object that another object needs to do its work. <strong>Dependency Injection (DI)</strong> is a design approach where a class receives the objects it needs from outside, instead of creating those objects itself.</p>
+      <p>For example, an <code>OrderService</code> may need a message sender. With DI, a sender is passed to the service, so the service can use it without deciding how to create a particular sender.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="why-heading">
+      <p class="section-kicker">Make collaborators easier to change</p>
+      <h2 id="why-heading">Why is Dependency Injection needed?</h2>
+      <p>When a class creates every helper it uses, the class becomes tied to those exact implementations. Passing the required helper from outside keeps each class focused on its own job and makes it easier to replace or test collaborators.</p>
+      <div class="info-grid" aria-label="Why Dependency Injection is useful">
+        <article class="card info-card">
+          <span class="card-tag">Flexibility</span>
+          <h3>Swap implementations</h3>
+          <p>Use a different service without rewriting the class that depends on it.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Testing</span>
+          <h3>Use a simple test helper</h3>
+          <p>Pass a small test implementation when checking a class on its own.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Clarity</span>
+          <h3>Show what a class needs</h3>
+          <p>Dependencies are visible where the class is constructed or prepared.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="coupling-heading">
+      <p class="section-kicker">A class should not be locked to one helper</p>
+      <h2 id="coupling-heading">Tight coupling vs loose coupling</h2>
+      <p><strong>Coupling</strong> describes how strongly one part of a program depends on another. Tight coupling makes it difficult to change one class without changing the other. Loose coupling lets a class work with a shared contract while another part supplies the implementation.</p>
+      <div class="info-grid" aria-label="Tight and loose coupling diagrams">
+        <article class="card info-card">
+          <span class="card-tag">Tightly coupled</span>
+          <h3>The service creates its helper</h3>
+          <ol class="architecture-flow" aria-label="OrderService directly creates and depends on EmailSender">
+            <li><strong>OrderService</strong><span>Chooses and creates</span></li>
+            <li><strong>EmailSender</strong><span>One fixed implementation</span></li>
+          </ol>
+          <p>If the service directly creates an email sender, switching to another sender requires changing the service.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Loosely coupled</span>
+          <h3>The service receives a contract</h3>
+          <ol class="architecture-flow" aria-label="OrderService uses MessageSender, implemented by EmailSender or SmsSender">
+            <li><strong>OrderService</strong><span>Uses a service contract</span></li>
+            <li><strong>MessageSender</strong><span>Shared interface</span></li>
+            <li><strong>Email / SMS</strong><span>Replaceable implementations</span></li>
+          </ol>
+          <p>The service depends on the <code>MessageSender</code> interface. Another part can pass an email sender or an SMS sender.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="comparison-heading">
+      <p class="section-kicker">Before and after</p>
+      <h2 id="comparison-heading">Before vs after Dependency Injection</h2>
+      <div class="info-grid" aria-label="Comparison before and after Dependency Injection">
+        <article class="card info-card">
+          <span class="card-tag">Before DI</span>
+          <h3>Creation happens inside</h3>
+          <p><code>OrderService</code> creates <code>EmailSender</code> directly. It chooses the implementation and controls its creation.</p>
+          <ol class="architecture-flow" aria-label="OrderService creates EmailSender">
+            <li><strong>OrderService</strong><span>creates →</span></li>
+            <li><strong>EmailSender</strong><span>fixed choice</span></li>
+          </ol>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">After DI</span>
+          <h3>Creation happens outside</h3>
+          <p>Another part creates a sender and passes it to <code>OrderService</code>. The service only uses the sender it receives.</p>
+          <ol class="architecture-flow" aria-label="A caller passes a MessageSender to OrderService">
+            <li><strong>Caller</strong><span>creates and passes →</span></li>
+            <li><strong>OrderService</strong><span>receives and uses</span></li>
+          </ol>
+        </article>
+      </div>
+      <h3>Traditional object creation</h3>
+      <p>This tightly coupled example creates a concrete helper inside the class that needs it.</p>
+      <div class="code-editor" role="region" aria-label="Traditional Java object creation example">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="editor-tab"><span class="editor-file-icon">J</span> OrderService.java</span>
+          <span class="editor-language">Java</span>
+        </div>
+        <pre class="editor-code" tabindex="0" aria-label="Scrollable traditional Java code"><code><span class="code-line"><span class="syntax-keyword">class</span> EmailSender {</span>
+<span class="code-line">    <span class="syntax-keyword">void</span> send(String message) {</span>
+<span class="code-line">        System.out.println(message);</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">class</span> OrderService {</span>
+<span class="code-line">    <span class="syntax-keyword">private final</span> EmailSender sender = <span class="syntax-keyword">new</span> EmailSender();</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">void</span> placeOrder() {</span>
+<span class="code-line">        sender.send(<span class="syntax-string">"Order placed"</span>);</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span></code></pre>
+      </div>
+      <p>Because <code>OrderService</code> names and creates <code>EmailSender</code>, it is tightly coupled to that class.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="di-flow-heading">
+      <p class="section-kicker">Who supplies the helper?</p>
+      <h2 id="di-flow-heading">Dependency flow infographic</h2>
+      <p>In DI, the object that needs a service does not make the implementation choice. A caller supplies an object that matches the required interface.</p>
+      <ol class="architecture-flow" aria-label="A caller supplies an implementation of MessageSender to OrderService">
+        <li><strong>EmailSender or SmsSender</strong><span>Provides message-sending behavior</span></li>
+        <li><strong>MessageSender</strong><span>Defines the shared contract</span></li>
+        <li><strong>OrderService</strong><span>Receives and uses that contract</span></li>
+      </ol>
+      <p>The dependency points toward the contract, while the implementation can be selected outside the dependent class.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="di-code-heading">
+      <p class="section-kicker">A small Java example</p>
+      <h2 id="di-code-heading">Dependency Injection approach</h2>
+      <p>Instead of calling <code>new EmailSender()</code> inside <code>OrderService</code>, create a sender elsewhere and pass it in. These lines belong inside the caller's <code>main</code> method; the interface and class definitions appear in the constructor example below.</p>
+      <div class="code-editor" role="region" aria-label="Java code passing a dependency into a service">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="editor-tab"><span class="editor-file-icon">J</span> Main.java</span>
+          <span class="editor-language">Java</span>
+        </div>
+        <pre class="editor-code" tabindex="0" aria-label="Scrollable dependency injection code"><code><span class="code-line"><span class="syntax-comment">// The caller chooses and creates the implementation</span></span>
+<span class="code-line">MessageSender sender = <span class="syntax-keyword">new</span> EmailSender();</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-comment">// The caller supplies it to the class that needs it</span></span>
+<span class="code-line">OrderService service = <span class="syntax-keyword">new</span> OrderService(sender);</span></code></pre>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="constructor-heading">
+      <p class="section-kicker">Supply required dependencies at creation</p>
+      <h2 id="constructor-heading">Constructor Injection</h2>
+      <p><strong>Constructor Injection</strong> passes a dependency into the class constructor. It is a clear choice when the class cannot do its job without that dependency: the caller provides it as the object is created.</p>
+      <div class="info-grid" aria-label="Constructor Injection characteristics">
+        <article class="card info-card">
+          <span class="card-tag">Required dependency</span>
+          <h3>Available from the start</h3>
+          <p>The object receives what it needs as soon as it is created.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Clear creation</span>
+          <h3>Visible at the call site</h3>
+          <p>The constructor call shows which collaborator is being supplied.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Easy to replace</span>
+          <h3>Pass another implementation</h3>
+          <p>A different class that follows the same interface can be supplied instead.</p>
+        </article>
+      </div>
+      <div class="code-editor" role="region" aria-label="Basic Java Constructor Injection example">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="editor-tab"><span class="editor-file-icon">J</span> ConstructorInjection.java</span>
+          <span class="editor-language">Java</span>
+        </div>
+        <pre class="editor-code" tabindex="0" aria-label="Scrollable Constructor Injection source code"><code><span class="code-line"><span class="syntax-keyword">interface</span> MessageSender {</span>
+<span class="code-line">    <span class="syntax-keyword">void</span> send(String message);</span>
+<span class="code-line">}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">class</span> EmailSender <span class="syntax-keyword">implements</span> MessageSender {</span>
+<span class="code-line">    <span class="syntax-keyword">public void</span> send(String message) {</span>
+<span class="code-line">        System.out.println(<span class="syntax-string">"Email: "</span> + message);</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">class</span> OrderService {</span>
+<span class="code-line">    <span class="syntax-keyword">private final</span> MessageSender sender;</span>
+<span class="code-line"></span>
+<span class="code-line">    OrderService(MessageSender sender) {</span>
+<span class="code-line">        <span class="syntax-keyword">this</span>.sender = sender;</span>
+<span class="code-line">    }</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">void</span> placeOrder() {</span>
+<span class="code-line">        sender.send(<span class="syntax-string">"Order placed"</span>);</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">class</span> Main {</span>
+<span class="code-line">    <span class="syntax-keyword">public static void</span> main(String[] args) {</span>
+<span class="code-line">        MessageSender sender = <span class="syntax-keyword">new</span> EmailSender();</span>
+<span class="code-line">        OrderService service = <span class="syntax-keyword">new</span> OrderService(sender);</span>
+<span class="code-line">        service.placeOrder();</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span></code></pre>
+      </div>
+      <p><code>OrderService</code> receives the <code>MessageSender</code> it needs through its constructor. The example uses plain Java object creation to show the idea.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="setter-heading">
+      <p class="section-kicker">Supply or change a dependency after creation</p>
+      <h2 id="setter-heading">Setter Injection</h2>
+      <p><strong>Setter Injection</strong> passes a dependency through a setter method after the object has been created. It can suit a dependency that is optional or may need to be changed later. Make sure a required dependency is set before using the object.</p>
+      <div class="code-editor" role="region" aria-label="Basic Java Setter Injection example">
+        <div class="editor-titlebar">
+          <span class="editor-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="editor-tab"><span class="editor-file-icon">J</span> SetterInjection.java</span>
+          <span class="editor-language">Java</span>
+        </div>
+        <pre class="editor-code" tabindex="0" aria-label="Scrollable Setter Injection source code"><code>        <span class="code-line"><span class="syntax-keyword">interface</span> MessageSender {</span>
+<span class="code-line">    <span class="syntax-keyword">void</span> send(String message);</span>
+<span class="code-line">}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">class</span> SmsSender <span class="syntax-keyword">implements</span> MessageSender {</span>
+<span class="code-line">    <span class="syntax-keyword">public void</span> send(String message) {</span>
+<span class="code-line">        System.out.println(<span class="syntax-string">"SMS: "</span> + message);</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">class</span> AlertService {</span>
+<span class="code-line">    <span class="syntax-keyword">private</span> MessageSender sender;</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">void</span> setSender(MessageSender sender) {</span>
+<span class="code-line">        <span class="syntax-keyword">this</span>.sender = sender;</span>
+<span class="code-line">    }</span>
+<span class="code-line"></span>
+<span class="code-line">    <span class="syntax-keyword">void</span> sendAlert() {</span>
+<span class="code-line">        <span class="syntax-keyword">if</span> (sender == <span class="syntax-keyword">null</span>) {</span>
+<span class="code-line">            <span class="syntax-keyword">throw new</span> IllegalStateException(<span class="syntax-string">"Set sender first"</span>);</span>
+<span class="code-line">        }</span>
+<span class="code-line">        sender.send(<span class="syntax-string">"Lab starts at 10 AM"</span>);</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="syntax-keyword">class</span> Main {</span>
+<span class="code-line">    <span class="syntax-keyword">public static void</span> main(String[] args) {</span>
+<span class="code-line">        AlertService service = <span class="syntax-keyword">new</span> AlertService();</span>
+<span class="code-line">        service.setSender(<span class="syntax-keyword">new</span> SmsSender());</span>
+<span class="code-line">        service.sendAlert();</span>
+<span class="code-line">    }</span>
+<span class="code-line">}</span></code></pre>
+      </div>
+      <p>Here, <code>AlertService</code> is created first, then its sender is supplied with <code>setSender</code>. The example checks that the sender is set before use.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="types-heading">
+      <p class="section-kicker">Two beginner-friendly ways to supply a dependency</p>
+      <h2 id="types-heading">Constructor vs Setter Injection</h2>
+      <div class="info-grid" aria-label="Constructor and Setter Injection comparison">
+        <article class="card info-card">
+          <span class="card-tag">Constructor Injection</span>
+          <h3>Pass it during creation</h3>
+          <p><strong>Best for:</strong> dependencies the object must have to work.</p>
+          <p><strong>Strength:</strong> the dependency is available immediately and clearly shown in the constructor call.</p>
+          <p><strong>Example:</strong> an order service that always needs a message sender.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Setter Injection</span>
+          <h3>Pass it after creation</h3>
+          <p><strong>Best for:</strong> optional dependencies or dependencies that may change.</p>
+          <p><strong>Strength:</strong> the dependency can be supplied or replaced after the object exists.</p>
+          <p><strong>Remember:</strong> set required dependencies before calling methods that use them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="spring-heading">
+      <p class="section-kicker">The same design in Spring applications</p>
+      <h2 id="spring-heading">Dependency Injection in Spring</h2>
+      <p>Spring supports Dependency Injection so that application classes can receive the collaborators they need rather than creating every collaborator themselves. This keeps classes focused on their work and makes implementations easier to change.</p>
+      <p>The examples on this page use plain Java to make the pattern visible. Spring-specific setup is intentionally left for the separate lessons on object management and annotations.</p>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="workflow-heading">
+      <p class="section-kicker">From requirement to collaboration</p>
+      <h2 id="workflow-heading">Step-by-step DI workflow</h2>
+      <ol class="workflow">
+        <li><strong>Identify the dependency.</strong> Decide what helper the class needs, such as a message sender.</li>
+        <li><strong>Define a shared contract.</strong> Describe the behavior the class will use, such as <code>MessageSender</code>.</li>
+        <li><strong>Choose an implementation.</strong> Create an email, SMS, or test sender that follows the contract.</li>
+        <li><strong>Supply the dependency.</strong> Pass it to the dependent object through a constructor or setter.</li>
+        <li><strong>Use the dependency.</strong> The class calls the shared behavior without creating a specific implementation itself.</li>
+      </ol>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="analogy-heading">
+      <p class="section-kicker">A familiar comparison</p>
+      <h2 id="analogy-heading">Real-world analogy: a plug and a device</h2>
+      <p>A device needs electricity to work, but it does not build its own power supply. It receives power from an external source through a standard plug. In a similar way, a class needs a helper object to do a task, and DI supplies that helper from outside. A shared interface is like a compatible plug: different providers can work if they follow the same standard.</p>
+      <div class="info-grid" aria-label="Dependency Injection analogy">
+        <article class="card info-card">
+          <span class="card-tag">Device</span>
+          <h3>Dependent class</h3>
+          <p>The device needs a source of power; a class needs a collaborator to do its work.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Compatible plug</span>
+          <h3>Shared contract</h3>
+          <p>A standard makes it possible to use different compatible providers.</p>
+        </article>
+        <article class="card info-card">
+          <span class="card-tag">Power source</span>
+          <h3>Supplied dependency</h3>
+          <p>An external provider supplies what the dependent class needs.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="slideshow-heading">
+      <p class="section-kicker">Interactive recap</p>
+      <h2 id="slideshow-heading">DI concept slideshow</h2>
+      <div class="slideshow lesson-slideshow" aria-live="polite">
+        <article data-slide>
+          <p class="slide-count">Concept 1 of 3</p>
+          <h3>A dependency is a helper object</h3>
+          <p>A class depends on another object when it uses that object's service to do its work.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 2 of 3</p>
+          <h3>Inject instead of creating inside</h3>
+          <p>Pass the helper from outside so the class does not choose a concrete implementation itself.</p>
+        </article>
+        <article data-slide hidden>
+          <p class="slide-count">Concept 3 of 3</p>
+          <h3>Choose the injection point</h3>
+          <p>Use a constructor for a required dependency, or a setter when it may be optional or changed later.</p>
+        </article>
+        <div class="slide-controls">
+          <button type="button" data-slide-previous aria-label="Previous concept" disabled>← Previous</button>
+          <button type="button" data-slide-next aria-label="Next concept">Next →</button>
+          <span data-slide-status class="visually-hidden" role="status">Showing concept 1 of 3</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="checkpoints-heading">
+      <p class="section-kicker">Pause and recall</p>
+      <h2 id="checkpoints-heading">Quick knowledge checkpoints</h2>
+      <details>
+        <summary>What is a dependency?</summary>
+        <p>An object that another object needs to do its work.</p>
+      </details>
+      <details>
+        <summary>What does Dependency Injection change?</summary>
+        <p>The dependent class receives its helper from outside instead of creating that helper itself.</p>
+      </details>
+      <details>
+        <summary>Which injection type supplies a dependency during object creation?</summary>
+        <p>Constructor Injection.</p>
+      </details>
+      <details>
+        <summary>Which injection type supplies a dependency through a method after creation?</summary>
+        <p>Setter Injection.</p>
+      </details>
+      <details>
+        <summary>When is Constructor Injection a clear choice?</summary>
+        <p>When the dependency is required for the object to work.</p>
+      </details>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="quiz-heading">
+      <p class="section-kicker">Try it yourself</p>
+      <h2 id="quiz-heading">Mini quiz: 5 questions</h2>
+      <form class="lesson-quiz">
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>1. What is Dependency Injection?</legend>
+          <label class="quiz-option"><input type="radio" name="q1" value="a"> A way for a class to create all its helpers internally</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="b"> A way to provide a class with the objects it needs from outside</label>
+          <label class="quiz-option"><input type="radio" name="q1" value="c"> A type of Java loop</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>2. What is tight coupling in the examples?</legend>
+          <label class="quiz-option"><input type="radio" name="q2" value="a"> A class creates and depends directly on a specific helper class</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="b"> Two classes use the same interface</label>
+          <label class="quiz-option"><input type="radio" name="q2" value="c"> A class receives a helper through its constructor</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="c">
+          <legend>3. When is Constructor Injection usually a good fit?</legend>
+          <label class="quiz-option"><input type="radio" name="q3" value="a"> When the dependency should never be used</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="b"> Only after the object has completed its work</label>
+          <label class="quiz-option"><input type="radio" name="q3" value="c"> When the dependency is required for the object to work</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="b">
+          <legend>4. How is a dependency supplied with Setter Injection?</legend>
+          <label class="quiz-option"><input type="radio" name="q4" value="a"> It is created inside every method that uses it</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="b"> It is passed through a setter method after the object is created</label>
+          <label class="quiz-option"><input type="radio" name="q4" value="c"> It is added to a Java package name</label>
+        </fieldset>
+        <fieldset class="quiz-question" data-answer="a">
+          <legend>5. What can a shared interface make easier?</legend>
+          <label class="quiz-option"><input type="radio" name="q5" value="a"> Replacing one implementation with another</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="b"> Removing all dependencies from the application</label>
+          <label class="quiz-option"><input type="radio" name="q5" value="c"> Preventing the application from using objects</label>
+        </fieldset>
+        <div class="quiz-actions">
+          <button type="submit">Check answers</button>
+          <button type="reset" class="btn-secondary">Try again</button>
+        </div>
+        <p class="quiz-result" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="takeaways-heading">
+      <p class="section-kicker">Remember these ideas</p>
+      <h2 id="takeaways-heading">Key takeaways</h2>
+      <ul>
+        <li>A dependency is an object a class needs to do its work.</li>
+        <li>Dependency Injection supplies that object from outside the dependent class.</li>
+        <li>DI reduces tight coupling and makes implementations easier to replace and test.</li>
+        <li>Constructor Injection supplies required dependencies when an object is created.</li>
+        <li>Setter Injection supplies a dependency after creation and requires care before use.</li>
+        <li>Spring supports DI, while the Java examples here show the underlying idea without Spring-specific setup.</li>
+      </ul>
+    </section>
+
+    <section class="lesson-section" aria-labelledby="viva-heading">
+      <p class="section-kicker">Oral exam practice</p>
+      <h2 id="viva-heading">Viva questions</h2>
+      <details>
+        <summary>1. What is Dependency Injection?</summary>
+        <p>A design approach where an object receives the collaborators it needs from outside instead of creating them internally.</p>
+      </details>
+      <details>
+        <summary>2. What is a dependency in Java?</summary>
+        <p>An object that another object uses to perform some part of its work.</p>
+      </details>
+      <details>
+        <summary>3. What is tight coupling?</summary>
+        <p>When a class is strongly tied to a specific implementation, making it harder to replace or test that implementation.</p>
+      </details>
+      <details>
+        <summary>4. Explain Constructor Injection.</summary>
+        <p>The caller passes a dependency to the dependent class through its constructor when creating the object.</p>
+      </details>
+      <details>
+        <summary>5. Explain Setter Injection.</summary>
+        <p>The caller supplies a dependency through a setter method after creating the dependent object.</p>
+      </details>
+      <details>
+        <summary>6. Give one benefit of Dependency Injection.</summary>
+        <p>It makes a class easier to test or lets the caller supply a different implementation without changing that class.</p>
+      </details>
+      <details>
+        <summary>7. How does Spring relate to Dependency Injection?</summary>
+        <p>Spring supports this approach so application classes can receive the collaborators they need.</p>
+      </details>
+    </section>
+
+    <nav class="lesson-nav" aria-label="Topic navigation">
+      <a class="btn btn-secondary" href="spring-core-basics.html">← Previous: Spring Core Basics</a>
+      <a class="btn" href="inversion-of-control.html">Next: Inversion of Control →</a>
+    </nav>
+  </main>
+</body>
+</html>
